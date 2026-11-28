@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-wta-live",
-  "fetchedAt": "2026-11-28T15:28:54.096938+00:00",
+  "fetchedAt": "2026-11-28T23:39:18.787846+00:00",
   "rows": [
     {
       "rank": 1,
@@ -36,10 +36,6 @@
         {
           "text": "Finales WTA F (DF )",
           "lastSeen": "2026-11-15T18:53:12.757295+00:00"
-        },
-        {
-          "text": "Finales WTA DF",
-          "lastSeen": "2026-11-14T18:51:27.205837+00:00"
         }
       ]
     },
@@ -94,12 +90,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Finales WTA DF",
-          "lastSeen": "2026-11-14T18:51:27.205837+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 6,
@@ -119,10 +110,6 @@
         {
           "text": "Finales WTA F (DF )",
           "lastSeen": "2026-11-15T18:53:12.757295+00:00"
-        },
-        {
-          "text": "Finales WTA DF",
-          "lastSeen": "2026-11-14T18:51:27.205837+00:00"
         }
       ]
     },
@@ -140,12 +127,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Finales WTA DF",
-          "lastSeen": "2026-11-14T18:51:27.205837+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 8,
@@ -901,12 +883,17 @@
       "careerHigh": "44",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Angers 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Angers 16e",
+          "lastSeen": "2026-11-28T23:39:18.787846+00:00"
+        }
+      ]
     },
     {
       "rank": 54,
@@ -1771,12 +1758,16 @@
       "careerHigh": "22",
       "movement": -6,
       "pointsChange": -35,
-      "tournament": "",
+      "tournament": "Angers 16e",
       "previousTournaments": "Défaite Adélaïde 8e",
-      "tournamentStatus": "defaite",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
+        {
+          "text": "Angers 16e",
+          "lastSeen": "2026-11-28T23:39:18.787846+00:00"
+        },
         {
           "text": "Adélaïde 8e",
           "lastSeen": "2026-11-25T01:26:08.509270+00:00"
@@ -2038,12 +2029,17 @@
       "careerHigh": "102",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Angers 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Angers 16e",
+          "lastSeen": "2026-11-28T23:39:18.787846+00:00"
+        }
+      ]
     },
     {
       "rank": 118,
@@ -2086,12 +2082,17 @@
       "careerHigh": "MC",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Angers 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Angers 16e",
+          "lastSeen": "2026-11-28T23:39:18.787846+00:00"
+        }
+      ]
     },
     {
       "rank": 121,
@@ -2207,121 +2208,23 @@
     },
     {
       "rank": 128,
-      "name": "Lucia Bronzetti",
-      "age": 27,
-      "country": "ITA",
-      "livePoints": 603,
-      "careerHigh": "46",
-      "movement": null,
-      "pointsChange": null,
-      "tournament": "",
-      "previousTournaments": "Défaite Buenos Aires 16e",
-      "tournamentStatus": "defaite",
-      "nextPoints": null,
-      "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Buenos Aires 16e",
-          "lastSeen": "2026-11-24T13:26:00.948057+00:00"
-        },
-        {
-          "text": "Colina DF",
-          "lastSeen": "2026-11-21T18:56:00.248284+00:00"
-        },
-        {
-          "text": "Colina QF",
-          "lastSeen": "2026-11-20T13:21:38.356757+00:00"
-        },
-        {
-          "text": "Colina 8e",
-          "lastSeen": "2026-11-19T13:26:55.483194+00:00"
-        },
-        {
-          "text": "Colina 16e",
-          "lastSeen": "2026-11-17T13:17:56.572364+00:00"
-        }
-      ]
-    },
-    {
-      "rank": 129,
-      "name": "Marina Bassols Ribera",
-      "age": 26,
-      "country": "ESP",
-      "livePoints": 599,
-      "careerHigh": "105",
-      "movement": null,
-      "pointsChange": null,
-      "tournament": "",
-      "previousTournaments": "",
-      "tournamentStatus": "non_communique",
-      "nextPoints": null,
-      "maxPoints": null,
-      "tournamentHistory": []
-    },
-    {
-      "rank": 130,
-      "name": "Dominika Šálková",
-      "age": 22,
-      "country": "CZE",
-      "livePoints": 597,
-      "careerHigh": "108",
-      "movement": null,
-      "pointsChange": null,
-      "tournament": "",
-      "previousTournaments": "",
-      "tournamentStatus": "non_communique",
-      "nextPoints": null,
-      "maxPoints": null,
-      "tournamentHistory": []
-    },
-    {
-      "rank": 131,
-      "name": "Julia Riera",
-      "age": 24,
-      "country": "ARG",
-      "livePoints": 595,
-      "careerHigh": "93",
-      "movement": 8,
-      "pointsChange": 37,
-      "tournament": "Buenos Aires DF",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
-      "nextPoints": 627,
-      "maxPoints": 671,
-      "tournamentHistory": [
-        {
-          "text": "Buenos Aires DF",
-          "lastSeen": "2026-11-28T15:28:54.096938+00:00"
-        },
-        {
-          "text": "Buenos Aires QF",
-          "lastSeen": "2026-11-27T16:37:37.782546+00:00"
-        },
-        {
-          "text": "Buenos Aires 8e",
-          "lastSeen": "2026-11-25T19:01:33.940048+00:00"
-        },
-        {
-          "text": "Buenos Aires 16e",
-          "lastSeen": "2026-11-23T19:10:37.599528+00:00"
-        }
-      ]
-    },
-    {
-      "rank": 132,
       "name": "Elizara Yaneva",
       "age": 19,
       "country": "BUL",
-      "livePoints": 595,
+      "livePoints": 615,
       "careerHigh": "NMC (135)",
-      "movement": 3,
-      "pointsChange": 18,
-      "tournament": "Trnava 5 DF",
+      "movement": 7,
+      "pointsChange": 38,
+      "tournament": "Trnava 5 F",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
-      "nextPoints": 615,
+      "nextPoints": 641,
       "maxPoints": 641,
       "tournamentHistory": [
+        {
+          "text": "Trnava 5 F",
+          "lastSeen": "2026-11-28T23:39:18.787846+00:00"
+        },
         {
           "text": "Trnava 5 DF",
           "lastSeen": "2026-11-28T15:28:54.096938+00:00"
@@ -2357,6 +2260,108 @@
         {
           "text": "Trnava 4 16e",
           "lastSeen": "2026-11-18T13:23:26.083969+00:00"
+        }
+      ]
+    },
+    {
+      "rank": 129,
+      "name": "Lucia Bronzetti",
+      "age": 27,
+      "country": "ITA",
+      "livePoints": 603,
+      "careerHigh": "46",
+      "movement": -1,
+      "pointsChange": null,
+      "tournament": "",
+      "previousTournaments": "Défaite Buenos Aires 16e",
+      "tournamentStatus": "defaite",
+      "nextPoints": null,
+      "maxPoints": null,
+      "tournamentHistory": [
+        {
+          "text": "Buenos Aires 16e",
+          "lastSeen": "2026-11-24T13:26:00.948057+00:00"
+        },
+        {
+          "text": "Colina DF",
+          "lastSeen": "2026-11-21T18:56:00.248284+00:00"
+        },
+        {
+          "text": "Colina QF",
+          "lastSeen": "2026-11-20T13:21:38.356757+00:00"
+        },
+        {
+          "text": "Colina 8e",
+          "lastSeen": "2026-11-19T13:26:55.483194+00:00"
+        },
+        {
+          "text": "Colina 16e",
+          "lastSeen": "2026-11-17T13:17:56.572364+00:00"
+        }
+      ]
+    },
+    {
+      "rank": 130,
+      "name": "Marina Bassols Ribera",
+      "age": 26,
+      "country": "ESP",
+      "livePoints": 599,
+      "careerHigh": "105",
+      "movement": -1,
+      "pointsChange": null,
+      "tournament": "",
+      "previousTournaments": "",
+      "tournamentStatus": "non_communique",
+      "nextPoints": null,
+      "maxPoints": null,
+      "tournamentHistory": []
+    },
+    {
+      "rank": 131,
+      "name": "Dominika Šálková",
+      "age": 22,
+      "country": "CZE",
+      "livePoints": 597,
+      "careerHigh": "108",
+      "movement": -1,
+      "pointsChange": null,
+      "tournament": "",
+      "previousTournaments": "",
+      "tournamentStatus": "non_communique",
+      "nextPoints": null,
+      "maxPoints": null,
+      "tournamentHistory": []
+    },
+    {
+      "rank": 132,
+      "name": "Julia Riera",
+      "age": 24,
+      "country": "ARG",
+      "livePoints": 595,
+      "careerHigh": "93",
+      "movement": 7,
+      "pointsChange": 37,
+      "tournament": "",
+      "previousTournaments": "Défaite Buenos Aires DF",
+      "tournamentStatus": "defaite",
+      "nextPoints": null,
+      "maxPoints": null,
+      "tournamentHistory": [
+        {
+          "text": "Buenos Aires DF",
+          "lastSeen": "2026-11-28T15:28:54.096938+00:00"
+        },
+        {
+          "text": "Buenos Aires QF",
+          "lastSeen": "2026-11-27T16:37:37.782546+00:00"
+        },
+        {
+          "text": "Buenos Aires 8e",
+          "lastSeen": "2026-11-25T19:01:33.940048+00:00"
+        },
+        {
+          "text": "Buenos Aires 16e",
+          "lastSeen": "2026-11-23T19:10:37.599528+00:00"
         }
       ]
     },
@@ -2398,12 +2403,16 @@
       "careerHigh": "53",
       "movement": -2,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Angers 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
+        {
+          "text": "Angers 16e",
+          "lastSeen": "2026-11-28T23:39:18.787846+00:00"
+        },
         {
           "text": "Coupe Billie Jean King (0 V / 1 D)",
           "lastSeen": "2026-11-23T01:22:58.130313+00:00"
@@ -2412,12 +2421,53 @@
     },
     {
       "rank": 135,
+      "name": "Guiomar Maristany",
+      "age": 27,
+      "country": "ESP",
+      "livePoints": 591,
+      "careerHigh": "NMC (138)",
+      "movement": 12,
+      "pointsChange": 73,
+      "tournament": "Buenos Aires F",
+      "previousTournaments": "",
+      "tournamentStatus": "en_lice",
+      "nextPoints": 635,
+      "maxPoints": 635,
+      "tournamentHistory": [
+        {
+          "text": "Buenos Aires F",
+          "lastSeen": "2026-11-28T23:39:18.787846+00:00"
+        },
+        {
+          "text": "Buenos Aires DF",
+          "lastSeen": "2026-11-28T15:28:54.096938+00:00"
+        },
+        {
+          "text": "Buenos Aires QF",
+          "lastSeen": "2026-11-27T16:37:37.782546+00:00"
+        },
+        {
+          "text": "Buenos Aires 8e",
+          "lastSeen": "2026-11-26T16:52:07.261235+00:00"
+        },
+        {
+          "text": "Buenos Aires 16e",
+          "lastSeen": "2026-11-24T13:26:00.948057+00:00"
+        },
+        {
+          "text": "Colina DF",
+          "lastSeen": "2026-11-21T18:56:00.248284+00:00"
+        }
+      ]
+    },
+    {
+      "rank": 136,
       "name": "Robin Montgomery",
       "age": 22,
       "country": "USA",
       "livePoints": 584,
       "careerHigh": "95",
-      "movement": -2,
+      "movement": -3,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2427,13 +2477,13 @@
       "tournamentHistory": []
     },
     {
-      "rank": 136,
+      "rank": 137,
       "name": "Joanna Garland",
       "age": 25,
       "country": "TWN",
       "livePoints": 569,
       "careerHigh": "117",
-      "movement": null,
+      "movement": -1,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2456,13 +2506,13 @@
       ]
     },
     {
-      "rank": 137,
+      "rank": 138,
       "name": "Andrea Lazáro García",
       "age": 32,
       "country": "ESP",
       "livePoints": 566,
       "careerHigh": "136",
-      "movement": null,
+      "movement": -1,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2485,13 +2535,13 @@
       ]
     },
     {
-      "rank": 138,
+      "rank": 139,
       "name": "Simona Waltert",
       "age": 25,
       "country": "SUI",
       "livePoints": 561,
       "careerHigh": "81",
-      "movement": null,
+      "movement": -1,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2502,43 +2552,6 @@
         {
           "text": "Coupe Billie Jean King (0 V / 1 D)",
           "lastSeen": "2026-11-23T01:22:58.130313+00:00"
-        }
-      ]
-    },
-    {
-      "rank": 139,
-      "name": "Guiomar Maristany",
-      "age": 27,
-      "country": "ESP",
-      "livePoints": 559,
-      "careerHigh": "138",
-      "movement": 8,
-      "pointsChange": 41,
-      "tournament": "Buenos Aires DF",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
-      "nextPoints": 591,
-      "maxPoints": 635,
-      "tournamentHistory": [
-        {
-          "text": "Buenos Aires DF",
-          "lastSeen": "2026-11-28T15:28:54.096938+00:00"
-        },
-        {
-          "text": "Buenos Aires QF",
-          "lastSeen": "2026-11-27T16:37:37.782546+00:00"
-        },
-        {
-          "text": "Buenos Aires 8e",
-          "lastSeen": "2026-11-26T16:52:07.261235+00:00"
-        },
-        {
-          "text": "Buenos Aires 16e",
-          "lastSeen": "2026-11-24T13:26:00.948057+00:00"
-        },
-        {
-          "text": "Colina DF",
-          "lastSeen": "2026-11-21T18:56:00.248284+00:00"
         }
       ]
     },
@@ -2567,12 +2580,17 @@
       "careerHigh": "139",
       "movement": 1,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Angers 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Angers 16e",
+          "lastSeen": "2026-11-28T23:39:18.787846+00:00"
+        }
+      ]
     },
     {
       "rank": 142,
@@ -2591,7 +2609,7 @@
       "tournamentHistory": [
         {
           "text": "Adélaïde F",
-          "lastSeen": "2026-11-28T15:28:54.096938+00:00"
+          "lastSeen": "2026-11-28T23:39:18.787846+00:00"
         },
         {
           "text": "Adélaïde DF",
@@ -2657,7 +2675,7 @@
       "tournamentHistory": [
         {
           "text": "Adélaïde F (16e )",
-          "lastSeen": "2026-11-28T15:28:54.096938+00:00"
+          "lastSeen": "2026-11-28T23:39:18.787846+00:00"
         }
       ]
     },
@@ -2732,12 +2750,16 @@
       "careerHigh": "139",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Angers 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
+        {
+          "text": "Angers 16e",
+          "lastSeen": "2026-11-28T23:39:18.787846+00:00"
+        },
         {
           "text": "Trnava 4 16e",
           "lastSeen": "2026-11-17T13:17:56.572364+00:00"

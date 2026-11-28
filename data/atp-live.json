@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-atp-live",
-  "fetchedAt": "2026-11-28T15:28:55.759751+00:00",
+  "fetchedAt": "2026-11-28T23:39:20.626293+00:00",
   "rows": [
     {
       "rank": 1,
@@ -76,7 +76,7 @@
       "tournamentHistory": [
         {
           "text": "Coupe Davis (1 V / 0 D) (DF )",
-          "lastSeen": "2026-11-28T15:28:55.634055+00:00"
+          "lastSeen": "2026-11-28T23:39:20.457194+00:00"
         },
         {
           "text": "Finales ATP F (DF )",
@@ -212,12 +212,16 @@
       "age": 24,
       "country": "ITA",
       "careerHigh": "6",
-      "tournament": "Coupe Davis (0 V / 2 D) (QF )",
+      "tournament": "Coupe Davis (0 V / 2 D) (DF )",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
+        {
+          "text": "Coupe Davis (0 V / 2 D) (DF )",
+          "lastSeen": "2026-11-28T23:39:20.457194+00:00"
+        },
         {
           "text": "Coupe Davis (0 V / 2 D) (QF )",
           "lastSeen": "2026-11-28T15:28:55.634055+00:00"
@@ -294,12 +298,16 @@
       "age": 20,
       "country": "ESP",
       "careerHigh": "MC",
-      "tournament": "Coupe Davis (2 V / 0 D) (DF )",
+      "tournament": "Coupe Davis (2 V / 0 D) (QF )",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
+        {
+          "text": "Coupe Davis (2 V / 0 D) (QF )",
+          "lastSeen": "2026-11-28T23:39:20.457194+00:00"
+        },
         {
           "text": "Coupe Davis (2 V / 0 D) (DF )",
           "lastSeen": "2026-11-28T15:28:55.634055+00:00"
@@ -606,12 +614,16 @@
       "age": 24,
       "country": "ITA",
       "careerHigh": "5",
-      "tournament": "Coupe Davis (2 V / 0 D) (QF )",
+      "tournament": "Coupe Davis (2 V / 0 D) (DF )",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
+        {
+          "text": "Coupe Davis (2 V / 0 D) (DF )",
+          "lastSeen": "2026-11-28T23:39:20.457194+00:00"
+        },
         {
           "text": "Coupe Davis (2 V / 0 D) (QF )",
           "lastSeen": "2026-11-28T15:28:55.634055+00:00"
@@ -727,9 +739,9 @@
       "age": 24,
       "country": "GBR",
       "careerHigh": "32",
-      "tournament": "Coupe Davis (0 V / 2 D) (DF )",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
+      "tournament": "",
+      "previousTournaments": "Défaite Coupe Davis (0 V / 2 D) (DF )",
+      "tournamentStatus": "defaite",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
@@ -893,7 +905,7 @@
       "tournamentHistory": [
         {
           "text": "Coupe Davis (1 V / 0 D) (QF )",
-          "lastSeen": "2026-11-28T15:28:55.634055+00:00"
+          "lastSeen": "2026-11-28T23:39:20.457194+00:00"
         }
       ]
     },
@@ -1034,9 +1046,9 @@
       "age": 31,
       "country": "GBR",
       "careerHigh": "8",
-      "tournament": "Coupe Davis (1 V / 1 D) (DF )",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
+      "tournament": "",
+      "previousTournaments": "Défaite Coupe Davis (1 V / 1 D) (DF )",
+      "tournamentStatus": "defaite",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
@@ -1450,7 +1462,7 @@
       "livePoints": 759,
       "movement": null,
       "pointsChange": null,
-      "age": 23,
+      "age": 24,
       "country": "USA",
       "careerHigh": "62",
       "tournament": "",
@@ -1972,12 +1984,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Knoxville DF",
-          "lastSeen": "2026-11-14T18:51:29.542563+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 101,
@@ -2001,7 +2008,7 @@
       "livePoints": 609,
       "movement": null,
       "pointsChange": null,
-      "age": 25,
+      "age": 26,
       "country": "KAZ",
       "careerHigh": "45",
       "tournament": "",
@@ -2289,10 +2296,6 @@
         {
           "text": "Knoxville F",
           "lastSeen": "2026-11-15T12:59:56.062085+00:00"
-        },
-        {
-          "text": "Knoxville DF",
-          "lastSeen": "2026-11-14T18:51:29.542563+00:00"
         }
       ]
     },
@@ -2457,7 +2460,7 @@
       "tournamentHistory": [
         {
           "text": "Playford F",
-          "lastSeen": "2026-11-28T15:28:55.634055+00:00"
+          "lastSeen": "2026-11-28T23:39:20.457194+00:00"
         },
         {
           "text": "Playford DF",
@@ -2654,7 +2657,7 @@
       "tournamentHistory": [
         {
           "text": "Playford F",
-          "lastSeen": "2026-11-28T15:28:55.634055+00:00"
+          "lastSeen": "2026-11-28T23:39:20.457194+00:00"
         },
         {
           "text": "Playford DF",
@@ -2733,10 +2736,6 @@
         {
           "text": "Montevideo 16e",
           "lastSeen": "2026-11-17T19:10:11.540949+00:00"
-        },
-        {
-          "text": "Lima DF",
-          "lastSeen": "2026-11-14T18:51:29.542563+00:00"
         }
       ]
     },
@@ -2758,10 +2757,6 @@
         {
           "text": "Lima F",
           "lastSeen": "2026-11-15T18:53:14.481185+00:00"
-        },
-        {
-          "text": "Lima DF",
-          "lastSeen": "2026-11-14T18:51:29.542563+00:00"
         }
       ]
     },
