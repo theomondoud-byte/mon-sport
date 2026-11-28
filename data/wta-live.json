@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-wta-live",
-  "fetchedAt": "2026-11-28T01:27:19.162465+00:00",
+  "fetchedAt": "2026-11-28T15:28:54.096938+00:00",
   "rows": [
     {
       "rank": 1,
@@ -1292,10 +1292,6 @@
         {
           "text": "Coupe Billie Jean King (1 V / 0 D)",
           "lastSeen": "2026-11-21T18:56:00.248284+00:00"
-        },
-        {
-          "text": "Sopo F",
-          "lastSeen": "2026-11-14T12:58:16.489973+00:00"
         }
       ]
     },
@@ -2295,7 +2291,7 @@
       "tournamentHistory": [
         {
           "text": "Buenos Aires DF",
-          "lastSeen": "2026-11-28T01:27:19.162465+00:00"
+          "lastSeen": "2026-11-28T15:28:54.096938+00:00"
         },
         {
           "text": "Buenos Aires QF",
@@ -2328,7 +2324,7 @@
       "tournamentHistory": [
         {
           "text": "Trnava 5 DF",
-          "lastSeen": "2026-11-28T01:27:19.162465+00:00"
+          "lastSeen": "2026-11-28T15:28:54.096938+00:00"
         },
         {
           "text": "Trnava 5 QF",
@@ -2526,7 +2522,7 @@
       "tournamentHistory": [
         {
           "text": "Buenos Aires DF",
-          "lastSeen": "2026-11-28T01:27:19.162465+00:00"
+          "lastSeen": "2026-11-28T15:28:54.096938+00:00"
         },
         {
           "text": "Buenos Aires QF",
@@ -2580,12 +2576,37 @@
     },
     {
       "rank": 142,
+      "name": "Katie Swan",
+      "age": 27,
+      "country": "GBR",
+      "livePoints": 539,
+      "careerHigh": "118",
+      "movement": 15,
+      "pointsChange": 48,
+      "tournament": "Adélaïde F",
+      "previousTournaments": "",
+      "tournamentStatus": "en_lice",
+      "nextPoints": 565,
+      "maxPoints": 565,
+      "tournamentHistory": [
+        {
+          "text": "Adélaïde F",
+          "lastSeen": "2026-11-28T15:28:54.096938+00:00"
+        },
+        {
+          "text": "Adélaïde DF",
+          "lastSeen": "2026-11-28T01:27:19.162465+00:00"
+        }
+      ]
+    },
+    {
+      "rank": 143,
       "name": "Carol Lee",
       "age": 24,
       "country": "USA",
       "livePoints": 539,
       "careerHigh": "136",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2604,13 +2625,13 @@
       ]
     },
     {
-      "rank": 143,
+      "rank": 144,
       "name": "Han Shi",
       "age": 21,
       "country": "CHN",
       "livePoints": 531,
       "careerHigh": "140",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2620,13 +2641,34 @@
       "tournamentHistory": []
     },
     {
-      "rank": 144,
+      "rank": 145,
+      "name": "Emerson Jones",
+      "age": 18,
+      "country": "AUS",
+      "livePoints": 531,
+      "careerHigh": "122",
+      "movement": -5,
+      "pointsChange": -26,
+      "tournament": "Adélaïde F (16e )",
+      "previousTournaments": "",
+      "tournamentStatus": "en_lice",
+      "nextPoints": 557,
+      "maxPoints": 557,
+      "tournamentHistory": [
+        {
+          "text": "Adélaïde F (16e )",
+          "lastSeen": "2026-11-28T15:28:54.096938+00:00"
+        }
+      ]
+    },
+    {
+      "rank": 146,
       "name": "Martyna Kubka",
       "age": 25,
       "country": "POL",
       "livePoints": 528,
       "careerHigh": "141",
-      "movement": 1,
+      "movement": -1,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2645,13 +2687,13 @@
       ]
     },
     {
-      "rank": 145,
+      "rank": 147,
       "name": "Tamara Zidanšek",
       "age": 28,
       "country": "SLO",
       "livePoints": 527,
       "careerHigh": "22",
-      "movement": 1,
+      "movement": -1,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2666,34 +2708,13 @@
       ]
     },
     {
-      "rank": 146,
-      "name": "Katie Swan",
-      "age": 27,
-      "country": "GBR",
-      "livePoints": 519,
-      "careerHigh": "118",
-      "movement": 11,
-      "pointsChange": 28,
-      "tournament": "Adélaïde DF",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
-      "nextPoints": 539,
-      "maxPoints": 565,
-      "tournamentHistory": [
-        {
-          "text": "Adélaïde DF",
-          "lastSeen": "2026-11-28T01:27:19.162465+00:00"
-        }
-      ]
-    },
-    {
-      "rank": 147,
+      "rank": 148,
       "name": "Ajla Tomljanović",
       "age": 33,
       "country": "AUS",
       "livePoints": 516,
       "careerHigh": "32",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2703,13 +2724,13 @@
       "tournamentHistory": []
     },
     {
-      "rank": 148,
+      "rank": 149,
       "name": "Teodora Kostović",
       "age": 19,
       "country": "SRB",
       "livePoints": 515,
       "careerHigh": "139",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2724,13 +2745,13 @@
       ]
     },
     {
-      "rank": 149,
+      "rank": 150,
       "name": "Himeno Sakatsume",
       "age": 25,
       "country": "JPN",
       "livePoints": 514,
       "careerHigh": "114",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2743,22 +2764,6 @@
           "lastSeen": "2026-11-23T01:22:58.130313+00:00"
         }
       ]
-    },
-    {
-      "rank": 150,
-      "name": "Clara Burel",
-      "age": 25,
-      "country": "FRA",
-      "livePoints": 512,
-      "careerHigh": "42",
-      "movement": 1,
-      "pointsChange": null,
-      "tournament": "",
-      "previousTournaments": "",
-      "tournamentStatus": "non_communique",
-      "nextPoints": null,
-      "maxPoints": null,
-      "tournamentHistory": []
     }
   ]
 }

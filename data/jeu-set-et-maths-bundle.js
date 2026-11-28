@@ -3,8 +3,22 @@
 export const jeuSetMathsBundledData = {
  "source": "https://x.com/JeuSetMaths",
  "retrievedFrom": "https://teapawt.org/JeuSetMaths",
- "fetchedAt": "2026-11-28T01:27:23.932553+00:00",
+ "fetchedAt": "2026-11-28T15:28:59.399492+00:00",
  "posts": [
+  {
+   "title": "📊 A 30 ans et 9 mois, Daniil Medvedev 🇷🇺 est le joueur le plus âgé du Top 10 de fin de saison. Il faut remonter à la saison 2011 pour retrouver un doyen aussi jeune :…",
+   "text": "📊 A 30 ans et 9 mois, Daniil Medvedev 🇷🇺 est le joueur le plus âgé du Top 10 de fin de saison. Il faut remonter à la saison 2011 pour retrouver un doyen aussi jeune : Roger Federer 🇨🇭, qui avait alors 30 ans et 3 mois.\n\n📸 Shi Tang - Getty Images",
+   "link": "https://x.com/JeuSetMaths/status/2126588152538411066",
+   "date": "2026-11-28T08:05:00.319000+00:00",
+   "source": "Jeu, set et maths",
+   "favorite": "Jeu, set et maths",
+   "sport": "Tennis",
+   "image": "https://pbs.twimg.com/media/HYJlT_AXEAAnJLI.jpg?name=orig",
+   "images": [
+    "https://pbs.twimg.com/media/HYJlT_AXEAAnJLI.jpg?name=orig"
+   ],
+   "video": null
+  },
   {
    "title": "📊 L'Italie 🇮🇹 est la première équipe à se qualifier en finale de 4 éditions consécutives de Coupe Davis depuis la Suède 🇸🇪 qui avait réalisé un 7 à la suite entre 1983…",
    "text": "📊 L'Italie 🇮🇹 est la première équipe à se qualifier en finale de 4 éditions consécutives de Coupe Davis depuis la Suède 🇸🇪 qui avait réalisé un 7 à la suite entre 1983 et 1989.",
@@ -269,18 +283,6 @@ export const jeuSetMathsBundledData = {
     "https://pbs.twimg.com/media/HXreY_LXQAA5Pjh.jpg?name=orig"
    ],
    "video": null
-  },
-  {
-   "title": "✅ Rafael Jodar (N°10) ✅ Ben Shelton (N°4) ✅ Arthur Fils (N°7) ✅ Daniil Medvedev (N°5) 📊 En l'espace de 6 jours, Alexander Zverev 🇩🇪 a battu plus de membres du Top 10…",
-   "text": "✅ Rafael Jodar (N°10)\n✅ Ben Shelton (N°4)\n✅ Arthur Fils (N°7)\n✅ Daniil Medvedev (N°5)\n\n📊 En l'espace de 6 jours, Alexander Zverev 🇩🇪 a battu plus de membres du Top 10 que depuis le début de la saison.",
-   "link": "https://x.com/JeuSetMaths/status/2124252681464119592",
-   "date": "2026-11-21T21:24:40.624000+00:00",
-   "source": "Jeu, set et maths",
-   "favorite": "Jeu, set et maths",
-   "sport": "Tennis",
-   "image": null,
-   "images": [],
-   "video": "https://video.twimg.com/amplify_video/2124251384849526784/vid/avc1/576x720/wVo2apKYmRJO2cZr.mp4?tag=16"
   }
  ]
 };
