@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-atp-live",
-  "fetchedAt": "2026-11-29T07:22:57.158702+00:00",
+  "fetchedAt": "2026-11-29T20:29:10.681525+00:00",
   "rows": [
     {
       "rank": 1,
@@ -36,10 +36,6 @@
         {
           "text": "Finales ATP RR (1 V / 0 D)",
           "lastSeen": "2026-11-17T19:10:11.540949+00:00"
-        },
-        {
-          "text": "Finales ATP RR (0 V / 0 D)",
-          "lastSeen": "2026-11-15T12:59:56.062085+00:00"
         }
       ]
     },
@@ -68,12 +64,16 @@
       "age": 23,
       "country": "ESP",
       "careerHigh": "1",
-      "tournament": "Coupe Davis (1 V / 0 D) (DF )",
+      "tournament": "Coupe Davis (2 V / 0 D) (F )",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
+        {
+          "text": "Coupe Davis (2 V / 0 D) (F )",
+          "lastSeen": "2026-11-29T20:29:10.567463+00:00"
+        },
         {
           "text": "Coupe Davis (1 V / 0 D) (DF )",
           "lastSeen": "2026-11-29T07:22:57.064803+00:00"
@@ -134,10 +134,6 @@
         {
           "text": "Finales ATP RR (1 V / 0 D)",
           "lastSeen": "2026-11-17T19:10:11.540949+00:00"
-        },
-        {
-          "text": "Finales ATP RR (0 V / 0 D)",
-          "lastSeen": "2026-11-15T18:53:14.481185+00:00"
         }
       ]
     },
@@ -196,10 +192,6 @@
         {
           "text": "Finales ATP RR (0 V / 1 D)",
           "lastSeen": "2026-11-17T13:17:58.993154+00:00"
-        },
-        {
-          "text": "Finales ATP RR (0 V / 0 D)",
-          "lastSeen": "2026-11-15T18:53:14.481185+00:00"
         }
       ]
     },
@@ -212,12 +204,16 @@
       "age": 24,
       "country": "ITA",
       "careerHigh": "6",
-      "tournament": "Coupe Davis (0 V / 2 D) (DF )",
+      "tournament": "Coupe Davis (0 V / 3 D) (F )",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
+        {
+          "text": "Coupe Davis (0 V / 3 D) (F )",
+          "lastSeen": "2026-11-29T20:29:10.567463+00:00"
+        },
         {
           "text": "Coupe Davis (0 V / 2 D) (DF )",
           "lastSeen": "2026-11-29T07:22:57.064803+00:00"
@@ -298,12 +294,16 @@
       "age": 20,
       "country": "ESP",
       "careerHigh": "MC",
-      "tournament": "Coupe Davis (2 V / 0 D) (QF )",
+      "tournament": "Coupe Davis (2 V / 1 D) (F )",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
+        {
+          "text": "Coupe Davis (2 V / 1 D) (F )",
+          "lastSeen": "2026-11-29T20:29:10.567463+00:00"
+        },
         {
           "text": "Coupe Davis (2 V / 0 D) (QF )",
           "lastSeen": "2026-11-29T07:22:57.064803+00:00"
@@ -323,10 +323,6 @@
         {
           "text": "Finales ATP RR (0 V / 1 D)",
           "lastSeen": "2026-11-17T13:17:58.993154+00:00"
-        },
-        {
-          "text": "Finales ATP RR (0 V / 0 D)",
-          "lastSeen": "2026-11-15T12:59:56.062085+00:00"
         }
       ]
     },
@@ -614,12 +610,16 @@
       "age": 24,
       "country": "ITA",
       "careerHigh": "5",
-      "tournament": "Coupe Davis (2 V / 0 D) (DF )",
+      "tournament": "Coupe Davis (3 V / 0 D) (F )",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
+        {
+          "text": "Coupe Davis (3 V / 0 D) (F )",
+          "lastSeen": "2026-11-29T20:29:10.567463+00:00"
+        },
         {
           "text": "Coupe Davis (2 V / 0 D) (DF )",
           "lastSeen": "2026-11-29T07:22:57.064803+00:00"
@@ -905,7 +905,7 @@
       "tournamentHistory": [
         {
           "text": "Coupe Davis (1 V / 0 D) (QF )",
-          "lastSeen": "2026-11-29T07:22:57.064803+00:00"
+          "lastSeen": "2026-11-29T20:29:10.567463+00:00"
         }
       ]
     },
@@ -1922,10 +1922,6 @@
         {
           "text": "Helsinki 16e",
           "lastSeen": "2026-11-17T13:17:58.993154+00:00"
-        },
-        {
-          "text": "Orléans F (DF )",
-          "lastSeen": "2026-11-15T12:59:56.062085+00:00"
         }
       ]
     },
@@ -2161,10 +2157,6 @@
         {
           "text": "Helsinki 16e",
           "lastSeen": "2026-11-18T07:26:59.258637+00:00"
-        },
-        {
-          "text": "Orléans F (DF )",
-          "lastSeen": "2026-11-15T12:59:56.062085+00:00"
         }
       ]
     },
@@ -2288,10 +2280,6 @@
         {
           "text": "Drummondville 16e",
           "lastSeen": "2026-11-18T19:04:20.869583+00:00"
-        },
-        {
-          "text": "Knoxville F",
-          "lastSeen": "2026-11-15T12:59:56.062085+00:00"
         }
       ]
     },
@@ -2749,12 +2737,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Lima F",
-          "lastSeen": "2026-11-15T18:53:14.481185+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 134,

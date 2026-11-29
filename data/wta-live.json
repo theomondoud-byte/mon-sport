@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-wta-live",
-  "fetchedAt": "2026-11-29T07:22:55.211262+00:00",
+  "fetchedAt": "2026-11-29T20:29:08.623925+00:00",
   "rows": [
     {
       "rank": 1,
@@ -32,12 +32,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Finales WTA F (DF )",
-          "lastSeen": "2026-11-15T18:53:12.757295+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 3,
@@ -106,12 +101,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Finales WTA F (DF )",
-          "lastSeen": "2026-11-15T18:53:12.757295+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 7,
@@ -891,7 +881,7 @@
       "tournamentHistory": [
         {
           "text": "Angers 16e",
-          "lastSeen": "2026-11-29T07:22:55.211262+00:00"
+          "lastSeen": "2026-11-29T20:29:08.623925+00:00"
         }
       ]
     },
@@ -1766,7 +1756,7 @@
       "tournamentHistory": [
         {
           "text": "Angers 16e",
-          "lastSeen": "2026-11-29T07:22:55.211262+00:00"
+          "lastSeen": "2026-11-29T20:29:08.623925+00:00"
         },
         {
           "text": "Adélaïde 8e",
@@ -2037,7 +2027,7 @@
       "tournamentHistory": [
         {
           "text": "Angers 16e",
-          "lastSeen": "2026-11-29T07:22:55.211262+00:00"
+          "lastSeen": "2026-11-29T20:29:08.623925+00:00"
         }
       ]
     },
@@ -2090,7 +2080,7 @@
       "tournamentHistory": [
         {
           "text": "Angers 16e",
-          "lastSeen": "2026-11-29T07:22:55.211262+00:00"
+          "lastSeen": "2026-11-29T20:29:08.623925+00:00"
         }
       ]
     },
@@ -2215,11 +2205,11 @@
       "careerHigh": "NMC (135)",
       "movement": 7,
       "pointsChange": 38,
-      "tournament": "Trnava 5 F",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
-      "nextPoints": 641,
-      "maxPoints": 641,
+      "tournament": "",
+      "previousTournaments": "Défaite Trnava 5 F",
+      "tournamentStatus": "defaite",
+      "nextPoints": null,
+      "maxPoints": null,
       "tournamentHistory": [
         {
           "text": "Trnava 5 F",
@@ -2411,7 +2401,7 @@
       "tournamentHistory": [
         {
           "text": "Angers 16e",
-          "lastSeen": "2026-11-29T07:22:55.211262+00:00"
+          "lastSeen": "2026-11-29T20:29:08.623925+00:00"
         },
         {
           "text": "Coupe Billie Jean King (0 V / 1 D)",
@@ -2428,11 +2418,11 @@
       "careerHigh": "NMC (138)",
       "movement": 12,
       "pointsChange": 73,
-      "tournament": "Buenos Aires F",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
-      "nextPoints": 635,
-      "maxPoints": 635,
+      "tournament": "",
+      "previousTournaments": "Défaite Buenos Aires F",
+      "tournamentStatus": "defaite",
+      "nextPoints": null,
+      "maxPoints": null,
       "tournamentHistory": [
         {
           "text": "Buenos Aires F",
@@ -2582,12 +2572,28 @@
     },
     {
       "rank": 141,
+      "name": "Veronika Erjavec",
+      "age": 26,
+      "country": "SLO",
+      "livePoints": 556,
+      "careerHigh": "84",
+      "movement": 19,
+      "pointsChange": 76,
+      "tournament": "",
+      "previousTournaments": "Buenos Aires V",
+      "tournamentStatus": "non_communique",
+      "nextPoints": null,
+      "maxPoints": null,
+      "tournamentHistory": []
+    },
+    {
+      "rank": 142,
       "name": "Jeline Vandromme",
       "age": 19,
       "country": "BEL",
       "livePoints": 555,
       "careerHigh": "123",
-      "movement": -7,
+      "movement": -8,
       "pointsChange": -27,
       "tournament": "",
       "previousTournaments": "",
@@ -2597,13 +2603,13 @@
       "tournamentHistory": []
     },
     {
-      "rank": 142,
+      "rank": 143,
       "name": "Alice Tubello",
       "age": 25,
       "country": "FRA",
       "livePoints": 543,
       "careerHigh": "139",
-      "movement": null,
+      "movement": -1,
       "pointsChange": null,
       "tournament": "Angers 16e",
       "previousTournaments": "",
@@ -2613,18 +2619,18 @@
       "tournamentHistory": [
         {
           "text": "Angers 16e",
-          "lastSeen": "2026-11-29T07:22:55.211262+00:00"
+          "lastSeen": "2026-11-29T20:29:08.623925+00:00"
         }
       ]
     },
     {
-      "rank": 143,
+      "rank": 144,
       "name": "Carol Lee",
       "age": 24,
       "country": "USA",
       "livePoints": 539,
       "careerHigh": "136",
-      "movement": null,
+      "movement": -1,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2639,13 +2645,13 @@
       ]
     },
     {
-      "rank": 144,
+      "rank": 145,
       "name": "Han Shi",
       "age": 21,
       "country": "CHN",
       "livePoints": 531,
       "careerHigh": "140",
-      "movement": null,
+      "movement": -1,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2655,13 +2661,13 @@
       "tournamentHistory": []
     },
     {
-      "rank": 145,
+      "rank": 146,
       "name": "Emerson Jones",
       "age": 18,
       "country": "AUS",
       "livePoints": 531,
       "careerHigh": "122",
-      "movement": -5,
+      "movement": -6,
       "pointsChange": -26,
       "tournament": "",
       "previousTournaments": "Défaite Adélaïde F (16e )",
@@ -2676,13 +2682,13 @@
       ]
     },
     {
-      "rank": 146,
+      "rank": 147,
       "name": "Martyna Kubka",
       "age": 25,
       "country": "POL",
       "livePoints": 528,
       "careerHigh": "141",
-      "movement": -1,
+      "movement": -2,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2701,13 +2707,13 @@
       ]
     },
     {
-      "rank": 147,
+      "rank": 148,
       "name": "Tamara Zidanšek",
       "age": 28,
       "country": "SLO",
       "livePoints": 527,
       "careerHigh": "22",
-      "movement": -1,
+      "movement": -2,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2722,13 +2728,13 @@
       ]
     },
     {
-      "rank": 148,
+      "rank": 149,
       "name": "Ajla Tomljanović",
       "age": 33,
       "country": "AUS",
       "livePoints": 516,
       "careerHigh": "32",
-      "movement": null,
+      "movement": -1,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2738,13 +2744,13 @@
       "tournamentHistory": []
     },
     {
-      "rank": 149,
+      "rank": 150,
       "name": "Teodora Kostović",
       "age": 19,
       "country": "SRB",
       "livePoints": 515,
       "careerHigh": "139",
-      "movement": null,
+      "movement": -1,
       "pointsChange": null,
       "tournament": "Angers 16e",
       "previousTournaments": "",
@@ -2754,32 +2760,11 @@
       "tournamentHistory": [
         {
           "text": "Angers 16e",
-          "lastSeen": "2026-11-29T07:22:55.211262+00:00"
+          "lastSeen": "2026-11-29T20:29:08.623925+00:00"
         },
         {
           "text": "Trnava 4 16e",
           "lastSeen": "2026-11-17T13:17:56.572364+00:00"
-        }
-      ]
-    },
-    {
-      "rank": 150,
-      "name": "Himeno Sakatsume",
-      "age": 25,
-      "country": "JPN",
-      "livePoints": 514,
-      "careerHigh": "114",
-      "movement": null,
-      "pointsChange": null,
-      "tournament": "",
-      "previousTournaments": "",
-      "tournamentStatus": "non_communique",
-      "nextPoints": null,
-      "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Coupe Billie Jean King (1 V / 0 D)",
-          "lastSeen": "2026-11-23T01:22:58.130313+00:00"
         }
       ]
     }
