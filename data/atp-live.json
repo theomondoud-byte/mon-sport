@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-atp-live",
-  "fetchedAt": "2026-11-28T23:39:20.626293+00:00",
+  "fetchedAt": "2026-11-29T07:22:57.158702+00:00",
   "rows": [
     {
       "rank": 1,
@@ -76,7 +76,7 @@
       "tournamentHistory": [
         {
           "text": "Coupe Davis (1 V / 0 D) (DF )",
-          "lastSeen": "2026-11-28T23:39:20.457194+00:00"
+          "lastSeen": "2026-11-29T07:22:57.064803+00:00"
         },
         {
           "text": "Finales ATP F (DF )",
@@ -220,7 +220,7 @@
       "tournamentHistory": [
         {
           "text": "Coupe Davis (0 V / 2 D) (DF )",
-          "lastSeen": "2026-11-28T23:39:20.457194+00:00"
+          "lastSeen": "2026-11-29T07:22:57.064803+00:00"
         },
         {
           "text": "Coupe Davis (0 V / 2 D) (QF )",
@@ -306,7 +306,7 @@
       "tournamentHistory": [
         {
           "text": "Coupe Davis (2 V / 0 D) (QF )",
-          "lastSeen": "2026-11-28T23:39:20.457194+00:00"
+          "lastSeen": "2026-11-29T07:22:57.064803+00:00"
         },
         {
           "text": "Coupe Davis (2 V / 0 D) (DF )",
@@ -622,7 +622,7 @@
       "tournamentHistory": [
         {
           "text": "Coupe Davis (2 V / 0 D) (DF )",
-          "lastSeen": "2026-11-28T23:39:20.457194+00:00"
+          "lastSeen": "2026-11-29T07:22:57.064803+00:00"
         },
         {
           "text": "Coupe Davis (2 V / 0 D) (QF )",
@@ -905,7 +905,7 @@
       "tournamentHistory": [
         {
           "text": "Coupe Davis (1 V / 0 D) (QF )",
-          "lastSeen": "2026-11-28T23:39:20.457194+00:00"
+          "lastSeen": "2026-11-29T07:22:57.064803+00:00"
         }
       ]
     },
@@ -2165,10 +2165,6 @@
         {
           "text": "Orléans F (DF )",
           "lastSeen": "2026-11-15T12:59:56.062085+00:00"
-        },
-        {
-          "text": "Orléans F (QF )",
-          "lastSeen": "2026-11-15T07:11:36.726458+00:00"
         }
       ]
     },
@@ -2342,121 +2338,18 @@
     },
     {
       "rank": 117,
-      "name": "Christopher O'Connell",
-      "livePoints": 505,
-      "movement": 1,
-      "pointsChange": null,
-      "age": 32,
-      "country": "AUS",
-      "careerHigh": "53",
-      "tournament": "",
-      "previousTournaments": "",
-      "tournamentStatus": "non_communique",
-      "nextPoints": null,
-      "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Sydney 16e",
-          "lastSeen": "2026-11-16T01:31:35.559066+00:00"
-        }
-      ]
-    },
-    {
-      "rank": 118,
-      "name": "Jurij Rodionov",
-      "livePoints": 498,
-      "movement": 1,
-      "pointsChange": null,
-      "age": 27,
-      "country": "AUT",
-      "careerHigh": "87",
-      "tournament": "",
-      "previousTournaments": "Défaite Coupe Davis (0 V / 1 D) (QF )",
-      "tournamentStatus": "defaite",
-      "nextPoints": null,
-      "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Coupe Davis (0 V / 1 D) (QF )",
-          "lastSeen": "2026-11-27T16:37:40.230969+00:00"
-        },
-        {
-          "text": "Helsinki 8e",
-          "lastSeen": "2026-11-18T13:23:28.674063+00:00"
-        },
-        {
-          "text": "Helsinki 16e",
-          "lastSeen": "2026-11-17T07:28:07.085179+00:00"
-        }
-      ]
-    },
-    {
-      "rank": 119,
-      "name": "Pedro Martínez",
-      "livePoints": 497,
-      "movement": 1,
-      "pointsChange": null,
-      "age": 29,
-      "country": "ESP",
-      "careerHigh": "36",
-      "tournament": "",
-      "previousTournaments": "",
-      "tournamentStatus": "non_communique",
-      "nextPoints": null,
-      "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Metz 16e",
-          "lastSeen": "2026-11-18T07:26:59.258637+00:00"
-        }
-      ]
-    },
-    {
-      "rank": 120,
-      "name": "Valentin Royer",
-      "livePoints": 493,
-      "movement": 1,
-      "pointsChange": null,
-      "age": 25,
-      "country": "FRA",
-      "careerHigh": "54",
-      "tournament": "",
-      "previousTournaments": "",
-      "tournamentStatus": "non_communique",
-      "nextPoints": null,
-      "maxPoints": null,
-      "tournamentHistory": []
-    },
-    {
-      "rank": 121,
-      "name": "Sebastian Ofner",
-      "livePoints": 491,
-      "movement": 1,
-      "pointsChange": null,
-      "age": 30,
-      "country": "AUT",
-      "careerHigh": "37",
-      "tournament": "",
-      "previousTournaments": "",
-      "tournamentStatus": "non_communique",
-      "nextPoints": null,
-      "maxPoints": null,
-      "tournamentHistory": []
-    },
-    {
-      "rank": 122,
       "name": "Dane Sweeny",
-      "livePoints": 481,
-      "movement": 1,
-      "pointsChange": null,
+      "livePoints": 512,
+      "movement": 6,
+      "pointsChange": 31,
       "age": 25,
       "country": "AUS",
       "careerHigh": "109",
-      "tournament": "Playford F",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
-      "nextPoints": 512,
-      "maxPoints": 512,
+      "tournament": "",
+      "previousTournaments": "Playford V",
+      "tournamentStatus": "non_communique",
+      "nextPoints": null,
+      "maxPoints": null,
       "tournamentHistory": [
         {
           "text": "Playford F",
@@ -2483,6 +2376,109 @@
           "lastSeen": "2026-11-17T07:28:07.085179+00:00"
         }
       ]
+    },
+    {
+      "rank": 118,
+      "name": "Christopher O'Connell",
+      "livePoints": 505,
+      "movement": null,
+      "pointsChange": null,
+      "age": 32,
+      "country": "AUS",
+      "careerHigh": "53",
+      "tournament": "",
+      "previousTournaments": "",
+      "tournamentStatus": "non_communique",
+      "nextPoints": null,
+      "maxPoints": null,
+      "tournamentHistory": [
+        {
+          "text": "Sydney 16e",
+          "lastSeen": "2026-11-16T01:31:35.559066+00:00"
+        }
+      ]
+    },
+    {
+      "rank": 119,
+      "name": "Jurij Rodionov",
+      "livePoints": 498,
+      "movement": null,
+      "pointsChange": null,
+      "age": 27,
+      "country": "AUT",
+      "careerHigh": "87",
+      "tournament": "",
+      "previousTournaments": "Défaite Coupe Davis (0 V / 1 D) (QF )",
+      "tournamentStatus": "defaite",
+      "nextPoints": null,
+      "maxPoints": null,
+      "tournamentHistory": [
+        {
+          "text": "Coupe Davis (0 V / 1 D) (QF )",
+          "lastSeen": "2026-11-27T16:37:40.230969+00:00"
+        },
+        {
+          "text": "Helsinki 8e",
+          "lastSeen": "2026-11-18T13:23:28.674063+00:00"
+        },
+        {
+          "text": "Helsinki 16e",
+          "lastSeen": "2026-11-17T07:28:07.085179+00:00"
+        }
+      ]
+    },
+    {
+      "rank": 120,
+      "name": "Pedro Martínez",
+      "livePoints": 497,
+      "movement": null,
+      "pointsChange": null,
+      "age": 29,
+      "country": "ESP",
+      "careerHigh": "36",
+      "tournament": "",
+      "previousTournaments": "",
+      "tournamentStatus": "non_communique",
+      "nextPoints": null,
+      "maxPoints": null,
+      "tournamentHistory": [
+        {
+          "text": "Metz 16e",
+          "lastSeen": "2026-11-18T07:26:59.258637+00:00"
+        }
+      ]
+    },
+    {
+      "rank": 121,
+      "name": "Valentin Royer",
+      "livePoints": 493,
+      "movement": null,
+      "pointsChange": null,
+      "age": 25,
+      "country": "FRA",
+      "careerHigh": "54",
+      "tournament": "",
+      "previousTournaments": "",
+      "tournamentStatus": "non_communique",
+      "nextPoints": null,
+      "maxPoints": null,
+      "tournamentHistory": []
+    },
+    {
+      "rank": 122,
+      "name": "Sebastian Ofner",
+      "livePoints": 491,
+      "movement": null,
+      "pointsChange": null,
+      "age": 30,
+      "country": "AUT",
+      "careerHigh": "37",
+      "tournament": "",
+      "previousTournaments": "",
+      "tournamentStatus": "non_communique",
+      "nextPoints": null,
+      "maxPoints": null,
+      "tournamentHistory": []
     },
     {
       "rank": 123,
@@ -2649,11 +2645,11 @@
       "age": 25,
       "country": "AUS",
       "careerHigh": "95",
-      "tournament": "Playford F",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
-      "nextPoints": 476,
-      "maxPoints": 476,
+      "tournament": "",
+      "previousTournaments": "Défaite Playford F",
+      "tournamentStatus": "defaite",
+      "nextPoints": null,
+      "maxPoints": null,
       "tournamentHistory": [
         {
           "text": "Playford F",
