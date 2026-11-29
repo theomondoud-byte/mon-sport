@@ -836,8 +836,8 @@ test('Autres médias : conserver la carte de lien éditeur classique',()=>{
   source:'ESPN',favorite:'PSG',sport:'Football'};
  const html=renderNewsView({news:[post],now:new Date('2026-11-13T12:00:00Z'),
   esc:x=>String(x),safeUrl:x=>x,photos:{},favorites:[{name:'PSG',sport:'Football'}]});
- assert.match(html,/class="news-read-inline"|Lire dans Mon Sport/);
- assert.match(html,/Lire dans Mon Sport/);
+ assert.match(html,/class="news-read-inline"|Lire dans L’Épique/);
+ assert.match(html,/Lire dans L’Épique/);
  assert.doesNotMatch(html,/class="news-post-card"/);
 });
 
@@ -1035,7 +1035,7 @@ test('V15.8 : les extraits des médias RSS sont lisibles directement dans les ca
   esc:x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),
   safeUrl:x=>x,photos:{},favorites:[{name:'Paul Seixas',sport:'Cyclisme'}]});
  assert.match(html,/Le jeune coureur français revient sur sa préparation et ses objectifs\./);
- assert.match(html,/Lire dans Mon Sport/);
+ assert.match(html,/Lire dans L’Épique/);
  assert.match(html,/Cyclism'Actu/);
 });
 

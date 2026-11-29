@@ -1,4 +1,4 @@
-# ⚡ Mon Sport
+# L'Épique (anciennement Mon Sport)
 
 Application web installable (PWA) pour suivre ses sportifs et équipes favoris : résultats, programme, classements et actualités, sur téléphone comme sur ordinateur.
 

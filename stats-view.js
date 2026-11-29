@@ -1,7 +1,7 @@
 // Mon Sport V14.9 : données de classement par favori, provenant des mêmes relevés que l'onglet Classements.
-import {profileFor} from './sports-profiles.js?v=17.12.0';
-import {auditInfo} from './audit-2026.js?v=17.12.0';
-import {RANKINGS,rankingForFavorite,rankingsForFavorite,rankingEntry,tournamentColumns,tournamentStatusInColumns,RANKING_DATE} from './rankings-view.js?v=17.12.0';
+import {profileFor} from './sports-profiles.js?v=18.0.0';
+import {auditInfo} from './audit-2026.js?v=18.0.0';
+import {RANKINGS,rankingForFavorite,rankingsForFavorite,rankingEntry,tournamentColumns,tournamentStatusInColumns,RANKING_DATE} from './rankings-view.js?v=18.0.0';
 const fmt=s=>new Date(s).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
 const tile=(label,value,subtitle='',esc=s=>s)=>'<div class="stat-tile"><b>'+esc(String(value))+'</b><span>'+esc(label)+'</span>'
  +(subtitle?'<small>'+esc(subtitle)+'</small>':'')+'</div>';
@@ -167,5 +167,5 @@ export function renderFavoriteStats({favorite='',favoriteData=null,now=new Date(
   +rankTiles+'<small>Valeurs vérifiées des classements, regroupées sans répéter le profil ni les tournois identiques. Chaque classement conserve ses propres points et variations.</small></section>'
   +(officialStats?'<section class="stat-profile-section"><h4>Statistiques publiées</h4>'+officialStats+'</section>':'')
   +'<div class="stat-source-link"><span>Fiches officielles</span><div class="stat-reference-list">'+links+'</div></div>'
-  +'<p class="agenda-footnote">Pas de pourcentage ni de moyennes calculées depuis l’historique incomplet de Mon Sport.</p></section>';
+  +'<p class="agenda-footnote">Pas de pourcentage ni de moyennes calculées depuis l’historique incomplet de L’Épique.</p></section>';
 }

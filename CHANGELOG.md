@@ -1,6 +1,14 @@
-# Journal des versions — Mon Sport
+# Journal des versions — L'Épique (anciennement Mon Sport)
 
 Les versions les plus récentes sont en haut. Le fonctionnement actuel de l'application est décrit dans le [README](README.md).
+
+---
+
+# L'Épique V18.0 — nouveau nom, nouvelle icône
+
+- L'application s'appelle désormais **L'Épique** : écran d'accueil du téléphone, titre, en-tête et pied de page.
+- **Nouvelle icône** : moitié ballon de foot, moitié balle de tennis, sur fond de terre battue façon Roland-Garros (icône adaptative Android, lisible en rond comme en carré). Elle figure aussi dans l'en-tête de l'appli.
+- L'adresse du site ne change pas. Sur un téléphone où l'appli est déjà installée, Android met à jour le nom et l'icône de lui-même, parfois au bout d'un jour ; sinon, désinstaller puis réinstaller l'appli depuis le site.
 
 ---
 

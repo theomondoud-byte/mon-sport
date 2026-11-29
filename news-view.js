@@ -1,6 +1,6 @@
-import {sportInfo,sourceImage} from './sports-media.js?v=17.12.0';
-import {filterSportsNews} from './sports-articles.js?v=17.12.0';
-import {sourceIcon} from './source-icons.js?v=17.12.0';
+import {sportInfo,sourceImage} from './sports-media.js?v=18.0.0';
+import {filterSportsNews} from './sports-articles.js?v=18.0.0';
+import {sourceIcon} from './source-icons.js?v=18.0.0';
 // Mon Sport — fil chronologique, sélection de sources et lecture intégrée.
 const HOUR=3600000;
 const DAY=24*HOUR;
@@ -510,7 +510,7 @@ export function renderNewsView({news=[],loading=false,hasWorker=false,photos={},
     +(excerpt?'<p class="news-excerpt">'+esc(excerpt)+'</p>':'')
     +'<div class="news-meta"><span class="news-source">'+sourceIcon(newsSourceName(n),esc)+esc(newsSourceName(n))+'</span>'
     +(favorite?'<span class="news-favorite" title="Article lié à un favori">⭐ '+esc(favorite.name)+'</span>':'')+'</div>'
-    +'<div class="news-actions"><button type="button" class="button news-read-inline" data-read-article="'+esc(link)+'"'+(n.text||n.blocks?.length?' data-local-text="1"':'')+'>Lire dans Mon Sport</button><a class="news-tap" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Source originale ↗</a></div>'
+    +'<div class="news-actions"><button type="button" class="button news-read-inline" data-read-article="'+esc(link)+'"'+(n.text||n.blocks?.length?' data-local-text="1"':'')+'>Lire dans L’Épique</button><a class="news-tap" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Source originale ↗</a></div>'
     +'<div class="news-fulltext" data-article-content="'+esc(link)+'" hidden>'+(n.blocks?.length?renderBlocks(n.blocks,esc,tweets):n.text?renderArticleBody(n.text,esc):'')+'</div></div></article>';
  };
  const cards=ordered.map(n=>{
@@ -527,7 +527,7 @@ export function renderNewsView({news=[],loading=false,hasWorker=false,photos={},
    ?'<div class="agenda-empty"><h3>Tout est lu 🎉</h3><p>Les nouveaux articles apparaîtront ici. Les articles lus restent dans l’onglet « Lus ».</p></div>'
    :'<div class="agenda-empty"><h3>Aucun article ici</h3><p>Essaie de sélectionner d’autres sources.</p></div>'))
   +(!hasWorker?'<p class="agenda-footnote">Les flux RSS Tennis Actu, Franceinfo, Basket USA, TrashTalk et Cyclism’Actu nécessitent l’URL du Worker Cloudflare dans Paramétrage. Sans cette URL, seuls les flux FFL, ESPN et Jeu, set et maths sont affichés.</p>':'')
-  +'<p class="agenda-footnote">Les publications de Jeu, set et maths sont affichées directement dans Mon Sport. Un lien discret permet de retrouver la source ; aucun lecteur X externe n’est nécessaire.</p>'
+  +'<p class="agenda-footnote">Les publications de Jeu, set et maths sont affichées directement dans L’Épique. Un lien discret permet de retrouver la source ; aucun lecteur X externe n’est nécessaire.</p>'
   +'<p class="agenda-footnote">Les publications sont créditées à leur auteur. Les autres articles continuent de renvoyer à leur éditeur.</p></section>';
 }
 // Sources complémentaires directes : annonces ESPN avec description officielle.

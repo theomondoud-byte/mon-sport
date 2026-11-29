@@ -545,7 +545,7 @@ export function renderRankingsView({selected='atp',live={},favorites=[],loading=
     +'<a href="https://www.ittf.com/rankings/" target="_blank" rel="noopener noreferrer">Source officielle ITTF ↗</a>.</p>':'')
   +(tennisLive?'<p class="agenda-footnote">'+esc(spec.title)+' : relevé du '+esc(asOf||'non communiqué')
     +' sur '+esc(spec.source)+'. Tournoi en cours et tournoi précédent sont deux colonnes distinctes. '
-    +'Lorsque la source ne mentionne pas de tournoi précédent, un ancien tournoi observé par Mon Sport dans les 14 derniers jours peut apparaître avec l’étiquette « Observé récemment ». '
+    +'Lorsque la source ne mentionne pas de tournoi précédent, un ancien tournoi observé par L’Épique dans les 14 derniers jours peut apparaître avec l’étiquette « Observé récemment ». '
     +'Les dates d’observation ne sont pas des dates de match. Δ rang = évolution depuis le dernier classement officiel ; Δ pts = variation nette des points. '
     +'Les statuts « En lice / prévu » et « Défaite » sont intégrés aux deux colonnes de tournoi, sans déduire une défaite d’une variation de points. Suiv. et Max n’affichent que les projections publiées. '
     +'<a href="'+esc(safeUrl(spec.url))+'" target="_blank" rel="noopener noreferrer">Voir la source live ↗</a>.</p>':'')

@@ -1051,6 +1051,9 @@ body{background:radial-gradient(circle at 85% -8%,#dee7ec 0%,transparent 42%),#f
 .agenda-next-list ul{margin:8px 0 0;padding-left:18px;display:grid;gap:7px}
 .agenda-next-list li{line-height:1.4}
 .agenda-next-list a{white-space:nowrap}
+/* L'Épique : logo dans l'en-tête */
+.app-title{display:flex;align-items:center;gap:10px}
+.app-logo{width:38px;height:38px;border-radius:11px;flex:none;box-shadow:0 2px 8px #0003}
 
 /* Ajustements propres au thème clair (ajoutés tels quels après la conversion). */
 .agenda-event.verdict-win,.agenda-event.verdict-win[open]{border-color:#34a56b;background:linear-gradient(130deg,#e9f8ef,#f1fbf5)}

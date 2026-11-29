@@ -1,21 +1,21 @@
-import {recentKouameSnapshot,recentSinnerSnapshot,tennisSnapshot2026,loadArchiveTennis,TENNIS_HISTORY_SOURCE,TENNIS_LATEST_SOURCE,SINNER_MATCH_SOURCE} from './tennis-history.js?v=17.12.0';
-import {createOnceLoader} from './session-loader.js?v=17.12.0';
-import {makeAgenda,mergeSpursAndWembanyama} from './agenda-model.js?v=17.12.0';
-import {renderAgendaView} from './agenda-ui.js?v=17.12.0';
-import {RANKINGS,renderRankingsView,fetchRankings,rankingForFavorite} from './rankings-view.js?v=17.12.0';
-import {fetchFFLNews,fetchJeuSetMathsNews,readAvailableJeuSetMathsNews,findMatchArticles} from './sports-articles.js?v=17.12.0';
-import {fetchAgendaFavorite} from './agenda-fetch.js?v=17.12.0';
-import {loadFavoritePhotos,clearPhotoCache,photoInitials} from './photos.js?v=17.12.0';
-import {extraProgramFor} from './verified-program.js?v=17.12.0';
-import {verifiedExtraFor} from './verified-extra-v11.js?v=17.12.0';
-import {coverageFor} from './coverage-v11.js?v=17.12.0';
-import {renderNewsView,newsLastWeek,fetchSportsNews,renderArticleBody,renderBlocks,matchSummaryArticle,articleKey,competitionResultFromNews} from './news-view.js?v=17.12.0';
-import {loadEventDetails,renderEventDetails,hasEspnSheet,cyclingQuery,renderClassification} from './event-details.js?v=17.12.0';
-import {verified2026For} from './audit-2026.js?v=17.12.0';
-import {renderAudit2026} from './audit-ui.js?v=17.12.0';
-import {auditEspn2026} from './audit-espn-2026.js?v=17.12.0';
-import {APP_LABEL,APP_VERSION} from './version.js?v=17.12.0';
-import {tennisExplorerItems} from './tennis-explorer.js?v=17.12.0';
+import {recentKouameSnapshot,recentSinnerSnapshot,tennisSnapshot2026,loadArchiveTennis,TENNIS_HISTORY_SOURCE,TENNIS_LATEST_SOURCE,SINNER_MATCH_SOURCE} from './tennis-history.js?v=18.0.0';
+import {createOnceLoader} from './session-loader.js?v=18.0.0';
+import {makeAgenda,mergeSpursAndWembanyama} from './agenda-model.js?v=18.0.0';
+import {renderAgendaView} from './agenda-ui.js?v=18.0.0';
+import {RANKINGS,renderRankingsView,fetchRankings,rankingForFavorite} from './rankings-view.js?v=18.0.0';
+import {fetchFFLNews,fetchJeuSetMathsNews,readAvailableJeuSetMathsNews,findMatchArticles} from './sports-articles.js?v=18.0.0';
+import {fetchAgendaFavorite} from './agenda-fetch.js?v=18.0.0';
+import {loadFavoritePhotos,clearPhotoCache,photoInitials} from './photos.js?v=18.0.0';
+import {extraProgramFor} from './verified-program.js?v=18.0.0';
+import {verifiedExtraFor} from './verified-extra-v11.js?v=18.0.0';
+import {coverageFor} from './coverage-v11.js?v=18.0.0';
+import {renderNewsView,newsLastWeek,fetchSportsNews,renderArticleBody,renderBlocks,matchSummaryArticle,articleKey,competitionResultFromNews} from './news-view.js?v=18.0.0';
+import {loadEventDetails,renderEventDetails,hasEspnSheet,cyclingQuery,renderClassification} from './event-details.js?v=18.0.0';
+import {verified2026For} from './audit-2026.js?v=18.0.0';
+import {renderAudit2026} from './audit-ui.js?v=18.0.0';
+import {auditEspn2026} from './audit-espn-2026.js?v=18.0.0';
+import {APP_LABEL,APP_VERSION} from './version.js?v=18.0.0';
+import {tennisExplorerItems} from './tennis-explorer.js?v=18.0.0';
 const DEFAULTS = [
  ['Real Madrid','Football','équipe','Real Madrid'],['FC Barcelone','Football','équipe','FC Barcelona'],['PSG','Football','équipe','Paris Saint Germain'],['San Antonio Spurs','Basketball','équipe','San Antonio Spurs'],
  ['Victor Wembanyama','Basketball','sportif'],['Léon Marchand','Natation','sportif'],['Sauveur Cristofini','Natation','sportif'],['Félix Lebrun','Tennis de table','sportif'],['Alexis Lebrun','Tennis de table','sportif'],['Flavien Coton','Tennis de table','sportif'],['Paul Seixas','Cyclisme','sportif'],['Kylian Mbappé','Football','sportif'],['Équipe de France de football','Football','équipe','France'],['XV de France','Rugby','équipe','France Rugby'],['Arthur Fils','Tennis','sportif'],['Jannik Sinner','Tennis','sportif'],['Carlos Alcaraz','Tennis','sportif'],['Rafael Jódar','Tennis','sportif'],['Moïse Kouamé','Tennis','sportif'],['Mirra Andreeva','Tennis','sportif']
@@ -374,7 +374,7 @@ function latestSinnerHtml(){
   +'<p class="sub">Les 7 matchs de Wimbledon ont été ajoutés au relevé historique (non actualisé automatiquement). '
   +'<a href="https://www.channelnewsasia.com/sport/sinner-miss-rest-2026-recover-knee-injury-6435866" target="_blank" rel="noopener noreferrer">Information sur son absence ↗</a></p>'
   +'<div class="actions"><a class="button ghost" href="'+esc(safeUrl(SINNER_MATCH_SOURCE))+'" target="_blank" rel="noopener noreferrer">Résultats détaillés ↗</a>'
-  +'<button type="button" id="goSinnerHistory" class="button ghost">Voir ses matchs dans Mon Sport</button></div></section>';
+  +'<button type="button" id="goSinnerHistory" class="button ghost">Voir ses matchs dans L’Épique</button></div></section>';
 }
 function historyHtml(){
  const people=[...new Set(favorites.filter(f=>f.type==='sportif'&&f.sport==='Tennis').map(f=>f.name))];
@@ -648,14 +648,14 @@ async function loadAgendaExpanded(force=false,preload=false){
 function render(){
  if(starting){
   app.innerHTML='<main class="wrap startup-shell" role="status" aria-live="polite">'
-   +'<h1>⚡ Mon Sport</h1><div class="startup-spinner" aria-hidden="true"></div>'
+   +'<h1 class="app-title"><img src="./icons/icon.svg" alt="" class="app-logo"/>L’Épique</h1><div class="startup-spinner" aria-hidden="true"></div>'
    +'<h2>Chargement des données sportives</h2>'
    +'<p>Résultats, actualités et classements chargés une seule fois pour cette session.</p>'
    +'</main>';
   return;
  }
  app.innerHTML='<main class="wrap">'
-  +'<header class="app-header app-header-v11"><h1>⚡ Mon Sport</h1>'
+  +'<header class="app-header app-header-v11"><h1 class="app-title"><img src="./icons/icon.svg" alt="" class="app-logo"/>L’Épique</h1>'
   +'<div class="header-actions"><span class="header-count">'+favorites.length+' favoris'
   +(loading?'<small class="header-updated">Actualisation…</small>':lastUpdated?'<small class="header-updated">Mis à jour '+ago(lastUpdated)+'</small>':'')+'</span>'
   +'<button id="themeToggle" class="button refresh-btn theme-toggle" type="button" aria-label="'+(currentTheme()==='dark'?'Passer au thème clair':'Passer au thème sombre')+'">'+(currentTheme()==='dark'?'☀️':'🌙')+'</button>'
@@ -664,7 +664,7 @@ function render(){
   +'<nav class="tabs" aria-label="Navigation principale">'+tabs.map(([id,label])=>
     '<button type="button" data-tab="'+id+'" aria-current="'+(id===active?'page':'false')+'" class="'+(id===active?'active':'')+'"><span class="tab-icon" aria-hidden="true">'+label.split(' ')[0]+'</span><span>'+label.split(' ').slice(1).join(' ')+'</span></button>').join('')+'</nav>'
   +'<div id="content">'+content()+'</div>'
-  +'<footer class="muted app-footer">Mon Sport '+APP_LABEL+' · <button type="button" class="link-button" id="checkUpdates">Vérifier les mises à jour</button><span id="updateStatus" role="status"></span></footer></main>';
+  +'<footer class="muted app-footer">L’Épique '+APP_LABEL+' · <button type="button" class="link-button" id="checkUpdates">Vérifier les mises à jour</button><span id="updateStatus" role="status"></span></footer></main>';
  document.querySelectorAll('[data-tab]').forEach(el=>el.onclick=()=>{
   active=el.dataset.tab;newsKeep.clear();render();
   if(active==='favori'&&favoritePhase!=='stats')loadAgendaExpanded();
@@ -693,7 +693,7 @@ function render(){
   const key=button.closest('[data-article-key]')?.dataset.articleKey;
   if(key&&newsReadView!=='read'&&!readArticles[key]){newsKeep.add(key);setRead(key,true);}
   if(button.dataset.localText==='1')slot.dataset.loaded='1';
-  if(slot.dataset.loaded==='1'){slot.hidden=!slot.hidden;button.textContent=slot.hidden?'Lire dans Mon Sport':'Masquer le texte';if(!slot.hidden)hydrateTweets(slot);return;}
+  if(slot.dataset.loaded==='1'){slot.hidden=!slot.hidden;button.textContent=slot.hidden?'Lire dans L’Épique':'Masquer le texte';if(!slot.hidden)hydrateTweets(slot);return;}
   button.disabled=true;button.textContent='Chargement…';slot.hidden=false;slot.innerHTML='<p class="news-reader-note">Récupération du contenu public…</p>';
   try{
    const data=await request('/api/article',{url:link});
