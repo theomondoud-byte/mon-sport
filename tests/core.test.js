@@ -1604,7 +1604,7 @@ test('V17.10 : matchs Challenger et Coupe Davis lus sur Tennis Explorer, sans do
  assert.deepEqual(items.map(i=>[i.title,i.score,i.outcome,i.competition,i.round]),[
   ['J. Forejtek — Moïse Kouamé','6-4 4-6 6-4','Défaite','Challenger de Monastir','8e de finale'],
   ['Moïse Kouamé — R. Strombachs','6-3 6-4','Victoire','Challenger de Monastir','1er tour'],
-  ['Rafael Jódar — J. Rodionov','2-6 6-0 6-1','Victoire','Coupe Davis','']]);
+  ['Rafael Jódar — J. Rodionov','2-6 6-0 6-1','Victoire','Coupe Davis','Quart de finale']]);
  const rows=makeAgenda({individuals:items});
  assert.equal(rows.find(r=>/Rodionov/.test(r.title)).finished,true);
 });
@@ -1654,4 +1654,21 @@ test('V17.11 : chaque favori a une prochaine échéance connue ou une explicatio
  assert.deepEqual(marchand,['200 m 4 nages','200 m papillon','200 m brasse','Relais 4 × 200 m nage libre','400 m 4 nages','Relais 4 × 100 m 4 nages']);
  const final=upcoming.find(e=>/Afrique du Sud/.test(e.title));
  assert.equal(final.round,'Finale');
+});
+
+test('V17.12 : audit du 29 novembre — équipe féminine, verbes de résultat, doublon Barça, Coupe Davis',async()=>{
+ const bleus=[{name:'Équipe de France de football',apiName:'France',sport:'Football'}];
+ assert.equal(findFavorite({title:'Le résumé de la victoire renversante de l’équipe de France féminine de football face au Venezuela',sport:'Football'},bleus),null);
+ assert.equal(findFavorite({title:'L’équipe de France de football bat la Turquie',sport:'Football'},bleus)?.name,'Équipe de France de football');
+ for(const title of ['Jude Bellingham sent off as Alavés halt Real Madrid’s 10-game winning streak','La nuit des Français en NBA : Wemby poussif mais victorieux face à Luka Doncic','Raphinha hits hat trick as Barcelona breeze past Deportivo','Vollering et Pogacar sacrés, Seixas et Géry récompensés au Vélo d’Or'])
+  assert.ok(relevantFavoriteNews({title,sport:''},[{name:'Real Madrid',apiName:'Real Madrid'},{name:'Victor Wembanyama',apiName:'Victor Wembanyama'},{name:'FC Barcelone',apiName:'Barcelona'},{name:'Paul Seixas',apiName:'Paul Seixas'}]),title);
+ const manual={id:'v11-barca-next-2026-12-06-FCBarcelona',date:'2026-12-06T12:00:00+01:00',home:'FC Barcelona',away:'Celta de Vigo',homeScore:null,awayScore:null,favorite:'FC Barcelone',status:'À venir',competition:'LaLiga',type:'team',snapshot:true,exactTime:false};
+ const espn={id:'agenda-espn-1',date:'2026-12-05T20:00:00Z',home:'Barcelona',away:'Celta Vigo',favorite:'FC Barcelone',status:'À venir',competition:'LaLiga',type:'team'};
+ assert.deepEqual(makeAgenda({verified:[manual],expanded:[espn]}).map(r=>r.title),['Barcelona — Celta Vigo']);
+ const {tennisExplorerItems}=await import('../tennis-explorer.js');
+ const items=tennisExplorerItems([{player:'Carlos Alcaraz',matches:[{date:'2026-11-28',tournament:'Davis Cup',round:'',winner:'Alcaraz C.',loser:'Fery A.',score:'6-2 6-1'},{date:'2026-11-29',tournament:'Davis Cup',round:'',winner:'Alcaraz C.',loser:'Cobolli F.',score:'6-2 7-6(4)'}]}],[{name:'Carlos Alcaraz'}],[],{now:new Date('2026-11-29T20:00:00Z')});
+ assert.deepEqual(items.map(i=>i.round),['Demi-finale','Finale']);
+ const davis={favorite:'Carlos Alcaraz',title:'Espagne — Coupe Davis',date:'2026-11-26T10:00:00+01:00',endDate:'2026-11-29T23:59:00+01:00',type:'tennis-competition',origin:{type:'tennis-competition',sport:'Tennis',teamName:'Espagne'}};
+ const found=competitionResultFromNews(davis,[{title:'Coupe Davis : l’Italie bat l’Espagne en finale et conserve son titre',link:'https://x.example/d',date:'2026-11-29T19:00:00Z',source:'Franceinfo'}],[{name:'Carlos Alcaraz'}]);
+ assert.equal(found?.label,'Finaliste');
 });

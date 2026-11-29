@@ -34,7 +34,7 @@ const fixture=(name,id,date,title,competition,sourceUrl,opts={})=>({
  endDate:opts.endDate||null,
  participationLevel:opts.participationLevel||'affiche',
  round:opts.round||'',score:'',home:opts.home||null,away:opts.away||null,
- sport:opts.sport||'',notes:opts.notes||''
+ sport:opts.sport||'',notes:opts.notes||'',teamName:opts.teamName||''
 });
 const UPCOMING=[
  fixture('Paul Seixas','saitama-2026','2026-11-15T12:00:00+09:00','Paul Seixas — Critérium de Saitama','Critérium ASO d’exhibition · Saitama (Japon)',SAITAMA,{sport:'Cyclisme',type:'cycling-competition',scheduledCompetition:true,endDate:'2026-11-15T23:59:00+09:00',participationLevel:'engagé',organizer:'ASO / Saitama',notes:'Participation confirmée, heure de la course à vérifier ; hors calendrier UCI WorldTour.'}),
@@ -48,7 +48,7 @@ const UPCOMING=[
  // Coupe Davis, phase finale à huit (Bologne, 24–29 novembre) : l'Espagne
  // joue son quart contre l'Autriche le 26 ; Alcaraz est réservé au double.
  ...['Carlos Alcaraz','Rafael Jódar'].map(name=>
-  fixture(name,'davis-final8-2026','2026-11-26T10:00:00+01:00','Espagne — Coupe Davis','Coupe Davis · phase finale · Bologne · 24–29 nov.',DAVIS,{sport:'Tennis',type:'tennis-competition',scheduledCompetition:true,endDate:'2026-11-29T23:59:00+01:00',participationLevel:'engagé',organizer:'ITF',notes:'Quart de finale Espagne — Autriche le 26 novembre (Mérida et Jódar en simple, Alcaraz réservé au double) ; demi-finale contre la Grande-Bretagne le 28, finale le 29.'})),
+  fixture(name,'davis-final8-2026','2026-11-26T10:00:00+01:00','Espagne — Coupe Davis','Coupe Davis · phase finale · Bologne · 24–29 nov.',DAVIS,{sport:'Tennis',type:'tennis-competition',scheduledCompetition:true,teamName:'Espagne',endDate:'2026-11-29T23:59:00+01:00',participationLevel:'engagé',organizer:'ITF',notes:'Quart de finale Espagne — Autriche le 26 novembre (Mérida et Jódar en simple, Alcaraz réservé au double) ; demi-finale contre la Grande-Bretagne le 28, finale le 29.'})),
  // Coupe Davis : demi-finale de l'Espagne (finale le dimanche 29 à 15 h si qualifiée).
  ...['Carlos Alcaraz','Rafael Jódar'].map(name=>
   fixture(name,'davis-sf-2026','2026-11-28T12:00:00+01:00','Grande-Bretagne — Espagne','Coupe Davis · demi-finale · Bologne',DAVIS_SEMIS,{sport:'Tennis',type:'tennis-tie',exactTime:true,organizer:'ITF',home:'Grande-Bretagne',away:'Espagne',participationLevel:'engagé',notes:'Deux simples puis un double si nécessaire ; finale dimanche 29 novembre à 15 h contre l’Italie ou la Tchéquie.'})),

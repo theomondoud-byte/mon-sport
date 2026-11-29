@@ -194,7 +194,7 @@ async function embedStatus(id,probe=false){
  return out;
 }
 const GEO_LOCKED=/bein sports (?:usa|us|canada|australia|asia|mena|xtra)|sportsnet|\btsn\b|optus|stan sport|fubo|peacock|paramount|nbc sports|espn australia|supersport/;
-const OFFICIAL=/ligue 1|bein|canal|prime video|tf1|\bfff\b|equipe de france|france ?tv|france 2|france 3|\bm6\b|rmc|l ?equipe|laliga|espn|fox sports|cbs sports|tnt sports|\bnba\b|\bwta\b|\batp\b|tennis tv|roland|france rugby|world rugby|six nations|eurosport|dazn|\buefa\b|\bfifa\b|\bpsg\b|paris saint|real madrid|fc barcelona|spurs|\bwtt\b|ittf|world aquatics|\buci\b|sky sports|bt sport|movistar/;
+const OFFICIAL=/davis cup|billie jean king cup|\bitf\b|ligue 1|bein|canal|prime video|tf1|\bfff\b|equipe de france|france ?tv|france 2|france 3|\bm6\b|rmc|l ?equipe|laliga|espn|fox sports|cbs sports|tnt sports|\bnba\b|\bwta\b|\batp\b|tennis tv|roland|france rugby|world rugby|six nations|eurosport|dazn|\buefa\b|\bfifa\b|\bpsg\b|paris saint|real madrid|fc barcelona|spurs|\bwtt\b|ittf|world aquatics|\buci\b|sky sports|bt sport|movistar/;
 async function highlight(query,teams,debug=false,competition=''){
  const first=await highlightSearch(query,teams,debug);
  if(first.video||!competition)return first;

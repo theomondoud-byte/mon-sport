@@ -116,7 +116,7 @@ export function makeAgenda({teams=[],individuals=[],history=[],verified=[],expan
  const rows=[...seen.values()].filter(r=>{
   if(!manualTeam(r))return true;
   const twin=[...seen.values()].find(o=>o!==r&&fromEspn(o)&&o.origin?.home&&o.favorites.some(f=>r.favorites.includes(f))
-   &&Math.abs(Date.parse(o.date)-Date.parse(r.date))<=6*3600000);
+   &&Math.abs(Date.parse(o.date)-Date.parse(r.date))<=(r.origin?.exactTime===false||r.origin?.snapshot?48:6)*3600000);
   if(twin)twin.favorites=[...new Set([...twin.favorites,...r.favorites])];
   return !twin;
  });

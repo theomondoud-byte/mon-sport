@@ -4,6 +4,16 @@ Les versions les plus récentes sont en haut. Le fonctionnement actuel de l'appl
 
 ---
 
+# Mon Sport V17.12 — audit des résultats du 29 novembre
+
+- **Doublon** : « Barcelona — Celta Vigo » (ESPN, 5 décembre) et « FC Barcelona — Celta de Vigo » (calendrier du club, date sans heure, 6 décembre) apparaissaient deux fois. Un match du calendrier du club sans heure exacte est rapproché du match ESPN jusqu'à 48 h d'écart.
+- **Mauvais favori** : un article sur l'équipe de France *féminine* était rattaché aux Bleus. Équipes féminines, Espoirs, U20, futsal… ne sont plus confondues avec l'équipe suivie.
+- **Articles de résultat écartés à tort** : « Alavés halt Real Madrid's… » (défaite du Real), « Wemby poussif mais victorieux », « Raphinha… breeze past Deportivo », le Vélo d'Or de Seixas (« récompensés »). Davantage de tournures de résultat sont reconnues, en français et en anglais.
+- **Coupe Davis** : les matchs de la phase finale indiquent leur tour (quart, demi-finale, finale). Le résultat de l'Espagne se lit dans les articles qui citent le pays (« l'Italie bat l'Espagne en finale » → Finaliste ; « l'Espagne remporte la Coupe Davis » → Titre). Les résumés de la chaîne officielle Coupe Davis sont acceptés.
+- Mondiaux de natation : la carte de la compétition renvoie aux épreuves détaillées jour par jour.
+
+---
+
 # Mon Sport V17.11 — programme à venir de tous les favoris
 
 Recensement du programme des 20 favoris jusqu'à fin janvier, comparé à l'appli :

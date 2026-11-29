@@ -55,8 +55,13 @@ export function tennisExplorerItems(payloads=[],favorites=[],existing=[],{now=ne
    if(duplicate)continue;
    const title=won?favorite.name+' — '+opponent:opponent+' — '+favorite.name;
    const competition=tournamentLabel(m.tournament);
+   let round=roundLabel(m.round);
+   if(!round&&/^davis cup$/i.test(m.tournament)&&/-11-/.test(m.date)){
+    const wd=new Date(m.date+'T12:00:00Z').getUTCDay();
+    round=wd===0?'Finale':wd>=5?'Demi-finale':'Quart de finale';
+   }
    items.push({id:'te|'+favorite.name+'|'+m.date+'|'+oppSurname,type:'tennis',favorite:favorite.name,sport:'Tennis',
-    date:m.date+'T12:00:00+01:00',timeUnknown:true,title,competition,round:roundLabel(m.round),
+    date:m.date+'T12:00:00+01:00',timeUnknown:true,title,competition,round,
     score:m.score,status:'Terminé',outcome:won?'Victoire':'Défaite',
     source:'Tennis Explorer',sourceUrl:payload.url||'https://www.tennisexplorer.com/'});
   }

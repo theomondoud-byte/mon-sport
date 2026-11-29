@@ -1,6 +1,6 @@
-import {sportInfo,sourceImage} from './sports-media.js?v=17.11.0';
-import {filterSportsNews} from './sports-articles.js?v=17.11.0';
-import {sourceIcon} from './source-icons.js?v=17.11.0';
+import {sportInfo,sourceImage} from './sports-media.js?v=17.12.0';
+import {filterSportsNews} from './sports-articles.js?v=17.12.0';
+import {sourceIcon} from './source-icons.js?v=17.12.0';
 // Mon Sport — fil chronologique, sélection de sources et lecture intégrée.
 const HOUR=3600000;
 const DAY=24*HOUR;
@@ -123,7 +123,11 @@ export function titleMentions(article,favorite){
  });
 }
 // Un article parle d'un favori si son nom figure dans le titre (et que le sport concorde).
+// « équipe de France féminine », « Bleues », Espoirs… ne sont pas l'équipe
+// suivie quand le favori est l'équipe masculine (et inversement pour un club).
+const OTHER_SQUAD=/\b(feminine|feminines|feminin|bleues|espoirs|u ?2[01]|u ?1[6-9]|futsal|beach|handisport|militaire)\b/;
 export function matchesFavorite(article,favorite){
+ if(OTHER_SQUAD.test(normalized(noHashtags(article.title)))&&!OTHER_SQUAD.test(normalized(favorite.name)))return false;
  return sportCompatible(article,favorite)&&titleMentions(article,favorite);
 }
 export function findFavorite(article,favorites=[]){
@@ -270,7 +274,7 @@ export function renderArticleBody(text,esc){
 // Pertinence (hors FFL et Jeu, set et maths) : on garde les comptes rendus
 // de matchs joués et les records, on écarte avant-matchs, interviews,
 // programmes TV, pronostics et rumeurs de transfert.
-const RESULT_WORDS=/\b(s impose|tenu en echec|tenue en echec|tenus en echec|accroche|accrochee|accroches|neutralise|neutralisee|partagent les points|concede le nul|freine|stoppe|enchaine|l emporte|bat|battu|battue|bats|victoire|vainqueur|gagne|remporte|remportee?|elimine|eliminee?|elimination|qualifie|qualifiee?|sacre|sacree?|titre|champion|championne|medaille|podium|defaite|s incline|renverse|domine|ecrase|corrige|triomphe|match nul|score|buteur|marque|doublé|double|triple double|double double|points|rebonds|passes decisives|chrono|s offre|prend sa revanche|revanche|dompte|fait tomber|surclasse|vient a bout|terrasse|balaie|balaye|arrache|sombre|chute|tombe|craque|cede|revivez|heroique|exploit|ne font qu une bouchee|deroule|file en|se hisse|couronne|beat|beats|beaten|defeat|defeats|defeated|win|wins|won|victory|rout|routs|edge|edges|tops|outlast|scores|scored|rebounds|assists|advance|advances|eliminated|loses|lost|falls|title|clinch|clinches)\b/;
+const RESULT_WORDS=/\b(s impose|victorieux|victorieuse|victorieuses|sacres|sacrees|recompense|recompenses|recompensee|elu|elue|velo d or|ballon d or|trophee|halt|halts|halted|stun|stuns|stunned|upset|upsets|breeze|breezes|breeze past|cruise|cruises|thrash|thrashes|hammer|hammers|sink|sinks|hat trick|brace|sent off|comeback|rally|rallies|survive|survives|hold off|holds off|overpower|overpowers|dominate|dominates|crush|crushes|tenu en echec|tenue en echec|tenus en echec|accroche|accrochee|accroches|neutralise|neutralisee|partagent les points|concede le nul|freine|stoppe|enchaine|l emporte|bat|battu|battue|bats|victoire|vainqueur|gagne|remporte|remportee?|elimine|eliminee?|elimination|qualifie|qualifiee?|sacre|sacree?|titre|champion|championne|medaille|podium|defaite|s incline|renverse|domine|ecrase|corrige|triomphe|match nul|score|buteur|marque|doublé|double|triple double|double double|points|rebonds|passes decisives|chrono|s offre|prend sa revanche|revanche|dompte|fait tomber|surclasse|vient a bout|terrasse|balaie|balaye|arrache|sombre|chute|tombe|craque|cede|revivez|heroique|exploit|ne font qu une bouchee|deroule|file en|se hisse|couronne|beat|beats|beaten|defeat|defeats|defeated|win|wins|won|victory|rout|routs|edge|edges|tops|outlast|scores|scored|rebounds|assists|advance|advances|eliminated|loses|lost|falls|title|clinch|clinches)\b/;
 const RECORD_WORDS=/\b(record|records|historique|histoire|inedit|premier joueur|premiere joueuse|plus jeune|career high|franchise record|first player|youngest|all time|milestone)\b/;
 const SCORE_PATTERN=/\b\d{1,3}\s?[-–]\s?\d{1,3}\b/;
 const OFF_TOPIC=/\b(affrontera|affronter|affronte ce|se frottera|defiera|avant le match|avant de jouer|programme|horaire|a quelle heure|chaine|diffusion|en direct|pronostic|pronostics|cote|cotes|compo|composition probable|mercato|transfert|rumeur|contrat|prolongation|interview|confie|estime|selon lui|reagit|conference de presse|blessure|blesse|forfait|preview|how to watch|odds|picks|prediction|betting|injury|injured|trade|rumor|contract|what to watch|ce qu il faut savoir|visit|visits|host|hosts|take on|takes on|to face|faces|square off|matchup|slate|fantasy|best player|ranking the|power rankings|grades)\b/;
@@ -395,14 +399,17 @@ export function tennisExitFromTitle(title,favorite){
  const after=text.slice(text.indexOf(' '+alias+' ')+alias.length+1);
  const before=text.slice(0,text.indexOf(' '+alias+' ')+1);
  const lost=/^\s*(?:\S+\s+){0,4}?(s incline|est battu|battu|elimine|est elimine|chute|tombe|sort|est sorti|sorti|perd|prend la porte|quitte)\b/.test(after)
-  ||/\b(elimine|bat|domine|sort|ecarte|surprend|renverse)\s+$/.test(before);
+  ||/\b(elimine|bat|domine|sort|ecarte|surprend|renverse|dompte|corrige|s impose face a|s impose contre|l emporte face a|l emporte contre|remporte la coupe davis face a|conserve son titre face a)\s+(?:l |la |le |les )?$/.test(before);
  if(!lost)return '';
  const round=ROUNDS.find(([re])=>re.test(text));
  if(round?.[1]==='finale')return 'Finaliste';
  return 'Éliminé'+(round?(round[1]==='demi-finale'||/finale/.test(round[1])?' en ':' au ')+round[1]:'');
 }
 export function competitionResultFromNews(item,news=[],favorites=[]){
- const favorite=favorites.find(f=>f.name===item.favorite)||{name:item.favorite,apiName:item.favorite};
+ const base=favorites.find(f=>f.name===item.favorite)||{name:item.favorite,apiName:item.favorite};
+ // Compétition par équipes (Coupe Davis…) : le titre cite le pays, pas le joueur.
+ const team=item.origin?.teamName||item.teamName||'';
+ const favorite=team?{name:team,apiName:team}:base;
  const start=Date.parse(item.date),end=Date.parse(item.endDate||item.date);
  if(!Number.isFinite(start))return null;
  const tennis=/tennis/i.test(String(item.origin?.type||item.type||''))&&!/table/i.test(String(item.origin?.sport||''));
