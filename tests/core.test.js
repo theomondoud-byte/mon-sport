@@ -1429,13 +1429,14 @@ test('V17.2 : Spurs et Wembanyama — une seule rencontre, deux articles au plus
  assert.equal(kept.size,2);
 });
 
-test('V17.8 : aucun paramétrage sur l’appareil — relais et favoris fixés dans l’appli',async()=>{
+test('V18.1 : relais fixé ; favoris d’origine tant que l’appareil n’en a pas choisi d’autres',async()=>{
  const {readFile}=await import('node:fs/promises');
  const app=await readFile(new URL('../src.js',import.meta.url),'utf8');
  assert.match(app,/const DEFAULT_WORKER_URL='https:\/\/mon-sport-api\.theomondoud\.workers\.dev';/);
  assert.match(app,/workerUrl=DEFAULT_WORKER_URL;/);
- assert.match(app,/const load=\(\)=>DEFAULTS;/);
- assert.doesNotMatch(app,/'parametres'|'favoris','⭐|monsport-worker-url-v1|monsport-favorites-v1|id="addform"|id="settingsform"/);
+ assert.doesNotMatch(app,/'parametres'|monsport-worker-url-v1|monsport-favorites-v1|id="settingsform"/);
+ const {startupSelection,DEFAULT_IDS}=await import('../catalog.js');
+ assert.deepEqual(startupSelection({search:''}).favorites.map(f=>f.id),DEFAULT_IDS);
 });
 
 test('V17.4 : une affiche « à vérifier » disparaît quand un match réel du favori existe le même jour',()=>{
@@ -1636,9 +1637,8 @@ test('V17.11 : médailles lues dans les titres, distance de nage respectée',()=
 test('V17.11 : chaque favori a une prochaine échéance connue ou une explication',async()=>{
  const {readFile}=await import('node:fs/promises');
  const {NEXT_NOTES,nextCompetitionNote,extraProgramFor}=await import('../verified-program.js');
- const app=await readFile(new URL('../src.js',import.meta.url),'utf8');
- const block=app.slice(app.indexOf('const DEFAULTS'),app.indexOf('].map(([name,sport,type,apiName])'));
- const names=[...block.matchAll(/\['([^']+)','/g)].map(m=>m[1]);
+ const {DEFAULT_FAVORITES}=await import('../catalog.js');
+ const names=DEFAULT_FAVORITES.map(f=>f.name);
  assert.equal(names.length,20);
  for(const name of names)assert.ok(NEXT_NOTES[name]?.text,'Prochaine échéance manquante pour '+name);
  const now=new Date('2026-11-27T12:00:00Z');
@@ -1671,4 +1671,58 @@ test('V17.12 : audit du 29 novembre — équipe féminine, verbes de résultat, 
  const davis={favorite:'Carlos Alcaraz',title:'Espagne — Coupe Davis',date:'2026-11-26T10:00:00+01:00',endDate:'2026-11-29T23:59:00+01:00',type:'tennis-competition',origin:{type:'tennis-competition',sport:'Tennis',teamName:'Espagne'}};
  const found=competitionResultFromNews(davis,[{title:'Coupe Davis : l’Italie bat l’Espagne en finale et conserve son titre',link:'https://x.example/d',date:'2026-11-29T19:00:00Z',source:'Franceinfo'}],[{name:'Carlos Alcaraz'}]);
  assert.equal(found?.label,'Finaliste');
+});
+
+test('V18.1 : catalogue, recherche, favori libre et lien de partage',async()=>{
+ const c=await import('../catalog.js');
+ const all=c.catalog();
+ assert.ok(all.length>400);
+ assert.equal(new Set(all.map(f=>f.id)).size,all.length);
+ assert.ok(!all.some(f=>f.name==='Barcelona'),'FC Barcelone en double');
+ assert.equal(c.searchCatalog('arsenal')[0].name,'Arsenal');
+ assert.equal(c.searchCatalog('sabalenka')[0].tour,'wta');
+ assert.equal(c.searchCatalog('irlande')[0].wr,'Ireland');
+ assert.equal(c.searchCatalog('kouame')[0].level,'complet');
+ const free=c.customFavorite('Teddy Riner','Judo');
+ assert.equal(free.level,'articles');assert.equal(c.favoriteFromToken(free.id).name,'Teddy Riner');
+ const mine=[c.favoriteFromToken('psg'),c.searchCatalog('arsenal')[0],c.searchCatalog('sabalenka')[0],free];
+ const url=c.shareUrl(mine,'https://theomondoud-byte.github.io/mon-sport/?x=1#top');
+ const search=new URL(url).search;
+ assert.deepEqual(c.startupSelection({search}).favorites.map(f=>f.name),['PSG','Arsenal','Aryna Sabalenka','Teddy Riner']);
+ assert.equal(c.shareUrl(c.DEFAULT_FAVORITES,'https://x.example/app/'),'https://x.example/app/');
+ // Sélection personnelle déjà présente : le lien est proposé, pas imposé.
+ const store=new Map();const storage={getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)};
+ c.writeSelection(storage,[c.favoriteFromToken('xv-de-france')]);
+ const start=c.startupSelection({search,storage});
+ assert.deepEqual(start.favorites.map(f=>f.id),['xv-de-france']);
+ assert.equal(start.pendingShared.length,4);
+ c.writeSelection(storage,c.DEFAULT_FAVORITES);
+ assert.equal(store.size,0);
+});
+
+test('V18.1 : ligues ESPN déduites de la sélection (mêmes ligues pour les favoris d’origine)',async()=>{
+ const c=await import('../catalog.js');
+ const leagues=c.espnLeaguesFor(c.DEFAULT_FAVORITES);
+ const liga=leagues.find(l=>l.url==='soccer/esp.1');
+ assert.deepEqual(liga.teams.map(t=>t[0]),['Real Madrid','FC Barcelone']);
+ assert.equal(liga.optional,false);
+ assert.ok(liga.teams[1][1].test('Barcelona'));
+ assert.ok(leagues.find(l=>l.url==='soccer/fra.1').teams[0][1].test('Paris Saint-Germain'));
+ assert.ok(leagues.find(l=>l.url==='soccer/uefa.nations').optional);
+ const arsenal=c.searchCatalog('arsenal')[0];
+ const extra=c.espnLeaguesFor([arsenal]);
+ assert.deepEqual(extra.map(l=>l.url),['soccer/eng.1','soccer/eng.fa','soccer/eng.league_cup','soccer/uefa.champions','soccer/uefa.europa','soccer/uefa.europa.conf']);
+});
+
+test('V18.1 : lien de partage court (sélection d’origine ± changements), verdict rugby',async()=>{
+ const c=await import('../catalog.js');
+ const list=[...c.DEFAULT_FAVORITES.filter(f=>f.id!=='paul-seixas'),c.searchCatalog('arsenal')[0],c.customFavorite('Teddy Riner','Judo')];
+ const param=c.shareParam(list);
+ assert.equal(param,'d,-paul-seixas,club-arsenal,x~Teddy Riner~Judo~sportif');
+ assert.deepEqual(c.parseShareParam(param).map(f=>f.id),list.map(f=>f.id));
+ const small=[c.favoriteFromToken('psg'),c.favoriteFromToken('xv-de-france')];
+ assert.equal(c.shareParam(small),'psg,xv-de-france');
+ const {readFile}=await import('node:fs/promises');
+ const app=await readFile(new URL('../src.js',import.meta.url),'utf8');
+ assert.match(app,/m\.teams\.findIndex\(t=>t\.name===fav\.wr\)/);
 });

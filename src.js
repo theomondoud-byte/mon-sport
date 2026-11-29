@@ -1,30 +1,36 @@
-import {recentKouameSnapshot,recentSinnerSnapshot,tennisSnapshot2026,loadArchiveTennis,TENNIS_HISTORY_SOURCE,TENNIS_LATEST_SOURCE,SINNER_MATCH_SOURCE} from './tennis-history.js?v=18.0.0';
-import {createOnceLoader} from './session-loader.js?v=18.0.0';
-import {makeAgenda,mergeSpursAndWembanyama} from './agenda-model.js?v=18.0.0';
-import {renderAgendaView} from './agenda-ui.js?v=18.0.0';
-import {RANKINGS,renderRankingsView,fetchRankings,rankingForFavorite} from './rankings-view.js?v=18.0.0';
-import {fetchFFLNews,fetchJeuSetMathsNews,readAvailableJeuSetMathsNews,findMatchArticles} from './sports-articles.js?v=18.0.0';
-import {fetchAgendaFavorite} from './agenda-fetch.js?v=18.0.0';
-import {loadFavoritePhotos,clearPhotoCache,photoInitials} from './photos.js?v=18.0.0';
-import {extraProgramFor} from './verified-program.js?v=18.0.0';
-import {verifiedExtraFor} from './verified-extra-v11.js?v=18.0.0';
-import {coverageFor} from './coverage-v11.js?v=18.0.0';
-import {renderNewsView,newsLastWeek,fetchSportsNews,renderArticleBody,renderBlocks,matchSummaryArticle,articleKey,competitionResultFromNews} from './news-view.js?v=18.0.0';
-import {loadEventDetails,renderEventDetails,hasEspnSheet,cyclingQuery,renderClassification} from './event-details.js?v=18.0.0';
-import {verified2026For} from './audit-2026.js?v=18.0.0';
-import {renderAudit2026} from './audit-ui.js?v=18.0.0';
-import {auditEspn2026} from './audit-espn-2026.js?v=18.0.0';
-import {APP_LABEL,APP_VERSION} from './version.js?v=18.0.0';
-import {tennisExplorerItems} from './tennis-explorer.js?v=18.0.0';
-const DEFAULTS = [
- ['Real Madrid','Football','équipe','Real Madrid'],['FC Barcelone','Football','équipe','FC Barcelona'],['PSG','Football','équipe','Paris Saint Germain'],['San Antonio Spurs','Basketball','équipe','San Antonio Spurs'],
- ['Victor Wembanyama','Basketball','sportif'],['Léon Marchand','Natation','sportif'],['Sauveur Cristofini','Natation','sportif'],['Félix Lebrun','Tennis de table','sportif'],['Alexis Lebrun','Tennis de table','sportif'],['Flavien Coton','Tennis de table','sportif'],['Paul Seixas','Cyclisme','sportif'],['Kylian Mbappé','Football','sportif'],['Équipe de France de football','Football','équipe','France'],['XV de France','Rugby','équipe','France Rugby'],['Arthur Fils','Tennis','sportif'],['Jannik Sinner','Tennis','sportif'],['Carlos Alcaraz','Tennis','sportif'],['Rafael Jódar','Tennis','sportif'],['Moïse Kouamé','Tennis','sportif'],['Mirra Andreeva','Tennis','sportif']
-].map(([name,sport,type,apiName])=>({id:crypto.randomUUID(),name,sport,type,apiName:apiName||name}));
-// Favoris et relais fixés dans l'application : quiconque ouvre l'adresse du
-// site obtient le même contenu, sans rien paramétrer sur son appareil.
+import {recentKouameSnapshot,recentSinnerSnapshot,tennisSnapshot2026,loadArchiveTennis,TENNIS_HISTORY_SOURCE,TENNIS_LATEST_SOURCE,SINNER_MATCH_SOURCE} from './tennis-history.js?v=18.1.0';
+import {createOnceLoader} from './session-loader.js?v=18.1.0';
+import {makeAgenda,mergeSpursAndWembanyama} from './agenda-model.js?v=18.1.0';
+import {renderAgendaView} from './agenda-ui.js?v=18.1.0';
+import {RANKINGS,renderRankingsView,fetchRankings,rankingForFavorite} from './rankings-view.js?v=18.1.0';
+import {fetchFFLNews,fetchJeuSetMathsNews,readAvailableJeuSetMathsNews,findMatchArticles} from './sports-articles.js?v=18.1.0';
+import {fetchAgendaFavorite} from './agenda-fetch.js?v=18.1.0';
+import {loadFavoritePhotos,clearPhotoCache,photoInitials,registerLogos} from './photos.js?v=18.1.0';
+import {extraProgramFor} from './verified-program.js?v=18.1.0';
+import {verifiedExtraFor} from './verified-extra-v11.js?v=18.1.0';
+import {coverageFor,registerCoverage} from './coverage-v11.js?v=18.1.0';
+import {renderNewsView,newsLastWeek,fetchSportsNews,renderArticleBody,renderBlocks,matchSummaryArticle,articleKey,competitionResultFromNews} from './news-view.js?v=18.1.0';
+import {loadEventDetails,renderEventDetails,hasEspnSheet,cyclingQuery,renderClassification} from './event-details.js?v=18.1.0';
+import {verified2026For} from './audit-2026.js?v=18.1.0';
+import {renderAudit2026} from './audit-ui.js?v=18.1.0';
+import {auditEspn2026} from './audit-espn-2026.js?v=18.1.0';
+import {APP_LABEL,APP_VERSION} from './version.js?v=18.1.0';
+import {tennisExplorerItems} from './tennis-explorer.js?v=18.1.0';
+import {DEFAULT_FAVORITES,startupSelection,writeSelection,isDefaultSelection,shareUrl,espnLeaguesFor,favoriteFromToken,customFavorite,MAX_FAVORITES} from './catalog.js?v=18.1.0';
+import {renderFavoritesEditor,renderResults} from './favorites-editor.js?v=18.1.0';
+// Relais fixé dans l'application. Favoris : sélection d'origine (20) tant que
+// l'appareil n'en a pas choisi d'autres ; un lien partagé (?f=…) s'applique
+// directement s'il n'y a pas de sélection personnelle, sinon il est proposé.
 const DEFAULT_WORKER_URL='https://mon-sport-api.theomondoud.workers.dev';
-const load=()=>DEFAULTS;
+const appStorage=(()=>{try{return window.localStorage;}catch{return null;}})();
+const selection=startupSelection({search:location.search,storage:appStorage});
+if(selection.adoptShared&&appStorage)writeSelection(appStorage,selection.favorites);
+if(new URLSearchParams(location.search).has('f'))try{history.replaceState(null,'',location.pathname+location.hash);}catch{}
+let pendingShared=selection.pendingShared,sharedNotice=selection.adoptShared?selection.favorites.length:0;
+const load=()=>selection.favorites.map(f=>({...f}));
+
 const favorites=load(), workerUrl=DEFAULT_WORKER_URL;
+registerLogos(favorites);registerCoverage(favorites);
 let relayStatus=null,active='semaine',loading=false,news=[],matches=[],individualResults=[],individualNotes=[],errors=[],scoreNotes=[],historyResults=tennisSnapshot2026(favorites),historyNotes=[],historyLoading=false,historyFilter=favorites.some(f=>f.name==='Moïse Kouamé')?'Moïse Kouamé':'Tous',historyAll=false,historyYear='2026',historyRequest=0,auditSelected='Moïse Kouamé',yearAudit=null,yearLoading=false,yearMessage='',weekPhase='past',favoritePhase='past',agendaFavorite=favorites.some(f=>f.name==='Moïse Kouamé')?'Moïse Kouamé':favorites[0]?.name||'',agendaExtended=[],agendaExtendedFor='',agendaExtendedPhase='',agendaExtendedLoading=false,agendaExtendedMessage='',agendaRequest=0,agendaCache=new Map(),photoMap={},photoRequest=0,rankingSelected='atp',rankingsData={},rankingsLoading=false,rankAgeMax='',rankCountry='',newsSelectedSources=[],newsShowAll=false,eventMedia=new Map(),rawNews=[],newsReadView='unread',newsKeep=new Set(),tweetMedia=new Map();
 // Articles lus : mémorisés sur l'appareil 21 jours (le fil couvre 7 jours).
 const READ_KEY='monsport-read-v1',READ_TTL=21*86400000;
@@ -87,18 +93,8 @@ function resultHtml(){
 // ESPN : accès public non officiel, sans clé. Le paramètre dates=YYYYMMDD-YYYYMMDD
 // renvoie HTTP 400 depuis septembre 2026 ; on utilise dates=YYYYMM (un mois).
 // Pour chaque mois indisponible, repli sur un petit groupe de jours individuels.
-const ESPN_LEAGUES=[
- {url:'soccer/esp.1',name:'LaLiga',teams:[['Real Madrid',/\breal madrid\b/i],['FC Barcelone',/\b(fc barcelona|barcelona)\b/i]]},
- {url:'soccer/fra.1',name:'Ligue 1',teams:[['PSG',/\b(paris saint[ -]?germain|paris sg|psg)\b/i]]},
- {url:'basketball/nba',name:'NBA',teams:[['San Antonio Spurs',/\bsan antonio spurs\b/i]]},
- {url:'soccer/uefa.champions',name:'Ligue des champions',optional:true,teams:[['Real Madrid',/\breal madrid\b/i],['FC Barcelone',/\b(fc barcelona|barcelona)\b/i],['PSG',/\b(paris saint[ -]?germain|paris sg|psg)\b/i]]},
- {url:'soccer/esp.copa_del_rey',name:'Coupe du Roi',optional:true,teams:[['Real Madrid',/\breal madrid\b/i],['FC Barcelone',/\b(fc barcelona|barcelona)\b/i]]},
- {url:'soccer/fra.coupe_de_france',name:'Coupe de France',optional:true,teams:[['PSG',/\b(paris saint[ -]?germain|paris sg|psg)\b/i]]},
- {url:'soccer/fifa.friendly',name:'Amicaux internationaux',optional:true,teams:[['Équipe de France de football',/^france$/i]]},
- {url:'soccer/fifa.world',name:'Coupe du monde',optional:true,teams:[['Équipe de France de football',/^france$/i]]},
- {url:'soccer/uefa.nations',name:'Ligue des nations',optional:true,teams:[['Équipe de France de football',/^france$/i]]},
- {url:'rugby/180659',name:'Tournoi des Six Nations',optional:true,teams:[['XV de France',/^france$/i]]}
-];
+// Ligues ESPN interrogées : déduites des clubs et sélections choisis.
+const ESPN_LEAGUES=espnLeaguesFor(favorites);
 const ESPN_BASE='https://site.api.espn.com/apis/site/v2/sports/';
 // Sélections nationales (football) : noms affichés en français.
 const NATIONS_FR={'Italy':'Italie','Türkiye':'Turquie','Turkey':'Turquie','Germany':'Allemagne','Spain':'Espagne','England':'Angleterre','Belgium':'Belgique','Netherlands':'Pays-Bas','Croatia':'Croatie','Switzerland':'Suisse','Denmark':'Danemark','Poland':'Pologne','Austria':'Autriche','Scotland':'Écosse','Wales':'Pays de Galles','Ireland':'Irlande','Republic of Ireland':'Irlande','Northern Ireland':'Irlande du Nord','Sweden':'Suède','Norway':'Norvège','Greece':'Grèce','Hungary':'Hongrie','Czechia':'Tchéquie','Czech Republic':'Tchéquie','Serbia':'Serbie','Slovakia':'Slovaquie','Slovenia':'Slovénie','Romania':'Roumanie','Iceland':'Islande','Finland':'Finlande','Israel':'Israël','Morocco':'Maroc','Brazil':'Brésil','Argentina':'Argentine','United States':'États-Unis','USA':'États-Unis','Mexico':'Mexique','Japan':'Japon','South Korea':'Corée du Sud','Senegal':'Sénégal','Algeria':'Algérie','Tunisia':'Tunisie','Cameroon':'Cameroun','Ivory Coast':'Côte d’Ivoire','Egypt':'Égypte','Colombia':'Colombie','Chile':'Chili','Australia':'Australie','Canada':'Canada','Ukraine':'Ukraine','Azerbaijan':'Azerbaïdjan','Luxembourg':'Luxembourg','Gibraltar':'Gibraltar','Albania':'Albanie','Georgia':'Géorgie','Kazakhstan':'Kazakhstan','Bosnia and Herzegovina':'Bosnie-Herzégovine','North Macedonia':'Macédoine du Nord','Montenegro':'Monténégro','Bulgaria':'Bulgarie'};
@@ -257,7 +253,8 @@ function getTennisMatches(events,league,start,end,tennisFavorites){
 }
 // Challenger, Coupe Davis, ITF : matchs absents d'ESPN, lus par le relais.
 async function tennisExplorerResults(){
- const players=favorites.filter(f=>f.sport==='Tennis'&&f.type==='sportif');
+ // Source réservée aux joueurs au suivi complet (fiches connues du relais).
+ const players=favorites.filter(f=>f.sport==='Tennis'&&f.type==='sportif'&&f.level==='complet');
  return (await Promise.all(players.map(f=>request('/api/tennis-matches',{player:f.name}).catch(()=>null)))).filter(Boolean);
 }
 async function tennisResults(){
@@ -645,6 +642,71 @@ async function loadAgendaExpanded(force=false,preload=false){
  }
 }
 
+// --- « Mes favoris » : sélection propre à l'appareil, partage par lien ------
+let editorDraft=[],editorQuery='',editorStatus='',editorReturn='semaine';
+const editorDirty=()=>editorDraft.map(f=>f.id).join(',')!==favorites.map(f=>f.id).join(',');
+function openFavoritesEditor(){
+ if(active!=='choix'){editorReturn=active;editorDraft=favorites.map(f=>({...f}));editorQuery='';editorStatus='';}
+ active='choix';render();window.scrollTo({top:0});
+}
+function sharedBanner(){
+ if(pendingShared?.length){
+  const names=pendingShared.slice(0,4).map(f=>f.name).join(', ')+(pendingShared.length>4?'…':'');
+  return '<div class="share-banner" role="status"><span>🔗 Lien partagé : <b>'+pendingShared.length+' favoris</b> ('+esc(names)+')</span>'
+   +'<span class="share-banner-actions"><button type="button" class="button" data-shared-use>Utiliser cette sélection</button>'
+   +'<button type="button" class="button ghost" data-shared-keep>Garder la mienne</button></span></div>';
+ }
+ if(sharedNotice)return '<div class="share-banner" role="status"><span>🔗 Sélection partagée chargée : <b>'+sharedNotice+' favoris</b>. Touche ⭐ pour la modifier.</span>'
+  +'<button type="button" class="button ghost" data-shared-ok>OK</button></div>';
+ return '';
+}
+async function shareSelection(list,statusTarget){
+ const url=shareUrl(list,location.href);
+ const say=text=>{editorStatus=text;const el=document.querySelector('.fav-status');if(el){el.hidden=false;el.textContent=text;}else if(statusTarget)statusTarget.textContent=text;};
+ try{
+  if(navigator.share){await navigator.share({title:'L’Épique',text:'Mes favoris sportifs sur L’Épique',url});return;}
+  await navigator.clipboard.writeText(url);say('Lien copié : '+url);
+ }catch(e){if(e?.name!=='AbortError')say('Lien à partager : '+url);}
+}
+function saveFavorites(list){
+ writeSelection(appStorage,list);
+ // Rechargement : toutes les sources repartent de la nouvelle sélection.
+ location.replace(location.pathname);
+}
+function bindFavoritesEditor(){
+ document.querySelectorAll('[data-open-favorites]').forEach(b=>b.onclick=openFavoritesEditor);
+ document.querySelectorAll('[data-share-app]').forEach(b=>b.onclick=()=>shareSelection(favorites,b));
+ const use=document.querySelector('[data-shared-use]');if(use)use.onclick=()=>{const list=pendingShared;pendingShared=null;saveFavorites(list);};
+ const keep=document.querySelector('[data-shared-keep]');if(keep)keep.onclick=()=>{pendingShared=null;render();};
+ const ok=document.querySelector('[data-shared-ok]');if(ok)ok.onclick=()=>{sharedNotice=0;render();};
+ if(active!=='choix')return;
+ const results=document.querySelector('#favResults');
+ const refreshResults=()=>{if(results){results.innerHTML=renderResults({query:editorQuery,draft:editorDraft,esc});bindResults();}};
+ const rerender=()=>{const y=window.scrollY;render();window.scrollTo({top:y});};
+ function bindResults(){
+  document.querySelectorAll('[data-fav-add]').forEach(b=>b.onclick=()=>{
+   const f=favoriteFromToken(b.dataset.favAdd);
+   if(f&&editorDraft.length<MAX_FAVORITES&&!editorDraft.some(x=>x.id===f.id)){editorDraft.push(f);editorStatus=f.name+' ajouté.';rerender();}
+  });
+  const custom=document.querySelector('[data-fav-custom]');
+  if(custom)custom.onclick=()=>{
+   const f=customFavorite(editorQuery,document.querySelector('#favFreeSport')?.value);
+   if(f&&editorDraft.length<MAX_FAVORITES&&!editorDraft.some(x=>x.id===f.id)){editorDraft.push(f);editorQuery='';editorStatus=f.name+' ajouté (articles seulement).';rerender();}
+  };
+ }
+ bindResults();
+ const search=document.querySelector('#favSearch');
+ if(search){
+  search.oninput=()=>{editorQuery=search.value;refreshResults();};
+  if(editorQuery)search.focus();
+ }
+ document.querySelectorAll('[data-fav-remove]').forEach(b=>b.onclick=()=>{editorDraft=editorDraft.filter(f=>f.id!==b.dataset.favRemove);editorStatus='';rerender();});
+ const reset=document.querySelector('#favReset');
+ if(reset)reset.onclick=()=>{if(confirm('Revenir à la sélection d’origine (20 favoris) ?')){editorDraft=DEFAULT_FAVORITES.map(f=>({...f}));editorStatus='Sélection d’origine rétablie : touche « Enregistrer ».';rerender();}};
+ const share=document.querySelector('#favShare');if(share)share.onclick=()=>shareSelection(editorDraft);
+ const done=document.querySelector('#favDone');
+ if(done)done.onclick=()=>{if(!editorDraft.length)return;if(editorDirty())saveFavorites(editorDraft);else{active=editorReturn;render();}};
+}
 function render(){
  if(starting){
   app.innerHTML='<main class="wrap startup-shell" role="status" aria-live="polite">'
@@ -656,15 +718,16 @@ function render(){
  }
  app.innerHTML='<main class="wrap">'
   +'<header class="app-header app-header-v11"><h1 class="app-title"><img src="./icons/icon.svg" alt="" class="app-logo"/>L’Épique</h1>'
-  +'<div class="header-actions"><span class="header-count">'+favorites.length+' favoris'
-  +(loading?'<small class="header-updated">Actualisation…</small>':lastUpdated?'<small class="header-updated">Mis à jour '+ago(lastUpdated)+'</small>':'')+'</span>'
+  +'<div class="header-actions"><button type="button" class="header-count" data-open-favorites aria-label="Modifier mes favoris">⭐ '+favorites.length+' favoris'
+  +(loading?'<small class="header-updated">Actualisation…</small>':lastUpdated?'<small class="header-updated">Mis à jour '+ago(lastUpdated)+'</small>':'')+'</button>'
   +'<button id="themeToggle" class="button refresh-btn theme-toggle" type="button" aria-label="'+(currentTheme()==='dark'?'Passer au thème clair':'Passer au thème sombre')+'">'+(currentTheme()==='dark'?'☀️':'🌙')+'</button>'
   +'<button id="refresh" class="button refresh-btn" '+(loading?'disabled':'')+' aria-label="Actualiser les résultats">'+(loading?'…':'↻')+'</button></div></header>'
   +(!navigator.onLine?'<div class="connection-notice" role="status">📴 Hors connexion : données conservées disponibles, actualisation suspendue.</div>':'')
   +'<nav class="tabs" aria-label="Navigation principale">'+tabs.map(([id,label])=>
     '<button type="button" data-tab="'+id+'" aria-current="'+(id===active?'page':'false')+'" class="'+(id===active?'active':'')+'"><span class="tab-icon" aria-hidden="true">'+label.split(' ')[0]+'</span><span>'+label.split(' ').slice(1).join(' ')+'</span></button>').join('')+'</nav>'
+  +sharedBanner()
   +'<div id="content">'+content()+'</div>'
-  +'<footer class="muted app-footer">L’Épique '+APP_LABEL+' · <button type="button" class="link-button" id="checkUpdates">Vérifier les mises à jour</button><span id="updateStatus" role="status"></span></footer></main>';
+  +'<footer class="muted app-footer">L’Épique '+APP_LABEL+' · <button type="button" class="link-button" data-share-app>Partager</button> · <button type="button" class="link-button" id="checkUpdates">Vérifier les mises à jour</button><span id="updateStatus" role="status"></span></footer></main>';
  document.querySelectorAll('[data-tab]').forEach(el=>el.onclick=()=>{
   active=el.dataset.tab;newsKeep.clear();render();
   if(active==='favori'&&favoritePhase!=='stats')loadAgendaExpanded();
@@ -687,6 +750,7 @@ function render(){
  const showAll=document.querySelector('#newsShowAll');if(showAll)showAll.onclick=()=>{newsShowAll=!newsShowAll;render();};
  bindReadState();
  document.querySelector('#themeToggle').onclick=()=>{applyTheme(currentTheme()==='dark'?'light':'dark');render();};
+ bindFavoritesEditor();
  document.querySelectorAll('[data-read-article]').forEach(button=>button.onclick=async()=>{
   const link=button.dataset.readArticle,slot=document.querySelector('[data-article-content="'+CSS.escape(link)+'"]');
   if(!slot)return;
@@ -705,7 +769,8 @@ function render(){
  });
  bindContent();
 }
-function content(){if(active==='semaine'||active==='favori')return agendaPage();
+function content(){if(active==='choix')return renderFavoritesEditor({draft:editorDraft,query:editorQuery,dirty:editorDirty(),isDefault:isDefaultSelection(editorDraft),status:editorStatus,esc});
+if(active==='semaine'||active==='favori')return agendaPage();
 if(active==='classements')return renderRankingsView({selected:rankingSelected,live:rankingsData,favorites,loading:rankingsLoading,ageMax:rankAgeMax,country:rankCountry,esc,safeUrl});
 if(active==='accueil')return `${latestKouameHtml()}${latestSinnerHtml()}<section class="panel"><div class="row"><h2>🏆 Derniers résultats disponibles</h2><button class="button ghost" data-goto="resultats">Voir tout</button></div>${resultHtml()}</section><section class="panel"><div class="row"><h2>🎾🏀 Résultats individuels</h2><button class="button ghost" data-goto="resultats">Voir tout</button></div>${individualHtml(6)}</section><section class="panel"><div class="row"><h2>📰 Actualités récentes</h2><button class="button ghost" data-goto="actualites">Voir tout</button></div>${newsHtml()}</section><section class="panel"><h2>⭐ Accès rapide aux favoris</h2>${favorites.slice(0,6).map(linkHtml).join('')}</section>`;
 if(active==='resultats')return `${latestKouameHtml()}${latestSinnerHtml()}<section class="panel"><h2>🏆 Résultats et prochains matchs</h2><p class="sub">Scores ESPN pour PSG, Real Madrid et Spurs, avec tentative de couverture des coupes, des Bleus en football et du XV de France aux Six Nations. Les statistiques de Wembanyama apparaissent dans le détail des matchs des Spurs. Données non officielles et non exhaustives.</p>${resultHtml()}</section><section class="panel"><h2>🎾 Tennis ATP / WTA et 🏀 détail NBA dans les matchs des Spurs</h2><p class="sub">Matchs des sportifs suivis au tennis (21 derniers et 14 prochains jours) et statistiques de Victor Wembanyama sur les derniers matchs des Spurs. ESPN : source publique non officielle, couverture partielle.</p>${individualHtml()}</section><section class="panel"><h2>🎾 Historique des matchs — ATP, Challenger et ITF</h2><p class="sub">Moïse Kouamé et tes autres joueurs suivis : résultats historiques, scores et tournois. Les données sont partielles et les relevés manuels sont identifiés.</p>${historyHtml()}</section><section class="panel"><h2>🔎 Rechercher un résultat sur le web</h2>${favorites.map(f=>`<div class="fav"><span class="details">${esc(f.name)}</span><a target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q=${encodeURIComponent(f.name+' dernier résultat sportif')}">Voir ↗</a></div>`).join('')}</section>`;
@@ -1040,21 +1105,28 @@ async function request(path,params){const u=new URL(workerUrl+path);Object.entri
 // relais, score en direct. ESPN ne couvre pas ces compétitions.
 const RUGBY_FR={'South Africa':'Afrique du Sud','New Zealand':'Nouvelle-Zélande','Australia':'Australie','Argentina':'Argentine','Ireland':'Irlande','England':'Angleterre','Scotland':'Écosse','Wales':'Pays de Galles','Italy':'Italie','Fiji':'Fidji','Japan':'Japon','Georgia':'Géorgie','USA':'États-Unis','Spain':'Espagne','Portugal':'Portugal','Uruguay':'Uruguay','Chile':'Chili','Romania':'Roumanie','Canada':'Canada','Samoa':'Samoa','Tonga':'Tonga'};
 async function rugbyResults(){
- const fav=favorites.find(f=>f.name==='XV de France');
- if(!fav||!workerUrl)return {events:[],notes:[]};
+ // Toute sélection nationale de rugby choisie (World Rugby, nom anglais).
+ const teams=favorites.filter(f=>f.sport==='Rugby'&&f.wr);
+ if(!teams.length||!workerUrl)return {events:[],notes:[]};
  const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Paris'});
- try{
-  const data=await request('/api/rugby-live',{date:today,past:8,future:60,team:'France'});
-  const events=(data.matches||[]).filter(m=>m.teams.some(t=>t.name==='France')&&!/women|féminin|u20|sevens|7s/i.test(m.competition)).map(m=>{
-   const [home,away]=m.teams.map(t=>RUGBY_FR[t.name]||t.name);
-   const status=/^C/.test(m.status)?'Terminé':/^(L|HT)/.test(m.status)?'En cours':'À venir';
-   const started=status!=='À venir';
-   return {id:'wr-'+m.id,home,away,homeScore:started?String(m.scores[0]??''):null,awayScore:started?String(m.scores[1]??''):null,
-    date:m.start,status,favorite:fav.name,competition:String(m.competition).replace(/Nations Championship/,'Championnat des Nations'),
-    round:status==='En cours'&&m.clock&&m.clock!=='00:00'?String(m.clock):'',source:'World Rugby (direct)',sourceUrl:'https://www.world.rugby/fixtures'};
-  });
-  return {events,notes:[]};
- }catch(e){return {events:[],notes:['Rugby international en direct indisponible : '+String(e.message||e)]};}
+ const events=[],notes=[];
+ await Promise.all(teams.map(async fav=>{
+  try{
+   const data=await request('/api/rugby-live',{date:today,past:8,future:60,team:fav.wr});
+   for(const m of (data.matches||[]).filter(m=>m.teams.some(t=>t.name===fav.wr)&&!/women|féminin|u20|sevens|7s/i.test(m.competition))){
+    const [home,away]=m.teams.map(t=>RUGBY_FR[t.name]||t.name);
+    const status=/^C/.test(m.status)?'Terminé':/^(L|HT)/.test(m.status)?'En cours':'À venir';
+    const started=status!=='À venir';
+    // Verdict du point de vue de la sélection suivie (« XV d’Irlande » ≠ « Irlande »).
+    const side=m.teams.findIndex(t=>t.name===fav.wr),[a,b]=[+m.scores[side],+m.scores[1-side]];
+    const outcome=status==='Terminé'&&Number.isFinite(a)&&Number.isFinite(b)?(a>b?'Victoire':a<b?'Défaite':'Nul'):null;
+    events.push({id:'wr-'+m.id,home,away,homeScore:started?String(m.scores[0]??''):null,awayScore:started?String(m.scores[1]??''):null,outcome,
+     date:m.start,status,favorite:fav.name,competition:String(m.competition).replace(/Nations Championship/,'Championnat des Nations'),
+     round:status==='En cours'&&m.clock&&m.clock!=='00:00'?String(m.clock):'',source:'World Rugby (direct)',sourceUrl:'https://www.world.rugby/fixtures'});
+   }
+  }catch(e){notes.push('Rugby ('+fav.name+') indisponible : '+String(e.message||e));}
+ }));
+ return {events,notes};
 }
 async function refresh(){
  if(loading)return;

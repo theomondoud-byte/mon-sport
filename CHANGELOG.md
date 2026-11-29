@@ -4,6 +4,16 @@ Les versions les plus récentes sont en haut. Le fonctionnement actuel de l'appl
 
 ---
 
+# L'Épique V18.1 — chacun ses favoris, et un lien pour les partager
+
+- **Mes favoris** (bouton ⭐ dans l'en-tête) : recherche dans un catalogue de plus de 450 favoris — 126 clubs (Ligue 1, LaLiga, Premier League, Serie A, Bundesliga, NBA, avec logo), 300 joueurs et joueuses ATP / WTA, 15 sélections nationales de football et 12 de rugby — ou ajout libre de n'importe quel nom (articles seulement). Retrait d'un favori, retour à la sélection d'origine, 40 favoris au maximum.
+- **Sans réglage, rien ne change** : l'adresse du site affiche toujours les 20 favoris d'origine. La sélection choisie reste sur l'appareil, sans compte.
+- **Partager** : un lien court (`?f=d,-paul-seixas,club-arsenal…` = « sélection d'origine, sans Seixas, avec Arsenal »). Ouvert sur un appareil sans sélection, il s'applique directement ; sur un appareil qui a déjà la sienne, une bannière propose « Utiliser cette sélection » ou « Garder la mienne ».
+- **Trois niveaux de suivi**, affichés dans le catalogue : complet (programme vérifié à la main, les 20 favoris d'origine), automatique (ESPN pour les clubs, la NBA et le tennis, World Rugby pour les sélections de rugby), articles seulement.
+- Sources rendues génériques : ligues ESPN déduites des clubs choisis (championnat, coupe nationale, coupes d'Europe), rugby pour toute sélection nationale avec verdict V/D de son point de vue, circuit ATP ou WTA selon le joueur, logos des clubs, fiche « Sources » de chaque nouveau favori.
+
+---
+
 # L'Épique V18.0 — nouveau nom, nouvelle icône
 
 - L'application s'appelle désormais **L'Épique** : écran d'accueil du téléphone, titre, en-tête et pied de page.

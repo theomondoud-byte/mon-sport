@@ -24,6 +24,13 @@ export const COVERAGE={
  'Moïse Kouamé':{level:'automatique',source:'ESPN + Tennis Explorer (Challenger, ITF, qualifications)',url:'https://www.tennisexplorer.com/player/kouame-d4969/',scope:'Tous les matchs joués, circuit principal et Challenger, avec score et tour'},
  'Mirra Andreeva':{level:'automatique partielle',source:'WTA · résultats',url:'https://www.wtatennis.com/players',scope:'WTA 2026 et Finals ; tableaux et doubles incomplets'}
 };
+export function registerCoverage(favorites){
+ for(const f of favorites){
+  if(COVERAGE[f.name])continue;
+  if(f.level==='auto')COVERAGE[f.name]={level:'automatique',source:f.wr?'World Rugby':f.sport==='Tennis'?'ESPN (circuits ATP / WTA)':'ESPN',url:f.wr?'https://www.world.rugby/fixtures':'https://www.espn.com/',scope:'Résultats et calendrier lus automatiquement ; pas de programme vérifié à la main.'};
+  else if(f.level==='articles')COVERAGE[f.name]={level:'articles seulement',source:'Médias suivis par le relais',url:'https://www.google.com/search?q='+encodeURIComponent(f.name),scope:'Aucune source de résultats automatique : seuls les articles qui citent ce nom sont affichés.'};
+ }
+}
 export function coverageFor(name){
  return COVERAGE[name]||{level:'source à configurer',source:'Calendrier officiel du sport',url:'https://www.google.com/search?q='+encodeURIComponent(name+' calendrier résultats 2026'),scope:'Couverture à confirmer'};
 }

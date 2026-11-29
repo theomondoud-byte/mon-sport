@@ -1,6 +1,6 @@
 // Mon Sport V8 : recherche élargie uniquement lors de l'ouverture « Un favori ».
 // Les rencontres ne sont créées que si ESPN retourne date, adversaires et état.
-import {shiftedMonths} from './agenda-model.js?v=18.0.0';
+import {shiftedMonths} from './agenda-model.js?v=18.1.0';
 const humanSource=s=>s.startsWith('soccer/')?'https://www.espn.com/soccer/scoreboard'
   :s.startsWith('basketball/')?'https://www.espn.com/nba/scoreboard'
   :'https://www.espn.com/scores';
@@ -17,7 +17,7 @@ export async function fetchAgendaFavorite(selected,deps,progress=()=>{},now=new 
  const pastFromTeam=selected.name==='Kylian Mbappé';
  const leagues=linkedTeams.length&&!(proxy&&phase==='past'&&!pastFromTeam)?deps.leagues.filter(l=>l.teams.some(([n])=>linkedTeams.includes(n))):[];
  const tennisLeague=phase==='future'&&selected.type==='sportif'&&selected.sport==='Tennis'
-  ?(/andreeva|sabalenka|swiatek|gauff|rybakina|paolini/i.test(selected.name)?'wta':'atp'):null;
+  ?(selected.tour||(/andreeva|sabalenka|swiatek|gauff|rybakina|paolini/i.test(selected.name)?'wta':'atp')):null;
  const jobs=[
   ...leagues.flatMap(league=>months.map(month=>({kind:'team',league,month}))),
   ...(tennisLeague?months.map(month=>({kind:'tennis',code:tennisLeague,month})):[])

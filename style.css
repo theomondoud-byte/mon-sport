@@ -1053,3 +1053,29 @@ body{background:radial-gradient(circle at 85% -8%,#173b53 0%,transparent 42%),#0
 /* L'Épique : logo dans l'en-tête */
 .app-title{display:flex;align-items:center;gap:10px}
 .app-logo{width:38px;height:38px;border-radius:11px;flex:none;box-shadow:0 2px 8px #0003}
+/* V18.1 : « Mes favoris » (sélection propre à l'appareil) et partage */
+button.header-count{background:none;border:0;padding:4px 6px;border-radius:10px;font:inherit;font-size:.78rem;font-weight:700;color:#afd0d7;cursor:pointer;text-align:right}
+button.header-count:hover,button.header-count:focus-visible{background:#ffffff14}
+.share-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px;padding:12px 14px;border-radius:14px;background:#17324a;border:1px solid #2f5a78;font-size:.9rem}
+.share-banner-actions{display:flex;gap:8px;flex-wrap:wrap}
+.fav-editor-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.fav-editor-head h2{margin:0}.fav-editor-head small{font-size:.8rem;opacity:.7;font-weight:600}
+.fav-editor-actions{display:flex;gap:8px}
+.fav-status{margin:6px 0;font-weight:700;color:#65e6b4;word-break:break-all}
+.fav-search{width:100%;margin:6px 0 10px}
+.fav-results{display:grid;gap:6px;margin-bottom:8px}
+.fav-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:#ffffff0d;min-width:0}
+.fav-icon{font-size:1.3rem;flex:none}
+.fav-text{flex:1;min-width:0;display:flex;flex-direction:column}
+.fav-text b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fav-text small{opacity:.75;font-size:.76rem}
+.fav-btn{flex:none;min-height:38px;padding:7px 12px}
+.fav-level{display:inline-block;padding:1px 7px;border-radius:999px;font-size:.7rem;font-weight:700;background:#ffffff1f}
+.fav-level-complet{background:#1f6f52;color:#e8fff5}.fav-level-auto{background:#244d78;color:#e8f2ff}.fav-level-articles{background:#5b4a24;color:#fff4dd}
+.fav-free{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px;border-radius:12px;border:1px dashed #ffffff40;font-size:.85rem}
+.fav-free select{min-height:38px}
+.fav-group{margin:14px 0 6px;font-size:.95rem}
+.fav-mine-title{margin:16px 0 0}
+.fav-hint{margin:4px 2px}
+.fav-levels ul{margin:6px 0 0;padding-left:18px}
+.fav-reset{margin-top:14px;width:100%}

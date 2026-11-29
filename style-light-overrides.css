@@ -7,3 +7,12 @@
 .news-tweet-x{background:#000;color:#fff}
 .source-icon.has-logo{background:#fff}
 .race-classification tr.is-favorite td{background:#dff3e8;color:#0f3d2a}
+/* V18.1 : « Mes favoris » en thème clair */
+button.header-count{color:#2e5260}
+button.header-count:hover,button.header-count:focus-visible{background:#0b1f3a10}
+.share-banner{background:#e3f1fb;border-color:#9cc7e6;color:#13202f}
+.fav-row{background:#0b1f3a0a}
+.fav-status{color:#13805a}
+.fav-free{border-color:#0b1f3a40}
+.fav-level{background:#0b1f3a14}
+.fav-level-complet{background:#d3f2e4;color:#0d5b3e}.fav-level-auto{background:#dbe8fb;color:#1d4a85}.fav-level-articles{background:#f8ecd2;color:#6a4b0e}

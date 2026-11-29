@@ -55,6 +55,10 @@ const OFFICIAL_LOGOS={
  PSG:{src:'https://a.espncdn.com/i/teamlogos/soccer/500/160.png',url:'https://www.espn.com/soccer/team/_/id/160/paris-saint-germain'},
  'San Antonio Spurs':{src:'https://a.espncdn.com/i/teamlogos/nba/500/sas.png',url:'https://www.nba.com/spurs'}
 };
+// Logos des clubs choisis dans le catalogue (ESPN), ajoutés au démarrage.
+export function registerLogos(favorites){
+ for(const f of favorites)if(f.logo&&!OFFICIAL_LOGOS[f.name])OFFICIAL_LOGOS[f.name]={src:'https://a.espncdn.com/i/teamlogos/'+f.logo.replace(/^https:\/\/a\.espncdn\.com\/i\/teamlogos\//,''),url:'https://www.espn.com/'};
+}
 export function staticPortrait(name){
  const logo=OFFICIAL_LOGOS[name];
  if(logo)return {src:logo.src,fallbackSrc:null,creditUrl:logo.url,credit:'Logo du club · ESPN',source:'ESPN'};
@@ -127,7 +131,7 @@ async function findPortrait(name){
 export async function loadFavoritePhotos(favorites,onPhoto=()=>{}){
  const result={},queue=[];
  for(const f of favorites){
-  if(!TEAMS[f.name]&&!ARTICLE[f.name])continue;
+  if(!TEAMS[f.name]&&!ARTICLE[f.name]){const quick=staticPortrait(f.name);if(quick){result[f.name]=quick;onPhoto(f.name,quick);}continue;}
   const saved=(()=>{try{return JSON.parse(localStorage.getItem(CACHE+f.name)||'null')}catch{return null}})();
   if(saved?.photo&&Date.now()-saved.at<3*86400000){
    result[f.name]=saved.photo;onPhoto(f.name,saved.photo);continue;
