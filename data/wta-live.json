@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-wta-live",
-  "fetchedAt": "2026-11-29T20:29:08.623925+00:00",
+  "fetchedAt": "2026-11-30T08:15:34.473872+00:00",
   "rows": [
     {
       "rank": 1,
@@ -133,12 +133,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Finales WTA RR (0 V / 0 D)",
-          "lastSeen": "2026-11-16T01:31:32.942989+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 9,
@@ -881,7 +876,7 @@
       "tournamentHistory": [
         {
           "text": "Angers 16e",
-          "lastSeen": "2026-11-29T20:29:08.623925+00:00"
+          "lastSeen": "2026-11-30T08:15:34.473872+00:00"
         }
       ]
     },
@@ -1075,12 +1070,17 @@
       "careerHigh": "36",
       "movement": 2,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Quito 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Quito 16e",
+          "lastSeen": "2026-11-30T08:15:34.473872+00:00"
+        }
+      ]
     },
     {
       "rank": 66,
@@ -1756,7 +1756,7 @@
       "tournamentHistory": [
         {
           "text": "Angers 16e",
-          "lastSeen": "2026-11-29T20:29:08.623925+00:00"
+          "lastSeen": "2026-11-30T08:15:34.473872+00:00"
         },
         {
           "text": "Adélaïde 8e",
@@ -1882,12 +1882,16 @@
       "careerHigh": "107",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Quito 16e",
       "previousTournaments": "Défaite Buenos Aires QF",
-      "tournamentStatus": "defaite",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
+        {
+          "text": "Quito 16e",
+          "lastSeen": "2026-11-30T08:15:34.473872+00:00"
+        },
         {
           "text": "Buenos Aires QF",
           "lastSeen": "2026-11-27T16:37:37.782546+00:00"
@@ -2027,7 +2031,7 @@
       "tournamentHistory": [
         {
           "text": "Angers 16e",
-          "lastSeen": "2026-11-29T20:29:08.623925+00:00"
+          "lastSeen": "2026-11-30T08:15:34.473872+00:00"
         }
       ]
     },
@@ -2080,7 +2084,7 @@
       "tournamentHistory": [
         {
           "text": "Angers 16e",
-          "lastSeen": "2026-11-29T20:29:08.623925+00:00"
+          "lastSeen": "2026-11-30T08:15:34.473872+00:00"
         }
       ]
     },
@@ -2331,12 +2335,16 @@
       "careerHigh": "93",
       "movement": 7,
       "pointsChange": 37,
-      "tournament": "",
+      "tournament": "Quito 16e",
       "previousTournaments": "Défaite Buenos Aires DF",
-      "tournamentStatus": "defaite",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
+        {
+          "text": "Quito 16e",
+          "lastSeen": "2026-11-30T08:15:34.473872+00:00"
+        },
         {
           "text": "Buenos Aires DF",
           "lastSeen": "2026-11-28T15:28:54.096938+00:00"
@@ -2401,7 +2409,7 @@
       "tournamentHistory": [
         {
           "text": "Angers 16e",
-          "lastSeen": "2026-11-29T20:29:08.623925+00:00"
+          "lastSeen": "2026-11-30T08:15:34.473872+00:00"
         },
         {
           "text": "Coupe Billie Jean King (0 V / 1 D)",
@@ -2619,7 +2627,7 @@
       "tournamentHistory": [
         {
           "text": "Angers 16e",
-          "lastSeen": "2026-11-29T20:29:08.623925+00:00"
+          "lastSeen": "2026-11-30T08:15:34.473872+00:00"
         }
       ]
     },
@@ -2760,7 +2768,7 @@
       "tournamentHistory": [
         {
           "text": "Angers 16e",
-          "lastSeen": "2026-11-29T20:29:08.623925+00:00"
+          "lastSeen": "2026-11-30T08:15:34.473872+00:00"
         },
         {
           "text": "Trnava 4 16e",
