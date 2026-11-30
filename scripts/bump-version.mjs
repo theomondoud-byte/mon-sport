@@ -22,14 +22,15 @@ async function rewrite(file,transform){
  const after=transform(before);
  if(after!==before){await writeFile(path,after);console.log('✔',file);}
 }
-const localRefs=text=>text.replace(/(\.\/[\w./-]+\.(?:js|css))\?v=\d+\.\d+\.\d+/g,`$1?v=${version}`);
+const localRefs=text=>text.replace(/(\.\/[\w./-]+\.(?:js|css|png|svg|webmanifest))\?v=\d+\.\d+\.\d+/g,`$1?v=${version}`);
 
 const modules=(await readdir(root)).filter(f=>f.endsWith('.js')&&f!=='sw.js');
 for(const file of [...modules,'data/jeu-set-et-maths-bundle.js'])await rewrite(file,localRefs);
 await rewrite('index.html',text=>localRefs(text).replace(/· V\d+\.\d+<\/title>/,`· ${label}</title>`));
 await rewrite('sw.js',text=>localRefs(text)
- .replace(/const CACHE = 'mon-sport-v[\d-]+';/,`const CACHE = 'mon-sport-v${major}-${minor}';`)
+ .replace(/const CACHE = '(?:mon-sport|lepique)-v[\d-]+';/,`const CACHE = 'lepique-v${major}-${minor}';`)
  .replace(/^\/\/ V\d+\.\d+ :/m,`// ${label} :`));
+await rewrite('manifest.webmanifest',localRefs);
 await rewrite('version.js',text=>text.replace(/APP_VERSION='[\d.]+'/,`APP_VERSION='${version}'`));
 await rewrite('package.json',text=>text.replace(/"version": "[\d.]+"/,`"version": "${version}"`));
 console.log(`Version ${version} appliquée. Lancer « npm test » pour vérifier la cohérence.`);

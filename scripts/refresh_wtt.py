@@ -13,7 +13,7 @@ from bs4 import BeautifulSoup
 
 SOURCE = "https://www.eleventabletennis.com/rankings"
 OFFICIAL = "https://www.ittf.com/rankings/"
-HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; MonSport/14.7; personal sports dashboard)"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; LEpique/14.7; personal sports dashboard)"}
 LIMIT = 150
 
 

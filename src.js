@@ -1,23 +1,24 @@
-import {recentKouameSnapshot,recentSinnerSnapshot,tennisSnapshot2026,loadArchiveTennis,TENNIS_HISTORY_SOURCE,TENNIS_LATEST_SOURCE,SINNER_MATCH_SOURCE} from './tennis-history.js?v=18.1.0';
-import {createOnceLoader} from './session-loader.js?v=18.1.0';
-import {makeAgenda,mergeSpursAndWembanyama} from './agenda-model.js?v=18.1.0';
-import {renderAgendaView} from './agenda-ui.js?v=18.1.0';
-import {RANKINGS,renderRankingsView,fetchRankings,rankingForFavorite} from './rankings-view.js?v=18.1.0';
-import {fetchFFLNews,fetchJeuSetMathsNews,readAvailableJeuSetMathsNews,findMatchArticles} from './sports-articles.js?v=18.1.0';
-import {fetchAgendaFavorite} from './agenda-fetch.js?v=18.1.0';
-import {loadFavoritePhotos,clearPhotoCache,photoInitials,registerLogos} from './photos.js?v=18.1.0';
-import {extraProgramFor} from './verified-program.js?v=18.1.0';
-import {verifiedExtraFor} from './verified-extra-v11.js?v=18.1.0';
-import {coverageFor,registerCoverage} from './coverage-v11.js?v=18.1.0';
-import {renderNewsView,newsLastWeek,fetchSportsNews,renderArticleBody,renderBlocks,matchSummaryArticle,articleKey,competitionResultFromNews} from './news-view.js?v=18.1.0';
-import {loadEventDetails,renderEventDetails,hasEspnSheet,cyclingQuery,renderClassification} from './event-details.js?v=18.1.0';
-import {verified2026For} from './audit-2026.js?v=18.1.0';
-import {renderAudit2026} from './audit-ui.js?v=18.1.0';
-import {auditEspn2026} from './audit-espn-2026.js?v=18.1.0';
-import {APP_LABEL,APP_VERSION} from './version.js?v=18.1.0';
-import {tennisExplorerItems} from './tennis-explorer.js?v=18.1.0';
-import {DEFAULT_FAVORITES,startupSelection,writeSelection,isDefaultSelection,shareUrl,espnLeaguesFor,favoriteFromToken,customFavorite,MAX_FAVORITES} from './catalog.js?v=18.1.0';
-import {renderFavoritesEditor,renderResults} from './favorites-editor.js?v=18.1.0';
+import {recentKouameSnapshot,recentSinnerSnapshot,tennisSnapshot2026,loadArchiveTennis,TENNIS_HISTORY_SOURCE,TENNIS_LATEST_SOURCE,SINNER_MATCH_SOURCE} from './tennis-history.js?v=18.2.0';
+import {createOnceLoader} from './session-loader.js?v=18.2.0';
+import {makeAgenda,mergeSpursAndWembanyama} from './agenda-model.js?v=18.2.0';
+import {renderAgendaView} from './agenda-ui.js?v=18.2.0';
+import {RANKINGS,renderRankingsView,fetchRankings,rankingForFavorite} from './rankings-view.js?v=18.2.0';
+import {fetchFFLNews,fetchJeuSetMathsNews,readAvailableJeuSetMathsNews,findMatchArticles} from './sports-articles.js?v=18.2.0';
+import {fetchAgendaFavorite} from './agenda-fetch.js?v=18.2.0';
+import {loadFavoritePhotos,clearPhotoCache,photoInitials,registerLogos} from './photos.js?v=18.2.0';
+import {extraProgramFor} from './verified-program.js?v=18.2.0';
+import {verifiedExtraFor} from './verified-extra-v11.js?v=18.2.0';
+import {coverageFor,registerCoverage} from './coverage-v11.js?v=18.2.0';
+import {renderNewsView,newsLastWeek,fetchSportsNews,renderArticleBody,renderBlocks,matchSummaryArticle,articleKey,competitionResultFromNews} from './news-view.js?v=18.2.0';
+import {loadEventDetails,renderEventDetails,hasEspnSheet,cyclingQuery,renderClassification} from './event-details.js?v=18.2.0';
+import {verified2026For} from './audit-2026.js?v=18.2.0';
+import {renderAudit2026} from './audit-ui.js?v=18.2.0';
+import {auditEspn2026} from './audit-espn-2026.js?v=18.2.0';
+import {APP_LABEL,APP_VERSION} from './version.js?v=18.2.0';
+import {tennisExplorerItems} from './tennis-explorer.js?v=18.2.0';
+import {DEFAULT_FAVORITES,startupSelection,writeSelection,isDefaultSelection,shareUrl,espnLeaguesFor,favoriteFromToken,customFavorite,MAX_FAVORITES} from './catalog.js?v=18.2.0';
+import {renderFavoritesEditor,renderResults} from './favorites-editor.js?v=18.2.0';
+import {renderHelp} from './help-view.js?v=18.2.0';
 // Relais fixé dans l'application. Favoris : sélection d'origine (20) tant que
 // l'appareil n'en a pas choisi d'autres ; un lien partagé (?f=…) s'applique
 // directement s'il n'y a pas de sélection personnelle, sinon il est proposé.
@@ -643,11 +644,11 @@ async function loadAgendaExpanded(force=false,preload=false){
 }
 
 // --- « Mes favoris » : sélection propre à l'appareil, partage par lien ------
-let editorDraft=[],editorQuery='',editorStatus='',editorReturn='semaine';
+let editorDraft=[],editorQuery='',editorStatus='',editorReturn='semaine',helpReturn='semaine';
 const editorDirty=()=>editorDraft.map(f=>f.id).join(',')!==favorites.map(f=>f.id).join(',');
 function openFavoritesEditor(){
- if(active!=='choix'){editorReturn=active;editorDraft=favorites.map(f=>({...f}));editorQuery='';editorStatus='';}
- active='choix';render();window.scrollTo({top:0});
+ if(active!=='reglages'){editorReturn=active==='aide'?helpReturn:active;editorDraft=favorites.map(f=>({...f}));editorQuery='';editorStatus='';}
+ active='reglages';render();window.scrollTo({top:0});
 }
 function sharedBanner(){
  if(pendingShared?.length){
@@ -674,12 +675,12 @@ function saveFavorites(list){
  location.replace(location.pathname);
 }
 function bindFavoritesEditor(){
- document.querySelectorAll('[data-open-favorites]').forEach(b=>b.onclick=openFavoritesEditor);
+ document.querySelectorAll('[data-open-favorites],[data-open-settings]').forEach(b=>b.onclick=openFavoritesEditor);
  document.querySelectorAll('[data-share-app]').forEach(b=>b.onclick=()=>shareSelection(favorites,b));
  const use=document.querySelector('[data-shared-use]');if(use)use.onclick=()=>{const list=pendingShared;pendingShared=null;saveFavorites(list);};
  const keep=document.querySelector('[data-shared-keep]');if(keep)keep.onclick=()=>{pendingShared=null;render();};
  const ok=document.querySelector('[data-shared-ok]');if(ok)ok.onclick=()=>{sharedNotice=0;render();};
- if(active!=='choix')return;
+ if(active!=='reglages')return;
  const results=document.querySelector('#favResults');
  const refreshResults=()=>{if(results){results.innerHTML=renderResults({query:editorQuery,draft:editorDraft,esc});bindResults();}};
  const rerender=()=>{const y=window.scrollY;render();window.scrollTo({top:y});};
@@ -710,17 +711,19 @@ function bindFavoritesEditor(){
 function render(){
  if(starting){
   app.innerHTML='<main class="wrap startup-shell" role="status" aria-live="polite">'
-   +'<h1 class="app-title"><img src="./icons/icon.svg" alt="" class="app-logo"/>L’Épique</h1><div class="startup-spinner" aria-hidden="true"></div>'
+   +'<h1 class="app-title"><img src="./icons/icon.svg?v='+APP_VERSION+'" alt="" class="app-logo"/>L’Épique</h1><div class="startup-spinner" aria-hidden="true"></div>'
    +'<h2>Chargement des données sportives</h2>'
    +'<p>Résultats, actualités et classements chargés une seule fois pour cette session.</p>'
    +'</main>';
   return;
  }
  app.innerHTML='<main class="wrap">'
-  +'<header class="app-header app-header-v11"><h1 class="app-title"><img src="./icons/icon.svg" alt="" class="app-logo"/>L’Épique</h1>'
-  +'<div class="header-actions"><button type="button" class="header-count" data-open-favorites aria-label="Modifier mes favoris">⭐ '+favorites.length+' favoris'
-  +(loading?'<small class="header-updated">Actualisation…</small>':lastUpdated?'<small class="header-updated">Mis à jour '+ago(lastUpdated)+'</small>':'')+'</button>'
-  +'<button id="themeToggle" class="button refresh-btn theme-toggle" type="button" aria-label="'+(currentTheme()==='dark'?'Passer au thème clair':'Passer au thème sombre')+'">'+(currentTheme()==='dark'?'☀️':'🌙')+'</button>'
+  +'<header class="app-header app-header-v11"><div class="brand"><h1 class="app-title"><img src="./icons/icon.svg?v='+APP_VERSION+'" alt="" class="app-logo"/>L’Épique</h1>'
+  +'<button type="button" class="header-count" data-open-favorites aria-label="Modifier mes favoris">⭐ '+favorites.length+' favoris'
+  +(loading?'<small class="header-updated">· Actualisation…</small>':lastUpdated?'<small class="header-updated">· Mis à jour '+ago(lastUpdated)+'</small>':'')+'</button></div>'
+  +'<div class="header-actions">'
+  +'<button type="button" class="button refresh-btn icon-btn'+(active==='aide'?' current':'')+'" data-open-help aria-label="Mode d’emploi" title="Mode d’emploi">ℹ️</button>'
+  +'<button type="button" class="button refresh-btn icon-btn'+(active==='reglages'?' current':'')+'" data-open-settings aria-label="Réglages : mes favoris, apparence" title="Réglages">⚙️</button>'
   +'<button id="refresh" class="button refresh-btn" '+(loading?'disabled':'')+' aria-label="Actualiser les résultats">'+(loading?'…':'↻')+'</button></div></header>'
   +(!navigator.onLine?'<div class="connection-notice" role="status">📴 Hors connexion : données conservées disponibles, actualisation suspendue.</div>':'')
   +'<nav class="tabs" aria-label="Navigation principale">'+tabs.map(([id,label])=>
@@ -749,7 +752,9 @@ function render(){
  const allSources=document.querySelector('#newsSourcesAll');if(allSources)allSources.onclick=()=>{newsSelectedSources=[];render();};
  const showAll=document.querySelector('#newsShowAll');if(showAll)showAll.onclick=()=>{newsShowAll=!newsShowAll;render();};
  bindReadState();
- document.querySelector('#themeToggle').onclick=()=>{applyTheme(currentTheme()==='dark'?'light':'dark');render();};
+ document.querySelectorAll('[data-theme-choice]').forEach(b=>b.onclick=()=>{applyTheme(b.dataset.themeChoice);render();});
+ document.querySelectorAll('[data-open-help]').forEach(b=>b.onclick=()=>{if(active!=='aide'){helpReturn=active==='reglages'?editorReturn:active;}active='aide';render();window.scrollTo({top:0});});
+ document.querySelectorAll('[data-help-close]').forEach(b=>b.onclick=()=>{active=helpReturn||'semaine';render();window.scrollTo({top:0});});
  bindFavoritesEditor();
  document.querySelectorAll('[data-read-article]').forEach(button=>button.onclick=async()=>{
   const link=button.dataset.readArticle,slot=document.querySelector('[data-article-content="'+CSS.escape(link)+'"]');
@@ -769,7 +774,17 @@ function render(){
  });
  bindContent();
 }
-function content(){if(active==='choix')return renderFavoritesEditor({draft:editorDraft,query:editorQuery,dirty:editorDirty(),isDefault:isDefaultSelection(editorDraft),status:editorStatus,esc});
+function settingsPanels(){
+ const theme=currentTheme();
+ return '<section class="panel settings-panel"><h2>🎨 Apparence</h2><div class="theme-choice" role="group" aria-label="Thème">'
+  +'<button type="button" class="button '+(theme==='light'?'':'ghost')+'" data-theme-choice="light" aria-pressed="'+(theme==='light')+'">☀️ Clair</button>'
+  +'<button type="button" class="button '+(theme==='dark'?'':'ghost')+'" data-theme-choice="dark" aria-pressed="'+(theme==='dark')+'">🌙 Sombre</button></div></section>'
+  +'<section class="panel settings-panel"><h2>📲 Application</h2><p class="sub">L’Épique '+esc(APP_LABEL)+' · version '+esc(APP_VERSION)+'</p>'
+  +'<div class="theme-choice"><button type="button" class="button ghost" data-share-app>🔗 Partager L’Épique</button>'
+  +'<button type="button" class="button ghost" data-open-help>ℹ️ Mode d’emploi</button></div></section>';
+}
+function content(){if(active==='reglages')return '<h2 class="page-title">⚙️ Réglages</h2>'+renderFavoritesEditor({draft:editorDraft,query:editorQuery,dirty:editorDirty(),isDefault:isDefaultSelection(editorDraft),status:editorStatus,esc})+settingsPanels();
+if(active==='aide')return renderHelp({esc,version:APP_LABEL});
 if(active==='semaine'||active==='favori')return agendaPage();
 if(active==='classements')return renderRankingsView({selected:rankingSelected,live:rankingsData,favorites,loading:rankingsLoading,ageMax:rankAgeMax,country:rankCountry,esc,safeUrl});
 if(active==='accueil')return `${latestKouameHtml()}${latestSinnerHtml()}<section class="panel"><div class="row"><h2>🏆 Derniers résultats disponibles</h2><button class="button ghost" data-goto="resultats">Voir tout</button></div>${resultHtml()}</section><section class="panel"><div class="row"><h2>🎾🏀 Résultats individuels</h2><button class="button ghost" data-goto="resultats">Voir tout</button></div>${individualHtml(6)}</section><section class="panel"><div class="row"><h2>📰 Actualités récentes</h2><button class="button ghost" data-goto="actualites">Voir tout</button></div>${newsHtml()}</section><section class="panel"><h2>⭐ Accès rapide aux favoris</h2>${favorites.slice(0,6).map(linkHtml).join('')}</section>`;

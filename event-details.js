@@ -1,4 +1,4 @@
-// Mon Sport V9 — données détaillées disponibles dans les résumés ESPN.
+// L'Épique V9 — données détaillées disponibles dans les résumés ESPN.
 // Aucune statistique inventée : seule la donnée de la feuille est montrée.
 // API publique non officielle et couverture variable selon les sports.
 const BASE='https://site.api.espn.com/apis/site/v2/sports/';

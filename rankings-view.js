@@ -1,4 +1,4 @@
-// Mon Sport V14.7 · Tennis compact, football et NBA ESPN détaillés, ITTF hebdomadaire top 150.
+// L'Épique V14.7 · Tennis compact, football et NBA ESPN détaillés, ITTF hebdomadaire top 150.
 // WTT : top 150 hebdomadaire hommes/femmes ; repli partiel daté si la source échoue.
 // Football/NBA : accès direct aux tableaux ESPN, en cache pour 20 min.
 const ESPN='https://site.api.espn.com/apis/v2/sports/';

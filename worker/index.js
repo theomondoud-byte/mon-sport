@@ -7,7 +7,7 @@ const HTML_ENTITIES={"AElig":"Æ","Aacute":"Á","Acirc":"Â","Agrave":"À","Alph
 function decode(s=''){let text=String(s).replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1');for(let pass=0;pass<3;pass++){const next=text.replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi,(_,n)=>String.fromCodePoint(parseInt(n,16))).replace(/&([a-zA-Z][a-zA-Z0-9]{1,8});/g,(all,name)=>HTML_ENTITIES[name]??all);if(next===text)break;text=next;}return text.replace(/(?<!&)([aeiouycnAEIOUYCN])(acute|grave|circ|uml|cedil|tilde);/g,(all,l,a)=>HTML_ENTITIES[l+a]??all).replace(/(?<!&)(oe|OE|ae|AE)lig;/g,(all,l)=>HTML_ENTITIES[l+'lig']??all).replace(/(?<!&)(nbsp|rsquo|lsquo|rdquo|ldquo|laquo|raquo|hellip|ndash|mdash|deg|euro|quot|apos);/g,(all,n)=>HTML_ENTITIES[n]??all).trim()}
 function tag(xml,name){const pattern=new RegExp('<'+name+'(?:\\s[^>]*)?>([\\s\\S]*?)<\\/'+name+'>','i');return decode(xml.match(pattern)?.[1]||'')}
 function limit(s,n){return String(s||'').trim().slice(0,n)}
-async function getJson(url){const r=await fetch(url,{cf:{cacheTtl:900,cacheEverything:true},headers:{'User-Agent':'MonSport/1.0'}});if(!r.ok)throw Error('Source sportive HTTP '+r.status);return r.json()}
+async function getJson(url){const r=await fetch(url,{cf:{cacheTtl:900,cacheEverything:true},headers:{'User-Agent':'LEpique/1.0'}});if(!r.ok)throw Error('Source sportive HTTP '+r.status);return r.json()}
 
 const RSS_FEEDS=[
  {name:'Tennis Actu',sport:'Tennis',url:'https://www.tennisactu.net/rss_social.xml'},
@@ -101,7 +101,7 @@ const blocksText=blocks=>blocks.flatMap(b=>b.type==='p'?[b.text]:b.type==='tweet
 // Image de partage d'une page (og:image / twitter:image), mise en cache 1 jour.
 async function pageImage(link){
  try{
-  const r=await fetch(link,{headers:{'User-Agent':'Mozilla/5.0 (compatible; MonSport/1.0)','Accept':'text/html'},cf:{cacheTtl:86400,cacheEverything:true},signal:AbortSignal.timeout(3000)});
+  const r=await fetch(link,{headers:{'User-Agent':'Mozilla/5.0 (compatible; LEpique/1.0)','Accept':'text/html'},cf:{cacheTtl:86400,cacheEverything:true},signal:AbortSignal.timeout(3000)});
   if(!r.ok)return '';
   const head=(await r.text()).slice(0,250000);
   const m=head.match(/<meta[^>]+(?:property|name)=["'](?:og:image(?::secure_url)?|twitter:image)["'][^>]+content=["']([^"']+)["']/i)
@@ -121,7 +121,7 @@ async function withImages(articles,limit=60,budget=5000){
 }
 // FFL : récupéré côté serveur (pas de CORS), texte complet et image à la une.
 async function fflNews(start,now){
- const headers={'User-Agent':'Mozilla/5.0 (compatible; MonSport/1.0)','Accept':'application/json'};
+ const headers={'User-Agent':'Mozilla/5.0 (compatible; LEpique/1.0)','Accept':'application/json'};
  try{
   const r=await fetch('https://fflose.com/wp-json/wp/v2/posts?per_page=30&_embed=1&_fields=date_gmt,link,title,excerpt,content,jetpack_featured_media_url,_embedded',{headers,cf:{cacheTtl:600,cacheEverything:true},signal:AbortSignal.timeout(9000)});
   if(!r.ok)throw Error('FFL HTTP '+r.status);
@@ -248,7 +248,7 @@ async function rugbyLive(day,pastDays=1,futureDays=2,team=''){
  const iso=d=>d.toISOString().slice(0,10);
  const base='https://api.wr-rims-prod.pulselive.com/rugby/v3/match?startDate='+iso(new Date(start.getTime()-pastDays*86400000))+'&endDate='+iso(end)+'&sort=asc&pageSize=100&page=';
  const get=async page=>{
-  const r=await fetch(base+page,{headers:{'Accept':'application/json','User-Agent':'Mozilla/5.0 (compatible; MonSport/1.0)'},cf:{cacheTtl:30,cacheEverything:true},signal:AbortSignal.timeout(9000)});
+  const r=await fetch(base+page,{headers:{'Accept':'application/json','User-Agent':'Mozilla/5.0 (compatible; LEpique/1.0)'},cf:{cacheTtl:30,cacheEverything:true},signal:AbortSignal.timeout(9000)});
   if(!r.ok)throw Error('World Rugby HTTP '+r.status);
   return r.json();
  };
@@ -269,7 +269,7 @@ async function rugbyLive(day,pastDays=1,futureDays=2,team=''){
 // --- Photos et vidéos d'un tweet intégré (API publique d'intégration de X).
 async function tweetMedia(id){
  const token=((Number(id)/1e15)*Math.PI).toString(36).replace(/(0+|\.)/g,'');
- const r=await fetch('https://cdn.syndication.twimg.com/tweet-result?id='+id+'&token='+token+'&lang=fr',{headers:{'User-Agent':'Mozilla/5.0 (compatible; MonSport/1.0)','Accept':'application/json'},cf:{cacheTtl:86400,cacheEverything:true},signal:AbortSignal.timeout(6000)});
+ const r=await fetch('https://cdn.syndication.twimg.com/tweet-result?id='+id+'&token='+token+'&lang=fr',{headers:{'User-Agent':'Mozilla/5.0 (compatible; LEpique/1.0)','Accept':'application/json'},cf:{cacheTtl:86400,cacheEverything:true},signal:AbortSignal.timeout(6000)});
  if(!r.ok)return {media:[]};
  const d=await r.json();
  const out=[];
@@ -290,7 +290,7 @@ const IMAGE_HOSTS=['static.fflose.com','fflose.com','pbs.twimg.com','i.ytimg.com
 async function imageProxy(raw){
  let url;try{url=new URL(raw)}catch{return json({error:'URL invalide'},400)}
  if(url.protocol!=='https:'||!IMAGE_HOSTS.includes(url.hostname))return json({error:'Hôte non autorisé'},400);
- const r=await fetch(url.href,{headers:{'User-Agent':'Mozilla/5.0 (compatible; MonSport/1.0)','Accept':'image/avif,image/webp,image/*'},cf:{cacheTtl:604800,cacheEverything:true},signal:AbortSignal.timeout(10000)});
+ const r=await fetch(url.href,{headers:{'User-Agent':'Mozilla/5.0 (compatible; LEpique/1.0)','Accept':'image/avif,image/webp,image/*'},cf:{cacheTtl:604800,cacheEverything:true},signal:AbortSignal.timeout(10000)});
  const type=r.headers.get('content-type')||'';
  if(!r.ok||!/^image\//i.test(type))return json({error:'Image indisponible ('+r.status+')'},502);
  return new Response(r.body,{headers:{'Content-Type':type,'Cache-Control':'public, max-age=604800, immutable',...cors}});
@@ -311,7 +311,7 @@ const RACE_ALIASES=[
  [/milan.?san.?remo/i,'Milano-Sanremo'],[/giro/i,"Giro d'Italia"],[/vuelta/i,'La Vuelta'],[/paris.?nice/i,'Paris-Nice'],
  [/tirreno/i,'Tirreno-Adriatico'],[/catalogne|catalunya/i,'Volta Ciclista a Catalunya'],[/romandie/i,'Tour de Romandie'],[/suisse/i,'Tour de Suisse']
 ];
-const CDB_HEADERS={'User-Agent':'Mozilla/5.0 (compatible; MonSport/1.0; +https://theomondoud-byte.github.io/mon-sport/)','Accept':'text/html,application/json','Accept-Language':'en,fr;q=0.8'};
+const CDB_HEADERS={'User-Agent':'Mozilla/5.0 (compatible; LEpique/1.0; +https://theomondoud-byte.github.io/mon-sport/)','Accept':'text/html,application/json','Accept-Language':'en,fr;q=0.8'};
 const cleanCell=v=>decode(String(v||'').replace(/<[^>]+>/g,' ')).replace(/\s+/g,' ').trim();
 function classificationRows(html){
  for(const table of html.match(/<table\b[\s\S]*?<\/table>/gi)||[]){
@@ -361,7 +361,7 @@ async function tennisMatches(name){
  const slug=TE_PLAYERS[name];
  if(!slug)return {player:name,matches:[],error:'Joueur non suivi'};
  const url='https://www.tennisexplorer.com/player/'+slug+'/';
- const r=await fetch(url,{cf:{cacheTtl:1800,cacheEverything:true},headers:{'User-Agent':'Mozilla/5.0 (compatible; MonSport/1.0)','Accept':'text/html','Accept-Language':'en'}});
+ const r=await fetch(url,{cf:{cacheTtl:1800,cacheEverything:true},headers:{'User-Agent':'Mozilla/5.0 (compatible; LEpique/1.0)','Accept':'text/html','Accept-Language':'en'}});
  if(!r.ok)throw Error('Tennis Explorer HTTP '+r.status);
  return {player:name,source:'Tennis Explorer',url,matches:parseTennisExplorer(await r.text()).slice(0,60)};
 }
@@ -399,7 +399,7 @@ async function raceResult(name,year,{stage=0,gc=false,rider=''}={}){
 async function curatedSportsNews(){
  const now=Date.now(),start=now-7*86400000;
  const settled=await Promise.allSettled(RSS_FEEDS.map(async feed=>{
-  const response=await fetch(feed.url,{headers:{'User-Agent':'MonSport/1.0 (+https://github.com/theomondoud-byte/mon-sport)','Accept':'application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8'},cf:{cacheTtl:600,cacheEverything:true},signal:AbortSignal.timeout(9000)});
+  const response=await fetch(feed.url,{headers:{'User-Agent':'LEpique/1.0 (+https://github.com/theomondoud-byte/mon-sport)','Accept':'application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.8'},cf:{cacheTtl:600,cacheEverything:true},signal:AbortSignal.timeout(9000)});
   if(!response.ok)throw Error(feed.name+' HTTP '+response.status);
   const xml=await response.text();
   const articles=feedItems(xml).map(item=>{
@@ -427,7 +427,7 @@ async function articleText(rawUrl){
  let url;try{url=new URL(rawUrl)}catch{return {text:''}}
  const allowed=['tennisactu.net','franceinfo.fr','basketusa.com','trashtalk.co','cyclismactu.net','fflose.com','espn.com','lequipe.fr','eurosport.fr','rugbyrama.fr','rmcsport.bfmtv.com'];
  if(url.protocol!=='https:'||!allowed.some(host=>url.hostname===host||url.hostname.endsWith('.'+host)))throw Error('Source non autorisée pour la lecture intégrée');
- const response=await fetch(url.href,{headers:{'User-Agent':'Mozilla/5.0 (compatible; MonSport/1.0)','Accept':'text/html'},redirect:'follow',signal:AbortSignal.timeout(12000)});
+ const response=await fetch(url.href,{headers:{'User-Agent':'Mozilla/5.0 (compatible; LEpique/1.0)','Accept':'text/html'},redirect:'follow',signal:AbortSignal.timeout(12000)});
  if(!response.ok)throw Error('Article inaccessible (HTTP '+response.status+')');
  const finalUrl=new URL(response.url);
  if(!allowed.some(host=>finalUrl.hostname===host||finalUrl.hostname.endsWith('.'+host)))throw Error('Redirection vers un domaine non autorisé');
@@ -462,7 +462,7 @@ async function articleText(rawUrl){
 async function team(name){const found=await getJson(API+'searchteams.php?t='+encodeURIComponent(name));const teams=found.teams||[];const normalized=name.toLocaleLowerCase();const t=teams.find(x=>x.strTeam?.toLocaleLowerCase()===normalized)||teams[0];if(!t?.idTeam)return {events:[],note:'Équipe introuvable via API gratuite'};const calls=await Promise.allSettled(['eventslast.php?id=','eventsnext.php?id='].map(s=>getJson(API+s+encodeURIComponent(t.idTeam))));const raw=calls.flatMap(r=>r.status==='fulfilled'?(r.value.results||r.value.events||[]):[]);const events=raw.map(e=>({id:e.idEvent,home:e.strHomeTeam||'',away:e.strAwayTeam||'',homeScore:e.intHomeScore??null,awayScore:e.intAwayScore??null,date:e.strTimestamp||(e.dateEvent?e.dateEvent+'T'+(e.strTime||'12:00:00'):'') ,status:e.strStatus||((e.intHomeScore!==null&&e.intHomeScore!==undefined)?'Terminé':'À venir')}));return {events,note:'L’API gratuite peut ne renvoyer que certains matchs à domicile.'}}
 async function news(q){
  const query=q+' when:7d',url='https://news.google.com/rss/search?q='+encodeURIComponent(query)+'&hl=fr&gl=FR&ceid=FR:fr';
- const r=await fetch(url,{cf:{cacheTtl:600,cacheEverything:true},headers:{'User-Agent':'Mozilla/5.0 (compatible; MonSport/1.0)'}});
+ const r=await fetch(url,{cf:{cacheTtl:600,cacheEverything:true},headers:{'User-Agent':'Mozilla/5.0 (compatible; LEpique/1.0)'}});
  if(!r.ok)throw Error('Google News HTTP '+r.status);
  const xml=await r.text(),items=xml.match(/<item\b[^>]*>[\s\S]*?<\/item>/gi)||[];
  const now=Date.now(),start=now-7*86400000;
@@ -485,4 +485,4 @@ export default {async fetch(request){if(request.method==='OPTIONS')return new Re
  const response=json(await curatedSportsNews());
  if(cache)await cache.put(key,new Response(response.clone().body,{headers:{...Object.fromEntries(response.headers),'Cache-Control':'public, max-age=600'}}));
  return response;
-}if(u.pathname==='/api/tennis-matches'){const name=limit(u.searchParams.get('player'),60);try{return json(await tennisMatches(name));}catch(e){return json({player:name,matches:[],error:String(e.message||e)},502);}}if(u.pathname==='/api/race-result'){const name=limit(u.searchParams.get('name'),120),year=limit(u.searchParams.get('year'),4);if(name.length<3||!/^20\d\d$/.test(year))return json({error:'Paramètres manquants'},400);const stage=+(u.searchParams.get('stage')||0);return json(await raceResult(name,year,{stage:stage>0&&stage<30?stage:0,gc:u.searchParams.get('gc')==='1',rider:limit(u.searchParams.get('rider'),80)}));}if(u.pathname==='/api/image')return imageProxy(limit(u.searchParams.get('url'),1024));if(u.pathname==='/api/tweets'){const ids=[...new Set(limit(u.searchParams.get('ids'),400).split(',').filter(id=>/^\d{10,20}$/.test(id)))].slice(0,12);if(!ids.length)return json({error:'Identifiants manquants'},400);return json(await tweetsMedia(ids));}if(u.pathname==='/api/rugby-live'){const day=limit(u.searchParams.get('date'),10);if(!/^\d{4}-\d{2}-\d{2}$/.test(day))return json({error:'Date attendue AAAA-MM-JJ'},400);const past=Math.min(10,Math.max(1,+(u.searchParams.get('past')||1))),future=Math.min(90,Math.max(1,+(u.searchParams.get('future')||2))),team=limit(u.searchParams.get('team'),40);return new Response(JSON.stringify(await rugbyLive(day,past,future,team)),{headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'public, max-age=30',...cors}});}if(u.pathname==='/api/highlight'){const q=limit(u.searchParams.get('q'),160),teams=limit(u.searchParams.get('teams'),160).split('|').map(t=>t.trim()).filter(Boolean).slice(0,2);if(q.length<3||teams.length<2)return json({error:'Paramètres manquants'},400);return json(await highlight(q,teams,u.searchParams.has('debug'),limit(u.searchParams.get('c'),80)));}if(u.pathname==='/api/article'){const target=limit(u.searchParams.get('url'),2048);if(!target)return json({error:'URL manquante'},400);return json(await articleText(target));}if(u.pathname==='/api/news'){const q=limit(u.searchParams.get('q'),120);if(q.length<2)return json({error:'Recherche trop courte'},400);return json(await news(q))}if(u.pathname==='/api/team'){const name=limit(u.searchParams.get('name'),100);if(name.length<2)return json({error:'Nom trop court'},400);return json(await team(name))}return json({service:'Mon Sport API',endpoints:['/api/news?q=PSG','/api/sports-news','/api/article?url=https%3A%2F%2Fwww.basketusa.com%2F','/api/team?name=Real%20Madrid']})}catch(e){return json({error:String(e.message||e)},502)}}};
+}if(u.pathname==='/api/tennis-matches'){const name=limit(u.searchParams.get('player'),60);try{return json(await tennisMatches(name));}catch(e){return json({player:name,matches:[],error:String(e.message||e)},502);}}if(u.pathname==='/api/race-result'){const name=limit(u.searchParams.get('name'),120),year=limit(u.searchParams.get('year'),4);if(name.length<3||!/^20\d\d$/.test(year))return json({error:'Paramètres manquants'},400);const stage=+(u.searchParams.get('stage')||0);return json(await raceResult(name,year,{stage:stage>0&&stage<30?stage:0,gc:u.searchParams.get('gc')==='1',rider:limit(u.searchParams.get('rider'),80)}));}if(u.pathname==='/api/image')return imageProxy(limit(u.searchParams.get('url'),1024));if(u.pathname==='/api/tweets'){const ids=[...new Set(limit(u.searchParams.get('ids'),400).split(',').filter(id=>/^\d{10,20}$/.test(id)))].slice(0,12);if(!ids.length)return json({error:'Identifiants manquants'},400);return json(await tweetsMedia(ids));}if(u.pathname==='/api/rugby-live'){const day=limit(u.searchParams.get('date'),10);if(!/^\d{4}-\d{2}-\d{2}$/.test(day))return json({error:'Date attendue AAAA-MM-JJ'},400);const past=Math.min(10,Math.max(1,+(u.searchParams.get('past')||1))),future=Math.min(90,Math.max(1,+(u.searchParams.get('future')||2))),team=limit(u.searchParams.get('team'),40);return new Response(JSON.stringify(await rugbyLive(day,past,future,team)),{headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'public, max-age=30',...cors}});}if(u.pathname==='/api/highlight'){const q=limit(u.searchParams.get('q'),160),teams=limit(u.searchParams.get('teams'),160).split('|').map(t=>t.trim()).filter(Boolean).slice(0,2);if(q.length<3||teams.length<2)return json({error:'Paramètres manquants'},400);return json(await highlight(q,teams,u.searchParams.has('debug'),limit(u.searchParams.get('c'),80)));}if(u.pathname==='/api/article'){const target=limit(u.searchParams.get('url'),2048);if(!target)return json({error:'URL manquante'},400);return json(await articleText(target));}if(u.pathname==='/api/news'){const q=limit(u.searchParams.get('q'),120);if(q.length<2)return json({error:'Recherche trop courte'},400);return json(await news(q))}if(u.pathname==='/api/team'){const name=limit(u.searchParams.get('name'),100);if(name.length<2)return json({error:'Nom trop court'},400);return json(await team(name))}return json({service:'L\'Épique API',endpoints:['/api/news?q=PSG','/api/sports-news','/api/article?url=https%3A%2F%2Fwww.basketusa.com%2F','/api/team?name=Real%20Madrid']})}catch(e){return json({error:String(e.message||e)},502)}}};

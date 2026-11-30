@@ -4,6 +4,17 @@ Les versions les plus récentes sont en haut. Le fonctionnement actuel de l'appl
 
 ---
 
+# L'Épique V18.2 — nouveau logo partout, boutons ⚙️ Réglages et ℹ️ Mode d'emploi
+
+- **Ancien logo encore visible** (onglet du navigateur…) : les icônes gardaient la même adresse, si bien que le navigateur et le cache hors connexion de l'appli conservaient l'ancienne image. Toutes les icônes ont désormais une adresse versionnée (renouvelée à chaque version) et le cache hors connexion se recharge depuis le réseau. Ajout d'icônes d'onglet arrondies (SVG, 32 et 48 px), d'une icône Apple 180 px, d'icônes Android séparées « standard » et « adaptative », et d'un aperçu de partage (titre, description et logo quand on envoie le lien dans une messagerie).
+- **Nom « L'Épique » partout** : workflows GitHub, relais Cloudflare, collecteurs, nom du paquet, cache hors connexion et commentaires du code. Les clés de stockage internes gardent leur ancien nom pour ne pas effacer les données des téléphones (articles lus, sélection…). L'adresse du site (…/mon-sport/) reste la même pour ne pas casser l'appli installée.
+- **⚙️ Réglages** (en-tête) : mes favoris, apparence clair / sombre, partage de l'appli et mode d'emploi.
+- **ℹ️ Mode d'emploi** : onglets, cadres V/D/N, articles (lus, glisser à gauche), choix et niveaux de suivi des favoris, partage, installation sur Android et iPhone, mises à jour, sources et limites.
+- En-tête réorganisé : « ⭐ 20 favoris · mis à jour » sous le titre, trois petits boutons ℹ️ ⚙️ ↻ à droite ; tient sur un écran de 320 px.
+- Un test vérifie le nom et les icônes (versions, tailles réelles des images, absence de « Mon Sport »).
+
+---
+
 # L'Épique V18.1 — chacun ses favoris, et un lien pour les partager
 
 - **Mes favoris** (bouton ⭐ dans l'en-tête) : recherche dans un catalogue de plus de 450 favoris — 126 clubs (Ligue 1, LaLiga, Premier League, Serie A, Bundesliga, NBA, avec logo), 300 joueurs et joueuses ATP / WTA, 15 sélections nationales de football et 12 de rugby — ou ajout libre de n'importe quel nom (articles seulement). Retrait d'un favori, retour à la sélection d'origine, 40 favoris au maximum.

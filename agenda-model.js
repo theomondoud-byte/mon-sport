@@ -1,4 +1,4 @@
-// Mon Sport V12 — modèle indépendant de la navigation et des sources.
+// L'Épique V12 — modèle indépendant de la navigation et des sources.
 // Les fenêtres sont glissantes : 7 jours, 2 mois futurs et 12 mois passés par favori.
 // Seules les rencontres réellement renvoyées par les sources sont affichées.
 export const agendaNow=()=>new Date();

@@ -1,4 +1,4 @@
-// Mon Sport V8 : verdicts et résumés calculés uniquement à partir des scores connus.
+// L'Épique V8 : verdicts et résumés calculés uniquement à partir des scores connus.
 const normalized=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
 function teamMatch(favorite,actual){
  const name=normalized(favorite),other=normalized(actual);

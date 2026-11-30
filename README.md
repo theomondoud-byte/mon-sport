@@ -17,7 +17,7 @@ Aucune inscription, aucune clé d'API : les favoris sont enregistrés dans le na
 
 Rien n'est à paramétrer : l'adresse du site affiche directement la sélection d'origine (20 favoris, `DEFAULT_FAVORITES` dans `catalog.js`) et le relais est fixé dans le code (`DEFAULT_WORKER_URL`).
 
-**Personnalisation (V18.1)** : le bouton ⭐ de l'en-tête ouvre « Mes favoris ». On y ajoute des favoris depuis un catalogue (clubs de Ligue 1, LaLiga, Premier League, Serie A, Bundesliga, franchises NBA, joueurs et joueuses du classement ATP / WTA, sélections nationales de foot et de rugby) ou un favori libre (articles seulement). La sélection reste sur l'appareil (`localStorage`), sans compte. « Partager » envoie un lien `?f=…` : sur un appareil sans sélection il s'applique directement, sinon il est proposé. Trois niveaux de suivi : complet (programme vérifié à la main), automatique (ESPN / World Rugby), articles seulement. Le catalogue est régénéré par `node scripts/build-catalog.mjs`. Le bouton 🌙/☀️ de l'en-tête change le thème.
+**Personnalisation (V18.1)** : le bouton ⚙️ (ou « ⭐ N favoris ») de l'en-tête ouvre les Réglages et « Mes favoris » ; le bouton ℹ️ ouvre le mode d'emploi. On y ajoute des favoris depuis un catalogue (clubs de Ligue 1, LaLiga, Premier League, Serie A, Bundesliga, franchises NBA, joueurs et joueuses du classement ATP / WTA, sélections nationales de foot et de rugby) ou un favori libre (articles seulement). La sélection reste sur l'appareil (`localStorage`), sans compte. « Partager » envoie un lien `?f=…` : sur un appareil sans sélection il s'applique directement, sinon il est proposé. Trois niveaux de suivi : complet (programme vérifié à la main), automatique (ESPN / World Rugby), articles seulement. Le catalogue est régénéré par `node scripts/build-catalog.mjs`. Le bouton 🌙/☀️ de l'en-tête change le thème.
 
 L'application s'ouvre instantanément avec les dernières données mémorisées, puis s'actualise en arrière-plan. Elle reste consultable hors connexion.
 
@@ -46,6 +46,8 @@ Application statique en JavaScript natif (modules ES), sans framework ni étape 
 | `agenda-*.js`, `event-details.js`, `match-details.js` | Résultats, programme et comptes rendus. |
 | `rankings-view.js`, `stats-view.js`, `sports-profiles.js` | Classements et statistiques. |
 | `news-view.js`, `sports-articles.js`, `sports-media.js` | Fil d'actualités. |
+| `help-view.js` | Mode d'emploi (bouton ℹ️). |
+| `icons/` | Logo L'Épique : `icon.svg` (Android, plein cadre), `favicon.svg` (onglet), PNG 32/48/180/192/512. |
 | `catalog.js`, `favorites-editor.js`, `data/catalog-data.js` | Catalogue des favoris, sélection propre à l'appareil, lien de partage. |
 | `tennis-explorer.js` | Matchs Challenger / Coupe Davis lus par le relais, sans doublon ESPN. |
 | `tennis-history.js`, `audit-*.js`, `verified-*.js`, `coverage-v11.js` | Historiques et données vérifiées. |

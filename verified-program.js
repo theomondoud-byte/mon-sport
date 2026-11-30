@@ -1,4 +1,4 @@
-// Mon Sport V10 — calendrier sourcé des événements que les API gratuites omettent.
+// L'Épique V10 — calendrier sourcé des événements que les API gratuites omettent.
 // Références consultées le 12 novembre 2026. Les affiches confirmées sont
 // distinguées des compétitions dont le tirage/horaire reste à annoncer.
 // Ne jamais inventer un adversaire, une heure ou une présence individuelle.

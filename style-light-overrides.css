@@ -16,3 +16,8 @@ button.header-count:hover,button.header-count:focus-visible{background:#0b1f3a10
 .fav-free{border-color:#0b1f3a40}
 .fav-level{background:#0b1f3a14}
 .fav-level-complet{background:#d3f2e4;color:#0d5b3e}.fav-level-auto{background:#dbe8fb;color:#1d4a85}.fav-level-articles{background:#f8ecd2;color:#6a4b0e}
+/* V18.2 : réglages et mode d'emploi en thème clair */
+.app-header-v11 .icon-btn{border-color:#0b1f3a26;background:#ffffffa0}
+.app-header-v11 .icon-btn.current{border-color:#1f9d6b;background:#d3f2e4}
+.help-section{border-top-color:#0b1f3a1a}
+.help-chip.win{border-color:#1f9d6b;color:#13805a}.help-chip.loss{border-color:#c94040;color:#b23636}.help-chip.draw{border-color:#c98a1a;color:#9a6a12}

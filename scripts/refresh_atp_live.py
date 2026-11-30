@@ -16,7 +16,7 @@ from bs4 import BeautifulSoup
 
 SOURCE="https://live-tennis.eu/fr/classement-atp-live"
 DEST=Path("data/atp-live.json")
-HEADERS={"User-Agent":"Mozilla/5.0 (compatible; MonSport/14.1; personal sports dashboard)"}
+HEADERS={"User-Agent":"Mozilla/5.0 (compatible; LEpique/14.1; personal sports dashboard)"}
 
 def txt(el):
     return " ".join(el.stripped_strings).strip() if el else ""

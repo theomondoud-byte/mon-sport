@@ -1,4 +1,4 @@
-name: Publier Mon Sport
+name: Publier L'Épique
 on:
   push:
     branches: [main]

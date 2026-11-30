@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Texte complet et médias des posts publics @JeuSetMaths pour Mon Sport.
+"""Texte complet et médias des posts publics @JeuSetMaths pour L'Épique.
 
 Lecture d'une page publique indexant les posts (pas de clé privée).
 Si la source échoue, aucune publication fictive ne remplace le dernier relevé.
@@ -17,7 +17,7 @@ PUBLIC_MIRROR = "https://teapawt.org/JeuSetMaths"
 OUTPUT = Path("data/jeu-set-et-maths.json")
 TWITTER_EPOCH_MS = 1288834974657
 WEEK_MS = 7 * 86400000
-HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; MonSport/15; public sports posts)"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; LEpique/15; public sports posts)"}
 
 
 def timestamp_from_id(value):

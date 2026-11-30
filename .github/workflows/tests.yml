@@ -1,4 +1,4 @@
-name: Tests Mon Sport
+name: Tests L'Épique
 on:
   push:
     branches: [main, 'feat/**']

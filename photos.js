@@ -1,4 +1,4 @@
-// Mon Sport V12 — portraits de sportifs et logos d'équipes, chargés depuis
+// L'Épique V12 — portraits de sportifs et logos d'équipes, chargés depuis
 // leurs producteurs (Wikimedia/ESPN) et vérifiés avant affichage.
 // Aucun portrait fictif ni photo d'une autre personne.
 const KNOWN={

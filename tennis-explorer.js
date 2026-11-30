@@ -1,4 +1,4 @@
-// Mon Sport V18 — matchs de tennis absents d'ESPN (Challenger, ITF, Coupe Davis,
+// L'Épique V18 — matchs de tennis absents d'ESPN (Challenger, ITF, Coupe Davis,
 // qualifications), lus par le relais sur la fiche Tennis Explorer du joueur.
 // Le vainqueur y est cité en premier ; le score est donné de son point de vue.
 const plain=v=>String(v||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();

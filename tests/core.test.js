@@ -1014,7 +1014,7 @@ test('V15.8 : la PWA charge les sources RSS et conserve la lecture vidéo X',asy
  const index=await readFile(new URL('../index.html',import.meta.url),'utf8');
  assert.match(index,/<meta name="referrer" content="no-referrer"\/>/);
  const sw=await readFile(new URL('../sw.js',import.meta.url),'utf8');
- assert.match(sw,/mon-sport-v\d+-\d+/);
+ assert.match(sw,/lepique-v\d+-\d+/);
  assert.match(sw,/news-view\.js\?v=/);
  assert.match(sw,/jeu-set-et-maths-bundle\.js\?v=/);
  const app=await readFile(new URL('../src.js',import.meta.url),'utf8');
@@ -1046,7 +1046,7 @@ test('V16.1 : une seule version pour tous les fichiers de la PWA',async()=>{
  const sw=await readFile(new URL('sw.js',root),'utf8');
  const index=await readFile(new URL('index.html',root),'utf8');
  const [major,minor]=APP_VERSION.split('.');
- assert.match(sw,new RegExp(`const CACHE = 'mon-sport-v${major}-${minor}'`));
+ assert.match(sw,new RegExp(`const CACHE = 'lepique-v${major}-${minor}'`));
  const modules=(await readdir(root)).filter(f=>f.endsWith('.js')&&f!=='sw.js');
  const requested=new Set();
  for(const file of [...modules,'index.html','sw.js']){
@@ -1725,4 +1725,42 @@ test('V18.1 : lien de partage court (sélection d’origine ± changements), ver
  const {readFile}=await import('node:fs/promises');
  const app=await readFile(new URL('../src.js',import.meta.url),'utf8');
  assert.match(app,/m\.teams\.findIndex\(t=>t\.name===fav\.wr\)/);
+});
+
+test('V18.2 : nom « L’Épique » et nouveau logo partout (onglet, écran d’accueil, partage)',async()=>{
+ const {readFile,readdir}=await import('node:fs/promises');
+ const root=new URL('../',import.meta.url);
+ const read=f=>readFile(new URL(f,root),'utf8');
+ const {APP_VERSION}=await import('../version.js');
+ const html=await read('index.html'),manifest=JSON.parse(await read('manifest.webmanifest')),sw=await read('sw.js');
+ assert.match(html,/<title>L'Épique/);
+ for(const icon of ['favicon.svg','favicon-32.png','favicon-48.png','icon-180.png'])assert.ok(html.includes('./icons/'+icon+'?v='+APP_VERSION),icon);
+ assert.doesNotMatch(html,/href="\.\/icons\/[^"?]+"/,'icône sans version : le navigateur garderait l’ancienne');
+ assert.match(html,/og:title" content="L'Épique/);
+ assert.equal(manifest.short_name,"L'Épique");
+ assert.ok(manifest.icons.every(i=>i.src.endsWith('?v='+APP_VERSION)));
+ assert.ok(manifest.icons.some(i=>i.purpose==='maskable')&&manifest.icons.some(i=>i.purpose==='any'));
+ assert.match(sw,/const CACHE = 'lepique-v/);
+ for(const f of ['favicon.svg','favicon-32.png','icon-180.png','icon-512.png'])assert.ok(sw.includes('./icons/'+f+'?v='+APP_VERSION),f);
+ // Tailles réelles des PNG (en-tête IHDR)
+ for(const [f,size] of [['favicon-32.png',32],['favicon-48.png',48],['icon-180.png',180],['icon-192.png',192],['icon-512.png',512]]){
+  const buf=await readFile(new URL('icons/'+f,root));
+  assert.equal(buf.readUInt32BE(16),size,f);
+ }
+ // Aucun « Mon Sport » visible dans le code de l'appli ni dans le relais
+ const files=(await readdir(root)).filter(f=>/\.(js|html|css|webmanifest)$/.test(f));
+ for(const f of [...files,'worker/index.js']){
+  const text=(await read(f)).split('\n').filter(l=>!/^\s*(\/\/|\/\*)/.test(l)).join('\n');
+  assert.doesNotMatch(text,/Mon Sport|MonSport/,f);
+ }
+});
+
+test('V18.2 : boutons ℹ️ et ⚙️, mode d’emploi',async()=>{
+ const {readFile}=await import('node:fs/promises');
+ const app=await readFile(new URL('../src.js',import.meta.url),'utf8');
+ assert.match(app,/data-open-help/);assert.match(app,/data-open-settings/);
+ const {renderHelp}=await import('../help-view.js');
+ const html=renderHelp({version:'V18.2'});
+ for(const title of ['Résultats','Articles','Choisir ses favoris','Partager','Installer sur le téléphone','Sources et limites'])assert.match(html,new RegExp(title));
+ assert.match(html,/Glisse un article vers la gauche/);
 });

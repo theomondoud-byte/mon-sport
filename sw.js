@@ -1,53 +1,60 @@
-// V18.1 : tri chronologique, filtres sources et lecture intégrée.
-const CACHE = 'mon-sport-v18-1';
+// V18.2 : tri chronologique, filtres sources et lecture intégrée.
+const CACHE = 'lepique-v18-2';
 const ASSETS = [
   './',
   './index.html',
-  './style.css?v=18.1.0',
-  './style-light.css?v=18.1.0',
-  './src.js?v=18.1.0',
-  './session-loader.js?v=18.1.0',
-  './tennis-history.js?v=18.1.0',
-  './audit-2026.js?v=18.1.0',
-  './audit-espn-2026.js?v=18.1.0',
-  './audit-ui.js?v=18.1.0',
-  './agenda-model.js?v=18.1.0',
-  './agenda-ui.js?v=18.1.0',
-  './agenda-fetch.js?v=18.1.0',
-  './photos.js?v=18.1.0',
-  './stats-view.js?v=18.1.0',
-  './sports-profiles.js?v=18.1.0',
-  './match-details.js?v=18.1.0',
-  './version.js?v=18.1.0',
-  './event-details.js?v=18.1.0',
-  './news-view.js?v=18.1.0',
-  './verified-program.js?v=18.1.0',
-  './verified-extra-v11.js?v=18.1.0',
-  './tennis-explorer.js?v=18.1.0',
-  './catalog.js?v=18.1.0',
-  './favorites-editor.js?v=18.1.0',
-  './data/catalog-data.js?v=18.1.0',
-  './coverage-v11.js?v=18.1.0',
-  './rankings-view.js?v=18.1.0',
-  './sports-articles.js?v=18.1.0',
-  './sports-media.js?v=18.1.0',
-  './source-icons.js?v=18.1.0',
-  './data/jeu-set-et-maths-bundle.js?v=18.1.0', // Données embarquées, chargées sans fetch JSON.
+  './style.css?v=18.2.0',
+  './style-light.css?v=18.2.0',
+  './src.js?v=18.2.0',
+  './session-loader.js?v=18.2.0',
+  './tennis-history.js?v=18.2.0',
+  './audit-2026.js?v=18.2.0',
+  './audit-espn-2026.js?v=18.2.0',
+  './audit-ui.js?v=18.2.0',
+  './agenda-model.js?v=18.2.0',
+  './agenda-ui.js?v=18.2.0',
+  './agenda-fetch.js?v=18.2.0',
+  './photos.js?v=18.2.0',
+  './stats-view.js?v=18.2.0',
+  './sports-profiles.js?v=18.2.0',
+  './match-details.js?v=18.2.0',
+  './version.js?v=18.2.0',
+  './event-details.js?v=18.2.0',
+  './news-view.js?v=18.2.0',
+  './verified-program.js?v=18.2.0',
+  './verified-extra-v11.js?v=18.2.0',
+  './tennis-explorer.js?v=18.2.0',
+  './catalog.js?v=18.2.0',
+  './favorites-editor.js?v=18.2.0',
+  './help-view.js?v=18.2.0',
+  './data/catalog-data.js?v=18.2.0',
+  './coverage-v11.js?v=18.2.0',
+  './rankings-view.js?v=18.2.0',
+  './sports-articles.js?v=18.2.0',
+  './sports-media.js?v=18.2.0',
+  './source-icons.js?v=18.2.0',
+  './data/jeu-set-et-maths-bundle.js?v=18.2.0', // Données embarquées, chargées sans fetch JSON.
   './data/jeu-set-et-maths.json', // Dernier relevé vérifié : disponible hors connexion sur Android.
-  './manifest.webmanifest',
   './icons/sources/ffl.png',
   './icons/sources/jsm.png',
   './icons/sources/franceinfo.png',
   './icons/sources/trashtalk.png',
-  './icons/icon.svg',
-  './icons/icon-192.png',
-  './icons/icon-512.png'
+  './manifest.webmanifest?v=18.2.0',
+  './icons/icon.svg?v=18.2.0',
+  './icons/favicon.svg?v=18.2.0',
+  './icons/favicon-32.png?v=18.2.0',
+  './icons/favicon-48.png?v=18.2.0',
+  './icons/icon-180.png?v=18.2.0',
+  './icons/icon-192.png?v=18.2.0',
+  './icons/icon-512.png?v=18.2.0'
 ];
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    await cache.addAll(ASSETS);
+    // Toujours depuis le réseau (pas depuis le cache HTTP) : une icône ou un
+    // script remplacé à la même adresse ne doit jamais rester dans l'ancienne version.
+    await cache.addAll(ASSETS.map(url => new Request(url, {cache: 'reload'})));
     await self.skipWaiting();
   })());
 });
@@ -55,7 +62,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(key => key.startsWith('mon-sport-') && key !== CACHE).map(key => caches.delete(key)));
+    await Promise.all(keys.filter(key => (key.startsWith('lepique-') || key.startsWith('mon-sport-')) && key !== CACHE).map(key => caches.delete(key)));
     // Conserver les pages déjà ouvertes sous leur contrôleur actuel : aucun écran ne redémarre.
   })());
 });

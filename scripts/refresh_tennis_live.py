@@ -21,7 +21,7 @@ SOURCES = {
     "wtarace": "https://live-tennis.eu/fr/classement-wta-race",
     "nextgen": "https://live-tennis.eu/fr/classement-atp-race-next-gen",
 }
-HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; MonSport/14.5; personal sports dashboard)"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; LEpique/14.5; personal sports dashboard)"}
 DIR = Path("data")
 
 

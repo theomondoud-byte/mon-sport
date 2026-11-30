@@ -1,4 +1,4 @@
-// Mon Sport V6 - Bilan des 18 favoris pour la seule année civile 2026.
+// L'Épique V6 - Bilan des 18 favoris pour la seule année civile 2026.
 // Attention : les nombres "recensés" ne sont PAS des totaux garantis de carrière/saison.
 // Données de référence vérifiées au 12 novembre 2026 (pages liées dans SOURCES).
 export const AUDIT_AS_OF='2026-11-12';

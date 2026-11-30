@@ -12,7 +12,7 @@
 @media(max-width:480px){.audit-fav{flex-direction:column}.audit-fav a{align-self:flex-end}}
 
 
-/* ===== Mon Sport V7 : refonte agenda d'abord, mobile first ===== */
+/* ===== L'Épique V7 : refonte agenda d'abord, mobile first ===== */
 :root{--bg:#f6f7fa;--panel:#ebeff3;--border:#d9dfe4;--muted:#374c5b;--accent:#1d9a69}
 body{background:radial-gradient(circle at 85% -8%,#dee7ec 0%,transparent 42%),#f6f7fa;min-height:100vh}
 .wrap{max-width:1020px;padding-bottom:110px}
@@ -111,7 +111,7 @@ body{background:radial-gradient(circle at 85% -8%,#dee7ec 0%,transparent 42%),#f
 }
 
 
-/* === Mon Sport V8 : portraits, score V/D, résumé interactif, statistiques === */
+/* === L'Épique V8 : portraits, score V/D, résumé interactif, statistiques === */
 .agenda-segments.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .agenda-segments.three button{flex-direction:column;gap:1px;font-size:.86rem;padding:7px 4px}
 .agenda-segments.three button small{font-size:.68rem}
@@ -193,7 +193,7 @@ body{background:radial-gradient(circle at 85% -8%,#dee7ec 0%,transparent 42%),#f
 .stat-source-link a{font-weight:800;font-size:.82rem}
 
 
-/* Mon Sport V9 : lecteur d'actualités, profils et feuilles de match détaillées */
+/* L'Épique V9 : lecteur d'actualités, profils et feuilles de match détaillées */
 .portrait-error-initials{display:none;font-weight:900;color:#013a20;font-size:1em}
 .portrait-wrap.photo-failed img{display:none}
 .portrait-wrap.photo-failed .portrait-error-initials{display:inline}
@@ -314,7 +314,7 @@ body{background:radial-gradient(circle at 85% -8%,#dee7ec 0%,transparent 42%),#f
  .portrait-wrap.large,.portrait-placeholder.large{height:58px;width:58px}
 }
 
-/* Mon Sport V12 — logos sans recadrage et commandes photos mobiles */
+/* L'Épique V12 — logos sans recadrage et commandes photos mobiles */
 .portrait-wrap img[src*="a.espncdn.com"],.fav-thumb img[src*="a.espncdn.com"]{
  object-fit:contain!important;object-position:center;padding:3px
 }
@@ -1080,6 +1080,29 @@ button.header-count:hover,button.header-count:focus-visible{background:#1a1a1a14
 .fav-hint{margin:4px 2px}
 .fav-levels ul{margin:6px 0 0;padding-left:18px}
 .fav-reset{margin-top:14px;width:100%}
+/* V18.2 : boutons ℹ️ / ⚙️ de l'en-tête, réglages et mode d'emploi */
+.app-header-v11 .icon-btn{font-size:1.15rem;min-width:40px;padding:8px 9px;background:transparent;box-shadow:none;border:1px solid #4b60784d}
+.app-header-v11 .icon-btn.current{border-color:#1d9a69;background:#1d9a691f}
+.page-title{margin:4px 2px 12px;font-size:1.35rem}
+.settings-panel h2{margin-top:0}
+.theme-choice{display:flex;gap:8px;flex-wrap:wrap}
+.help-section{border-top:1px solid #1a1a1a1f;padding:4px 0}
+.help-section:first-of-type{border-top:0}
+.help-section summary{cursor:pointer;font-weight:800;font-size:1.02rem;padding:10px 2px;list-style-position:outside}
+.help-body{padding:0 4px 10px;line-height:1.5}
+.help-body ul{margin:4px 0;padding-left:20px;display:grid;gap:6px}
+.help-chip{display:inline-block;padding:0 8px;border-radius:999px;font-weight:700;font-size:.85em;border:2px solid}
+.help-chip.win{border-color:#89caa7;color:#89caa7}.help-chip.loss{border-color:#af2424;color:#af2424}.help-chip.draw{border-color:#d79b27;color:#d79b27}
+.help-version{text-align:center;margin-top:10px}
+@media (max-width:380px){.app-header-v11 .app-title{font-size:1.25rem;gap:7px}.app-logo{width:30px;height:30px;border-radius:9px}.app-header-v11 .icon-btn,.app-header-v11 #refresh{min-width:36px;padding:7px 7px;font-size:1.05rem}button.header-count{font-size:.66rem;padding:2px}}
+/* V18.2 : en-tête compact — titre et compteur à gauche, trois boutons à droite */
+.app-header-v11{gap:8px}
+.app-header-v11 .brand{display:flex;flex-direction:column;gap:2px;min-width:0}
+.app-header-v11 button.header-count{display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px;text-align:left;padding:2px 4px;margin-left:-4px;line-height:1.3;white-space:normal}
+.app-header-v11 .header-count small{font-weight:600}
+.app-header-v11 .header-actions{gap:6px;flex:none}
+.app-header-v11 .icon-btn,.app-header-v11 #refresh{min-width:42px;min-height:42px;padding:6px;font-size:1.15rem;display:inline-flex;align-items:center;justify-content:center}
+@media (max-width:380px){.app-header-v11 .app-title{font-size:1.3rem;gap:7px}.app-logo{width:32px;height:32px;border-radius:9px}.app-header-v11 .icon-btn,.app-header-v11 #refresh{min-width:38px;min-height:38px;font-size:1.05rem}.app-header-v11 button.header-count{font-size:.68rem}}
 
 /* Ajustements propres au thème clair (ajoutés tels quels après la conversion). */
 .agenda-event.verdict-win,.agenda-event.verdict-win[open]{border-color:#34a56b;background:linear-gradient(130deg,#e9f8ef,#f1fbf5)}
@@ -1098,3 +1121,8 @@ button.header-count:hover,button.header-count:focus-visible{background:#0b1f3a10
 .fav-free{border-color:#0b1f3a40}
 .fav-level{background:#0b1f3a14}
 .fav-level-complet{background:#d3f2e4;color:#0d5b3e}.fav-level-auto{background:#dbe8fb;color:#1d4a85}.fav-level-articles{background:#f8ecd2;color:#6a4b0e}
+/* V18.2 : réglages et mode d'emploi en thème clair */
+.app-header-v11 .icon-btn{border-color:#0b1f3a26;background:#ffffffa0}
+.app-header-v11 .icon-btn.current{border-color:#1f9d6b;background:#d3f2e4}
+.help-section{border-top-color:#0b1f3a1a}
+.help-chip.win{border-color:#1f9d6b;color:#13805a}.help-chip.loss{border-color:#c94040;color:#b23636}.help-chip.draw{border-color:#c98a1a;color:#9a6a12}

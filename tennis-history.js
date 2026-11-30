@@ -1,4 +1,4 @@
-// Mon Sport V8 — Archives gratuites ATP, Challenger, ITF et WTA.
+// L'Épique V8 — Archives gratuites ATP, Challenger, ITF et WTA.
 // Source : Jeff Sackmann, miroir Aneeshers/tennis-sackmann-archive.
 // Licence des DONNÉES : CC BY-NC-SA 4.0 (usage personnel et non commercial).
 // Le miroir a été mis à jour le 25 juin 2026 : il ne donne PAS les derniers matchs.
@@ -113,7 +113,7 @@ export function recentKouameSnapshot(favorites){
 }
 
 // Sept matchs de Wimbledon 2026 confirmés par le journal des matchs de Jannik Sinner.
-// L'archive Jeff Sackmann utilisée par Mon Sport s'arrête au 25 juin 2026,
+// L'archive Jeff Sackmann utilisée par L'Épique s'arrête au 25 juin 2026,
 // avant le début du tournoi. Il s'agit de résultats vérifiés et figés,
 // et non d'un flux automatique.
 // https://tennis-db.com/players/2/jannik-sinner/matches
