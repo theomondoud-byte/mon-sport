@@ -3,8 +3,22 @@
 export const jeuSetMathsBundledData = {
  "source": "https://x.com/JeuSetMaths",
  "retrievedFrom": "https://teapawt.org/JeuSetMaths",
- "fetchedAt": "2026-11-30T08:27:45.946357+00:00",
+ "fetchedAt": "2026-12-01T01:58:39.112020+00:00",
  "posts": [
+  {
+   "title": "📊 Les nations les plus représentées du Top 100 : 🟣 Top 100 WTA 🇺🇸 Etats-Unis : 15 joueuses 🇨🇿 République Tchèque : 10 joueuses 🇺🇦 Ukraine : 7 joueuses 🇷🇺 Russie : 7…",
+   "text": "📊 Les nations les plus représentées du Top 100 :\n\n🟣 Top 100 WTA\n🇺🇸 Etats-Unis : 15 joueuses\n🇨🇿 République Tchèque : 10 joueuses\n🇺🇦 Ukraine : 7 joueuses\n🇷🇺 Russie : 7 joueuses\n🇦🇺 Australie : 5 joueuses\n\n🔵 Top 100 ATP\n🇺🇸 Etats Unis : 13 joueurs\n🇫🇷 France : 11 joueurs\n🇦🇷 Argentine : 10 joueurs\n🇮🇹 Italie : 7 joueurs\n🇪🇸 Espagne : 7 joueurs",
+   "link": "https://x.com/JeuSetMaths/status/2127423246152700071",
+   "date": "2026-11-30T15:23:22.152000+00:00",
+   "source": "Jeu, set et maths",
+   "favorite": "Jeu, set et maths",
+   "sport": "Tennis",
+   "image": "https://pbs.twimg.com/media/HYYgKfMXoAAefZs.jpg?name=orig",
+   "images": [
+    "https://pbs.twimg.com/media/HYYgKfMXoAAefZs.jpg?name=orig"
+   ],
+   "video": null
+  },
   {
    "title": "📊 L’équipe d’Italie 🇮🇹 de Coupe Davis a désormais remporté les 17 dernières rencontres qu’elle a disputées : 🇨🇱🇸🇪🇳🇱🇷🇸🇦🇺🇧🇷🇧🇪🇳🇱🇦🇷🇦🇺🇳🇱🇦🇹🇧🇪🇪🇸🇰🇷🇨🇿🇪🇸 📸 @DavisCup",
    "text": "📊 L’équipe d’Italie 🇮🇹 de Coupe Davis a désormais remporté les 17 dernières rencontres qu’elle a disputées :\n🇨🇱🇸🇪🇳🇱🇷🇸🇦🇺🇧🇷🇧🇪🇳🇱🇦🇷🇦🇺🇳🇱🇦🇹🇧🇪🇪🇸🇰🇷🇨🇿🇪🇸\n\n📸 @DavisCup",
@@ -173,64 +187,6 @@ export const jeuSetMathsBundledData = {
    "image": "https://pbs.twimg.com/media/HX6xd7_W4AEcp_j.jpg?name=orig",
    "images": [
     "https://pbs.twimg.com/media/HX6xd7_W4AEcp_j.jpg?name=orig"
-   ],
-   "video": null
-  },
-  {
-   "title": "📊 Pour la 6e fois, les circuits ATP et WTA ont couronné un nouveau ET une nouvelle N°1 à la fin de la saison : ▪️ 2003 : Andy Roddick 🇺🇸 & Justine Henin 🇧🇪 ▪️ 2008 :…",
-   "text": "📊 Pour la 6e fois, les circuits ATP et WTA ont couronné un nouveau ET une nouvelle N°1 à la fin de la saison :\n▪️ 2003 : Andy Roddick 🇺🇸 & Justine Henin 🇧🇪\n▪️ 2008 : Rafael Nadal 🇪🇸 & Jelena Jankovic 🇷🇸\n▪️ 2016 : Andy Murray 🇬🇧 & Angelique Kerber 🇩🇪\n▪️ 2022 : Carlos Alcaraz 🇪🇸 & Iga Swiatek 🇵🇱\n▪️ 2024 : Jannik Sinner 🇮🇹 & Aryna Sabalenka 🇧🇾\n🆕 2026 : Alexander Zverev 🇩🇪 & Elena Rybakina 🇰🇿",
-   "link": "https://x.com/JeuSetMaths/status/2124957180369489988",
-   "date": "2026-11-23T20:04:06.252000+00:00",
-   "source": "Jeu, set et maths",
-   "favorite": "Jeu, set et maths",
-   "sport": "Tennis",
-   "image": "https://pbs.twimg.com/media/HX1cBuEWMAAvp1k.png?name=orig",
-   "images": [
-    "https://pbs.twimg.com/media/HX1cBuEWMAAvp1k.png?name=orig",
-    "https://pbs.twimg.com/media/HX1cCL2WMAAOw5j.jpg?name=orig"
-   ],
-   "video": null
-  },
-  {
-   "title": "📊 Les classements ATP et WTA en relief de cette saison 2026 (par paliers de 250 pts).",
-   "text": "📊 Les classements ATP et WTA en relief de cette saison 2026 (par paliers de 250 pts).",
-   "link": "https://x.com/JeuSetMaths/status/2124953126101016957",
-   "date": "2026-11-23T19:47:59.639000+00:00",
-   "source": "Jeu, set et maths",
-   "favorite": "Jeu, set et maths",
-   "sport": "Tennis",
-   "image": "https://pbs.twimg.com/media/HX1Yl28WAAA64dp.png?name=orig",
-   "images": [
-    "https://pbs.twimg.com/media/HX1Yl28WAAA64dp.png?name=orig",
-    "https://pbs.twimg.com/media/HX1Yv30WUAE0nuu.png?name=orig"
-   ],
-   "video": null
-  },
-  {
-   "title": "📊 Jamais un joueur n'avait terminé une saison N°1 mondial en ayant remporté moins de 4 titres. Alexander Zverev 🇩🇪 fait sauter cette barre avec ses 2 titres (mais 2…",
-   "text": "📊 Jamais un joueur n'avait terminé une saison N°1 mondial en ayant remporté moins de 4 titres. Alexander Zverev 🇩🇪 fait sauter cette barre avec ses 2 titres (mais 2 titres en Grand Chelem).\n\n✍️ De leur côté, Jimmy Connors 🇺🇸 (1975 et 1977) et John McEnroe 🇺🇸 (1982) sont les seuls joueurs ayant réussi à terminer une saison à la première place mondiale sans avoir remporté le moindre Grand Chelem au cours de la saison écoulée.",
-   "link": "https://x.com/JeuSetMaths/status/2124843463459905865",
-   "date": "2026-11-23T12:32:14.028000+00:00",
-   "source": "Jeu, set et maths",
-   "favorite": "Jeu, set et maths",
-   "sport": "Tennis",
-   "image": "https://pbs.twimg.com/media/HXz1XswWgAEWOYW.jpg?name=orig",
-   "images": [
-    "https://pbs.twimg.com/media/HXz1XswWgAEWOYW.jpg?name=orig"
-   ],
-   "video": null
-  },
-  {
-   "title": "📊 Les meilleurs classements ATP enregistrés par des joueurs français : ▪️ N°3 : 🇫🇷 Yannick Noah ▪️ N°4 : 🇫🇷 Guy Forget 🇫🇷 Sébastien Grosjean ▪️ N°5 : 🇫🇷 Henri Leconte…",
-   "text": "📊 Les meilleurs classements ATP enregistrés par des joueurs français :\n\n▪️ N°3 :\n🇫🇷 Yannick Noah\n\n▪️ N°4 :\n🇫🇷 Guy Forget\n🇫🇷 Sébastien Grosjean\n\n▪️ N°5 :\n🇫🇷 Henri Leconte\n🇫🇷 Cédric Pioline\n🇫🇷 Jo-Wilfried Tsonga\n\n▪️ N°6 :\n🇫🇷 Gaël Monfils\n🇫🇷 Gilles Simon\n🇫🇷 Arthur Fils 🆕",
-   "link": "https://x.com/JeuSetMaths/status/2124793828817207611",
-   "date": "2026-11-23T09:15:00.207000+00:00",
-   "source": "Jeu, set et maths",
-   "favorite": "Jeu, set et maths",
-   "sport": "Tennis",
-   "image": "https://pbs.twimg.com/media/HXyx-mSX0AAwO-W.png?name=orig",
-   "images": [
-    "https://pbs.twimg.com/media/HXyx-mSX0AAwO-W.png?name=orig"
    ],
    "video": null
   }
