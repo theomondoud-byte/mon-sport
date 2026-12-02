@@ -3,8 +3,20 @@
 export const jeuSetMathsBundledData = {
  "source": "https://x.com/JeuSetMaths",
  "retrievedFrom": "https://teapawt.org/JeuSetMaths",
- "fetchedAt": "2026-12-01T01:58:39.112020+00:00",
+ "fetchedAt": "2026-12-02T02:21:01.945119+00:00",
  "posts": [
+  {
+   "title": "📊 Le classement du 3e meilleur joueur par pays (liste non exhaustive) : 🇺🇸 Etats-Unis 🟣 WTA : 13e (Jovic) 🔵 ATP : 9e (Fritz) 🇷🇺 Russie 🟣 WTA : 26e (Kalinskaya) 🔵 ATP :…",
+   "text": "📊 Le classement du 3e meilleur joueur par pays (liste non exhaustive) :\n\n🇺🇸 Etats-Unis\n🟣 WTA : 13e (Jovic)\n🔵 ATP : 9e (Fritz)\n\n🇷🇺 Russie\n🟣 WTA : 26e (Kalinskaya)\n🔵 ATP : 24e (Khachanov)\n\n🇨🇿 République Tchèque\n🟣 WTA : 24e (Bouzkova)\n🔵 ATP : 58e (Machac)\n\n🇪🇸 Espagne\n🟣 WTA : 70e (Quevedo)\n🔵 ATP : 16e (Davidovich Fokina)\n\n🇦🇺 Australie\n🟣 WTA : 73e (Kasatkina)\n🔵 ATP : 83e (Duckworth)\n\n🇮🇹 Italie\n🟣 WTA : 111e (Stefanini)\n🔵 ATP : 21e (Darderi)\n\n🇫🇷 France\n🟣 WTA : 98e (Blinkova)\n🔵 ATP : 38e (Humbert)",
+   "link": "https://x.com/JeuSetMaths/status/2127794728582435100",
+   "date": "2026-12-01T15:59:30.465000+00:00",
+   "source": "Jeu, set et maths",
+   "favorite": "Jeu, set et maths",
+   "sport": "Tennis",
+   "image": null,
+   "images": [],
+   "video": null
+  },
   {
    "title": "📊 Les nations les plus représentées du Top 100 : 🟣 Top 100 WTA 🇺🇸 Etats-Unis : 15 joueuses 🇨🇿 République Tchèque : 10 joueuses 🇺🇦 Ukraine : 7 joueuses 🇷🇺 Russie : 7…",
    "text": "📊 Les nations les plus représentées du Top 100 :\n\n🟣 Top 100 WTA\n🇺🇸 Etats-Unis : 15 joueuses\n🇨🇿 République Tchèque : 10 joueuses\n🇺🇦 Ukraine : 7 joueuses\n🇷🇺 Russie : 7 joueuses\n🇦🇺 Australie : 5 joueuses\n\n🔵 Top 100 ATP\n🇺🇸 Etats Unis : 13 joueurs\n🇫🇷 France : 11 joueurs\n🇦🇷 Argentine : 10 joueurs\n🇮🇹 Italie : 7 joueurs\n🇪🇸 Espagne : 7 joueurs",
@@ -161,32 +173,6 @@ export const jeuSetMathsBundledData = {
    "image": "https://pbs.twimg.com/media/HYJkILiXoAAUSAe.jpg?name=orig",
    "images": [
     "https://pbs.twimg.com/media/HYJkILiXoAAUSAe.jpg?name=orig"
-   ],
-   "video": null
-  },
-  {
-   "title": "📊 Les plus jeunes joueurs qualifiés pour le Master Next Gen : 🆕 17 ans et 278 jours : Moise Kouame 🇫🇷 (2026) ▪️ 18 ans et 77 jours : Justin Engel 🇩🇪 (2025) ▪️ 18 ans et…",
-   "text": "📊 Les plus jeunes joueurs qualifiés pour le Master Next Gen :\n🆕 17 ans et 278 jours : Moise Kouame 🇫🇷 (2026)\n▪️ 18 ans et 77 jours : Justin Engel 🇩🇪 (2025)\n▪️ 18 ans et 81 jours : Jannik Sinner 🇮🇹 (2019)\n▪️ 18 ans et 119 jours : Joao Fonseca 🇧🇷 (2024)\n▪️ 18 ans et 188 jours : Carlos Alcaraz 🇪🇸 (2021)\n▪️ 18 ans et 194 jours : Holger Rune 🇩🇰 (2021)\n▪️ 18 ans et 206 jours : Denis Shapovalov 🇨🇦 (2017)",
-   "link": "https://x.com/JeuSetMaths/status/2125336643779358986",
-   "date": "2026-11-24T21:11:57.379000+00:00",
-   "source": "Jeu, set et maths",
-   "favorite": "Jeu, set et maths",
-   "sport": "Tennis",
-   "image": null,
-   "images": [],
-   "video": "https://video.twimg.com/amplify_video/2124173413375692803/vid/avc1/1080x1920/0BmFhcA4LPELx2Db.mp4?tag=29"
-  },
-  {
-   "title": "📊 Ils ont terminé une saison dans le Top 10 du classement ATP en ayant remporté un match en Grand Chelem ou moins : ▪️ 1974 : Rod Laver 🇦🇺, N°4 (0 victoire) ▪️ 1983 :…",
-   "text": "📊 Ils ont terminé une saison dans le Top 10 du classement ATP en ayant remporté un match en Grand Chelem ou moins :\n▪️ 1974 : Rod Laver 🇦🇺, N°4 (0 victoire)\n▪️ 1983 : Jose Luis Clerc 🇦🇷, N°8 (1 victoire)\n▪️ 1989 : Brad Gilbert 🇺🇸, N°6 (0 victoire)\n🆕 2026 : Arthur Fils 🇫🇷, N°6 (1 victoire)",
-   "link": "https://x.com/JeuSetMaths/status/2125331264119152976",
-   "date": "2026-11-24T20:50:34.768000+00:00",
-   "source": "Jeu, set et maths",
-   "favorite": "Jeu, set et maths",
-   "sport": "Tennis",
-   "image": "https://pbs.twimg.com/media/HX6xd7_W4AEcp_j.jpg?name=orig",
-   "images": [
-    "https://pbs.twimg.com/media/HX6xd7_W4AEcp_j.jpg?name=orig"
    ],
    "video": null
   }

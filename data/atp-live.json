@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-atp-live",
-  "fetchedAt": "2026-12-01T01:58:34.184961+00:00",
+  "fetchedAt": "2026-12-02T02:20:56.693608+00:00",
   "rows": [
     {
       "rank": 1,
@@ -32,10 +32,6 @@
         {
           "text": "Finales ATP RR (2 V / 0 D)",
           "lastSeen": "2026-11-19T19:08:10.260953+00:00"
-        },
-        {
-          "text": "Finales ATP RR (1 V / 0 D)",
-          "lastSeen": "2026-11-17T19:10:11.540949+00:00"
         }
       ]
     },
@@ -126,10 +122,6 @@
         {
           "text": "Finales ATP RR (1 V / 1 D)",
           "lastSeen": "2026-11-19T13:26:57.456450+00:00"
-        },
-        {
-          "text": "Finales ATP RR (1 V / 0 D)",
-          "lastSeen": "2026-11-17T19:10:11.540949+00:00"
         }
       ]
     },
@@ -180,10 +172,6 @@
         {
           "text": "Finales ATP RR (1 V / 1 D)",
           "lastSeen": "2026-11-19T19:08:10.260953+00:00"
-        },
-        {
-          "text": "Finales ATP RR (0 V / 1 D)",
-          "lastSeen": "2026-11-17T13:17:58.993154+00:00"
         }
       ]
     },
@@ -303,10 +291,6 @@
         {
           "text": "Finales ATP RR (0 V / 2 D)",
           "lastSeen": "2026-11-19T13:26:57.456450+00:00"
-        },
-        {
-          "text": "Finales ATP RR (0 V / 1 D)",
-          "lastSeen": "2026-11-17T13:17:58.993154+00:00"
         }
       ]
     },
@@ -511,7 +495,7 @@
       "livePoints": 2145,
       "movement": null,
       "pointsChange": null,
-      "age": 20,
+      "age": 21,
       "country": "USA",
       "careerHigh": "12",
       "tournament": "",
@@ -1257,12 +1241,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Montevideo 16e",
-          "lastSeen": "2026-11-17T13:17:58.993154+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 66,
@@ -1612,10 +1591,6 @@
         {
           "text": "Metz 8e",
           "lastSeen": "2026-11-19T13:26:57.456450+00:00"
-        },
-        {
-          "text": "Metz 16e",
-          "lastSeen": "2026-11-17T13:17:58.993154+00:00"
         }
       ]
     },
@@ -1649,10 +1624,6 @@
         {
           "text": "Montevideo 8e",
           "lastSeen": "2026-11-19T19:08:10.260953+00:00"
-        },
-        {
-          "text": "Montevideo 16e",
-          "lastSeen": "2026-11-17T19:10:11.540949+00:00"
         }
       ]
     },
@@ -1785,12 +1756,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Metz 16e",
-          "lastSeen": "2026-11-17T13:17:58.993154+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 94,
@@ -1882,14 +1848,6 @@
         {
           "text": "Helsinki 8e (16e )",
           "lastSeen": "2026-11-19T13:26:57.456450+00:00"
-        },
-        {
-          "text": "Helsinki 8e",
-          "lastSeen": "2026-11-17T19:10:11.540949+00:00"
-        },
-        {
-          "text": "Helsinki 16e",
-          "lastSeen": "2026-11-17T13:17:58.993154+00:00"
         }
       ]
     },
@@ -2202,14 +2160,6 @@
         {
           "text": "Helsinki 8e (16e )",
           "lastSeen": "2026-11-19T13:26:57.456450+00:00"
-        },
-        {
-          "text": "Helsinki 8e",
-          "lastSeen": "2026-11-18T01:26:03.953743+00:00"
-        },
-        {
-          "text": "Helsinki 16e",
-          "lastSeen": "2026-11-17T13:17:58.993154+00:00"
         }
       ]
     },
@@ -2280,10 +2230,6 @@
         {
           "text": "Montevideo 8e",
           "lastSeen": "2026-11-19T19:08:10.260953+00:00"
-        },
-        {
-          "text": "Montevideo 16e",
-          "lastSeen": "2026-11-17T19:10:11.540949+00:00"
         }
       ]
     },
@@ -2321,10 +2267,6 @@
         {
           "text": "Playford 16e",
           "lastSeen": "2026-11-24T01:19:55.767449+00:00"
-        },
-        {
-          "text": "Sydney 16e",
-          "lastSeen": "2026-11-17T07:28:07.085179+00:00"
         }
       ]
     },
@@ -2366,10 +2308,6 @@
         {
           "text": "Helsinki 8e",
           "lastSeen": "2026-11-18T13:23:28.674063+00:00"
-        },
-        {
-          "text": "Helsinki 16e",
-          "lastSeen": "2026-11-17T07:28:07.085179+00:00"
         }
       ]
     },
@@ -2432,7 +2370,7 @@
       "livePoints": 477,
       "movement": null,
       "pointsChange": null,
-      "age": 24,
+      "age": 25,
       "country": "USA",
       "careerHigh": "74",
       "tournament": "",
@@ -2460,14 +2398,6 @@
         {
           "text": "Helsinki 8e (16e )",
           "lastSeen": "2026-11-19T07:27:09.043299+00:00"
-        },
-        {
-          "text": "Helsinki 8e",
-          "lastSeen": "2026-11-18T01:26:03.953743+00:00"
-        },
-        {
-          "text": "Helsinki 16e",
-          "lastSeen": "2026-11-17T19:10:11.540949+00:00"
         }
       ]
     },
@@ -2538,10 +2468,6 @@
         {
           "text": "Helsinki 8e",
           "lastSeen": "2026-11-18T13:23:28.674063+00:00"
-        },
-        {
-          "text": "Helsinki 16e",
-          "lastSeen": "2026-11-17T13:17:58.993154+00:00"
         }
       ]
     },
@@ -2575,12 +2501,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Drummondville 16e",
-          "lastSeen": "2026-11-17T19:10:11.540949+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 130,
@@ -2624,10 +2545,6 @@
         {
           "text": "Sydney 8e",
           "lastSeen": "2026-11-19T01:21:45.419227+00:00"
-        },
-        {
-          "text": "Sydney 16e",
-          "lastSeen": "2026-11-17T07:28:07.085179+00:00"
         }
       ]
     },
@@ -2669,10 +2586,6 @@
         {
           "text": "Florianópolis 16e",
           "lastSeen": "2026-11-24T13:26:03.421258+00:00"
-        },
-        {
-          "text": "Montevideo 16e",
-          "lastSeen": "2026-11-17T19:10:11.540949+00:00"
         }
       ]
     },
@@ -2770,12 +2683,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Montevideo 16e",
-          "lastSeen": "2026-11-18T01:26:03.953743+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 139,
@@ -2799,7 +2707,7 @@
       "livePoints": 419,
       "movement": null,
       "pointsChange": null,
-      "age": 28,
+      "age": 29,
       "country": "KOR",
       "careerHigh": "52",
       "tournament": "",
