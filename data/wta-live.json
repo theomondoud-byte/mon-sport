@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-wta-live",
-  "fetchedAt": "2026-12-02T02:20:54.561258+00:00",
+  "fetchedAt": "2026-12-03T07:12:34.805305+00:00",
   "rows": [
     {
       "rank": 1,
@@ -816,16 +816,20 @@
       "name": "Sonay Kartal",
       "age": 25,
       "country": "GBR",
-      "livePoints": 1112,
+      "livePoints": 1124,
       "careerHigh": "44",
       "movement": 3,
-      "pointsChange": 15,
-      "tournament": "Angers 8e",
+      "pointsChange": 27,
+      "tournament": "Angers QF",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
-      "nextPoints": 1124,
+      "nextPoints": 1146,
       "maxPoints": 1222,
       "tournamentHistory": [
+        {
+          "text": "Angers QF",
+          "lastSeen": "2026-12-03T07:12:34.805305+00:00"
+        },
         {
           "text": "Angers 8e",
           "lastSeen": "2026-12-02T02:20:54.561258+00:00"
@@ -1082,7 +1086,7 @@
       "tournamentHistory": [
         {
           "text": "Quito 8e",
-          "lastSeen": "2026-12-02T02:20:54.561258+00:00"
+          "lastSeen": "2026-12-03T07:12:34.805305+00:00"
         },
         {
           "text": "Quito 16e",
@@ -1676,56 +1680,23 @@
     },
     {
       "rank": 101,
-      "name": "Leyre Romero Gormaz",
-      "age": 24,
-      "country": "ESP",
-      "livePoints": 761,
-      "careerHigh": "NMC (103)",
-      "movement": 2,
-      "pointsChange": null,
-      "tournament": "",
-      "previousTournaments": "",
-      "tournamentStatus": "non_communique",
-      "nextPoints": null,
-      "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Buenos Aires 16e",
-          "lastSeen": "2026-11-24T19:08:17.308666+00:00"
-        },
-        {
-          "text": "Colina F",
-          "lastSeen": "2026-11-22T18:57:01.263261+00:00"
-        },
-        {
-          "text": "Colina DF",
-          "lastSeen": "2026-11-21T18:56:00.248284+00:00"
-        },
-        {
-          "text": "Colina QF",
-          "lastSeen": "2026-11-20T13:21:38.356757+00:00"
-        },
-        {
-          "text": "Colina 8e",
-          "lastSeen": "2026-11-18T19:04:18.478296+00:00"
-        }
-      ]
-    },
-    {
-      "rank": 102,
       "name": "Shuai Zhang",
       "age": 37,
       "country": "CHN",
-      "livePoints": 757,
+      "livePoints": 769,
       "careerHigh": "22",
-      "movement": 2,
-      "pointsChange": null,
-      "tournament": "Angers 8e",
+      "movement": 3,
+      "pointsChange": 12,
+      "tournament": "Angers QF",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
-      "nextPoints": 769,
+      "nextPoints": 791,
       "maxPoints": 867,
       "tournamentHistory": [
+        {
+          "text": "Angers QF",
+          "lastSeen": "2026-12-03T07:12:34.805305+00:00"
+        },
         {
           "text": "Angers 8e",
           "lastSeen": "2026-12-02T02:20:54.561258+00:00"
@@ -1749,10 +1720,39 @@
         {
           "text": "Sydney 3 QF",
           "lastSeen": "2026-11-20T01:15:40.107349+00:00"
+        }
+      ]
+    },
+    {
+      "rank": 102,
+      "name": "Leyre Romero Gormaz",
+      "age": 24,
+      "country": "ESP",
+      "livePoints": 761,
+      "careerHigh": "NMC (103)",
+      "movement": 1,
+      "pointsChange": null,
+      "tournament": "",
+      "previousTournaments": "",
+      "tournamentStatus": "non_communique",
+      "nextPoints": null,
+      "maxPoints": null,
+      "tournamentHistory": [
+        {
+          "text": "Buenos Aires 16e",
+          "lastSeen": "2026-11-24T19:08:17.308666+00:00"
         },
         {
-          "text": "Sydney 3 8e",
-          "lastSeen": "2026-11-19T01:21:43.223306+00:00"
+          "text": "Colina F",
+          "lastSeen": "2026-11-22T18:57:01.263261+00:00"
+        },
+        {
+          "text": "Colina DF",
+          "lastSeen": "2026-11-21T18:56:00.248284+00:00"
+        },
+        {
+          "text": "Colina QF",
+          "lastSeen": "2026-11-20T13:21:38.356757+00:00"
         }
       ]
     },
@@ -1975,10 +1975,6 @@
         {
           "text": "Colina QF",
           "lastSeen": "2026-11-20T19:08:16.715629+00:00"
-        },
-        {
-          "text": "Colina 8e",
-          "lastSeen": "2026-11-18T19:04:18.478296+00:00"
         }
       ]
     },
@@ -1991,11 +1987,11 @@
       "careerHigh": "102",
       "movement": 2,
       "pointsChange": 4,
-      "tournament": "Angers 8e",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
-      "nextPoints": 691,
-      "maxPoints": 789,
+      "tournament": "",
+      "previousTournaments": "Défaite Angers 8e",
+      "tournamentStatus": "defaite",
+      "nextPoints": null,
+      "maxPoints": null,
       "tournamentHistory": [
         {
           "text": "Angers 8e",
@@ -2089,28 +2085,37 @@
     },
     {
       "rank": 121,
+      "name": "Veronika Podrez",
+      "age": 19,
+      "country": "UKR",
+      "livePoints": 648,
+      "careerHigh": "120",
+      "movement": -1,
+      "pointsChange": -6,
+      "tournament": "Angers 8e",
+      "previousTournaments": "",
+      "tournamentStatus": "en_lice",
+      "nextPoints": 660,
+      "maxPoints": 758,
+      "tournamentHistory": [
+        {
+          "text": "Angers 8e",
+          "lastSeen": "2026-12-03T07:12:34.805305+00:00"
+        },
+        {
+          "text": "Angers 16e",
+          "lastSeen": "2026-12-02T02:20:54.561258+00:00"
+        }
+      ]
+    },
+    {
+      "rank": 122,
       "name": "Oksana Selekhmeteva",
       "age": 23,
       "country": "ESP",
       "livePoints": 647,
       "careerHigh": "71",
-      "movement": 1,
-      "pointsChange": null,
-      "tournament": "",
-      "previousTournaments": "",
-      "tournamentStatus": "non_communique",
-      "nextPoints": null,
-      "maxPoints": null,
-      "tournamentHistory": []
-    },
-    {
-      "rank": 122,
-      "name": "Mia Pohánková",
-      "age": 18,
-      "country": "SVK",
-      "livePoints": 645,
-      "careerHigh": "119",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2121,24 +2126,19 @@
     },
     {
       "rank": 123,
-      "name": "Veronika Podrez",
-      "age": 19,
-      "country": "UKR",
-      "livePoints": 639,
-      "careerHigh": "120",
-      "movement": -3,
-      "pointsChange": -15,
-      "tournament": "Angers 16e",
+      "name": "Mia Pohánková",
+      "age": 18,
+      "country": "SVK",
+      "livePoints": 645,
+      "careerHigh": "119",
+      "movement": null,
+      "pointsChange": null,
+      "tournament": "",
       "previousTournaments": "",
-      "tournamentStatus": "en_lice",
-      "nextPoints": 648,
-      "maxPoints": 758,
-      "tournamentHistory": [
-        {
-          "text": "Angers 16e",
-          "lastSeen": "2026-12-02T02:20:54.561258+00:00"
-        }
-      ]
+      "tournamentStatus": "non_communique",
+      "nextPoints": null,
+      "maxPoints": null,
+      "tournamentHistory": []
     },
     {
       "rank": 124,
@@ -2254,21 +2254,62 @@
         {
           "text": "Trnava 4 8e",
           "lastSeen": "2026-11-19T07:27:07.474425+00:00"
-        },
-        {
-          "text": "Trnava 4 16e",
-          "lastSeen": "2026-11-18T13:23:26.083969+00:00"
         }
       ]
     },
     {
       "rank": 129,
+      "name": "Julia Riera",
+      "age": 24,
+      "country": "ARG",
+      "livePoints": 607,
+      "careerHigh": "93",
+      "movement": 3,
+      "pointsChange": 12,
+      "tournament": "Quito QF",
+      "previousTournaments": "",
+      "tournamentStatus": "en_lice",
+      "nextPoints": 629,
+      "maxPoints": 705,
+      "tournamentHistory": [
+        {
+          "text": "Quito QF",
+          "lastSeen": "2026-12-03T07:12:34.805305+00:00"
+        },
+        {
+          "text": "Quito 8e",
+          "lastSeen": "2026-12-02T02:20:54.561258+00:00"
+        },
+        {
+          "text": "Quito 16e",
+          "lastSeen": "2026-12-01T01:58:31.876831+00:00"
+        },
+        {
+          "text": "Buenos Aires DF",
+          "lastSeen": "2026-11-28T15:28:54.096938+00:00"
+        },
+        {
+          "text": "Buenos Aires QF",
+          "lastSeen": "2026-11-27T16:37:37.782546+00:00"
+        },
+        {
+          "text": "Buenos Aires 8e",
+          "lastSeen": "2026-11-25T19:01:33.940048+00:00"
+        },
+        {
+          "text": "Buenos Aires 16e",
+          "lastSeen": "2026-11-23T19:10:37.599528+00:00"
+        }
+      ]
+    },
+    {
+      "rank": 130,
       "name": "Lucia Bronzetti",
       "age": 27,
       "country": "ITA",
       "livePoints": 603,
       "careerHigh": "46",
-      "movement": null,
+      "movement": -1,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2295,13 +2336,13 @@
       ]
     },
     {
-      "rank": 130,
+      "rank": 131,
       "name": "Elsa Jacquemot",
       "age": 23,
       "country": "FRA",
       "livePoints": 602,
       "careerHigh": "53",
-      "movement": 4,
+      "movement": 3,
       "pointsChange": 11,
       "tournament": "Angers 8e",
       "previousTournaments": "",
@@ -2311,7 +2352,7 @@
       "tournamentHistory": [
         {
           "text": "Angers 8e",
-          "lastSeen": "2026-12-02T02:20:54.561258+00:00"
+          "lastSeen": "2026-12-03T07:12:34.805305+00:00"
         },
         {
           "text": "Angers 16e",
@@ -2324,13 +2365,13 @@
       ]
     },
     {
-      "rank": 131,
+      "rank": 132,
       "name": "Marina Bassols Ribera",
       "age": 26,
       "country": "ESP",
       "livePoints": 599,
       "careerHigh": "105",
-      "movement": -1,
+      "movement": -2,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2338,47 +2379,6 @@
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": []
-    },
-    {
-      "rank": 132,
-      "name": "Julia Riera",
-      "age": 24,
-      "country": "ARG",
-      "livePoints": 595,
-      "careerHigh": "93",
-      "movement": null,
-      "pointsChange": null,
-      "tournament": "Quito 8e",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
-      "nextPoints": 607,
-      "maxPoints": 705,
-      "tournamentHistory": [
-        {
-          "text": "Quito 8e",
-          "lastSeen": "2026-12-02T02:20:54.561258+00:00"
-        },
-        {
-          "text": "Quito 16e",
-          "lastSeen": "2026-12-01T01:58:31.876831+00:00"
-        },
-        {
-          "text": "Buenos Aires DF",
-          "lastSeen": "2026-11-28T15:28:54.096938+00:00"
-        },
-        {
-          "text": "Buenos Aires QF",
-          "lastSeen": "2026-11-27T16:37:37.782546+00:00"
-        },
-        {
-          "text": "Buenos Aires 8e",
-          "lastSeen": "2026-11-25T19:01:33.940048+00:00"
-        },
-        {
-          "text": "Buenos Aires 16e",
-          "lastSeen": "2026-11-23T19:10:37.599528+00:00"
-        }
-      ]
     },
     {
       "rank": 133,
@@ -2621,28 +2621,41 @@
     },
     {
       "rank": 143,
+      "name": "Teodora Kostović",
+      "age": 19,
+      "country": "SRB",
+      "livePoints": 540,
+      "careerHigh": "139",
+      "movement": 7,
+      "pointsChange": 25,
+      "tournament": "Angers QF",
+      "previousTournaments": "",
+      "tournamentStatus": "en_lice",
+      "nextPoints": 562,
+      "maxPoints": 638,
+      "tournamentHistory": [
+        {
+          "text": "Angers QF",
+          "lastSeen": "2026-12-03T07:12:34.805305+00:00"
+        },
+        {
+          "text": "Angers 8e",
+          "lastSeen": "2026-12-02T02:20:54.561258+00:00"
+        },
+        {
+          "text": "Angers 16e",
+          "lastSeen": "2026-11-30T08:27:38.885576+00:00"
+        }
+      ]
+    },
+    {
+      "rank": 144,
       "name": "Carol Lee",
       "age": 24,
       "country": "USA",
       "livePoints": 539,
       "careerHigh": "136",
-      "movement": 1,
-      "pointsChange": null,
-      "tournament": "",
-      "previousTournaments": "",
-      "tournamentStatus": "non_communique",
-      "nextPoints": null,
-      "maxPoints": null,
-      "tournamentHistory": []
-    },
-    {
-      "rank": 144,
-      "name": "Han Shi",
-      "age": 21,
-      "country": "CHN",
-      "livePoints": 531,
-      "careerHigh": "140",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2653,12 +2666,28 @@
     },
     {
       "rank": 145,
+      "name": "Han Shi",
+      "age": 21,
+      "country": "CHN",
+      "livePoints": 531,
+      "careerHigh": "140",
+      "movement": null,
+      "pointsChange": null,
+      "tournament": "",
+      "previousTournaments": "",
+      "tournamentStatus": "non_communique",
+      "nextPoints": null,
+      "maxPoints": null,
+      "tournamentHistory": []
+    },
+    {
+      "rank": 146,
       "name": "Emerson Jones",
       "age": 18,
       "country": "AUS",
       "livePoints": 531,
       "careerHigh": "122",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2673,13 +2702,13 @@
       ]
     },
     {
-      "rank": 146,
+      "rank": 147,
       "name": "Veronika Erjavec",
       "age": 26,
       "country": "SLO",
       "livePoints": 531,
       "careerHigh": "84",
-      "movement": -5,
+      "movement": -6,
       "pointsChange": -25,
       "tournament": "",
       "previousTournaments": "",
@@ -2687,31 +2716,6 @@
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": []
-    },
-    {
-      "rank": 147,
-      "name": "Teodora Kostović",
-      "age": 19,
-      "country": "SRB",
-      "livePoints": 528,
-      "careerHigh": "139",
-      "movement": 3,
-      "pointsChange": 13,
-      "tournament": "Angers 8e",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
-      "nextPoints": 540,
-      "maxPoints": 638,
-      "tournamentHistory": [
-        {
-          "text": "Angers 8e",
-          "lastSeen": "2026-12-02T02:20:54.561258+00:00"
-        },
-        {
-          "text": "Angers 16e",
-          "lastSeen": "2026-11-30T08:27:38.885576+00:00"
-        }
-      ]
     },
     {
       "rank": 148,
@@ -2751,7 +2755,7 @@
       "tournamentHistory": [
         {
           "text": "Angers 8e",
-          "lastSeen": "2026-12-02T02:20:54.561258+00:00"
+          "lastSeen": "2026-12-03T07:12:34.805305+00:00"
         }
       ]
     },

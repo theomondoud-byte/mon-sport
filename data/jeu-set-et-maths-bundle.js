@@ -3,7 +3,7 @@
 export const jeuSetMathsBundledData = {
  "source": "https://x.com/JeuSetMaths",
  "retrievedFrom": "https://teapawt.org/JeuSetMaths",
- "fetchedAt": "2026-12-02T02:21:01.945119+00:00",
+ "fetchedAt": "2026-12-03T07:12:42.926758+00:00",
  "posts": [
   {
    "title": "📊 Le classement du 3e meilleur joueur par pays (liste non exhaustive) : 🇺🇸 Etats-Unis 🟣 WTA : 13e (Jovic) 🔵 ATP : 9e (Fritz) 🇷🇺 Russie 🟣 WTA : 26e (Kalinskaya) 🔵 ATP :…",
