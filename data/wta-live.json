@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-wta-live",
-  "fetchedAt": "2026-12-03T07:12:34.805305+00:00",
+  "fetchedAt": "2026-12-04T07:53:44.693433+00:00",
   "rows": [
     {
       "rank": 1,
@@ -828,7 +828,7 @@
       "tournamentHistory": [
         {
           "text": "Angers QF",
-          "lastSeen": "2026-12-03T07:12:34.805305+00:00"
+          "lastSeen": "2026-12-04T07:53:44.693433+00:00"
         },
         {
           "text": "Angers 8e",
@@ -1078,11 +1078,11 @@
       "careerHigh": "36",
       "movement": null,
       "pointsChange": null,
-      "tournament": "Quito 8e",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
-      "nextPoints": 996,
-      "maxPoints": 1067,
+      "tournament": "",
+      "previousTournaments": "Défaite Quito 8e",
+      "tournamentStatus": "defaite",
+      "nextPoints": null,
+      "maxPoints": null,
       "tournamentHistory": [
         {
           "text": "Quito 8e",
@@ -1695,7 +1695,7 @@
       "tournamentHistory": [
         {
           "text": "Angers QF",
-          "lastSeen": "2026-12-03T07:12:34.805305+00:00"
+          "lastSeen": "2026-12-04T07:53:44.693433+00:00"
         },
         {
           "text": "Angers 8e",
@@ -1716,10 +1716,6 @@
         {
           "text": "Sydney 3 DF",
           "lastSeen": "2026-11-21T01:19:49.805131+00:00"
-        },
-        {
-          "text": "Sydney 3 QF",
-          "lastSeen": "2026-11-20T01:15:40.107349+00:00"
         }
       ]
     },
@@ -1864,7 +1860,7 @@
     {
       "rank": 109,
       "name": "Petra Marčinko",
-      "age": 20,
+      "age": 21,
       "country": "CRO",
       "livePoints": 698,
       "careerHigh": "45",
@@ -2092,11 +2088,11 @@
       "careerHigh": "120",
       "movement": -1,
       "pointsChange": -6,
-      "tournament": "Angers 8e",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
-      "nextPoints": 660,
-      "maxPoints": 758,
+      "tournament": "",
+      "previousTournaments": "Défaite Angers 8e",
+      "tournamentStatus": "defaite",
+      "nextPoints": null,
+      "maxPoints": null,
       "tournamentHistory": [
         {
           "text": "Angers 8e",
@@ -2246,14 +2242,6 @@
         {
           "text": "Trnava 4 DF",
           "lastSeen": "2026-11-21T13:03:54.958057+00:00"
-        },
-        {
-          "text": "Trnava 4 QF",
-          "lastSeen": "2026-11-20T07:26:51.479507+00:00"
-        },
-        {
-          "text": "Trnava 4 8e",
-          "lastSeen": "2026-11-19T07:27:07.474425+00:00"
         }
       ]
     },
@@ -2274,7 +2262,7 @@
       "tournamentHistory": [
         {
           "text": "Quito QF",
-          "lastSeen": "2026-12-03T07:12:34.805305+00:00"
+          "lastSeen": "2026-12-04T07:53:44.693433+00:00"
         },
         {
           "text": "Quito 8e",
@@ -2328,10 +2316,6 @@
         {
           "text": "Colina QF",
           "lastSeen": "2026-11-20T13:21:38.356757+00:00"
-        },
-        {
-          "text": "Colina 8e",
-          "lastSeen": "2026-11-19T13:26:55.483194+00:00"
         }
       ]
     },
@@ -2344,11 +2328,11 @@
       "careerHigh": "53",
       "movement": 3,
       "pointsChange": 11,
-      "tournament": "Angers 8e",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
-      "nextPoints": 614,
-      "maxPoints": 712,
+      "tournament": "",
+      "previousTournaments": "Défaite Angers 8e",
+      "tournamentStatus": "defaite",
+      "nextPoints": null,
+      "maxPoints": null,
       "tournamentHistory": [
         {
           "text": "Angers 8e",
@@ -2504,10 +2488,6 @@
         {
           "text": "Sydney 3 DF",
           "lastSeen": "2026-11-21T01:19:49.805131+00:00"
-        },
-        {
-          "text": "Sydney 3 QF",
-          "lastSeen": "2026-11-20T01:15:40.107349+00:00"
         }
       ]
     },
@@ -2529,10 +2509,6 @@
         {
           "text": "Colina QF",
           "lastSeen": "2026-11-20T19:08:16.715629+00:00"
-        },
-        {
-          "text": "Colina 8e",
-          "lastSeen": "2026-11-19T19:08:08.071182+00:00"
         }
       ]
     },
@@ -2636,7 +2612,7 @@
       "tournamentHistory": [
         {
           "text": "Angers QF",
-          "lastSeen": "2026-12-03T07:12:34.805305+00:00"
+          "lastSeen": "2026-12-04T07:53:44.693433+00:00"
         },
         {
           "text": "Angers 8e",
@@ -2666,12 +2642,37 @@
     },
     {
       "rank": 145,
+      "name": "Clara Burel",
+      "age": 25,
+      "country": "FRA",
+      "livePoints": 539,
+      "careerHigh": "42",
+      "movement": 7,
+      "pointsChange": 27,
+      "tournament": "Angers QF",
+      "previousTournaments": "",
+      "tournamentStatus": "en_lice",
+      "nextPoints": 561,
+      "maxPoints": 637,
+      "tournamentHistory": [
+        {
+          "text": "Angers QF",
+          "lastSeen": "2026-12-04T07:53:44.693433+00:00"
+        },
+        {
+          "text": "Angers 8e",
+          "lastSeen": "2026-12-03T07:12:34.805305+00:00"
+        }
+      ]
+    },
+    {
+      "rank": 146,
       "name": "Han Shi",
       "age": 21,
       "country": "CHN",
       "livePoints": 531,
       "careerHigh": "140",
-      "movement": null,
+      "movement": -1,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2681,13 +2682,13 @@
       "tournamentHistory": []
     },
     {
-      "rank": 146,
+      "rank": 147,
       "name": "Emerson Jones",
       "age": 18,
       "country": "AUS",
       "livePoints": 531,
       "careerHigh": "122",
-      "movement": null,
+      "movement": -1,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2702,13 +2703,13 @@
       ]
     },
     {
-      "rank": 147,
+      "rank": 148,
       "name": "Veronika Erjavec",
       "age": 26,
       "country": "SLO",
       "livePoints": 531,
       "careerHigh": "84",
-      "movement": -6,
+      "movement": -7,
       "pointsChange": -25,
       "tournament": "",
       "previousTournaments": "",
@@ -2718,13 +2719,13 @@
       "tournamentHistory": []
     },
     {
-      "rank": 148,
+      "rank": 149,
       "name": "Tamara Zidanšek",
       "age": 28,
       "country": "SLO",
       "livePoints": 527,
       "careerHigh": "22",
-      "movement": null,
+      "movement": -1,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2735,27 +2736,6 @@
         {
           "text": "Coupe Billie Jean King (1 V / 0 D)",
           "lastSeen": "2026-11-23T01:22:58.130313+00:00"
-        }
-      ]
-    },
-    {
-      "rank": 149,
-      "name": "Clara Burel",
-      "age": 25,
-      "country": "FRA",
-      "livePoints": 527,
-      "careerHigh": "42",
-      "movement": 3,
-      "pointsChange": 15,
-      "tournament": "Angers 8e",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
-      "nextPoints": 539,
-      "maxPoints": 637,
-      "tournamentHistory": [
-        {
-          "text": "Angers 8e",
-          "lastSeen": "2026-12-03T07:12:34.805305+00:00"
         }
       ]
     },
