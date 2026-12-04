@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-wta-live",
-  "fetchedAt": "2026-12-04T07:53:44.693433+00:00",
+  "fetchedAt": "2026-12-04T20:48:01.431914+00:00",
   "rows": [
     {
       "rank": 1,
@@ -820,11 +820,11 @@
       "careerHigh": "44",
       "movement": 3,
       "pointsChange": 27,
-      "tournament": "Angers QF",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
-      "nextPoints": 1146,
-      "maxPoints": 1222,
+      "tournament": "",
+      "previousTournaments": "Défaite Angers QF",
+      "tournamentStatus": "defaite",
+      "nextPoints": null,
+      "maxPoints": null,
       "tournamentHistory": [
         {
           "text": "Angers QF",
@@ -1584,115 +1584,23 @@
     },
     {
       "rank": 95,
-      "name": "Fiona Ferro",
-      "age": 29,
-      "country": "FRA",
-      "livePoints": 782,
-      "careerHigh": "39",
-      "movement": null,
-      "pointsChange": -13,
-      "tournament": "",
-      "previousTournaments": "",
-      "tournamentStatus": "non_communique",
-      "nextPoints": null,
-      "maxPoints": null,
-      "tournamentHistory": []
-    },
-    {
-      "rank": 96,
-      "name": "Francesca Jones",
-      "age": 26,
-      "country": "GBR",
-      "livePoints": 778,
-      "careerHigh": "65",
-      "movement": 1,
-      "pointsChange": null,
-      "tournament": "",
-      "previousTournaments": "",
-      "tournamentStatus": "non_communique",
-      "nextPoints": null,
-      "maxPoints": null,
-      "tournamentHistory": []
-    },
-    {
-      "rank": 97,
-      "name": "Anna Blinkova",
-      "age": 28,
-      "country": "FRA",
-      "livePoints": 776,
-      "careerHigh": "34",
-      "movement": 1,
-      "pointsChange": null,
-      "tournament": "",
-      "previousTournaments": "",
-      "tournamentStatus": "non_communique",
-      "nextPoints": null,
-      "maxPoints": null,
-      "tournamentHistory": []
-    },
-    {
-      "rank": 98,
-      "name": "Anastasia Zakharova",
-      "age": 24,
-      "country": "RUS",
-      "livePoints": 772,
-      "careerHigh": "65",
-      "movement": 1,
-      "pointsChange": null,
-      "tournament": "",
-      "previousTournaments": "",
-      "tournamentStatus": "non_communique",
-      "nextPoints": null,
-      "maxPoints": null,
-      "tournamentHistory": []
-    },
-    {
-      "rank": 99,
-      "name": "Dayana Yastremska",
-      "age": 26,
-      "country": "UKR",
-      "livePoints": 770,
-      "careerHigh": "21",
-      "movement": 1,
-      "pointsChange": null,
-      "tournament": "",
-      "previousTournaments": "",
-      "tournamentStatus": "non_communique",
-      "nextPoints": null,
-      "maxPoints": null,
-      "tournamentHistory": []
-    },
-    {
-      "rank": 100,
-      "name": "Jéssica Bouzas Maneiro",
-      "age": 24,
-      "country": "ESP",
-      "livePoints": 769,
-      "careerHigh": "40",
-      "movement": 1,
-      "pointsChange": null,
-      "tournament": "",
-      "previousTournaments": "",
-      "tournamentStatus": "non_communique",
-      "nextPoints": null,
-      "maxPoints": null,
-      "tournamentHistory": []
-    },
-    {
-      "rank": 101,
       "name": "Shuai Zhang",
       "age": 37,
       "country": "CHN",
-      "livePoints": 769,
+      "livePoints": 791,
       "careerHigh": "22",
-      "movement": 3,
-      "pointsChange": 12,
-      "tournament": "Angers QF",
+      "movement": 9,
+      "pointsChange": 34,
+      "tournament": "Angers DF",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
-      "nextPoints": 791,
+      "nextPoints": 823,
       "maxPoints": 867,
       "tournamentHistory": [
+        {
+          "text": "Angers DF",
+          "lastSeen": "2026-12-04T20:48:01.431914+00:00"
+        },
         {
           "text": "Angers QF",
           "lastSeen": "2026-12-04T07:53:44.693433+00:00"
@@ -1720,6 +1628,102 @@
       ]
     },
     {
+      "rank": 96,
+      "name": "Fiona Ferro",
+      "age": 29,
+      "country": "FRA",
+      "livePoints": 782,
+      "careerHigh": "39",
+      "movement": -1,
+      "pointsChange": -13,
+      "tournament": "",
+      "previousTournaments": "",
+      "tournamentStatus": "non_communique",
+      "nextPoints": null,
+      "maxPoints": null,
+      "tournamentHistory": []
+    },
+    {
+      "rank": 97,
+      "name": "Francesca Jones",
+      "age": 26,
+      "country": "GBR",
+      "livePoints": 778,
+      "careerHigh": "65",
+      "movement": null,
+      "pointsChange": null,
+      "tournament": "",
+      "previousTournaments": "",
+      "tournamentStatus": "non_communique",
+      "nextPoints": null,
+      "maxPoints": null,
+      "tournamentHistory": []
+    },
+    {
+      "rank": 98,
+      "name": "Anna Blinkova",
+      "age": 28,
+      "country": "FRA",
+      "livePoints": 776,
+      "careerHigh": "34",
+      "movement": null,
+      "pointsChange": null,
+      "tournament": "",
+      "previousTournaments": "",
+      "tournamentStatus": "non_communique",
+      "nextPoints": null,
+      "maxPoints": null,
+      "tournamentHistory": []
+    },
+    {
+      "rank": 99,
+      "name": "Anastasia Zakharova",
+      "age": 24,
+      "country": "RUS",
+      "livePoints": 772,
+      "careerHigh": "65",
+      "movement": null,
+      "pointsChange": null,
+      "tournament": "",
+      "previousTournaments": "",
+      "tournamentStatus": "non_communique",
+      "nextPoints": null,
+      "maxPoints": null,
+      "tournamentHistory": []
+    },
+    {
+      "rank": 100,
+      "name": "Dayana Yastremska",
+      "age": 26,
+      "country": "UKR",
+      "livePoints": 770,
+      "careerHigh": "21",
+      "movement": null,
+      "pointsChange": null,
+      "tournament": "",
+      "previousTournaments": "",
+      "tournamentStatus": "non_communique",
+      "nextPoints": null,
+      "maxPoints": null,
+      "tournamentHistory": []
+    },
+    {
+      "rank": 101,
+      "name": "Jéssica Bouzas Maneiro",
+      "age": 24,
+      "country": "ESP",
+      "livePoints": 769,
+      "careerHigh": "40",
+      "movement": null,
+      "pointsChange": null,
+      "tournament": "",
+      "previousTournaments": "",
+      "tournamentStatus": "non_communique",
+      "nextPoints": null,
+      "maxPoints": null,
+      "tournamentHistory": []
+    },
+    {
       "rank": 102,
       "name": "Leyre Romero Gormaz",
       "age": 24,
@@ -1745,10 +1749,6 @@
         {
           "text": "Colina DF",
           "lastSeen": "2026-11-21T18:56:00.248284+00:00"
-        },
-        {
-          "text": "Colina QF",
-          "lastSeen": "2026-11-20T13:21:38.356757+00:00"
         }
       ]
     },
@@ -1967,10 +1967,6 @@
         {
           "text": "Buenos Aires 16e",
           "lastSeen": "2026-11-24T13:26:00.948057+00:00"
-        },
-        {
-          "text": "Colina QF",
-          "lastSeen": "2026-11-20T19:08:16.715629+00:00"
         }
       ]
     },
@@ -2254,11 +2250,11 @@
       "careerHigh": "93",
       "movement": 3,
       "pointsChange": 12,
-      "tournament": "Quito QF",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
-      "nextPoints": 629,
-      "maxPoints": 705,
+      "tournament": "",
+      "previousTournaments": "Défaite Quito QF",
+      "tournamentStatus": "defaite",
+      "nextPoints": null,
+      "maxPoints": null,
       "tournamentHistory": [
         {
           "text": "Quito QF",
@@ -2312,10 +2308,6 @@
         {
           "text": "Colina DF",
           "lastSeen": "2026-11-21T18:56:00.248284+00:00"
-        },
-        {
-          "text": "Colina QF",
-          "lastSeen": "2026-11-20T13:21:38.356757+00:00"
         }
       ]
     },
@@ -2505,12 +2497,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Colina QF",
-          "lastSeen": "2026-11-20T19:08:16.715629+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 139,
@@ -2560,12 +2547,41 @@
     },
     {
       "rank": 141,
+      "name": "Clara Burel",
+      "age": 25,
+      "country": "FRA",
+      "livePoints": 561,
+      "careerHigh": "42",
+      "movement": 11,
+      "pointsChange": 49,
+      "tournament": "Angers DF",
+      "previousTournaments": "",
+      "tournamentStatus": "en_lice",
+      "nextPoints": 593,
+      "maxPoints": 637,
+      "tournamentHistory": [
+        {
+          "text": "Angers DF",
+          "lastSeen": "2026-12-04T20:48:01.431914+00:00"
+        },
+        {
+          "text": "Angers QF",
+          "lastSeen": "2026-12-04T07:53:44.693433+00:00"
+        },
+        {
+          "text": "Angers 8e",
+          "lastSeen": "2026-12-03T07:12:34.805305+00:00"
+        }
+      ]
+    },
+    {
+      "rank": 142,
       "name": "Jeline Vandromme",
       "age": 19,
       "country": "BEL",
       "livePoints": 555,
       "careerHigh": "123",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2575,13 +2591,13 @@
       "tournamentHistory": []
     },
     {
-      "rank": 142,
+      "rank": 143,
       "name": "Alice Tubello",
       "age": 25,
       "country": "FRA",
       "livePoints": 543,
       "careerHigh": "139",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "Défaite Angers 16e",
@@ -2596,13 +2612,13 @@
       ]
     },
     {
-      "rank": 143,
+      "rank": 144,
       "name": "Teodora Kostović",
       "age": 19,
       "country": "SRB",
       "livePoints": 540,
       "careerHigh": "139",
-      "movement": 7,
+      "movement": 6,
       "pointsChange": 25,
       "tournament": "Angers QF",
       "previousTournaments": "",
@@ -2612,7 +2628,7 @@
       "tournamentHistory": [
         {
           "text": "Angers QF",
-          "lastSeen": "2026-12-04T07:53:44.693433+00:00"
+          "lastSeen": "2026-12-04T20:48:01.431914+00:00"
         },
         {
           "text": "Angers 8e",
@@ -2625,13 +2641,13 @@
       ]
     },
     {
-      "rank": 144,
+      "rank": 145,
       "name": "Carol Lee",
       "age": 24,
       "country": "USA",
       "livePoints": 539,
       "careerHigh": "136",
-      "movement": null,
+      "movement": -1,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2639,31 +2655,6 @@
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": []
-    },
-    {
-      "rank": 145,
-      "name": "Clara Burel",
-      "age": 25,
-      "country": "FRA",
-      "livePoints": 539,
-      "careerHigh": "42",
-      "movement": 7,
-      "pointsChange": 27,
-      "tournament": "Angers QF",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
-      "nextPoints": 561,
-      "maxPoints": 637,
-      "tournamentHistory": [
-        {
-          "text": "Angers QF",
-          "lastSeen": "2026-12-04T07:53:44.693433+00:00"
-        },
-        {
-          "text": "Angers 8e",
-          "lastSeen": "2026-12-03T07:12:34.805305+00:00"
-        }
-      ]
     },
     {
       "rank": 146,

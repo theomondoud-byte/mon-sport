@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-atp-live",
-  "fetchedAt": "2026-12-04T07:53:46.780022+00:00",
+  "fetchedAt": "2026-12-04T20:48:03.567036+00:00",
   "rows": [
     {
       "rank": 1,
@@ -81,10 +81,6 @@
         {
           "text": "Finales ATP DF",
           "lastSeen": "2026-11-21T13:03:57.080691+00:00"
-        },
-        {
-          "text": "Finales ATP RR (2 V / 0 D)",
-          "lastSeen": "2026-11-20T13:21:40.276836+00:00"
         }
       ]
     },
@@ -127,10 +123,6 @@
         {
           "text": "Finales ATP DF",
           "lastSeen": "2026-11-21T18:56:02.357813+00:00"
-        },
-        {
-          "text": "Finales ATP RR (1 V / 1 D)",
-          "lastSeen": "2026-11-20T19:08:19.303146+00:00"
         }
       ]
     },
@@ -180,10 +172,6 @@
         {
           "text": "Coupe Davis (0 V / 1 D) (QF )",
           "lastSeen": "2026-11-27T16:37:40.230969+00:00"
-        },
-        {
-          "text": "Finales ATP RR (0 V / 2 D)",
-          "lastSeen": "2026-11-20T13:21:40.276836+00:00"
         }
       ]
     },
@@ -201,12 +189,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Finales ATP RR (1 V / 1 D)",
-          "lastSeen": "2026-11-20T19:08:19.303146+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 9,
@@ -1564,10 +1547,6 @@
         {
           "text": "Montevideo DF",
           "lastSeen": "2026-11-21T18:56:02.357813+00:00"
-        },
-        {
-          "text": "Montevideo QF",
-          "lastSeen": "2026-11-20T19:08:19.303146+00:00"
         }
       ]
     },
@@ -1585,12 +1564,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Metz QF",
-          "lastSeen": "2026-11-20T13:21:40.276836+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 89,
@@ -1759,14 +1733,6 @@
         {
           "text": "Helsinki DF (QF )",
           "lastSeen": "2026-11-21T13:03:57.080691+00:00"
-        },
-        {
-          "text": "Helsinki DF (8e )",
-          "lastSeen": "2026-11-20T19:08:19.303146+00:00"
-        },
-        {
-          "text": "Helsinki QF (8e )",
-          "lastSeen": "2026-11-20T13:21:40.276836+00:00"
         }
       ]
     },
@@ -1968,10 +1934,6 @@
         {
           "text": "Helsinki DF (8e )",
           "lastSeen": "2026-11-21T01:19:51.935676+00:00"
-        },
-        {
-          "text": "Helsinki QF (8e )",
-          "lastSeen": "2026-11-20T13:21:40.276836+00:00"
         }
       ]
     },
@@ -2037,12 +1999,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Helsinki QF (16e )",
-          "lastSeen": "2026-11-20T13:21:40.276836+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 114,
@@ -2062,10 +2019,6 @@
         {
           "text": "Drummondville DF",
           "lastSeen": "2026-11-21T18:56:02.357813+00:00"
-        },
-        {
-          "text": "Drummondville QF",
-          "lastSeen": "2026-11-20T19:08:19.303146+00:00"
         }
       ]
     },
@@ -2310,10 +2263,6 @@
         {
           "text": "Helsinki DF (QF )",
           "lastSeen": "2026-11-21T07:18:11.662923+00:00"
-        },
-        {
-          "text": "Helsinki DF",
-          "lastSeen": "2026-11-20T19:08:19.303146+00:00"
         }
       ]
     },
