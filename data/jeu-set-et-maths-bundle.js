@@ -3,7 +3,7 @@
 export const jeuSetMathsBundledData = {
  "source": "https://x.com/JeuSetMaths",
  "retrievedFrom": "https://teapawt.org/JeuSetMaths",
- "fetchedAt": "2026-12-05T07:42:18.064497+00:00",
+ "fetchedAt": "2026-12-05T20:27:19.991352+00:00",
  "posts": [
   {
    "title": "📊 Le classement du 3e meilleur joueur par pays (liste non exhaustive) : 🇺🇸 Etats-Unis 🟣 WTA : 13e (Jovic) 🔵 ATP : 9e (Fritz) 🇷🇺 Russie 🟣 WTA : 26e (Kalinskaya) 🔵 ATP :…",
@@ -55,7 +55,7 @@ export const jeuSetMathsBundledData = {
    "sport": "Tennis",
    "image": null,
    "images": [],
-   "video": "https://video.twimg.com/amplify_video/2127174259805958144/vid/avc1/1080x1920/EvAVr2jhRDjsozmj.mp4"
+   "video": "https://video.twimg.com/amplify_video/2127174259805958144/vid/avc1/1080x1920/EvAVr2jhRDjsozmj.mp4?tag=29"
   },
   {
    "title": "📊 Le palmarès de la Coupe Davis depuis le changement de formule : ▪️ 2019 : Espagne 🇪🇸 ▪️ 2020-21 : Russie 🇷🇺 ▪️ 2022 : Canada 🇨🇦 ▪️ 2023 : Italie 🇮🇹 ▪️ 2024 : Italie…",
@@ -67,7 +67,7 @@ export const jeuSetMathsBundledData = {
    "sport": "Tennis",
    "image": null,
    "images": [],
-   "video": "https://video.twimg.com/amplify_video/2127161711132020737/vid/avc1/1280x720/GipHFnz9hEFRFmry.mp4"
+   "video": "https://video.twimg.com/amplify_video/2127161711132020737/vid/avc1/1280x720/GipHFnz9hEFRFmry.mp4?tag=29"
   },
   {
    "title": "📊 L’Italie 🇮🇹 a remporté la Coupe Davis pour la 4e année consécutive. Une première dans la compétition depuis les Etats-Unis entre 1968 et 1972 (x5). ✍️ En 1969, 1970…",
@@ -79,7 +79,7 @@ export const jeuSetMathsBundledData = {
    "sport": "Tennis",
    "image": null,
    "images": [],
-   "video": "https://video.twimg.com/amplify_video/2127180882674888704/vid/avc1/1440x1080/LJmh7ESPZMj2R3eD.mp4"
+   "video": "https://video.twimg.com/amplify_video/2127180882674888704/vid/avc1/1440x1080/LJmh7ESPZMj2R3eD.mp4?tag=29"
   },
   {
    "title": "📊 Depuis le changement de format en 2019, toutes les finales de Coupe Davis se sont soldées sur un 2/0. Problème pour l’Italie 🇮🇹 ? Flavio Cobolli n’a jamais battu un…",
@@ -91,7 +91,7 @@ export const jeuSetMathsBundledData = {
    "sport": "Tennis",
    "image": null,
    "images": [],
-   "video": "https://video.twimg.com/amplify_video/2127091044672000001/vid/avc1/1280x720/HcUGFzZ08UQhDI0b.mp4"
+   "video": "https://video.twimg.com/amplify_video/2127091044672000001/vid/avc1/1280x720/HcUGFzZ08UQhDI0b.mp4?tag=29"
   },
   {
    "title": "📊 Ils ont réussi à enchaîner plusieurs saisons avec au moins 90% de victoires sur le circuit principal : 🇺🇸 Jimmy Connors, entre 1974 et 1976 ↪️ 1974 : 95,9% (98…",
@@ -104,35 +104,6 @@ export const jeuSetMathsBundledData = {
    "image": "https://pbs.twimg.com/media/HYR3Ra5WQAAmozX.png?name=orig",
    "images": [
     "https://pbs.twimg.com/media/HYR3Ra5WQAAmozX.png?name=orig"
-   ],
-   "video": null
-  },
-  {
-   "title": "📊 La revanche ! Comme l’année dernière, l’Italie 🇮🇹 et l’Espagne 🇪🇸 vont s’affronter en finale de Coupe Davis. C’est la première fois que 2 nations se retrouvent en…",
-   "text": "📊 La revanche ! Comme l’année dernière, l’Italie 🇮🇹 et l’Espagne 🇪🇸 vont s’affronter en finale de Coupe Davis. C’est la première fois que 2 nations se retrouvent en finale lors de deux éditions consécutives depuis 1988-89 (Allemagne de l'Ouest 🇩🇪 vs Suède 🇸🇪).\n\n📸 RFE Tennis / FITP (Tennis World Italia)",
-   "link": "https://x.com/JeuSetMaths/status/2126706194614042958",
-   "date": "2026-11-28T15:54:03.743000+00:00",
-   "source": "Jeu, set et maths",
-   "favorite": "Jeu, set et maths",
-   "sport": "Tennis",
-   "image": "https://pbs.twimg.com/media/HYOT-ntXQAAy49x.jpg?name=orig",
-   "images": [
-    "https://pbs.twimg.com/media/HYOT-ntXQAAy49x.jpg?name=orig",
-    "https://pbs.twimg.com/media/HYOT-ltWEAAnnL5.jpg?name=orig"
-   ],
-   "video": null
-  },
-  {
-   "title": "📊 A 30 ans et 9 mois, Daniil Medvedev 🇷🇺 est le joueur le plus âgé du Top 10 de fin de saison. Il faut remonter à la saison 2011 pour retrouver un doyen aussi jeune :…",
-   "text": "📊 A 30 ans et 9 mois, Daniil Medvedev 🇷🇺 est le joueur le plus âgé du Top 10 de fin de saison. Il faut remonter à la saison 2011 pour retrouver un doyen aussi jeune : Roger Federer 🇨🇭, qui avait alors 30 ans et 3 mois.\n\n📸 Shi Tang - Getty Images",
-   "link": "https://x.com/JeuSetMaths/status/2126588152538411066",
-   "date": "2026-11-28T08:05:00.319000+00:00",
-   "source": "Jeu, set et maths",
-   "favorite": "Jeu, set et maths",
-   "sport": "Tennis",
-   "image": "https://pbs.twimg.com/media/HYJlT_AXEAAnJLI.jpg?name=orig",
-   "images": [
-    "https://pbs.twimg.com/media/HYJlT_AXEAAnJLI.jpg?name=orig"
    ],
    "video": null
   }
