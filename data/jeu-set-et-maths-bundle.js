@@ -3,7 +3,7 @@
 export const jeuSetMathsBundledData = {
  "source": "https://x.com/JeuSetMaths",
  "retrievedFrom": "https://teapawt.org/JeuSetMaths",
- "fetchedAt": "2026-12-04T20:48:07.043209+00:00",
+ "fetchedAt": "2026-12-05T07:42:18.064497+00:00",
  "posts": [
   {
    "title": "📊 Le classement du 3e meilleur joueur par pays (liste non exhaustive) : 🇺🇸 Etats-Unis 🟣 WTA : 13e (Jovic) 🔵 ATP : 9e (Fritz) 🇷🇺 Russie 🟣 WTA : 26e (Kalinskaya) 🔵 ATP :…",
@@ -55,7 +55,7 @@ export const jeuSetMathsBundledData = {
    "sport": "Tennis",
    "image": null,
    "images": [],
-   "video": null
+   "video": "https://video.twimg.com/amplify_video/2127174259805958144/vid/avc1/1080x1920/EvAVr2jhRDjsozmj.mp4"
   },
   {
    "title": "📊 Le palmarès de la Coupe Davis depuis le changement de formule : ▪️ 2019 : Espagne 🇪🇸 ▪️ 2020-21 : Russie 🇷🇺 ▪️ 2022 : Canada 🇨🇦 ▪️ 2023 : Italie 🇮🇹 ▪️ 2024 : Italie…",
@@ -67,7 +67,7 @@ export const jeuSetMathsBundledData = {
    "sport": "Tennis",
    "image": null,
    "images": [],
-   "video": null
+   "video": "https://video.twimg.com/amplify_video/2127161711132020737/vid/avc1/1280x720/GipHFnz9hEFRFmry.mp4"
   },
   {
    "title": "📊 L’Italie 🇮🇹 a remporté la Coupe Davis pour la 4e année consécutive. Une première dans la compétition depuis les Etats-Unis entre 1968 et 1972 (x5). ✍️ En 1969, 1970…",
@@ -79,7 +79,7 @@ export const jeuSetMathsBundledData = {
    "sport": "Tennis",
    "image": null,
    "images": [],
-   "video": null
+   "video": "https://video.twimg.com/amplify_video/2127180882674888704/vid/avc1/1440x1080/LJmh7ESPZMj2R3eD.mp4"
   },
   {
    "title": "📊 Depuis le changement de format en 2019, toutes les finales de Coupe Davis se sont soldées sur un 2/0. Problème pour l’Italie 🇮🇹 ? Flavio Cobolli n’a jamais battu un…",
@@ -91,7 +91,7 @@ export const jeuSetMathsBundledData = {
    "sport": "Tennis",
    "image": null,
    "images": [],
-   "video": null
+   "video": "https://video.twimg.com/amplify_video/2127091044672000001/vid/avc1/1280x720/HcUGFzZ08UQhDI0b.mp4"
   },
   {
    "title": "📊 Ils ont réussi à enchaîner plusieurs saisons avec au moins 90% de victoires sur le circuit principal : 🇺🇸 Jimmy Connors, entre 1974 et 1976 ↪️ 1974 : 95,9% (98…",
@@ -133,32 +133,6 @@ export const jeuSetMathsBundledData = {
    "image": "https://pbs.twimg.com/media/HYJlT_AXEAAnJLI.jpg?name=orig",
    "images": [
     "https://pbs.twimg.com/media/HYJlT_AXEAAnJLI.jpg?name=orig"
-   ],
-   "video": null
-  },
-  {
-   "title": "📊 L'Italie 🇮🇹 est la première équipe à se qualifier en finale de 4 éditions consécutives de Coupe Davis depuis la Suède 🇸🇪 qui avait réalisé un 7 à la suite entre 1983…",
-   "text": "📊 L'Italie 🇮🇹 est la première équipe à se qualifier en finale de 4 éditions consécutives de Coupe Davis depuis la Suède 🇸🇪 qui avait réalisé un 7 à la suite entre 1983 et 1989.",
-   "link": "https://x.com/JeuSetMaths/status/2126475946626535909",
-   "date": "2026-11-28T00:39:08.345000+00:00",
-   "source": "Jeu, set et maths",
-   "favorite": "Jeu, set et maths",
-   "sport": "Tennis",
-   "image": null,
-   "images": [],
-   "video": null
-  },
-  {
-   "title": "📊 Triple tenante du titre, l’équipe d’Italie 🇮🇹 de Coupe Davis a désormais remporté les 16 dernières rencontres qu’elle a disputées : 🇨🇱🇸🇪🇳🇱🇷🇸🇦🇺🇧🇷🇧🇪🇳🇱🇦🇷🇦🇺🇳🇱🇦🇹🇧🇪🇪🇸🇰🇷🇨🇿 📸…",
-   "text": "📊 Triple tenante du titre, l’équipe d’Italie 🇮🇹 de Coupe Davis a désormais remporté les 16 dernières rencontres qu’elle a disputées :\n🇨🇱🇸🇪🇳🇱🇷🇸🇦🇺🇧🇷🇧🇪🇳🇱🇦🇷🇦🇺🇳🇱🇦🇹🇧🇪🇪🇸🇰🇷🇨🇿\n\n📸 FITP / Tennis World",
-   "link": "https://x.com/JeuSetMaths/status/2126475493968945633",
-   "date": "2026-11-28T00:37:20.423000+00:00",
-   "source": "Jeu, set et maths",
-   "favorite": "Jeu, set et maths",
-   "sport": "Tennis",
-   "image": "https://pbs.twimg.com/media/HYJslyZXUAAdP3G.jpg?name=orig",
-   "images": [
-    "https://pbs.twimg.com/media/HYJslyZXUAAdP3G.jpg?name=orig"
    ],
    "video": null
   }

@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-wta-live",
-  "fetchedAt": "2026-12-04T20:48:01.431914+00:00",
+  "fetchedAt": "2026-12-05T07:42:10.814573+00:00",
   "rows": [
     {
       "rank": 1,
@@ -1599,7 +1599,7 @@
       "tournamentHistory": [
         {
           "text": "Angers DF",
-          "lastSeen": "2026-12-04T20:48:01.431914+00:00"
+          "lastSeen": "2026-12-05T07:42:10.814573+00:00"
         },
         {
           "text": "Angers QF",
@@ -1620,10 +1620,6 @@
         {
           "text": "Adélaïde 16e",
           "lastSeen": "2026-11-24T01:19:53.760113+00:00"
-        },
-        {
-          "text": "Sydney 3 DF",
-          "lastSeen": "2026-11-21T01:19:49.805131+00:00"
         }
       ]
     },
@@ -2476,10 +2472,6 @@
         {
           "text": "Sydney 3 F",
           "lastSeen": "2026-11-22T01:15:56.564819+00:00"
-        },
-        {
-          "text": "Sydney 3 DF",
-          "lastSeen": "2026-11-21T01:19:49.805131+00:00"
         }
       ]
     },
@@ -2526,12 +2518,45 @@
     },
     {
       "rank": 140,
+      "name": "Teodora Kostović",
+      "age": 19,
+      "country": "SRB",
+      "livePoints": 562,
+      "careerHigh": "139",
+      "movement": 10,
+      "pointsChange": 47,
+      "tournament": "Angers DF",
+      "previousTournaments": "",
+      "tournamentStatus": "en_lice",
+      "nextPoints": 594,
+      "maxPoints": 638,
+      "tournamentHistory": [
+        {
+          "text": "Angers DF",
+          "lastSeen": "2026-12-05T07:42:10.814573+00:00"
+        },
+        {
+          "text": "Angers QF",
+          "lastSeen": "2026-12-04T20:48:01.431914+00:00"
+        },
+        {
+          "text": "Angers 8e",
+          "lastSeen": "2026-12-02T02:20:54.561258+00:00"
+        },
+        {
+          "text": "Angers 16e",
+          "lastSeen": "2026-11-30T08:27:38.885576+00:00"
+        }
+      ]
+    },
+    {
+      "rank": 141,
       "name": "Simona Waltert",
       "age": 25,
       "country": "SUI",
       "livePoints": 561,
       "careerHigh": "81",
-      "movement": null,
+      "movement": -1,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2546,13 +2571,13 @@
       ]
     },
     {
-      "rank": 141,
+      "rank": 142,
       "name": "Clara Burel",
       "age": 25,
       "country": "FRA",
       "livePoints": 561,
       "careerHigh": "42",
-      "movement": 11,
+      "movement": 10,
       "pointsChange": 49,
       "tournament": "Angers DF",
       "previousTournaments": "",
@@ -2562,7 +2587,7 @@
       "tournamentHistory": [
         {
           "text": "Angers DF",
-          "lastSeen": "2026-12-04T20:48:01.431914+00:00"
+          "lastSeen": "2026-12-05T07:42:10.814573+00:00"
         },
         {
           "text": "Angers QF",
@@ -2575,13 +2600,13 @@
       ]
     },
     {
-      "rank": 142,
+      "rank": 143,
       "name": "Jeline Vandromme",
       "age": 19,
       "country": "BEL",
       "livePoints": 555,
       "careerHigh": "123",
-      "movement": null,
+      "movement": -1,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2591,13 +2616,13 @@
       "tournamentHistory": []
     },
     {
-      "rank": 143,
+      "rank": 144,
       "name": "Alice Tubello",
       "age": 25,
       "country": "FRA",
       "livePoints": 543,
       "careerHigh": "139",
-      "movement": null,
+      "movement": -1,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "Défaite Angers 16e",
@@ -2608,35 +2633,6 @@
         {
           "text": "Angers 16e",
           "lastSeen": "2026-12-01T01:58:31.876831+00:00"
-        }
-      ]
-    },
-    {
-      "rank": 144,
-      "name": "Teodora Kostović",
-      "age": 19,
-      "country": "SRB",
-      "livePoints": 540,
-      "careerHigh": "139",
-      "movement": 6,
-      "pointsChange": 25,
-      "tournament": "Angers QF",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
-      "nextPoints": 562,
-      "maxPoints": 638,
-      "tournamentHistory": [
-        {
-          "text": "Angers QF",
-          "lastSeen": "2026-12-04T20:48:01.431914+00:00"
-        },
-        {
-          "text": "Angers 8e",
-          "lastSeen": "2026-12-02T02:20:54.561258+00:00"
-        },
-        {
-          "text": "Angers 16e",
-          "lastSeen": "2026-11-30T08:27:38.885576+00:00"
         }
       ]
     },
