@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-wta-live",
-  "fetchedAt": "2026-12-05T20:27:13.928137+00:00",
+  "fetchedAt": "2026-12-06T07:27:58.977230+00:00",
   "rows": [
     {
       "rank": 1,
@@ -202,7 +202,7 @@
     {
       "rank": 13,
       "name": "Iva Jovic",
-      "age": 18,
+      "age": 19,
       "country": "USA",
       "livePoints": 2941,
       "careerHigh": "11",
@@ -2353,7 +2353,7 @@
       "tournamentHistory": [
         {
           "text": "Angers F",
-          "lastSeen": "2026-12-05T20:27:13.928137+00:00"
+          "lastSeen": "2026-12-06T07:27:58.977230+00:00"
         },
         {
           "text": "Angers DF",
@@ -2477,12 +2477,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Sydney 3 F",
-          "lastSeen": "2026-11-22T01:15:56.564819+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 139,
@@ -2649,7 +2644,7 @@
       "tournamentHistory": [
         {
           "text": "Quito F",
-          "lastSeen": "2026-12-05T20:27:13.928137+00:00"
+          "lastSeen": "2026-12-06T07:27:58.977230+00:00"
         }
       ]
     },

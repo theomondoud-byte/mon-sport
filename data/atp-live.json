@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-atp-live",
-  "fetchedAt": "2026-12-05T20:27:16.067440+00:00",
+  "fetchedAt": "2026-12-06T07:28:00.959265+00:00",
   "rows": [
     {
       "rank": 1,
@@ -1554,12 +1554,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Helsinki F (DF )",
-          "lastSeen": "2026-11-22T07:19:03.498748+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 90,
@@ -1687,12 +1682,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Helsinki F (DF )",
-          "lastSeen": "2026-11-22T07:19:03.498748+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 98,
