@@ -1631,7 +1631,7 @@ test('V17.11 : médailles lues dans les titres, distance de nage respectée',()=
  const event={favorite:'Léon Marchand',title:'Léon Marchand — 200 m 4 nages',date:'2026-12-01T12:00:00+01:00',type:'swim-event'};
  const art=(title,date)=>({title,link:'https://x.example/'+date,date,source:'Franceinfo'});
  assert.equal(competitionResultFromNews(event,[art('Léon Marchand champion du monde du 400 m 4 nages','2026-12-02T12:30:00Z')],[f]),null);
- assert.equal(competitionResultFromNews(event,[art('Mondiaux : Léon Marchand en argent sur 200 m 4 nages','2026-12-01T12:30:00Z')],[f]).label,'2e');
+ assert.equal(competitionResultFromNews(event,[art('Mondiaux : Léon Marchand en argent sur 200 m 4 nages','2026-12-01T12:30:00Z')],[f]).label,'🥈 Argent');
 });
 
 test('V17.11 : chaque favori a une prochaine échéance connue ou une explication',async()=>{
@@ -1651,7 +1651,7 @@ test('V17.11 : chaque favori a une prochaine échéance connue ou une explicatio
  for(const name of ['Léon Marchand','Sauveur Cristofini','Moïse Kouamé','Félix Lebrun','Alexis Lebrun','XV de France','Carlos Alcaraz','Rafael Jódar','Arthur Fils','Mirra Andreeva'])
   assert.ok(upcoming.some(e=>e.favorites.includes(name)),'Aucun événement à venir pour '+name);
  const marchand=upcoming.filter(e=>e.favorites.includes('Léon Marchand')&&!e.isCompetition).map(e=>e.title.replace('Léon Marchand — ',''));
- assert.deepEqual(marchand,['200 m 4 nages','200 m papillon','200 m brasse','Relais 4 × 200 m nage libre','400 m 4 nages','Relais 4 × 100 m 4 nages']);
+ assert.deepEqual(marchand,['200 m 4 nages','200 m papillon','Relais 4 × 200 m nage libre','400 m 4 nages','Relais 4 × 100 m 4 nages']);
  const final=upcoming.find(e=>/Afrique du Sud/.test(e.title));
  assert.equal(final.round,'Finale');
 });
@@ -1763,4 +1763,25 @@ test('V18.2 : boutons ℹ️ et ⚙️, mode d’emploi',async()=>{
  const html=renderHelp({version:'V18.2'});
  for(const title of ['Résultats','Articles','Choisir ses favoris','Partager','Installer sur le téléphone','Sources et limites'])assert.match(html,new RegExp(title));
  assert.match(html,/Glisse un article vers la gauche/);
+});
+
+test('V18.3 : audit du 6 décembre — Mondiaux de Pékin, finale de Coupe Davis, titres d’articles',async()=>{
+ const {extraProgramFor}=await import('../verified-program.js');
+ const favs=['Léon Marchand','Sauveur Cristofini','Carlos Alcaraz','Rafael Jódar'].map(name=>({name}));
+ const now=new Date('2026-12-06T18:00:00Z');
+ const p=extraProgramFor(favs,now);
+ const rows=makeAgenda({verified:[...p.past,...p.pending],expanded:p.future});
+ const marchand=rows.filter(r=>r.favorites.includes('Léon Marchand')&&r.date>='2026-12-01');
+ assert.ok(!marchand.some(r=>r.pendingResult),'aucune épreuve « à vérifier » : '+marchand.filter(r=>r.pendingResult).map(r=>r.title));
+ assert.deepEqual(marchand.filter(r=>r.resultRank===1).map(r=>r.title.replace('Léon Marchand — ','')).sort(),['200 m 4 nages','200 m papillon','400 m 4 nages']);
+ assert.equal(rows.filter(r=>/Coupe Davis/.test(r.title)&&r.pendingResult).length,0);
+ const final=rows.find(r=>r.title==='Italie — Espagne');
+ assert.equal(final.score,'2 – 1');assert.deepEqual(final.favorites.sort(),['Carlos Alcaraz','Rafael Jódar']);
+ const f={name:'Léon Marchand',apiName:'Léon Marchand'};
+ assert.equal(rankFromTitle('L’équipe de France, lancée par Léon Marchand, remporte l’argent sur le 4x200 m nage libre',f),2);
+ assert.equal(rankFromTitle('Portés par Léon Marchand et Maxime Grousset, les nageurs français décrochent le bronze',f),3);
+ assert.equal(rankFromTitle('Léon Marchand s’offre un troisième titre mondial en petit bassin, sur 400 m 4 nages',f),1);
+ const relay={favorite:'Léon Marchand',title:'Léon Marchand — Relais 4 × 200 m nage libre',date:'2026-12-04T12:00:00+01:00',type:'swim-event',origin:{type:'swim-event',sport:'Natation'}};
+ assert.equal(competitionResultFromNews(relay,[{title:'L’équipe de France, lancée par Léon Marchand, remporte l’argent sur le 4x200 m nage libre',link:'https://x.example/r',date:'2026-12-04T12:40:00Z',source:'Franceinfo'}],[f]).label,'🥈 Argent');
+ assert.ok(relevantFavoriteNews({title:'10-man Real Madrid salvage a point vs. Athletic Club',sport:''},[{name:'Real Madrid',apiName:'Real Madrid'}]));
 });

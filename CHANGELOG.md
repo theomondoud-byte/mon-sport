@@ -4,6 +4,17 @@ Les versions les plus récentes sont en haut. Le fonctionnement actuel de l'appl
 
 ---
 
+# L'Épique V18.3 — audit du 6 décembre
+
+- **Mondiaux en petit bassin (Pékin)** : les six cartes de Léon Marchand restaient « Résultat non disponible ». Résultats enregistrés avec leur source : 🥇 200 m 4 nages (record du monde), 🥇 200 m papillon, 🥈 relais 4 × 200 m, 🥇 400 m 4 nages (record du monde), 🥉 relais 4 × 100 m 4 nages. Le 200 m brasse, annoncé dans un premier programme, n'a pas été nagé : carte retirée. Sauveur Cristofini : 🥈 avec le relais 4 × 200 m.
+- **Finale de Coupe Davis** : Italie — Espagne 2–1 (cadre rouge pour Alcaraz et Jódar), avec le détail des trois matchs. La carte de la compétition n'est plus « à vérifier ».
+- **Compétition terminée** (Mondiaux, Coupe Davis…) : la carte disparaît dès que ses épreuves ou rencontres ont un résultat.
+- **Résultats lus dans les articles** : élargi du cyclisme à la natation et aux tournois. « Remporte l'argent » est lu comme une 2e place (et non une victoire), « décrochent le bronze » comme une 3e, « 4x200 m » est reconnu ; en natation, le résultat s'affiche 🥇 Or / 🥈 Argent / 🥉 Bronze.
+- Articles : « 10-man Real Madrid salvage a point » et les titres de médailles ou de records du monde sont reconnus comme des résultats.
+- Prochaines échéances mises à jour (saison terminée pour Marchand, Cristofini, Coton, Alcaraz et Jódar).
+
+---
+
 # L'Épique V18.2 — nouveau logo partout, boutons ⚙️ Réglages et ℹ️ Mode d'emploi
 
 - **Ancien logo encore visible** (onglet du navigateur…) : les icônes gardaient la même adresse, si bien que le navigateur et le cache hors connexion de l'appli conservaient l'ancienne image. Toutes les icônes ont désormais une adresse versionnée (renouvelée à chaque version) et le cache hors connexion se recharge depuis le réseau. Ajout d'icônes d'onglet arrondies (SVG, 32 et 48 px), d'une icône Apple 180 px, d'icônes Android séparées « standard » et « adaptative », et d'un aperçu de partage (titre, description et logo quand on envoie le lien dans une messagerie).

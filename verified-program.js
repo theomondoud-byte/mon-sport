@@ -23,6 +23,11 @@ const NEXTGEN='https://www.tennisworlditalia.com/en/tennis/news/Atp_Tennis/10860
 const DAVIS_SEMIS='https://www.universtennis.com/2026/11/26/coupe-davis-programme-des-demi-finales-compositions-probables-horaires-et-diffusion-tv/';
 const WTT_FINALS='https://tennis2table.com/actualite/internationale/wtt-world-table-tennis/wtt-finals-hong-kong-2026-felix-et-alexis-lebrun-parmi-les-16-meilleurs-de-la-saison.html';
 const AO='https://www.redbull.com/fr-fr/open-australie-guide';
+const PEKIN_200QN='https://www.sudradio.fr/sud-radio/mondiaux-petit-bassin-or-et-record-mondial-pulverise-pour-leon-marchand-sur-200-m-4-nages';
+const PEKIN_200PAP='https://www.dhnet.be/dernieres-depeches/2026/12/03/mondiaux-petit-bassin-intouchable-leon-marchand-frappe-encore-ZGETOPLCCRF5FKMEHBJYSQDLOA/';
+const PEKIN_FIN='https://www.france24.com/fr/info-en-continu/20261206-mondiaux-petit-bassin-marchand-conclut-son-r%C3%A9cital-le-relais-fran%C3%A7ais-en-bronze';
+const PEKIN_CRISTOFINI='https://www.corsenetinfos.corsica/Natation-a-17-ans-Sauveur-Cristofini-le-jeune-corse-sacre-vice-champion-du-monde-avec-le-relais-francais_a94023.html';
+const DAVIS_FINAL='https://www.aljazeera.com/sports/2026/11/30/musetti-guides-italy-past-alcarazs-spain-to-fourth-straight-davis-cup-win';
 const SINGAPORE='https://www.straitstimes.com/sport/mexican-young-star-isaac-del-toro-wins-tour-de-france-singapore-criterium';
 // Niveau de vérification : "affiche" pour une rencontre et un adversaire annoncés ;
 // "engagé" pour une participation annoncée à une compétition sans tableau précis ;
@@ -55,7 +60,7 @@ const UPCOMING=[
  // Mondiaux en petit bassin (Pékin, 1er–6 décembre) : 18 Bleus sélectionnés.
  ...['Léon Marchand','Sauveur Cristofini'].map(name=>
   fixture(name,'pekin-sc-2026','2026-12-01T03:00:00+01:00','Mondiaux en petit bassin — Pékin','Championnats du monde 25 m · 1er–6 décembre',PEKIN,{sport:'Natation',type:'swim-competition',scheduledCompetition:true,endDate:'2026-12-06T13:00:00+01:00',participationLevel:'engagé',organizer:'FFN / World Aquatics',notes:'Séries la nuit (heure de Paris), finales à 12 h (11 h le dimanche).'})),
- ...[['2026-12-01','200 m 4 nages'],['2026-12-03','200 m papillon'],['2026-12-04','200 m brasse'],['2026-12-04','Relais 4 × 200 m nage libre'],['2026-12-05','400 m 4 nages'],['2026-12-06','Relais 4 × 100 m 4 nages']].map(([day,event])=>
+ ...[['2026-12-01','200 m 4 nages'],['2026-12-03','200 m papillon'],['2026-12-04','Relais 4 × 200 m nage libre'],['2026-12-05','400 m 4 nages'],['2026-12-06','Relais 4 × 100 m 4 nages']].map(([day,event])=>
   fixture('Léon Marchand','pekin-'+day+'-'+event.replace(/\W/g,''),day+(day==='2026-12-06'?'T11:00:00+01:00':'T12:00:00+01:00'),'Léon Marchand — '+event,'Mondiaux en petit bassin · Pékin · heure de la finale',MARCHAND_PROGRAM,{sport:'Natation',type:'swim-event',exactTime:true,organizer:'FFN',participationLevel:'engagé',notes:'Heure indiquée : celle de la finale (heure de Paris) ; les séries ont lieu le matin à Pékin, dans la nuit en France.'})),
  // Next Gen ATP Finals (Reggio de Calabre) : Kouamé qualifié, 2e tête de série.
  fixture('Moïse Kouamé','nextgen-2026','2026-12-09T12:00:00+01:00','Moïse Kouamé — Next Gen ATP Finals','Next Gen ATP Finals · Reggio de Calabre · 9–13 déc.',NEXTGEN,{sport:'Tennis',type:'tennis-competition',scheduledCompetition:true,endDate:'2026-12-13T23:59:00+01:00',participationLevel:'engagé',organizer:'ATP',notes:'Qualifié directement, 2e tête de série derrière Martín Landaluce ; plus jeune qualifié de l’histoire du tournoi. Poules puis demi-finales et finale.'}),
@@ -119,7 +124,24 @@ const result=(id,date,title,score,category,type='cycling')=>({
  status:'Terminé',type,snapshot:true,cycleUnit:type==='cycling-stage'?'étape':'course',
  sport:'Cyclisme'
 });
+// Résultats des Mondiaux en petit bassin (Pékin) et de la finale de Coupe Davis.
+const swim=(name,day,hour,event,score,rank,url,notes='')=>({id:'v10-pekin-'+name.replace(/\W/g,'')+'-'+day+'-'+event.replace(/\W/g,''),
+ date:day+'T'+hour+':00+01:00',favorite:name,title:name+' — '+event,score,resultRank:rank,competition:'Mondiaux en petit bassin · Pékin',
+ source:'Presse · '+day.slice(8)+' décembre 2026',sourceUrl:url,status:'Terminé',type:'swim-result',exactTime:true,sport:'Natation',notes});
+const RESULTS_DEC=[
+ swim('Léon Marchand','2026-12-01','12:00','200 m 4 nages','🥇 Or · record du monde',1,PEKIN_200QN),
+ swim('Léon Marchand','2026-12-03','12:00','200 m papillon','🥇 Or',1,PEKIN_200PAP),
+ swim('Léon Marchand','2026-12-04','12:00','Relais 4 × 200 m nage libre','🥈 Argent',2,PEKIN_FIN,'Derrière les États-Unis (record du monde). Sauveur Cristofini faisait partie du relais.'),
+ swim('Sauveur Cristofini','2026-12-04','12:00','Relais 4 × 200 m nage libre','🥈 Argent',2,PEKIN_CRISTOFINI,'Vice-champion du monde avec le relais français (6:40.51), derrière les États-Unis.'),
+ swim('Léon Marchand','2026-12-05','12:00','400 m 4 nages','🥇 Or · record du monde',1,PEKIN_FIN),
+ swim('Léon Marchand','2026-12-06','11:00','Relais 4 × 100 m 4 nages','🥉 Bronze',3,PEKIN_FIN,'Troisième relayeur ; derrière les États-Unis et la Russie. Bilan : 5 médailles dont 3 titres.'),
+ ...['Carlos Alcaraz','Rafael Jódar'].map(name=>({id:'v10-davis-final-2026',date:'2026-11-29T15:00:00+01:00',favorite:name,
+  home:'Italie',away:'Espagne',homeScore:2,awayScore:1,winner:false,exactTime:true,competition:'Coupe Davis · finale · Bologne',
+  source:'Al Jazeera · 30 novembre 2026',sourceUrl:DAVIS_FINAL,status:'Terminé',type:'team',sport:'Tennis',
+  notes:'Musetti bat Jódar 6-7 6-2 6-2, Alcaraz bat Cobolli 6-2 7-6, puis Musetti / Vavassori battent Alcaraz / Granollers 6-2 7-5 dans le double décisif. 4e titre de suite pour l’Italie.'}))
+];
 const PAST=[
+ ...RESULTS_DEC,
  {id:'v10-criterium-saitama',date:'2026-11-15T12:00:00+09:00',favorite:'Paul Seixas',
   title:'Paul Seixas — Critérium de Saitama',score:'1er',competition:'Critérium ASO · exhibition',
   source:'Cyclingnews · 15 novembre 2026',sourceUrl:SAITAMA_RESULT,status:'Terminé',
@@ -157,7 +179,7 @@ export function extraProgramFor(favorites,now=new Date()){
 // Prochaine échéance connue de chaque favori (vérifiée le 27 novembre 2026),
 // affichée quand aucun événement n'est programmé dans la période choisie.
 // Chaque favori DOIT avoir une entrée (test de couverture).
-export const NEXT_CHECKED='2026-11-27';
+export const NEXT_CHECKED='2026-12-06';
 const ESPN_AUTO={text:'Prochains matchs ajoutés automatiquement depuis ESPN dès leur programmation.',url:'https://www.espn.com/soccer/'};
 export const NEXT_NOTES={
  'Real Madrid':ESPN_AUTO,'FC Barcelone':ESPN_AUTO,'PSG':ESPN_AUTO,
@@ -165,15 +187,15 @@ export const NEXT_NOTES={
  'San Antonio Spurs':{...ESPN_AUTO,url:'https://www.espn.com/nba/team/schedule/_/name/sa'},'Victor Wembanyama':{...ESPN_AUTO,url:'https://www.espn.com/nba/team/schedule/_/name/sa'},
  'Équipe de France de football':{text:'Quarts de finale de la Ligue des nations entre le 25 et le 30 mars 2027 (adversaire après le tirage).',url:'https://www.fff.fr/article/16250-les-bleus-fixes-pour-l-automne.html'},
  'XV de France':{text:'Après la finale du Championnat des Nations (29 novembre) : Tournoi des Six Nations 2027, à partir de février. Les matchs sont ajoutés automatiquement depuis World Rugby.',url:'https://www.ffr.fr/equipe-de-france/rugby-a-xv/xv-de-france-masculin'},
- 'Léon Marchand':{text:'Mondiaux en petit bassin à Pékin du 1er au 6 décembre ; aucune compétition annoncée ensuite.',url:MARCHAND_PROGRAM},
- 'Sauveur Cristofini':{text:'Mondiaux en petit bassin à Pékin du 1er au 6 décembre (programme individuel non publié).',url:PEKIN},
+ 'Léon Marchand':{text:'Mondiaux de Pékin terminés : 5 médailles dont 3 titres (200 m 4 nages, 200 m papillon, 400 m 4 nages). Aucune compétition annoncée ensuite.',url:PEKIN_FIN},
+ 'Sauveur Cristofini':{text:'Mondiaux de Pékin terminés (argent avec le relais 4 × 200 m). Aucune compétition annoncée ensuite.',url:PEKIN_CRISTOFINI},
  'Félix Lebrun':{text:'Coupe du monde mixte (Chengdu, 29 nov.–6 déc.) puis WTT Finals (Hong Kong, 9–13 déc.). Dates des prochaines journées de Pro A non publiées.',url:WTT_FINALS},
  'Alexis Lebrun':{text:'Coupe du monde mixte (Chengdu, 29 nov.–6 déc.) puis WTT Finals (Hong Kong, 9–13 déc.). Dates des prochaines journées de Pro A non publiées.',url:WTT_FINALS},
- 'Flavien Coton':{text:'Coupe du monde mixte (Chengdu, 29 nov.–6 déc.) ; calendrier 2027 non publié.',url:MIXED},
+ 'Flavien Coton':{text:'Coupe du monde mixte de Chengdu terminée ; calendrier 2027 non publié.',url:MIXED},
  'Paul Seixas':{text:'Saison 2026 terminée (victoire au Critérium de Saitama). Programme 2027 non annoncé ; il reste chez Decathlon CMA CGM.',url:'https://www.cyclingnews.com/pro-cycling/transfers/paul-seixas-draws-a-line-under-intense-transfer-speculation-with-confirmation-he-will-remain-with-decathlon-cma-in-2027/'},
  'Arthur Fils':{text:'Open d’Australie du 17 au 31 janvier 2027 (inscriptions non publiées).',url:AO},
- 'Carlos Alcaraz':{text:'Coupe Davis jusqu’au 29 novembre, puis Open d’Australie du 17 au 31 janvier 2027.',url:AO},
- 'Rafael Jódar':{text:'Coupe Davis jusqu’au 29 novembre, puis Open d’Australie du 17 au 31 janvier 2027.',url:AO},
+ 'Carlos Alcaraz':{text:'Saison terminée (finaliste de la Coupe Davis). Open d’Australie du 17 au 31 janvier 2027.',url:AO},
+ 'Rafael Jódar':{text:'Saison terminée (finaliste de la Coupe Davis). Open d’Australie du 17 au 31 janvier 2027.',url:AO},
  'Jannik Sinner':{text:'Saison terminée (genou) ; forfait annoncé pour l’Open d’Australie 2027 (ESPN, 26 novembre).',url:'https://www.espn.com/tennis/'},
  'Moïse Kouamé':{text:'Next Gen ATP Finals (Reggio de Calabre, 9–13 déc.), puis Open d’Australie 2027 (qualifications dès le 11 janvier).',url:NEXTGEN},
  'Mirra Andreeva':{text:'Open d’Australie du 17 au 31 janvier 2027 (inscriptions non publiées).',url:AO}

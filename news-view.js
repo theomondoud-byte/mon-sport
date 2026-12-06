@@ -1,6 +1,6 @@
-import {sportInfo,sourceImage} from './sports-media.js?v=18.2.0';
-import {filterSportsNews} from './sports-articles.js?v=18.2.0';
-import {sourceIcon} from './source-icons.js?v=18.2.0';
+import {sportInfo,sourceImage} from './sports-media.js?v=18.3.0';
+import {filterSportsNews} from './sports-articles.js?v=18.3.0';
+import {sourceIcon} from './source-icons.js?v=18.3.0';
 // L'Épique — fil chronologique, sélection de sources et lecture intégrée.
 const HOUR=3600000;
 const DAY=24*HOUR;
@@ -274,7 +274,7 @@ export function renderArticleBody(text,esc){
 // Pertinence (hors FFL et Jeu, set et maths) : on garde les comptes rendus
 // de matchs joués et les records, on écarte avant-matchs, interviews,
 // programmes TV, pronostics et rumeurs de transfert.
-const RESULT_WORDS=/\b(s impose|victorieux|victorieuse|victorieuses|sacres|sacrees|recompense|recompenses|recompensee|elu|elue|velo d or|ballon d or|trophee|halt|halts|halted|stun|stuns|stunned|upset|upsets|breeze|breezes|breeze past|cruise|cruises|thrash|thrashes|hammer|hammers|sink|sinks|hat trick|brace|sent off|comeback|rally|rallies|survive|survives|hold off|holds off|overpower|overpowers|dominate|dominates|crush|crushes|tenu en echec|tenue en echec|tenus en echec|accroche|accrochee|accroches|neutralise|neutralisee|partagent les points|concede le nul|freine|stoppe|enchaine|l emporte|bat|battu|battue|bats|victoire|vainqueur|gagne|remporte|remportee?|elimine|eliminee?|elimination|qualifie|qualifiee?|sacre|sacree?|titre|champion|championne|medaille|podium|defaite|s incline|renverse|domine|ecrase|corrige|triomphe|match nul|score|buteur|marque|doublé|double|triple double|double double|points|rebonds|passes decisives|chrono|s offre|prend sa revanche|revanche|dompte|fait tomber|surclasse|vient a bout|terrasse|balaie|balaye|arrache|sombre|chute|tombe|craque|cede|revivez|heroique|exploit|ne font qu une bouchee|deroule|file en|se hisse|couronne|beat|beats|beaten|defeat|defeats|defeated|win|wins|won|victory|rout|routs|edge|edges|tops|outlast|scores|scored|rebounds|assists|advance|advances|eliminated|loses|lost|falls|title|clinch|clinches)\b/;
+const RESULT_WORDS=/\b(s impose|salvage|salvages|rescue|rescues|decroche|decrochent|bronze|titre mondial|record du monde|victorieux|victorieuse|victorieuses|sacres|sacrees|recompense|recompenses|recompensee|elu|elue|velo d or|ballon d or|trophee|halt|halts|halted|stun|stuns|stunned|upset|upsets|breeze|breezes|breeze past|cruise|cruises|thrash|thrashes|hammer|hammers|sink|sinks|hat trick|brace|sent off|comeback|rally|rallies|survive|survives|hold off|holds off|overpower|overpowers|dominate|dominates|crush|crushes|tenu en echec|tenue en echec|tenus en echec|accroche|accrochee|accroches|neutralise|neutralisee|partagent les points|concede le nul|freine|stoppe|enchaine|l emporte|bat|battu|battue|bats|victoire|vainqueur|gagne|remporte|remportee?|elimine|eliminee?|elimination|qualifie|qualifiee?|sacre|sacree?|titre|champion|championne|medaille|podium|defaite|s incline|renverse|domine|ecrase|corrige|triomphe|match nul|score|buteur|marque|doublé|double|triple double|double double|points|rebonds|passes decisives|chrono|s offre|prend sa revanche|revanche|dompte|fait tomber|surclasse|vient a bout|terrasse|balaie|balaye|arrache|sombre|chute|tombe|craque|cede|revivez|heroique|exploit|ne font qu une bouchee|deroule|file en|se hisse|couronne|beat|beats|beaten|defeat|defeats|defeated|win|wins|won|victory|rout|routs|edge|edges|tops|outlast|scores|scored|rebounds|assists|advance|advances|eliminated|loses|lost|falls|title|clinch|clinches)\b/;
 const RECORD_WORDS=/\b(record|records|historique|histoire|inedit|premier joueur|premiere joueuse|plus jeune|career high|franchise record|first player|youngest|all time|milestone)\b/;
 const SCORE_PATTERN=/\b\d{1,3}\s?[-–]\s?\d{1,3}\b/;
 const OFF_TOPIC=/\b(affrontera|affronter|affronte ce|se frottera|defiera|avant le match|avant de jouer|programme|horaire|a quelle heure|chaine|diffusion|en direct|pronostic|pronostics|cote|cotes|compo|composition probable|mercato|transfert|rumeur|contrat|prolongation|interview|confie|estime|selon lui|reagit|conference de presse|blessure|blesse|forfait|preview|how to watch|odds|picks|prediction|betting|injury|injured|trade|rumor|contract|what to watch|ce qu il faut savoir|visit|visits|host|hosts|take on|takes on|to face|faces|square off|matchup|slate|fantasy|best player|ranking the|power rankings|grades)\b/;
@@ -378,11 +378,11 @@ export function rankFromTitle(title,favorite){
  if(!alias)return null;
  const after=text.slice(text.indexOf(' '+alias+' ')+alias.length+1);
  // « Paul Seixas s'impose / remporte / gagne… » : le coureur est le sujet.
+ // Médaille d'abord : « remporte l'argent » est une 2e place, pas une victoire.
+ const medal=(after.match(/^\s*(?:\S+\s+){0,9}?(?:medaille d |medaille de |decroche l |decroche le |decrochent le |remporte l |remporte le |en |l |le )?(or|argent|bronze)\b/)||[])[1];
+ if(medal)return {or:1,argent:2,bronze:3}[medal];
  if(/^\s*(?:\S+\s+){0,5}?(s impose|remporte|remportant|gagne|gagnant|triomphe|s adjuge|est sacre|vainqueur|s envole vers la victoire|signe la victoire|s offre|decroche la victoire)\b/.test(after))return 1;
  if(/\b(victoire|succes|sacre) de (?:\w+ )?$/.test(text.slice(0,text.indexOf(' '+alias+' ')+1)))return 1;
- // Natation, athlétisme… : « Léon Marchand en argent sur 200 m 4 nages ».
- const medal=(after.match(/^\s*(?:\S+\s+){0,6}?(?:medaille d |medaille de |decroche l |remporte l |en |l )?(or|argent|bronze)\b/)||[])[1];
- if(medal)return {or:1,argent:2,bronze:3}[medal];
  if(/^\s*(?:\S+\s+){0,4}?(champion|championne) du monde\b/.test(after))return 1;
  const m=after.match(/^\s*(?:\S+\s+){0,4}?(?:termine|prend|se classe|finit|decroche)?\s*(?:la\s+|a la\s+)?(\d{1,2})\s*(?:e|eme|er|ere)\b/)
   ||after.match(/^\s*(?:\S+\s+){0,4}?(?:termine|prend|se classe|finit|decroche)\s+(?:la\s+|a la\s+)?(premier|premiere|deuxieme|second|seconde|troisieme|quatrieme|cinquieme|sixieme|septieme|huitieme|neuvieme|dixieme)\b/);
@@ -424,7 +424,7 @@ export function competitionResultFromNews(item,news=[],favorites=[]){
   if(!mentions(noHashtags(article.title),raceWords))continue;
   // Épreuve de natation / athlétisme : la distance doit aussi correspondre
   // (« 200 m 4 nages » n'est pas « 400 m 4 nages »).
-  if(distance&&!new RegExp('\\b'+distance+'\\s?m\\b').test(noHashtags(article.title)))continue;
+  if(distance&&!new RegExp('(?<!\\d)'+distance+'\\s?m\\b').test(noHashtags(article.title)))continue;
   // En tennis, « s'incline au deuxième tour » n'est pas une 2e place.
   const exit=tennis?tennisExitFromTitle(article.title,favorite):'';
   const rankRaw=exit?null:rankFromTitle(article.title,favorite);
@@ -434,7 +434,8 @@ export function competitionResultFromNews(item,news=[],favorites=[]){
  }
  if(!best)return null;
  const a=best.article;
- const label=best.exit||(tennis&&best.rank===1?'Titre':best.rank===1?'1er':best.rank+'e');
+ const swimming=/swim|natation/i.test(String(item.origin?.type||item.type||'')+' '+String(item.origin?.sport||''));
+ const label=best.exit||(tennis&&best.rank===1?'Titre':swimming&&best.rank<=3?['🥇 Or','🥈 Argent','🥉 Bronze'][best.rank-1]:best.rank===1?'1er':best.rank+'e');
  return {rank:best.rank,label,article:{title:cleanTitle(a.title),excerpt:safeExcerpt(a.excerpt||a.description),link:a.link,source:newsSourceName(a),image:a.image||''}};
 }
 export function renderNewsView({news=[],loading=false,hasWorker=false,photos={},esc,safeUrl,now=new Date(),sourceFilter='Tous',selectedSources=[],sportFilter='Tous',favoriteFilter='Tous',favorites=[],showAllRelated=false,readKeys=new Set(),readView='unread',keepVisible=new Set(),tweets=null,matches=[]}={}){

@@ -1,24 +1,24 @@
-import {recentKouameSnapshot,recentSinnerSnapshot,tennisSnapshot2026,loadArchiveTennis,TENNIS_HISTORY_SOURCE,TENNIS_LATEST_SOURCE,SINNER_MATCH_SOURCE} from './tennis-history.js?v=18.2.0';
-import {createOnceLoader} from './session-loader.js?v=18.2.0';
-import {makeAgenda,mergeSpursAndWembanyama} from './agenda-model.js?v=18.2.0';
-import {renderAgendaView} from './agenda-ui.js?v=18.2.0';
-import {RANKINGS,renderRankingsView,fetchRankings,rankingForFavorite} from './rankings-view.js?v=18.2.0';
-import {fetchFFLNews,fetchJeuSetMathsNews,readAvailableJeuSetMathsNews,findMatchArticles} from './sports-articles.js?v=18.2.0';
-import {fetchAgendaFavorite} from './agenda-fetch.js?v=18.2.0';
-import {loadFavoritePhotos,clearPhotoCache,photoInitials,registerLogos} from './photos.js?v=18.2.0';
-import {extraProgramFor} from './verified-program.js?v=18.2.0';
-import {verifiedExtraFor} from './verified-extra-v11.js?v=18.2.0';
-import {coverageFor,registerCoverage} from './coverage-v11.js?v=18.2.0';
-import {renderNewsView,newsLastWeek,fetchSportsNews,renderArticleBody,renderBlocks,matchSummaryArticle,articleKey,competitionResultFromNews} from './news-view.js?v=18.2.0';
-import {loadEventDetails,renderEventDetails,hasEspnSheet,cyclingQuery,renderClassification} from './event-details.js?v=18.2.0';
-import {verified2026For} from './audit-2026.js?v=18.2.0';
-import {renderAudit2026} from './audit-ui.js?v=18.2.0';
-import {auditEspn2026} from './audit-espn-2026.js?v=18.2.0';
-import {APP_LABEL,APP_VERSION} from './version.js?v=18.2.0';
-import {tennisExplorerItems} from './tennis-explorer.js?v=18.2.0';
-import {DEFAULT_FAVORITES,startupSelection,writeSelection,isDefaultSelection,shareUrl,espnLeaguesFor,favoriteFromToken,customFavorite,MAX_FAVORITES} from './catalog.js?v=18.2.0';
-import {renderFavoritesEditor,renderResults} from './favorites-editor.js?v=18.2.0';
-import {renderHelp} from './help-view.js?v=18.2.0';
+import {recentKouameSnapshot,recentSinnerSnapshot,tennisSnapshot2026,loadArchiveTennis,TENNIS_HISTORY_SOURCE,TENNIS_LATEST_SOURCE,SINNER_MATCH_SOURCE} from './tennis-history.js?v=18.3.0';
+import {createOnceLoader} from './session-loader.js?v=18.3.0';
+import {makeAgenda,mergeSpursAndWembanyama} from './agenda-model.js?v=18.3.0';
+import {renderAgendaView} from './agenda-ui.js?v=18.3.0';
+import {RANKINGS,renderRankingsView,fetchRankings,rankingForFavorite} from './rankings-view.js?v=18.3.0';
+import {fetchFFLNews,fetchJeuSetMathsNews,readAvailableJeuSetMathsNews,findMatchArticles} from './sports-articles.js?v=18.3.0';
+import {fetchAgendaFavorite} from './agenda-fetch.js?v=18.3.0';
+import {loadFavoritePhotos,clearPhotoCache,photoInitials,registerLogos} from './photos.js?v=18.3.0';
+import {extraProgramFor} from './verified-program.js?v=18.3.0';
+import {verifiedExtraFor} from './verified-extra-v11.js?v=18.3.0';
+import {coverageFor,registerCoverage} from './coverage-v11.js?v=18.3.0';
+import {renderNewsView,newsLastWeek,fetchSportsNews,renderArticleBody,renderBlocks,matchSummaryArticle,articleKey,competitionResultFromNews} from './news-view.js?v=18.3.0';
+import {loadEventDetails,renderEventDetails,hasEspnSheet,cyclingQuery,renderClassification} from './event-details.js?v=18.3.0';
+import {verified2026For} from './audit-2026.js?v=18.3.0';
+import {renderAudit2026} from './audit-ui.js?v=18.3.0';
+import {auditEspn2026} from './audit-espn-2026.js?v=18.3.0';
+import {APP_LABEL,APP_VERSION} from './version.js?v=18.3.0';
+import {tennisExplorerItems} from './tennis-explorer.js?v=18.3.0';
+import {DEFAULT_FAVORITES,startupSelection,writeSelection,isDefaultSelection,shareUrl,espnLeaguesFor,favoriteFromToken,customFavorite,MAX_FAVORITES} from './catalog.js?v=18.3.0';
+import {renderFavoritesEditor,renderResults} from './favorites-editor.js?v=18.3.0';
+import {renderHelp} from './help-view.js?v=18.3.0';
 // Relais fixé dans l'application. Favoris : sélection d'origine (20) tant que
 // l'appareil n'en a pas choisi d'autres ; un lien partagé (?f=…) s'applique
 // directement s'il n'y a pas de sélection personnelle, sinon il est proposé.
@@ -484,8 +484,9 @@ function agendaItems(){
  let stored={};try{stored=JSON.parse(localStorage.getItem('monsport-race-results-v1')||'{}');}catch{}
  let changed=false;
  for(const item of items){
-  const cycling=/cycl/i.test(String(item.type||''))||/cyclisme/i.test(String(item.origin?.sport||''));
-  if(!cycling||!(item.isCompetition||item.pendingResult)||Date.parse(item.date)>now)continue;
+  // Courses cyclistes, épreuves de natation, tournois : résultat lu dans les titres.
+  const individual=/cycl|swim|competition/i.test(String(item.type||''))||/cyclisme|natation/i.test(String(item.origin?.sport||''));
+  if(!individual||!(item.isCompetition||item.pendingResult)||Date.parse(item.date)>now)continue;
   let found=competitionResultFromNews(item,[...rawNews,...news],favorites);
   if(found){if(!stored[item.key]){stored[item.key]=found;changed=true;}}
   else found=stored[item.key];

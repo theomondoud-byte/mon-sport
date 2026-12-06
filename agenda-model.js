@@ -120,8 +120,11 @@ export function makeAgenda({teams=[],individuals=[],history=[],verified=[],expan
   if(twin)twin.favorites=[...new Set([...twin.favorites,...r.favorites])];
   return !twin;
  });
+ // Une compétition terminée (Mondiaux, Coupe Davis…) n'est plus « à vérifier »
+ // quand ses épreuves ou rencontres ont un résultat entre son début et sa fin.
+ const within=(o,r)=>{const t=Date.parse(o.date),a=Date.parse(r.date),b=Date.parse(r.endDate||r.date)+86400000;return t>=a-3600000&&t<=b;};
  return rows.filter(r=>!r.pendingResult||!rows.some(o=>o!==r&&!o.pendingResult&&!o.isCompetition&&(o.finished||o.live)
-  &&o.favorites.some(f=>r.favorites.includes(f))&&Math.abs(Date.parse(o.date)-Date.parse(r.date))<30*3600000));
+  &&o.favorites.some(f=>r.favorites.includes(f))&&(Math.abs(Date.parse(o.date)-Date.parse(r.date))<30*3600000||(r.isCompetition&&r.endDate&&within(o,r)))));
 }
 // Associer les statistiques individuelles confirmées au match ESPN des Spurs.
 // Pas de deuxième carte NBA pour Wembanyama ni de présence présumée lorsqu'il n'a pas joué.

@@ -1,6 +1,6 @@
 // L'Épique — écran « Mes favoris » : ajout depuis le catalogue, favori libre,
 // retrait, retour à la sélection d'origine et partage par lien.
-import {searchCatalog,LEVELS,FREE_SPORTS,MAX_FAVORITES,norm} from './catalog.js?v=18.2.0';
+import {searchCatalog,LEVELS,FREE_SPORTS,MAX_FAVORITES,norm} from './catalog.js?v=18.3.0';
 export const SPORT_ICONS={Football:'⚽',Tennis:'🎾',Rugby:'🏉',Basketball:'🏀',Cyclisme:'🚴',Natation:'🏊','Tennis de table':'🏓',
  Athlétisme:'🏃',Handball:'🤾',Judo:'🥋','Formule 1':'🏎️',Golf:'⛳',Autre:'⭐'};
 const icon=sport=>SPORT_ICONS[sport]||'⭐';
