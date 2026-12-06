@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-wta-live",
-  "fetchedAt": "2026-12-06T07:27:58.977230+00:00",
+  "fetchedAt": "2026-12-06T20:28:31.114461+00:00",
   "rows": [
     {
       "rank": 1,
@@ -1733,10 +1733,6 @@
         {
           "text": "Buenos Aires 16e",
           "lastSeen": "2026-11-24T19:08:17.308666+00:00"
-        },
-        {
-          "text": "Colina F",
-          "lastSeen": "2026-11-22T18:57:01.263261+00:00"
         }
       ]
     },
@@ -2122,28 +2118,45 @@
     },
     {
       "rank": 124,
+      "name": "Clara Burel",
+      "age": 25,
+      "country": "FRA",
+      "livePoints": 637,
+      "careerHigh": "42",
+      "movement": 28,
+      "pointsChange": 125,
+      "tournament": "",
+      "previousTournaments": "Angers V",
+      "tournamentStatus": "non_communique",
+      "nextPoints": null,
+      "maxPoints": null,
+      "tournamentHistory": [
+        {
+          "text": "Angers F",
+          "lastSeen": "2026-12-06T07:27:58.977230+00:00"
+        },
+        {
+          "text": "Angers DF",
+          "lastSeen": "2026-12-05T07:42:10.814573+00:00"
+        },
+        {
+          "text": "Angers QF",
+          "lastSeen": "2026-12-04T07:53:44.693433+00:00"
+        },
+        {
+          "text": "Angers 8e",
+          "lastSeen": "2026-12-03T07:12:34.805305+00:00"
+        }
+      ]
+    },
+    {
+      "rank": 125,
       "name": "Kayla Day",
       "age": 27,
       "country": "USA",
       "livePoints": 635,
       "careerHigh": "84",
-      "movement": 1,
-      "pointsChange": null,
-      "tournament": "",
-      "previousTournaments": "",
-      "tournamentStatus": "non_communique",
-      "nextPoints": null,
-      "maxPoints": null,
-      "tournamentHistory": []
-    },
-    {
-      "rank": 125,
-      "name": "Alexandra Shubladze",
-      "age": 21,
-      "country": "RUS",
-      "livePoints": 629,
-      "careerHigh": "NMC (126)",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2154,27 +2167,11 @@
     },
     {
       "rank": 126,
-      "name": "Elvina Kalieva",
-      "age": 23,
-      "country": "USA",
-      "livePoints": 624,
-      "careerHigh": "111",
-      "movement": -2,
-      "pointsChange": -14,
-      "tournament": "",
-      "previousTournaments": "",
-      "tournamentStatus": "non_communique",
-      "nextPoints": null,
-      "maxPoints": null,
-      "tournamentHistory": []
-    },
-    {
-      "rank": 127,
-      "name": "Mary Stoiana",
-      "age": 23,
-      "country": "USA",
-      "livePoints": 616,
-      "careerHigh": "113",
+      "name": "Alexandra Shubladze",
+      "age": 21,
+      "country": "RUS",
+      "livePoints": 629,
+      "careerHigh": "MC",
       "movement": null,
       "pointsChange": null,
       "tournament": "",
@@ -2185,13 +2182,45 @@
       "tournamentHistory": []
     },
     {
+      "rank": 127,
+      "name": "Elvina Kalieva",
+      "age": 23,
+      "country": "USA",
+      "livePoints": 624,
+      "careerHigh": "111",
+      "movement": -3,
+      "pointsChange": -14,
+      "tournament": "",
+      "previousTournaments": "",
+      "tournamentStatus": "non_communique",
+      "nextPoints": null,
+      "maxPoints": null,
+      "tournamentHistory": []
+    },
+    {
       "rank": 128,
+      "name": "Mary Stoiana",
+      "age": 23,
+      "country": "USA",
+      "livePoints": 616,
+      "careerHigh": "113",
+      "movement": -1,
+      "pointsChange": null,
+      "tournament": "",
+      "previousTournaments": "",
+      "tournamentStatus": "non_communique",
+      "nextPoints": null,
+      "maxPoints": null,
+      "tournamentHistory": []
+    },
+    {
+      "rank": 129,
       "name": "Elizara Yaneva",
       "age": 19,
       "country": "BUL",
       "livePoints": 615,
-      "careerHigh": "MC",
-      "movement": null,
+      "careerHigh": "128",
+      "movement": -1,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2218,21 +2247,17 @@
         {
           "text": "Trnava 5 16e",
           "lastSeen": "2026-11-25T13:31:14.068781+00:00"
-        },
-        {
-          "text": "Trnava 4 F",
-          "lastSeen": "2026-11-22T13:02:05.183452+00:00"
         }
       ]
     },
     {
-      "rank": 129,
+      "rank": 130,
       "name": "Julia Riera",
       "age": 24,
       "country": "ARG",
       "livePoints": 607,
       "careerHigh": "93",
-      "movement": 3,
+      "movement": 2,
       "pointsChange": 12,
       "tournament": "",
       "previousTournaments": "Défaite Quito QF",
@@ -2271,13 +2296,13 @@
       ]
     },
     {
-      "rank": 130,
+      "rank": 131,
       "name": "Lucia Bronzetti",
       "age": 27,
       "country": "ITA",
       "livePoints": 603,
       "careerHigh": "46",
-      "movement": -1,
+      "movement": -2,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2292,13 +2317,13 @@
       ]
     },
     {
-      "rank": 131,
+      "rank": 132,
       "name": "Elsa Jacquemot",
       "age": 23,
       "country": "FRA",
       "livePoints": 602,
       "careerHigh": "53",
-      "movement": 3,
+      "movement": 2,
       "pointsChange": 11,
       "tournament": "",
       "previousTournaments": "Défaite Angers 8e",
@@ -2321,13 +2346,13 @@
       ]
     },
     {
-      "rank": 132,
+      "rank": 133,
       "name": "Marina Bassols Ribera",
       "age": 26,
       "country": "ESP",
       "livePoints": 599,
       "careerHigh": "105",
-      "movement": -2,
+      "movement": -3,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2335,39 +2360,6 @@
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": []
-    },
-    {
-      "rank": 133,
-      "name": "Clara Burel",
-      "age": 25,
-      "country": "FRA",
-      "livePoints": 593,
-      "careerHigh": "42",
-      "movement": 19,
-      "pointsChange": 81,
-      "tournament": "Angers F",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
-      "nextPoints": 637,
-      "maxPoints": 637,
-      "tournamentHistory": [
-        {
-          "text": "Angers F",
-          "lastSeen": "2026-12-06T07:27:58.977230+00:00"
-        },
-        {
-          "text": "Angers DF",
-          "lastSeen": "2026-12-05T07:42:10.814573+00:00"
-        },
-        {
-          "text": "Angers QF",
-          "lastSeen": "2026-12-04T07:53:44.693433+00:00"
-        },
-        {
-          "text": "Angers 8e",
-          "lastSeen": "2026-12-03T07:12:34.805305+00:00"
-        }
-      ]
     },
     {
       "rank": 134,
@@ -2387,10 +2379,6 @@
         {
           "text": "Buenos Aires 16e",
           "lastSeen": "2026-11-23T13:28:48.653266+00:00"
-        },
-        {
-          "text": "Colina F",
-          "lastSeen": "2026-11-22T18:57:01.263261+00:00"
         }
       ]
     },
@@ -2636,11 +2624,11 @@
       "careerHigh": "87",
       "movement": 18,
       "pointsChange": 79,
-      "tournament": "Quito F",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
-      "nextPoints": 577,
-      "maxPoints": 577,
+      "tournament": "",
+      "previousTournaments": "Défaite Quito F",
+      "tournamentStatus": "defaite",
+      "nextPoints": null,
+      "maxPoints": null,
       "tournamentHistory": [
         {
           "text": "Quito F",
