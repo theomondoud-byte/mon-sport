@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>L'Épique — cours technique</title>
+<style>
+@page{size:A4;margin:18mm 17mm 20mm}
+:root{--clay:#cc5a2a;--clay2:#9c3d17;--ink:#16202c;--muted:#5a6878;--line:#d9e0e8;--soft:#f4f6f9;--green:#1f9d6b;--blue:#2463b8}
+*{box-sizing:border-box}
+body{font-family:"Inter","DejaVu Sans",system-ui,sans-serif;color:var(--ink);font-size:10pt;line-height:1.46;margin:0}
+h1{font-size:21pt;margin:0 0 4mm;color:var(--clay2);letter-spacing:-.3px}
+h2{font-size:13.5pt;margin:7mm 0 2.5mm;color:var(--ink)}
+h3{font-size:11pt;margin:5mm 0 1.5mm;color:var(--clay2)}
+p{margin:0 0 2.6mm}
+ul,ol{margin:0 0 3mm;padding-left:6mm}li{margin:.8mm 0}
+code{font-family:"DejaVu Sans Mono",monospace;font-size:8.8pt;background:#eef1f5;padding:0 1.2mm;border-radius:1.2mm}
+pre{font-family:"DejaVu Sans Mono",monospace;font-size:8.3pt;line-height:1.42;background:#13202f;color:#e6edf5;padding:3.5mm 4mm;border-radius:2.5mm;margin:2mm 0 4mm;white-space:pre-wrap;break-inside:avoid}
+pre .c{color:#8fb3a3}pre .k{color:#f2b277}
+.chapter{break-before:page}
+.kicker{font-size:9pt;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--clay)}
+.lead{font-size:11.2pt;color:#33414f;margin-bottom:4mm}
+.box{border:1px solid var(--line);background:var(--soft);border-radius:3mm;padding:3mm 4mm;margin:3mm 0 4mm;break-inside:avoid}
+.box.key{border-left:4px solid var(--clay);background:#fdf5f1}
+.box.idea{border-left:4px solid var(--green);background:#f1faf6}
+.box b.t{display:block;margin-bottom:1mm;font-size:9pt;letter-spacing:.8px;text-transform:uppercase;color:var(--clay2)}
+.box.idea b.t{color:#13805a}
+table{width:100%;border-collapse:collapse;margin:2mm 0 3.5mm;font-size:8.8pt;break-inside:avoid}
+th{background:#13202f;color:#fff;text-align:left;padding:1.8mm 2.2mm;font-weight:700}
+td{border-bottom:1px solid var(--line);padding:1.4mm 2.2mm;vertical-align:top}
+tr:nth-child(even) td{background:#f7f9fb}
+figure{margin:3mm 0 5mm;break-inside:avoid;text-align:center}
+figcaption{font-size:8.6pt;color:var(--muted);margin-top:1.5mm}
+svg text{font-family:"Inter","DejaVu Sans",sans-serif}
+/* Couverture */
+.cover{height:257mm;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(160deg,#e8804a,#cc5a2a 55%,#9c3d17);color:#fff;margin:-18mm -17mm 0;padding:28mm 22mm 22mm;position:relative}
+.cover h1{color:#fff;font-size:34pt;line-height:1.1;margin:8mm 0 4mm}
+.cover .sub{font-size:14pt;opacity:.95;max-width:140mm}
+.cover .meta{font-size:10pt;opacity:.9;line-height:1.7}
+.cover img{width:42mm;height:42mm;border-radius:10mm;box-shadow:0 4mm 10mm #0004}
+.toc ol{padding-left:0;list-style:none;counter-reset:c}
+.toc li{counter-increment:c;display:flex;gap:3mm;padding:2.2mm 0;border-bottom:1px dashed var(--line);font-size:11pt}
+.toc li::before{content:counter(c,decimal-leading-zero);font-weight:800;color:var(--clay);width:9mm}
+.toc li span{color:var(--muted);font-size:9.5pt;margin-left:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+.small{font-size:8.8pt;color:var(--muted)}
+.gloss dt{font-weight:800;margin-top:2.2mm;color:var(--clay2)}.gloss dd{margin:0 0 0 0}
+</style></head><body>
+
+<!-- ======================= COUVERTURE ======================= -->
+<section class="cover">
+ <div><img src="../icons/icon.svg" alt=""/>
+  <div class="kicker" style="color:#fff;opacity:.85;margin-top:10mm">Cours technique</div>
+  <h1>Comment fonctionne<br>L'Épique</h1>
+  <p class="sub">De l'écran du téléphone aux sources de données : l'architecture, le parcours d'une information, et les choix qui font que l'appli tient debout sans serveur à gérer.</p></div>
+ <div class="meta">Application : theomondoud-byte.github.io/mon-sport<br>Version décrite : V18.3 · 6 décembre 2026<br>Environ 6 500 lignes de code · 123 tests automatiques</div>
+</section>
+
+<!-- ======================= SOMMAIRE ======================= -->
+<section class="chapter toc">
+ <div class="kicker">Sommaire</div><h1>Au programme</h1>
+ <ol>
+  <li>La vue d'ensemble : quatre briques<span>p. 3</span></li>
+  <li>Une appli web installable (PWA)<span>p. 4</span></li>
+  <li>Le démarrage et l'actualisation<span>p. 6</span></li>
+  <li>D'où viennent les données<span>p. 7</span></li>
+  <li>Le relais Cloudflare<span>p. 8</span></li>
+  <li>Le cœur : transformer des données en « cartes »<span>p. 10</span></li>
+  <li>Les articles : trier, lier, lire<span>p. 12</span></li>
+  <li>La personnalisation et le partage<span>p. 12</span></li>
+  <li>La qualité : tests, audits, versions<span>p. 13</span></li>
+  <li>D'une modification à ton téléphone<span>p. 13</span></li>
+  <li>Limites et pistes<span>p. 14</span></li>
+  <li>Glossaire<span>p. 15</span></li>
+ </ol>
+ <div class="box idea"><b class="t">Comment lire ce cours</b>Chaque chapitre part de ce que tu vois dans l'appli, puis descend d'un niveau : quel fichier s'en occupe, quelle idée technique est derrière, et pourquoi ce choix plutôt qu'un autre. Les extraits de code sont simplifiés ; les noms de fichiers sont ceux du dépôt GitHub. Les mots techniques sont expliqués dans le glossaire, à la fin.</div>
+</section>
+
+<!-- ======================= 1. VUE D'ENSEMBLE ======================= -->
+<section class="chapter">
+ <div class="kicker">Chapitre 1</div><h1>La vue d'ensemble : quatre briques</h1>
+ <p class="lead">L'Épique n'a pas de serveur à elle. Elle repose sur quatre briques gratuites qui ont chacune un rôle précis.</p>
+ <figure><svg viewBox="0 0 700 372" width="100%">
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5a6878"/></marker></defs>
+  <rect x="10" y="120" width="150" height="95" rx="14" fill="#fdf5f1" stroke="#cc5a2a" stroke-width="2"/>
+  <text x="85" y="150" text-anchor="middle" font-weight="800" font-size="15">📱 Le téléphone</text>
+  <text x="85" y="172" text-anchor="middle" font-size="11">l'appli (HTML, CSS, JS)</text><text x="85" y="188" text-anchor="middle" font-size="11">calcule et affiche</text><text x="85" y="204" text-anchor="middle" font-size="11">tout le travail visible</text>
+  <rect x="270" y="15" width="170" height="80" rx="14" fill="#eef4fb" stroke="#2463b8" stroke-width="2"/>
+  <text x="355" y="45" text-anchor="middle" font-weight="800" font-size="14">GitHub Pages</text>
+  <text x="355" y="66" text-anchor="middle" font-size="11">héberge les fichiers</text><text x="355" y="82" text-anchor="middle" font-size="11">de l'appli (gratuit)</text>
+  <rect x="270" y="125" width="170" height="85" rx="14" fill="#fff7e8" stroke="#e0a73a" stroke-width="2"/>
+  <text x="355" y="153" text-anchor="middle" font-weight="800" font-size="14">Relais Cloudflare</text>
+  <text x="355" y="174" text-anchor="middle" font-size="11">va chercher ce que</text><text x="355" y="190" text-anchor="middle" font-size="11">le téléphone ne peut pas</text>
+  <rect x="270" y="240" width="170" height="80" rx="14" fill="#f1faf6" stroke="#1f9d6b" stroke-width="2"/>
+  <text x="355" y="268" text-anchor="middle" font-weight="800" font-size="14">GitHub Actions</text>
+  <text x="355" y="289" text-anchor="middle" font-size="11">robots : tests, publication,</text><text x="355" y="305" text-anchor="middle" font-size="11">collecte toutes les 6 h</text>
+  <rect x="540" y="95" width="150" height="150" rx="14" fill="#f4f6f9" stroke="#5a6878" stroke-width="2"/>
+  <text x="615" y="122" text-anchor="middle" font-weight="800" font-size="14">Sources</text>
+  <text x="615" y="146" text-anchor="middle" font-size="11">ESPN · World Rugby</text><text x="615" y="164" text-anchor="middle" font-size="11">YouTube · médias RSS</text><text x="615" y="182" text-anchor="middle" font-size="11">FFL · CyclingDB</text><text x="615" y="200" text-anchor="middle" font-size="11">Tennis Explorer</text><text x="615" y="218" text-anchor="middle" font-size="11">live-tennis, ITTF…</text>
+  <g stroke="#5a6878" stroke-width="2" fill="none" marker-end="url(#a)">
+   <path d="M268,60 C200,60 170,100 140,118"/><path d="M162,168 L266,168"/><path d="M442,168 L538,168"/>
+   <path d="M85,217 C85,360 560,365 610,249"/><path d="M442,280 C500,280 560,262 590,249"/><path d="M442,262 C495,230 495,80 444,58"/>
+  </g>
+  <text x="185" y="72" font-size="10" fill="#5a6878">1. télécharge l'appli</text>
+  <text x="168" y="160" font-size="10" fill="#5a6878">2. demande</text>
+  <text x="450" y="160" font-size="10" fill="#5a6878">3. interroge</text>
+  <text x="355" y="352" text-anchor="middle" font-size="10" fill="#5a6878">ESPN : interrogé en direct depuis le téléphone</text>
+  <text x="478" y="110" font-size="10" fill="#5a6878">4. publie</text>
+ </svg><figcaption>Figure 1 — Les quatre briques et le chemin d'une donnée.</figcaption></figure>
+ <h3>Le rôle de chacune</h3>
+ <ul>
+  <li><b>GitHub Pages</b> sert les fichiers de l'appli, comme un simple site. Il n'exécute aucun code : il envoie des fichiers.</li>
+  <li><b>Le téléphone</b> fait tout le travail intelligent : il télécharge les données, les croise, déduplique, calcule les verdicts et dessine l'écran. C'est ce qu'on appelle une appli « côté client ».</li>
+  <li><b>Le relais Cloudflare</b> (un « Worker ») est un petit programme qui tourne dans les centres de données de Cloudflare. Il va chercher pour le téléphone ce qu'un navigateur n'a pas le droit de lire directement (chapitre 5).</li>
+  <li><b>GitHub Actions</b> sont des robots qui se déclenchent tout seuls : ils lancent les tests à chaque modification, publient l'appli, et toutes les 6 heures collectent les classements de tennis et de tennis de table.</li>
+ </ul>
+ <div class="box key"><b class="t">L'idée clé</b>Pas de base de données, pas de serveur à maintenir, pas de compte. Les données « vivent » chez leurs sources ; l'appli les assemble au moment où tu l'ouvres. C'est pour cela qu'elle est gratuite à faire tourner, et qu'elle fonctionne pour n'importe qui dès qu'on ouvre l'adresse.</div>
+</section>
+
+<!-- ======================= 2. PWA ======================= -->
+<section class="chapter">
+ <div class="kicker">Chapitre 2</div><h1>Une appli web installable (PWA)</h1>
+ <p class="lead">L'Épique est un site web qui se comporte comme une appli : icône sur l'écran d'accueil, plein écran, fonctionnement hors connexion. C'est ce qu'on appelle une PWA (<i>Progressive Web App</i>).</p>
+ <h3>Trois langages, aucun « framework »</h3>
+ <ul>
+  <li><b>HTML</b> (<code>index.html</code>) : une page quasi vide, avec une zone <code>&lt;div id="app"&gt;</code> que le JavaScript remplit.</li>
+  <li><b>CSS</b> (<code>style.css</code>) : l'apparence. Le thème clair (<code>style-light.css</code>) est <i>généré</i> à partir du thème sombre plus quelques surcharges, par <code>scripts/build-light-theme.mjs</code>.</li>
+  <li><b>JavaScript</b> : toute la logique, découpée en une trentaine de « modules » (un fichier = un sujet). Pas de React ni de Vue : du JavaScript « natif », ce qui évite toute étape de compilation. Le fichier publié est exactement le fichier écrit.</li>
+ </ul>
+ <table><tr><th>Fichier</th><th>Rôle</th></tr>
+  <tr><td><code>src.js</code></td><td>Chef d'orchestre : état de l'appli, chargement des sources, navigation, rendu de l'écran.</td></tr>
+  <tr><td><code>agenda-model.js</code></td><td>Transforme les données brutes en « cartes » (chapitre 6).</td></tr>
+  <tr><td><code>agenda-ui.js</code>, <code>event-details.js</code></td><td>Dessinent les cartes de résultats et leur détail.</td></tr>
+  <tr><td><code>news-view.js</code>, <code>sports-articles.js</code></td><td>Articles : tri, lien avec les favoris, lecture intégrée.</td></tr>
+  <tr><td><code>rankings-view.js</code>, <code>stats-view.js</code></td><td>Classements et statistiques.</td></tr>
+  <tr><td><code>catalog.js</code>, <code>favorites-editor.js</code></td><td>Catalogue des favoris, sélection, partage.</td></tr>
+  <tr><td><code>verified-program.js</code> et voisins</td><td>Programme et résultats vérifiés à la main (natation, ping, Coupe Davis…).</td></tr>
+  <tr><td><code>sw.js</code></td><td>Le « service worker » : cache hors connexion.</td></tr>
+  <tr><td><code>worker/index.js</code></td><td>Le relais Cloudflare (ne tourne pas sur le téléphone).</td></tr>
+ </table>
+ <h3>Ce qui la rend « installable »</h3>
+ <p>Deux fichiers transforment le site en appli :</p>
+ <ul>
+  <li><b>Le manifeste</b> (<code>manifest.webmanifest</code>) : le nom « L'Épique », les icônes (192 et 512 px, en version « adaptative » pour Android), la couleur de fond de l'écran de lancement, l'affichage plein écran. Android s'en sert pour fabriquer l'icône de l'écran d'accueil.</li>
+  <li><b>Le service worker</b> (<code>sw.js</code>) : un petit script que le navigateur installe à côté de la page et qui intercepte toutes ses requêtes.</li>
+ </ul>
+</section>
+
+<section>
+ <h2>Le service worker et le cache</h2>
+ <p>À l'installation, le service worker télécharge une liste fixe de fichiers (le « précache ») : tous les modules, styles et icônes. Ensuite il applique deux stratégies selon le type de requête :</p>
+ <div class="two">
+  <div class="box"><b class="t">Cache d'abord</b>Pour les scripts, styles et images <i>versionnés</i> (<code>src.js?v=18.3.0</code>). Ils ne changent jamais à adresse égale : on les sert instantanément depuis le téléphone. C'est ce qui rend l'ouverture immédiate.</div>
+  <div class="box"><b class="t">Réseau d'abord</b>Pour la page et les données (classements…). On essaie Internet ; en cas d'échec (métro, avion), on sert la dernière copie : l'appli reste consultable hors connexion.</div>
+ </div>
+ <h3>Le versionnage : pourquoi <code>?v=18.3.0</code> partout</h3>
+ <p>Un navigateur garde longtemps en mémoire un fichier déjà vu à une adresse donnée. Si on remplace <code>icons/icon.svg</code> par un nouveau logo <i>à la même adresse</i>, le téléphone peut continuer à afficher l'ancien pendant des jours. C'est exactement ce qui s'est passé avec l'onglet du navigateur après le changement de nom.</p>
+ <p>La parade : chaque fichier est appelé avec la version de l'appli dans son adresse. À chaque nouvelle version, toutes les adresses changent, donc tout est re-téléchargé. Le script <code>scripts/bump-version.mjs 18.3.0</code> réécrit d'un coup toutes ces références (modules, page, manifeste, service worker, icônes) et un test vérifie qu'aucune n'a été oubliée.</p>
+<pre><span class="c">// sw.js (simplifié)</span>
+<span class="k">const</span> CACHE = 'lepique-v18-3';            <span class="c">// un cache par version</span>
+self.addEventListener('install', e =&gt; e.waitUntil(
+  caches.open(CACHE).then(c =&gt; c.addAll(ASSETS.map(u =&gt; <span class="k">new</span> Request(u, {cache:'reload'}))))
+));
+<span class="c">// à l'activation : on supprime les caches des versions précédentes</span></pre>
+ <h3>Ce qui est gardé sur le téléphone</h3>
+ <p>Le navigateur offre un petit espace de stockage par site, le <code>localStorage</code>. L'appli y range : ta sélection de favoris, les articles déjà lus (21 jours), le thème, la dernière copie des résultats (pour un affichage instantané au lancement), les photos et vidéos déjà trouvées, les résultats de course lus dans les articles. Rien n'est envoyé à un serveur : effacer les données du site remet l'appli à zéro.</p>
+ <div class="box idea"><b class="t">À retenir</b>Les clés de stockage s'appellent encore <code>monsport-…</code> : les renommer aurait effacé les données des téléphones existants. Un nom interne n'est jamais visible ; le changer a un coût, pas de bénéfice.</div>
+</section>
+
+<!-- ======================= 3. DÉMARRAGE ======================= -->
+<section class="chapter">
+ <div class="kicker">Chapitre 3</div><h1>Le démarrage et l'actualisation</h1>
+ <p class="lead">Que se passe-t-il entre le moment où tu touches l'icône et celui où les scores apparaissent ?</p>
+ <ol>
+  <li><b>Lecture de la sélection</b> : l'appli regarde s'il y a un lien partagé (<code>?f=…</code>), sinon ta sélection enregistrée, sinon les 20 favoris d'origine.</li>
+  <li><b>Affichage immédiat</b> de la dernière copie mémorisée (moins de 3 jours) : tu vois quelque chose tout de suite, même hors connexion.</li>
+  <li><b>Actualisation en parallèle</b> : la fonction <code>refresh()</code> lance toutes les sources <i>en même temps</i> et attend qu'elles aient toutes répondu.</li>
+  <li><b>Assemblage</b> : les données sont fusionnées en cartes (chapitre 6), puis l'écran est redessiné.</li>
+  <li><b>Compléments en arrière-plan</b> : photos, résumés vidéo, comptes rendus ESPN, cinq à la fois, sans bloquer l'écran.</li>
+ </ol>
+<pre><span class="c">// src.js — refresh() (simplifié)</span>
+<span class="k">const</span> [espn, tennis, articles, ffl, rugby, challenger] = <span class="k">await</span> Promise.all([
+  espnResults(),            <span class="c">// football, NBA : ESPN, directement</span>
+  tennisResults(),          <span class="c">// ATP / WTA : ESPN</span>
+  fetchSportsNews(...),     <span class="c">// médias : via le relais</span>
+  fetchFFLNews(),           <span class="c">// FFL</span>
+  rugbyResults(),           <span class="c">// World Rugby : via le relais</span>
+  tennisExplorerResults()   <span class="c">// Challenger, Coupe Davis : via le relais</span>
+]);</pre>
+ <p><code>Promise.all</code> est l'outil qui permet d'attendre plusieurs réponses à la fois : la durée totale est celle de la source la plus lente, pas la somme de toutes. Chaque source est protégée : si l'une tombe en panne, les autres s'affichent quand même et une note discrète le signale.</p>
+ <h3>Le direct</h3>
+ <p>Si une carte est « en cours », l'appli se programme une nouvelle actualisation <b>60 secondes</b> plus tard (<code>scheduleLiveRefresh</code>), et recommence tant qu'un match est en direct. Elle s'arrête quand l'appli est en arrière-plan, et relance une actualisation dès que tu reviens dessus.</p>
+ <h3>Redessiner sans gêner</h3>
+ <p>L'écran est entièrement reconstruit à chaque changement (<code>render()</code>). Pour que ce ne soit pas pénible, une variante prudente (<code>softRender()</code>) attend si tu es en train d'écrire dans un champ, de lire un article ouvert ou de regarder une vidéo : la mise à jour est différée jusqu'à ce que tu aies fini.</p>
+</section>
+
+<!-- ======================= 4. SOURCES ======================= -->
+<section class="chapter">
+ <div class="kicker">Chapitre 4</div><h1>D'où viennent les données</h1>
+ <p class="lead">Aucune donnée n'est inventée : chaque information affichée vient d'une source identifiée, et chaque carte renvoie vers elle.</p>
+ <table>
+  <tr><th>Source</th><th>Ce qu'elle donne</th><th>Chemin</th></tr>
+  <tr><td>ESPN</td><td>Football (5 championnats, coupes, Ligue des champions, sélections), NBA, tennis ATP / WTA, feuilles de match, comptes rendus, vidéos</td><td>Directement depuis le téléphone</td></tr>
+  <tr><td>World Rugby</td><td>Matchs internationaux : direct, résultats des 8 derniers jours, 60 jours à venir</td><td>Relais</td></tr>
+  <tr><td>Médias (RSS)</td><td>Articles : Franceinfo, Tennis Actu, Cyclism'Actu, Basket USA, TrashTalk</td><td>Relais</td></tr>
+  <tr><td>FFL, Jeu, set et maths</td><td>Articles complets, tweets, images</td><td>Relais + collecte GitHub Actions</td></tr>
+  <tr><td>YouTube</td><td>Résumé vidéo du match (chaîne officielle si possible)</td><td>Relais (recherche)</td></tr>
+  <tr><td>Tennis Explorer</td><td>Matchs Challenger, ITF, qualifications, Coupe Davis</td><td>Relais (jusqu'au 16/12/2026)</td></tr>
+  <tr><td>CyclingDB</td><td>Classements cyclistes : top 10 et temps</td><td>Relais</td></tr>
+  <tr><td>live-tennis, ITTF…</td><td>Classements ATP / WTA en direct, Race, Next Gen, tennis de table</td><td>Robot GitHub toutes les 6 h → fichiers <code>data/*.json</code></td></tr>
+  <tr><td>Calendrier vérifié</td><td>Ce qu'aucune source gratuite ne publie : natation, ping, Next Gen, critériums…</td><td>Saisi à la main, avec sa source, dans <code>verified-program.js</code></td></tr>
+ </table>
+ <h3>Trois façons d'obtenir une donnée</h3>
+ <div class="two">
+  <div class="box"><b class="t">1. En direct</b>Le téléphone interroge la source lui-même. Possible seulement si la source l'autorise (ESPN le fait). Le plus frais, rien à maintenir.</div>
+  <div class="box"><b class="t">2. Par le relais</b>Quand la source refuse les navigateurs, ou quand il faut lire une page web et en extraire l'information.</div>
+  <div class="box"><b class="t">3. Collecte planifiée</b>Pour les données lentes ou coûteuses à obtenir : un robot GitHub les récupère toutes les 6 heures et les enregistre dans le dépôt, qui les publie avec l'appli.</div>
+  <div class="box"><b class="t">4. Saisie vérifiée</b>Le dernier recours : un événement absent des sources automatiques est saisi avec le lien de l'article qui l'annonce. C'est le « suivi complet » des 20 favoris d'origine.</div>
+ </div>
+ <div class="box key"><b class="t">Une règle de prudence</b>Une source non officielle peut se tromper ou disparaître. D'où trois garde-fous : on n'affiche jamais un score ou un adversaire deviné ; une carte dont le résultat est introuvable dit « Résultat non disponible » plutôt que de se taire ; et les favoris sans événement affichent leur prochaine échéance connue, avec sa source.</div>
+</section>
+
+<!-- ======================= 5. RELAIS ======================= -->
+<section class="chapter">
+ <div class="kicker">Chapitre 5</div><h1>Le relais Cloudflare</h1>
+ <p class="lead">Un navigateur n'a pas le droit de lire n'importe quel site : c'est une règle de sécurité appelée CORS. Le relais contourne proprement cette limite.</p>
+ <h3>Le problème</h3>
+ <p>Quand la page de L'Épique demande le flux RSS de Franceinfo, le navigateur vérifie que Franceinfo autorise explicitement les autres sites à lire ses réponses. Presque aucun média ne le fait : la demande est bloquée. Ce n'est pas un bug, c'est ce qui empêche un site malveillant de lire tes mails depuis un autre onglet.</p>
+ <h3>La solution</h3>
+ <p>Un serveur, lui, n'est pas soumis à cette règle. Le relais est un programme de ~500 lignes (<code>worker/index.js</code>) hébergé chez Cloudflare. Le téléphone lui demande « les articles de sport », le relais va les chercher, les nettoie, et renvoie un résultat que le navigateur a le droit de lire.</p>
+ <table><tr><th>Adresse</th><th>Ce qu'elle fait</th></tr>
+  <tr><td><code>/api/sports-news</code></td><td>Lit tous les flux RSS et la FFL, décode le texte, extrait images et tweets ; garde le résultat en cache quelques minutes.</td></tr>
+  <tr><td><code>/api/article</code></td><td>Récupère une page d'article et en extrait le texte lisible (« Lire dans L'Épique »).</td></tr>
+  <tr><td><code>/api/highlight</code></td><td>Cherche le résumé vidéo d'un match sur YouTube (détails ci-dessous).</td></tr>
+  <tr><td><code>/api/rugby-live</code></td><td>Interroge World Rugby, page par page, filtré sur une équipe.</td></tr>
+  <tr><td><code>/api/tennis-matches</code></td><td>Lit la liste des matchs d'un joueur sur Tennis Explorer.</td></tr>
+  <tr><td><code>/api/race-result</code></td><td>Classement d'une course cycliste (top 10, temps) sur CyclingDB.</td></tr>
+  <tr><td><code>/api/image</code>, <code>/api/tweets</code></td><td>Images et médias de tweets que le téléphone ne peut pas charger seul.</td></tr>
+ </table>
+ <h3>Exemple : trouver la bonne vidéo</h3>
+ <p>Chercher « PSG Lorient résumé » sur YouTube donne des dizaines de vidéos : des directs, des réactions, des montages d'amateurs. Le relais applique un tri en plusieurs étapes :</p>
+ <ol>
+  <li>le titre doit citer <b>les deux équipes</b> et annoncer un résumé (« highlights », « temps forts »…) ;</li>
+  <li>on écarte les directs, interviews, conférences de presse, vidéos de plus de 25 minutes ;</li>
+  <li>on <b>préfère les chaînes officielles</b> (Ligue 1, beIN, Canal+, NBA, Tennis TV, Coupe Davis…) ;</li>
+  <li>on vérifie que la vidéo <b>accepte d'être lue hors de YouTube</b> ; sinon elle est proposée en lien ;</li>
+  <li>deux ou trois vidéos de secours sont transmises : si la première refuse de se lancer, l'appli passe à la suivante.</li>
+ </ol>
+</section>
+<section>
+ <h3>Lire une page web : le « parsing »</h3>
+ <p>Une page web est du texte balisé (HTML) pensé pour être affiché, pas pour être lu par un programme. « Parser » consiste à repérer dans ce texte les morceaux utiles. Pour Tennis Explorer, chaque ligne du tableau des matchs a la même structure ; le relais la découpe :</p>
+<pre><span class="c">&lt;td class="first time"&gt;26.11.&lt;/td&gt;          → date</span>
+<span class="c">&lt;td class="t-name"&gt;Jodar R. - Rodionov J.&lt;/td&gt; → vainqueur - perdant</span>
+<span class="c">&lt;td class="tl"&gt;2-6, 6-0, 6-1&lt;/td&gt;          → score</span>
+{date:'2026-11-26', tournament:'Davis Cup', winner:'Jodar R.', loser:'Rodionov J.', score:'2-6 6-0 6-1'}</pre>
+ <p>Le téléphone reconnaît ensuite « Jodar R. » comme « Rafael Jódar » (nom + initiale, sans accents), ajoute le tour (« Quart de finale ») et vérifie que le même match n'arrive pas déjà par ESPN.</p>
+ <div class="box key"><b class="t">Fragilité assumée</b>Si le site change sa mise en page, le parsing casse. C'est pourquoi chaque lecteur de page est couvert par un test avec un exemple réel, et pourquoi l'appli ne plante jamais quand une source échoue : la source est simplement ignorée.</div>
+ <h3>Le cache du relais</h3>
+ <p>Le relais demande à Cloudflare de garder les réponses quelques secondes (direct rugby) à quelques heures (vidéos). Deux téléphones qui ouvrent l'appli à la même minute ne déclenchent donc qu'une seule requête vers la source : c'est plus rapide, et plus poli envers les sites interrogés. L'offre gratuite permet 100 000 requêtes par jour.</p>
+ <h3>Le déploiement</h3>
+ <p>Le relais se met à jour en envoyant le fichier <code>worker/index.js</code> à l'API de Cloudflare. La nouvelle version est en ligne partout dans le monde en quelques secondes ; l'adresse (<code>mon-sport-api.theomondoud.workers.dev</code>) ne change jamais, ce qui évite de toucher à l'appli.</p>
+</section>
+
+<!-- ======================= 6. MODÈLE ======================= -->
+<section class="chapter">
+ <div class="kicker">Chapitre 6</div><h1>Le cœur : transformer des données en « cartes »</h1>
+ <p class="lead">Les sources parlent chacune leur langue. Le module <code>agenda-model.js</code> les ramène à un format unique, élimine les doublons et décide où ranger chaque carte.</p>
+ <figure><svg viewBox="0 0 700 150" width="100%">
+  <defs><marker id="b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#cc5a2a"/></marker></defs>
+  <g font-size="12" text-anchor="middle">
+   <rect x="5" y="40" width="120" height="70" rx="10" fill="#f4f6f9" stroke="#5a6878"/><text x="65" y="68" font-weight="800">Sources</text><text x="65" y="88" font-size="10.5">ESPN, World Rugby,</text><text x="65" y="102" font-size="10.5">calendrier vérifié…</text>
+   <rect x="150" y="40" width="120" height="70" rx="10" fill="#fdf5f1" stroke="#cc5a2a"/><text x="210" y="68" font-weight="800">Normaliser</text><text x="210" y="88" font-size="10.5">un format commun</text><text x="210" y="102" font-size="10.5">date, titre, score…</text>
+   <rect x="295" y="40" width="120" height="70" rx="10" fill="#fdf5f1" stroke="#cc5a2a"/><text x="355" y="68" font-weight="800">Dédupliquer</text><text x="355" y="88" font-size="10.5">une clé par rencontre</text><text x="355" y="102" font-size="10.5">fusion des favoris</text>
+   <rect x="440" y="40" width="120" height="70" rx="10" fill="#fdf5f1" stroke="#cc5a2a"/><text x="500" y="68" font-weight="800">Classer</text><text x="500" y="88" font-size="10.5">en cours / passé</text><text x="500" y="102" font-size="10.5">/ à venir</text>
+   <rect x="585" y="40" width="110" height="70" rx="10" fill="#f1faf6" stroke="#1f9d6b"/><text x="640" y="68" font-weight="800">Afficher</text><text x="640" y="88" font-size="10.5">verdict, cadre,</text><text x="640" y="102" font-size="10.5">résumé, vidéo</text>
+  </g>
+  <g stroke="#cc5a2a" stroke-width="2" marker-end="url(#b)"><line x1="126" y1="75" x2="148" y2="75"/><line x1="271" y1="75" x2="293" y2="75"/><line x1="416" y1="75" x2="438" y2="75"/><line x1="561" y1="75" x2="583" y2="75"/></g>
+ </svg><figcaption>Figure 2 — Le pipeline de <code>makeAgenda()</code> puis <code>agendaMatches()</code>.</figcaption></figure>
+ <h3>1. Normaliser</h3>
+ <p>Chaque événement devient un objet avec les mêmes champs : date, titre (« Équipe A — Équipe B »), score, compétition, favoris concernés, état (terminé, en cours, à venir), précision de l'heure, source.</p>
+ <h3>2. Dédupliquer : le problème le plus subtil</h3>
+ <p>Le même match peut arriver trois fois : par ESPN, par le calendrier officiel du club, et par une archive. Avec des noms différents (« FC Barcelona » / « Barcelona », « Deportivo de La Coruña » / « Deportivo ») et parfois des heures différentes. La solution : fabriquer une <b>clé</b> indépendante de ces variations.</p>
+<pre><span class="c">// Un match d'équipe : jour + noms des deux équipes normalisés et triés</span>
+'fixture:2026-11-29:barca|deportivo'
+<span class="c">// Un match de tennis : jour + « nom-initiale » de chaque joueur</span>
+'tennis:2026-11-26:jodar-r|rodionov-j'</pre>
+ <p>Normaliser veut dire : minuscules, accents retirés, alias appliqués (PSG = Paris Saint-Germain). Deux événements qui ont la même clé sont fusionnés : on garde la meilleure source (heure exacte plutôt qu'approximative) et on réunit les favoris concernés. C'est ainsi qu'un seul match des Spurs porte à la fois « San Antonio Spurs » et « Victor Wembanyama ». Une seconde règle rattrape les cas que la clé ne voit pas : un match saisi à la main disparaît si ESPN livre un match du même favori à moins de 6 heures (48 h si l'heure manuelle était approximative).</p>
+</section>
+<section>
+ <h3>3. Classer : en cours, passé, à venir</h3>
+ <ul>
+  <li><b>En cours et passés</b> : terminés dans les 7 derniers jours (12 mois dans l'onglet Favoris), plus tout ce qui est en direct, plus les compétitions commencées et pas finies (un tournoi, des Mondiaux).</li>
+  <li><b>À venir</b> : ce qui n'a pas commencé, dans les 7 jours (2 mois dans Favoris).</li>
+  <li><b>« À vérifier »</b> : un événement du calendrier vérifié dont la date est passée mais dont le résultat n'est pas encore connu. Il disparaît tout seul dès qu'un vrai résultat du même favori arrive (à moins de 30 h, ou pendant la compétition).</li>
+ </ul>
+ <h3>4. Le verdict et le cadre de couleur</h3>
+ <p>Le verdict V / D / N se calcule du point de vue <i>du favori</i> : on repère de quel côté il joue, puis on compare les scores. Quand deux favoris s'affrontent (Fils contre Jódar), le verdict est inversé pour le second, et la carte n'a pas de cadre de couleur puisqu'il y a un gagnant et un perdant parmi tes favoris. Pour une course ou une épreuve de natation, c'est la place qui compte : 1er (ou 🥇) donne le cadre vert.</p>
+ <h3>5. Lire un résultat dans un titre d'article</h3>
+ <p>Pour un critérium cycliste ou une épreuve de natation, aucune API ne donne le résultat. L'appli le cherche alors dans les titres des articles reçus, avec des <b>expressions régulières</b> (des motifs de texte) :</p>
+<pre>« Paul Seixas s'impose à Saitama »                  → 1er
+« Léon Marchand remporte l'argent sur le 4x200 m »  → 🥈 Argent (et pas « 1er » !)
+« Kouamé éliminé dès le premier tour à Metz »       → Éliminé au 1er tour
+« L'Italie bat l'Espagne en finale »  (Coupe Davis) → Finaliste</pre>
+ <p>Trois conditions évitent les faux positifs : le titre doit citer le favori, citer l'épreuve (et la même distance : « 200 m 4 nages » n'est pas « 400 m 4 nages »), et être publié pendant ou juste après l'événement. Un résultat trouvé est mémorisé sur le téléphone, pour rester affiché quand l'article sort du fil.</p>
+ <div class="box idea"><b class="t">Pourquoi tant de règles ?</b>Chaque règle de ce chapitre est née d'un écart réel constaté lors d'un audit : un match du Barça affiché deux fois, une médaille d'argent comptée comme une victoire, un résultat de rugby disparu au bout de deux jours… Chaque correction est accompagnée d'un test qui reproduit le cas, pour qu'il ne revienne jamais.</div>
+</section>
+
+<!-- ======================= 7. ARTICLES ======================= -->
+<section class="chapter">
+ <div class="kicker">Chapitre 7</div><h1>Les articles : trier, lier, lire</h1>
+ <p class="lead">Le relais reçoit une centaine d'articles par jour. L'objectif : n'en garder qu'une poignée, tous utiles.</p>
+ <h3>Le tri en quatre étapes</h3>
+ <ol>
+  <li><b>Toujours gardés</b> : la FFL et Jeu, set et maths, en entier.</li>
+  <li><b>Lien avec un favori</b> : le nom du favori (ou un alias : « Wemby », « les Bleus »…) doit figurer <i>dans le titre</i>, et le sport doit concorder. Un article sur l'équipe de France <i>féminine</i> n'est pas rattaché aux Bleus.</li>
+  <li><b>Pertinence</b> : on garde les résultats et les records (« s'impose », « bat », « tenu en échec », « hat trick », « record du monde »…) et on écarte les avant-matchs, interviews, transferts, blessures, pronostics.</li>
+  <li><b>Pas plus de deux par rencontre</b> : chaque article reçoit une note (cite l'adversaire +4, média français +2,5, résultat +2, extrait +1, image +0,5, récapitulatif de plusieurs matchs −3) et on garde les deux meilleurs par match.</li>
+ </ol>
+ <h3>Lus et à lire</h3>
+ <p>Chaque article a une « clé » (son lien). Ouvrir un article ou le glisser vers la gauche enregistre cette clé avec la date dans le stockage du téléphone ; il passe alors dans « Lus ». Les clés de plus de 21 jours sont oubliées automatiquement. Le glissement est détecté à la main : le doigt doit parcourir plus de 35 % de la largeur (ou faire un geste rapide), sans gêner le défilement vertical.</p>
+ <h3>Le résumé d'une carte</h3>
+ <p>Pour chaque résultat, l'appli cherche l'article qui en parle le mieux : publié dans les 2 jours, citant le favori <i>et</i> l'adversaire dans le titre (y compris sous son nom français : « AS Rome » pour « AS Roma »), en évitant les multiplex. À défaut, elle utilise le compte rendu ESPN.</p>
+</section>
+
+<!-- ======================= 8. PERSONNALISATION ======================= -->
+<section>
+ <div class="kicker" style="margin-top:8mm">Chapitre 8</div><h1>La personnalisation et le partage</h1>
+ <h3>Le catalogue</h3>
+ <p>Le script <code>scripts/build-catalog.mjs</code> interroge ESPN pour la liste des clubs de six ligues (avec logos) et lit les classements ATP / WTA déjà collectés. Il produit <code>data/catalog-data.js</code> : 126 clubs et 300 joueurs. S'y ajoutent à la main les sélections nationales et les 20 favoris d'origine. Chaque entrée porte un <b>niveau de suivi</b> et ce qu'il faut pour la suivre : les noms exacts chez ESPN et les ligues à interroger pour un club, le nom anglais pour World Rugby, le circuit (ATP / WTA) pour un joueur.</p>
+ <h3>Des ligues déduites de la sélection</h3>
+ <p>Avant, la liste des ligues à interroger était écrite en dur pour tes 20 favoris. Maintenant <code>espnLeaguesFor()</code> la fabrique à partir de la sélection : ajoute Arsenal, et la Premier League, la FA Cup, la Coupe de la Ligue et les coupes d'Europe sont interrogées automatiquement.</p>
+ <h3>Le lien de partage</h3>
+ <p>La sélection est codée dans l'adresse, sans serveur. Pour qu'elle reste courte, on décrit des <i>différences</i> avec la sélection d'origine :</p>
+<pre>?f=d,-paul-seixas,club-arsenal,x~Teddy Riner~Judo~sportif
+   │  │             │            └ favori libre : nom ~ sport ~ type
+   │  │             └ ajout d'un favori du catalogue
+   │  └ retrait d'un favori d'origine
+   └ « d » = les 20 favoris d'origine</pre>
+ <p>À l'ouverture du lien, si le téléphone n'a pas encore de sélection, elle s'applique directement ; sinon une bannière propose de l'utiliser. Le paramètre est ensuite effacé de l'adresse, pour ne pas être ré-appliqué.</p>
+</section>
+
+<!-- ======================= 9. QUALITÉ ======================= -->
+<section>
+ <div class="kicker" style="margin-top:8mm">Chapitre 9</div><h1>La qualité : tests, audits, versions</h1>
+ <h3>Les tests automatiques</h3>
+ <p>123 tests JavaScript (<code>tests/core.test.js</code>, lancés par <code>npm test</code>) et des tests Python pour les collecteurs. Un test fournit une entrée connue à une fonction et vérifie la sortie. Exemples réels :</p>
+<pre>test('un article sur l’équipe féminine n’est pas rattaché aux Bleus', …)
+test('« remporte l’argent » est une 2e place', …)
+test('aucune icône sans version dans la page', …)
+test('chaque favori a une prochaine échéance ou une explication', …)</pre>
+ <p>Certains tests vérifient des <i>règles de cohérence</i> du projet plutôt que des fonctions : même version dans tous les fichiers, thème clair à jour, nom « L'Épique » partout, taille réelle des icônes.</p>
+ <h3>Les audits sur données réelles</h3>
+ <p>Les tests ne disent pas si l'appli affiche <i>les bons</i> résultats aujourd'hui. Pour cela, un script pilote un vrai navigateur (Playwright) en simulant un téléphone : il ouvre l'appli avec les vraies sources, relève chaque carte (score, verdict, vidéo, article), chaque article gardé ou écarté, et la fiche de chacun des 20 favoris. Ce relevé est ensuite comparé avec la réalité (recherches dans la presse). Chaque écart donne une correction, et un test.</p>
+ <h3>Les robots GitHub</h3>
+ <table><tr><th>Robot</th><th>Déclenchement</th><th>Rôle</th></tr>
+  <tr><td>Tests L'Épique</td><td>À chaque envoi de code</td><td>Lance tous les tests ; signale une erreur avant qu'elle n'atteigne les téléphones.</td></tr>
+  <tr><td>Publier L'Épique</td><td>À chaque envoi sur <code>main</code></td><td>Publie le dépôt sur GitHub Pages.</td></tr>
+  <tr><td>Actualiser les classements</td><td>Toutes les 6 heures</td><td>Collecte ATP / WTA live, Race, Next Gen, ITTF, Jeu, set et maths ; enregistre et republie.</td></tr>
+ </table>
+</section>
+
+<!-- ======================= 10. CYCLE ======================= -->
+<section>
+ <div class="kicker" style="margin-top:8mm">Chapitre 10</div><h1>D'une modification à ton téléphone</h1>
+ <ol>
+  <li><b>Modifier</b> le code, puis lancer <code>npm test</code>.</li>
+  <li><b>Changer la version</b> : <code>node scripts/bump-version.mjs 18.3.0</code> (toutes les adresses <code>?v=</code> changent) et régénérer le thème clair.</li>
+  <li><b>Vérifier</b> dans le navigateur simulé, sur les vraies données.</li>
+  <li><b>Enregistrer</b> (commit) avec une description, noter le changement dans le journal des versions (<code>CHANGELOG.md</code>), et <b>envoyer</b> (push) sur la branche <code>main</code>.</li>
+  <li>GitHub lance <b>les tests</b> puis <b>publie</b> : 1 à 2 minutes. Le relais, s'il a changé, est envoyé séparément à Cloudflare.</li>
+  <li>Sur le téléphone : à la prochaine ouverture, le service worker voit qu'il a changé, télécharge les nouveaux fichiers et s'active ; l'écran ouvert n'est jamais rechargé brutalement. « Vérifier les mises à jour » force l'opération. Android met à jour le nom et l'icône de l'appli installée en relisant le manifeste (souvent dans la journée).</li>
+ </ol>
+</section>
+
+<!-- ======================= 11. LIMITES ======================= -->
+<section class="chapter">
+ <div class="kicker">Chapitre 11</div><h1>Limites et pistes</h1>
+ <table><tr><th>Limite</th><th>Conséquence</th><th>Piste</th></tr>
+  <tr><td>Sources non officielles (ESPN…)</td><td>Peuvent changer de format ou couper l'accès sans prévenir</td><td>Tests de lecture, pannes isolées, sources de secours</td></tr>
+  <tr><td>Tennis Explorer ferme le 16/12/2026</td><td>Plus de matchs Challenger / Coupe Davis automatiques</td><td>Trouver une nouvelle source avant la saison 2027</td></tr>
+  <tr><td>Sites qui bloquent les serveurs (Google Actualités, TennisTemple, ProCyclingStats)</td><td>Le relais ne peut pas les lire</td><td>Un collecteur sur une machine à la maison (PC, Raspberry Pi)</td></tr>
+  <tr><td>Calendrier vérifié à la main</td><td>Ne passe pas à l'échelle au-delà de quelques dizaines de favoris</td><td>Niveaux de suivi affichés ; sources automatiques d'abord</td></tr>
+  <tr><td>Quota Cloudflare : 100 000 requêtes / jour</td><td>Environ 3 000 ouvertures par jour</td><td>Cache partagé plus long, données pré-calculées</td></tr>
+  <tr><td>Articles complets et tweets</td><td>Acceptable pour un usage privé, délicat pour une appli publique</td><td>Extrait + lien vers l'éditeur en version publique</td></tr>
+  <tr><td>Sélection stockée sur le téléphone</td><td>Pas de synchronisation entre appareils</td><td>Comptes et base de données Cloudflare (étape 2)</td></tr>
+ </table>
+ <div class="box key"><b class="t">Le fil conducteur</b>Chaque choix de cette architecture privilégie la simplicité de fonctionnement : rien à héberger, rien à surveiller la nuit, un coût nul, et une appli utilisable par quiconque ouvre l'adresse. La contrepartie est une dépendance aux sources externes, compensée par des garde-fous (tests, audits, messages honnêtes quand une donnée manque).</div>
+</section>
+
+<!-- ======================= 12. GLOSSAIRE ======================= -->
+<section class="chapter">
+ <div class="kicker">Chapitre 12</div><h1>Glossaire</h1>
+ <dl class="gloss two">
+  <div>
+  <dt>API</dt><dd>Adresse qu'un programme interroge pour obtenir des données structurées (au lieu d'une page faite pour les humains).</dd>
+  <dt>Cache</dt><dd>Copie gardée à portée de main pour ne pas la redemander : sur le téléphone, chez Cloudflare.</dd>
+  <dt>CI (intégration continue)</dt><dd>Robots qui testent et publient automatiquement à chaque modification (GitHub Actions).</dd>
+  <dt>Commit / push</dt><dd>Enregistrer une modification dans l'historique Git / l'envoyer sur GitHub.</dd>
+  <dt>CORS</dt><dd>Règle de sécurité des navigateurs : une page ne lit la réponse d'un autre site que si ce site l'autorise.</dd>
+  <dt>Déduplication</dt><dd>Repérer qu'un même événement arrive par plusieurs sources et n'en garder qu'un.</dd>
+  <dt>Expression régulière</dt><dd>Motif de texte (« un nom suivi de “s'impose” ») utilisé pour reconnaître des tournures.</dd>
+  </div><div>
+  <dt>JSON</dt><dd>Format de texte simple pour échanger des données entre programmes.</dd>
+  <dt>localStorage</dt><dd>Petit espace de stockage d'un site dans le navigateur, propre à chaque appareil.</dd>
+  <dt>Manifeste</dt><dd>Fichier qui décrit l'appli installable : nom, icônes, couleurs.</dd>
+  <dt>Module</dt><dd>Fichier JavaScript qui regroupe les fonctions d'un même sujet et les « exporte ».</dd>
+  <dt>Parsing</dt><dd>Extraire les informations utiles d'un texte structuré (HTML, RSS).</dd>
+  <dt>PWA</dt><dd>Site web installable qui se comporte comme une appli (icône, plein écran, hors connexion).</dd>
+  <dt>RSS</dt><dd>Fil d'articles publié par un média dans un format lisible par les programmes.</dd>
+  <dt>Service worker</dt><dd>Script installé par le navigateur à côté d'un site, qui intercepte ses requêtes (cache, hors connexion).</dd>
+  <dt>Worker (Cloudflare)</dt><dd>Petit programme serveur hébergé par Cloudflare : ici, le relais.</dd>
+  </div>
+ </dl>
+</section>
+</body></html>
