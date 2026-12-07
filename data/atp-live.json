@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-atp-live",
-  "fetchedAt": "2026-12-06T20:28:33.089162+00:00",
+  "fetchedAt": "2026-12-07T08:03:43.896061+00:00",
   "rows": [
     {
       "rank": 1,
@@ -2264,10 +2264,26 @@
     },
     {
       "rank": 132,
-      "name": "Max Alcalá Gurri",
-      "livePoints": 442,
-      "movement": null,
+      "name": "Nikolás Sánchez Izquierdo",
+      "livePoints": 438,
+      "movement": 1,
       "pointsChange": null,
+      "age": 27,
+      "country": "ESP",
+      "careerHigh": "MC",
+      "tournament": "",
+      "previousTournaments": "",
+      "tournamentStatus": "non_communique",
+      "nextPoints": null,
+      "maxPoints": null,
+      "tournamentHistory": []
+    },
+    {
+      "rank": 133,
+      "name": "Max Alcalá Gurri",
+      "livePoints": 433,
+      "movement": -1,
+      "pointsChange": -9,
       "age": 24,
       "country": "ESP",
       "careerHigh": "130",
@@ -2286,22 +2302,6 @@
           "lastSeen": "2026-11-24T13:26:03.421258+00:00"
         }
       ]
-    },
-    {
-      "rank": 133,
-      "name": "Nikolás Sánchez Izquierdo",
-      "livePoints": 438,
-      "movement": null,
-      "pointsChange": null,
-      "age": 27,
-      "country": "ESP",
-      "careerHigh": "132",
-      "tournament": "",
-      "previousTournaments": "",
-      "tournamentStatus": "non_communique",
-      "nextPoints": null,
-      "maxPoints": null,
-      "tournamentHistory": []
     },
     {
       "rank": 134,

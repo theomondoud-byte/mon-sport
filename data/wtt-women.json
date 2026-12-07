@@ -1,21 +1,21 @@
 {
   "source": "https://www.eleventabletennis.com/rankings",
   "officialSource": "https://www.ittf.com/rankings/",
-  "fetchedAt": "2026-12-06T20:28:35.391733+00:00",
-  "week": 49,
+  "fetchedAt": "2026-12-07T08:03:47.720396+00:00",
+  "week": 50,
   "rows": [
     {
       "rank": 1,
       "name": "Wang Manyu",
       "country": "CHN",
-      "points": 9265,
+      "points": 9167,
       "movement": 0
     },
     {
       "rank": 2,
       "name": "Sun Yingsha",
       "country": "CHN",
-      "points": 8575,
+      "points": 8786,
       "movement": 0
     },
     {
@@ -78,7 +78,7 @@
       "rank": 11,
       "name": "Sabine Winter",
       "country": "GER",
-      "points": 3565,
+      "points": 3528,
       "movement": 0
     },
     {
@@ -176,7 +176,7 @@
       "rank": 25,
       "name": "Elizabet Abraamian",
       "country": "RUS",
-      "points": 1475,
+      "points": 1477,
       "movement": 0
     },
     {
@@ -265,38 +265,38 @@
     },
     {
       "rank": 38,
-      "name": "Anna Hursey",
-      "country": "WAL",
-      "points": 966,
-      "movement": 0
+      "name": "Prithika Pavade",
+      "country": "FRA",
+      "points": 977,
+      "movement": 1
     },
     {
       "rank": 39,
-      "name": "Prithika Pavade",
-      "country": "FRA",
-      "points": 963,
-      "movement": 0
+      "name": "Anna Hursey",
+      "country": "WAL",
+      "points": 966,
+      "movement": -1
     },
     {
       "rank": 40,
       "name": "Natalia Bajor",
       "country": "POL",
       "points": 953,
-      "movement": 1
+      "movement": 0
     },
     {
       "rank": 41,
       "name": "Yangzi Liu",
       "country": "AUS",
       "points": 935,
-      "movement": 1
+      "movement": 0
     },
     {
       "rank": 42,
       "name": "Margaryta Pesotska",
       "country": "UKR",
       "points": 929,
-      "movement": -2
+      "movement": 0
     },
     {
       "rank": 43,
@@ -314,24 +314,24 @@
     },
     {
       "rank": 45,
-      "name": "Doo Hoi Kem",
-      "country": "HKG",
-      "points": 832,
-      "movement": 0
-    },
-    {
-      "rank": 46,
       "name": "Zhu Sibing",
       "country": "CHN",
       "points": 824,
-      "movement": 0
+      "movement": 1
     },
     {
-      "rank": 47,
+      "rank": 46,
       "name": "Huang Yu-Jie",
       "country": "TPE",
       "points": 820,
-      "movement": 0
+      "movement": 1
+    },
+    {
+      "rank": 47,
+      "name": "Yeh Yi-Tian",
+      "country": "TPE",
+      "points": 809,
+      "movement": 2
     },
     {
       "rank": 48,
@@ -342,24 +342,24 @@
     },
     {
       "rank": 49,
-      "name": "Yeh Yi-Tian",
-      "country": "TPE",
-      "points": 799,
-      "movement": 0
+      "name": "Doo Hoi Kem",
+      "country": "HKG",
+      "points": 791,
+      "movement": -4
     },
     {
       "rank": 50,
       "name": "Orawan Paranang",
       "country": "THA",
       "points": 739,
-      "movement": 1
+      "movement": 0
     },
     {
       "rank": 51,
       "name": "Sofia Polcanova",
       "country": "AUT",
       "points": 738,
-      "movement": -1
+      "movement": 0
     },
     {
       "rank": 52,
@@ -384,24 +384,24 @@
     },
     {
       "rank": 55,
-      "name": "Sachi Aoki",
-      "country": "JPN",
-      "points": 640,
-      "movement": 0
+      "name": "Su Tsz Tung",
+      "country": "HKG",
+      "points": 651,
+      "movement": 2
     },
     {
       "rank": 56,
-      "name": "Saki Shibata",
+      "name": "Sachi Aoki",
       "country": "JPN",
-      "points": 634,
-      "movement": 0
+      "points": 640,
+      "movement": -1
     },
     {
       "rank": 57,
-      "name": "Su Tsz Tung",
-      "country": "HKG",
-      "points": 633,
-      "movement": 0
+      "name": "Saki Shibata",
+      "country": "JPN",
+      "points": 634,
+      "movement": -1
     },
     {
       "rank": 58,
@@ -414,141 +414,141 @@
       "rank": 59,
       "name": "Andreea Dragoman",
       "country": "ROU",
-      "points": 580,
-      "movement": 1
+      "points": 583,
+      "movement": 0
     },
     {
       "rank": 60,
-      "name": "Lee Eunhye",
-      "country": "KOR",
+      "name": "Shan Xiaona",
+      "country": "GER",
       "points": 580,
       "movement": 1
     },
     {
       "rank": 61,
-      "name": "Shan Xiaona",
-      "country": "GER",
-      "points": 580,
-      "movement": 15
-    },
-    {
-      "rank": 62,
       "name": "Zeng Jian",
       "country": "SGP",
       "points": 579,
-      "movement": 0
+      "movement": 1
     },
     {
-      "rank": 63,
-      "name": "Yang Ha Eun",
-      "country": "KOR",
-      "points": 574,
-      "movement": 0
-    },
-    {
-      "rank": 64,
+      "rank": 62,
       "name": "Manika Batra",
       "country": "IND",
       "points": 567,
-      "movement": 0
+      "movement": 2
     },
     {
-      "rank": 65,
+      "rank": 63,
       "name": "Zong Geman",
       "country": "CHN",
       "points": 555,
-      "movement": -6
+      "movement": 2
     },
     {
-      "rank": 66,
+      "rank": 64,
       "name": "Yoo Yerin",
       "country": "KOR",
       "points": 555,
-      "movement": -1
+      "movement": 2
     },
     {
-      "rank": 67,
+      "rank": 65,
       "name": "Sreeja Akula",
       "country": "IND",
       "points": 540,
-      "movement": -1
+      "movement": 2
     },
     {
-      "rank": 68,
+      "rank": 66,
       "name": "Constantina Psihogios",
       "country": "AUS",
       "points": 535,
-      "movement": -1
+      "movement": 2
     },
     {
-      "rank": 69,
+      "rank": 67,
       "name": "Minhyung Jee",
       "country": "AUS",
       "points": 530,
-      "movement": -1
+      "movement": 2
     },
     {
-      "rank": 70,
-      "name": "Charlotte Lutz",
-      "country": "FRA",
-      "points": 528,
-      "movement": 0
-    },
-    {
-      "rank": 71,
+      "rank": 68,
       "name": "Misuzu Takeya",
       "country": "JPN",
       "points": 525,
-      "movement": 0
+      "movement": 3
     },
     {
-      "rank": 72,
+      "rank": 69,
       "name": "Xiaoxin Yang",
       "country": "MON",
       "points": 520,
-      "movement": 0
+      "movement": 3
     },
     {
-      "rank": 73,
+      "rank": 70,
       "name": "Fu Yu",
       "country": "POR",
       "points": 511,
-      "movement": 0
+      "movement": 3
     },
     {
-      "rank": 74,
+      "rank": 71,
       "name": "Wang Xiaotong",
       "country": "CHN",
       "points": 504,
-      "movement": 0
+      "movement": 3
     },
     {
-      "rank": 75,
+      "rank": 72,
       "name": "Elena Zaharia",
       "country": "ROU",
       "points": 495,
-      "movement": 0
+      "movement": 3
     },
     {
-      "rank": 76,
+      "rank": 73,
+      "name": "Charlotte Lutz",
+      "country": "FRA",
+      "points": 495,
+      "movement": -3
+    },
+    {
+      "rank": 74,
+      "name": "Kim Seongjin",
+      "country": "KOR",
+      "points": 480,
+      "movement": 4
+    },
+    {
+      "rank": 75,
       "name": "Sally Moyland",
       "country": "USA",
       "points": 472,
       "movement": 1
     },
     {
-      "rank": 77,
+      "rank": 76,
       "name": "Diya Chitale",
       "country": "IND",
       "points": 471,
       "movement": 1
     },
     {
-      "rank": 78,
-      "name": "Kim Seongjin",
+      "rank": 77,
+      "name": "Yang Ha Eun",
       "country": "KOR",
-      "points": 465,
-      "movement": -9
+      "points": 469,
+      "movement": -14
+    },
+    {
+      "rank": 78,
+      "name": "Giorgia Piccolin",
+      "country": "ITA",
+      "points": 467,
+      "movement": 3
     },
     {
       "rank": 79,
@@ -566,198 +566,198 @@
     },
     {
       "rank": 81,
-      "name": "Giorgia Piccolin",
-      "country": "ITA",
-      "points": 442,
-      "movement": 3
-    },
-    {
-      "rank": 82,
       "name": "Jieni Shao",
       "country": "POR",
       "points": 441,
-      "movement": -1
+      "movement": 1
+    },
+    {
+      "rank": 82,
+      "name": "Lee Daeun",
+      "country": "KOR",
+      "points": 440,
+      "movement": 18
     },
     {
       "rank": 83,
       "name": "Ser Lin Qian",
       "country": "SGP",
       "points": 434,
-      "movement": -1
+      "movement": 0
     },
     {
       "rank": 84,
       "name": "Rin Mende",
       "country": "JPN",
-      "points": 431,
-      "movement": 7
+      "points": 425,
+      "movement": 0
     },
     {
       "rank": 85,
-      "name": "Linda Bergstrom",
-      "country": "SWE",
-      "points": 422,
-      "movement": -2
+      "name": "Lee Eunhye",
+      "country": "KOR",
+      "points": 425,
+      "movement": -25
     },
     {
       "rank": 86,
       "name": "Tsai Yun-En",
       "country": "TPE",
       "points": 420,
-      "movement": 3
+      "movement": 0
     },
     {
       "rank": 87,
       "name": "Christina Kallberg",
       "country": "SWE",
       "points": 410,
-      "movement": -2
+      "movement": 0
     },
     {
       "rank": 88,
-      "name": "Audrey Zarif",
-      "country": "FRA",
-      "points": 398,
-      "movement": -2
+      "name": "Gaia Monfardini",
+      "country": "ITA",
+      "points": 402,
+      "movement": 5
     },
     {
       "rank": 89,
-      "name": "Tin-Tin Ho",
-      "country": "ENG",
-      "points": 395,
-      "movement": -2
+      "name": "Audrey Zarif",
+      "country": "FRA",
+      "points": 398,
+      "movement": -1
     },
     {
       "rank": 90,
-      "name": "Hana Arapovic",
-      "country": "CRO",
-      "points": 393,
-      "movement": 0
+      "name": "Tin-Tin Ho",
+      "country": "ENG",
+      "points": 395,
+      "movement": -1
     },
     {
       "rank": 91,
-      "name": "Yuka Kaneyoshi",
-      "country": "JPN",
-      "points": 378,
-      "movement": 1
+      "name": "Lee Seungeun",
+      "country": "KOR",
+      "points": 393,
+      "movement": 6
     },
     {
       "rank": 92,
-      "name": "Yuna Ojio",
-      "country": "JPN",
-      "points": 377,
-      "movement": -4
+      "name": "Hana Arapovic",
+      "country": "CRO",
+      "points": 393,
+      "movement": -2
     },
     {
       "rank": 93,
-      "name": "Gaia Monfardini",
-      "country": "ITA",
-      "points": 372,
-      "movement": 0
+      "name": "Yuka Kaneyoshi",
+      "country": "JPN",
+      "points": 378,
+      "movement": -2
     },
     {
       "rank": 94,
-      "name": "Asuka Sasao",
+      "name": "Yuna Ojio",
       "country": "JPN",
-      "points": 362,
-      "movement": 8
+      "points": 377,
+      "movement": -2
     },
     {
       "rank": 95,
+      "name": "Asuka Sasao",
+      "country": "JPN",
+      "points": 364,
+      "movement": -1
+    },
+    {
+      "rank": 96,
       "name": "Katarzyna Wegrzyn",
       "country": "POL",
       "points": 361,
       "movement": -1
     },
     {
-      "rank": 96,
+      "rank": 97,
       "name": "Syndrela Das",
       "country": "IND",
       "points": 341,
       "movement": -1
     },
     {
-      "rank": 97,
-      "name": "Lee Seungeun",
-      "country": "KOR",
-      "points": 336,
-      "movement": 4
-    },
-    {
       "rank": 98,
       "name": "Ng Wing Lam",
       "country": "HKG",
       "points": 330,
-      "movement": -2
-    },
-    {
-      "rank": 99,
-      "name": "Lea Rakovac",
-      "country": "CRO",
-      "points": 325,
-      "movement": -2
-    },
-    {
-      "rank": 100,
-      "name": "Lee Daeun",
-      "country": "KOR",
-      "points": 317,
-      "movement": 3
-    },
-    {
-      "rank": 101,
-      "name": "Li Jie",
-      "country": "NED",
-      "points": 312,
-      "movement": -3
-    },
-    {
-      "rank": 102,
-      "name": "Divyanshi Bhowmick",
-      "country": "IND",
-      "points": 312,
-      "movement": -2
-    },
-    {
-      "rank": 103,
-      "name": "Xia Lian Ni",
-      "country": "LUX",
-      "points": 309,
-      "movement": -4
-    },
-    {
-      "rank": 104,
-      "name": "Veronika Matiunina",
-      "country": "UKR",
-      "points": 308,
       "movement": 0
     },
     {
-      "rank": 105,
+      "rank": 99,
+      "name": "Li Jie",
+      "country": "NED",
+      "points": 312,
+      "movement": 2
+    },
+    {
+      "rank": 100,
+      "name": "Divyanshi Bhowmick",
+      "country": "IND",
+      "points": 312,
+      "movement": 2
+    },
+    {
+      "rank": 101,
+      "name": "Camille Lutz",
+      "country": "FRA",
+      "points": 310,
+      "movement": 13
+    },
+    {
+      "rank": 102,
+      "name": "Xia Lian Ni",
+      "country": "LUX",
+      "points": 309,
+      "movement": 1
+    },
+    {
+      "rank": 103,
+      "name": "Veronika Matiunina",
+      "country": "UKR",
+      "points": 308,
+      "movement": 1
+    },
+    {
+      "rank": 104,
       "name": "Park Gahyeon",
       "country": "KOR",
       "points": 297,
-      "movement": 6
+      "movement": 1
+    },
+    {
+      "rank": 105,
+      "name": "Linda Bergstrom",
+      "country": "SWE",
+      "points": 296,
+      "movement": -20
     },
     {
       "rank": 106,
       "name": "Ayhika Mukherjee",
       "country": "IND",
       "points": 289,
-      "movement": -1
+      "movement": 0
     },
     {
       "rank": 107,
-      "name": "Kotomi Omoda",
-      "country": "JPN",
-      "points": 287,
-      "movement": -1
+      "name": "Zauresh Akasheva",
+      "country": "KAZ",
+      "points": 289,
+      "movement": 1
     },
     {
       "rank": 108,
-      "name": "Zauresh Akasheva",
-      "country": "KAZ",
-      "points": 283,
+      "name": "Kotomi Omoda",
+      "country": "JPN",
+      "points": 287,
       "movement": -1
     },
     {
@@ -765,63 +765,63 @@
       "name": "Sarah De Nutte",
       "country": "LUX",
       "points": 282,
-      "movement": -1
+      "movement": 0
     },
     {
       "rank": 110,
-      "name": "Tatiana Kukulkova",
-      "country": "SVK",
-      "points": 275,
-      "movement": -1
-    },
-    {
-      "rank": 111,
       "name": "Ece Harac",
       "country": "TUR",
       "points": 274,
-      "movement": -1
+      "movement": 1
     },
     {
-      "rank": 112,
+      "rank": 111,
       "name": "Daniela Ortega",
       "country": "CHI",
       "points": 269,
-      "movement": 0
+      "movement": 1
     },
     {
-      "rank": 113,
+      "rank": 112,
       "name": "Vlada Voronina",
       "country": "RUS",
       "points": 268,
-      "movement": 0
+      "movement": 1
+    },
+    {
+      "rank": 113,
+      "name": "Tatiana Kukulkova",
+      "country": "SVK",
+      "points": 265,
+      "movement": -3
     },
     {
       "rank": 114,
-      "name": "Camille Lutz",
-      "country": "FRA",
-      "points": 265,
-      "movement": 0
-    },
-    {
-      "rank": 115,
       "name": "Tan Zhao Yun",
       "country": "SGP",
       "points": 263,
-      "movement": 0
+      "movement": 1
     },
     {
-      "rank": 116,
-      "name": "Sabina Surjan",
-      "country": "SRB",
-      "points": 262,
-      "movement": 0
-    },
-    {
-      "rank": 117,
+      "rank": 115,
       "name": "Sutirtha Mukherjee",
       "country": "IND",
       "points": 262,
-      "movement": 0
+      "movement": 2
+    },
+    {
+      "rank": 116,
+      "name": "Lea Rakovac",
+      "country": "CRO",
+      "points": 257,
+      "movement": -17
+    },
+    {
+      "rank": 117,
+      "name": "Sabina Surjan",
+      "country": "SRB",
+      "points": 255,
+      "movement": -1
     },
     {
       "rank": 118,
@@ -863,84 +863,84 @@
       "name": "Yuan Wan",
       "country": "GER",
       "points": 239,
-      "movement": 18
+      "movement": 0
     },
     {
       "rank": 124,
       "name": "Tania Morice",
       "country": "ALG",
       "points": 236,
-      "movement": -1
+      "movement": 0
     },
     {
       "rank": 125,
       "name": "Zhu Ziyu",
       "country": "CHN",
       "points": 231,
-      "movement": -1
+      "movement": 0
     },
     {
       "rank": 126,
+      "name": "Ryu Hanna",
+      "country": "KOR",
+      "points": 231,
+      "movement": 1
+    },
+    {
+      "rank": 127,
       "name": "Brianna Burgos",
       "country": "PUR",
       "points": 231,
       "movement": -1
     },
     {
-      "rank": 127,
-      "name": "Ryu Hanna",
-      "country": "KOR",
-      "points": 229,
-      "movement": 1
-    },
-    {
       "rank": 128,
       "name": "Nithya Mani",
       "country": "IND",
       "points": 229,
-      "movement": -2
+      "movement": 0
     },
     {
       "rank": 129,
       "name": "Cocona Muramatsu",
       "country": "JPN",
       "points": 228,
-      "movement": -2
+      "movement": 0
     },
     {
       "rank": 130,
       "name": "Jiamuwa Wu",
       "country": "AUS",
       "points": 220,
-      "movement": -1
+      "movement": 0
     },
     {
       "rank": 131,
-      "name": "Izabela Lupulesku",
-      "country": "SRB",
-      "points": 219,
-      "movement": -1
-    },
-    {
-      "rank": 132,
       "name": "Kim Kum Yong",
       "country": "PRK",
       "points": 217,
-      "movement": -1
+      "movement": 1
     },
     {
-      "rank": 133,
+      "rank": 132,
       "name": "Chen Min-Hsin",
       "country": "TPE",
       "points": 213,
-      "movement": 0
+      "movement": 1
     },
     {
-      "rank": 134,
+      "rank": 133,
       "name": "Laura Watanabe",
       "country": "BRA",
       "points": 210,
-      "movement": 0
+      "movement": 1
+    },
+    {
+      "rank": 134,
+      "name": "Izabela Lupulesku",
+      "country": "SRB",
+      "points": 207,
+      "movement": -3
     },
     {
       "rank": 135,
@@ -961,35 +961,35 @@
       "name": "Barbora Varady",
       "country": "SVK",
       "points": 201,
-      "movement": -5
+      "movement": 0
     },
     {
       "rank": 138,
       "name": "Jocelyn Lam",
       "country": "NZL",
       "points": 200,
-      "movement": -1
+      "movement": 0
     },
     {
       "rank": 139,
       "name": "Nicole Arlia",
       "country": "ITA",
       "points": 195,
-      "movement": -1
+      "movement": 0
     },
     {
       "rank": 140,
       "name": "Sayali Wani",
       "country": "IND",
       "points": 192,
-      "movement": -1
+      "movement": 0
     },
     {
       "rank": 141,
       "name": "Chunli Li",
       "country": "NZL",
       "points": 190,
-      "movement": -1
+      "movement": 0
     },
     {
       "rank": 142,
@@ -1010,14 +1010,14 @@
       "name": "Swastika Ghosh",
       "country": "IND",
       "points": 184,
-      "movement": 1
+      "movement": 0
     },
     {
       "rank": 145,
       "name": "Franziska Schreiner",
       "country": "GER",
       "points": 184,
-      "movement": -1
+      "movement": 0
     },
     {
       "rank": 146,
@@ -1035,24 +1035,24 @@
     },
     {
       "rank": 148,
-      "name": "Zhu Chengzhu",
-      "country": "HKG",
-      "points": 178,
-      "movement": 7
+      "name": "Hend Fathy",
+      "country": "EGY",
+      "points": 175,
+      "movement": 2
     },
     {
       "rank": 149,
       "name": "Paulina Vega",
       "country": "CHI",
-      "points": 177,
-      "movement": -1
+      "points": 175,
+      "movement": 0
     },
     {
       "rank": 150,
-      "name": "Hend Fathy",
-      "country": "EGY",
+      "name": "Debora Vivarelli",
+      "country": "ITA",
       "points": 175,
-      "movement": -1
+      "movement": 2
     }
   ]
 }

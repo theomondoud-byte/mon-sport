@@ -1,8 +1,8 @@
 {
   "source": "https://www.eleventabletennis.com/rankings",
   "officialSource": "https://www.ittf.com/rankings/",
-  "fetchedAt": "2026-12-06T20:28:35.391733+00:00",
-  "week": 49,
+  "fetchedAt": "2026-12-07T08:03:47.720396+00:00",
+  "week": 50,
   "rows": [
     {
       "rank": 1,
@@ -20,17 +20,17 @@
     },
     {
       "rank": 3,
-      "name": "Félix Lebrun",
-      "country": "FRA",
-      "points": 6559,
-      "movement": 0
+      "name": "Wang Chuqin",
+      "country": "CHN",
+      "points": 6583,
+      "movement": 1
     },
     {
       "rank": 4,
-      "name": "Wang Chuqin",
-      "country": "CHN",
-      "points": 6297,
-      "movement": 0
+      "name": "Félix Lebrun",
+      "country": "FRA",
+      "points": 6559,
+      "movement": -1
     },
     {
       "rank": 5,
@@ -57,7 +57,7 @@
       "rank": 8,
       "name": "Jang Woojin",
       "country": "KOR",
-      "points": 4236,
+      "points": 4258,
       "movement": 0
     },
     {
@@ -76,17 +76,17 @@
     },
     {
       "rank": 11,
-      "name": "Shunsuke Togami",
-      "country": "JPN",
-      "points": 3273,
-      "movement": 0
+      "name": "Patrick Franziska",
+      "country": "GER",
+      "points": 3275,
+      "movement": 1
     },
     {
       "rank": 12,
-      "name": "Patrick Franziska",
-      "country": "GER",
-      "points": 3260,
-      "movement": 0
+      "name": "Shunsuke Togami",
+      "country": "JPN",
+      "points": 3273,
+      "movement": -1
     },
     {
       "rank": 13,
@@ -134,7 +134,7 @@
       "rank": 19,
       "name": "Vladimir Sidorenko",
       "country": "RUS",
-      "points": 2235,
+      "points": 2255,
       "movement": 0
     },
     {
@@ -181,23 +181,23 @@
     },
     {
       "rank": 26,
-      "name": "Tomislav Pucar",
-      "country": "CRO",
-      "points": 1654,
-      "movement": 0
-    },
-    {
-      "rank": 27,
       "name": "Elias Ranefur",
       "country": "SWE",
       "points": 1647,
-      "movement": 0
+      "movement": 1
+    },
+    {
+      "rank": 27,
+      "name": "Tomislav Pucar",
+      "country": "CRO",
+      "points": 1607,
+      "movement": -1
     },
     {
       "rank": 28,
       "name": "Anton Källberg",
       "country": "SWE",
-      "points": 1623,
+      "points": 1545,
       "movement": 0
     },
     {
@@ -216,24 +216,24 @@
     },
     {
       "rank": 31,
-      "name": "Lim Jonghoon",
-      "country": "KOR",
-      "points": 1415,
-      "movement": 0
+      "name": "Kuo Guan-Hong",
+      "country": "TPE",
+      "points": 1423,
+      "movement": 2
     },
     {
       "rank": 32,
-      "name": "Feng Yi-hsin",
-      "country": "TPE",
-      "points": 1395,
-      "movement": 0
+      "name": "Lim Jonghoon",
+      "country": "KOR",
+      "points": 1415,
+      "movement": -1
     },
     {
       "rank": 33,
-      "name": "Kuo Guan-Hong",
+      "name": "Feng Yi-hsin",
       "country": "TPE",
-      "points": 1367,
-      "movement": 0
+      "points": 1395,
+      "movement": -1
     },
     {
       "rank": 34,
@@ -275,21 +275,21 @@
       "name": "Wim Verdonschot",
       "country": "GER",
       "points": 1210,
-      "movement": 2
+      "movement": 0
     },
     {
       "rank": 40,
       "name": "Benedikt Duda",
       "country": "GER",
       "points": 1207,
-      "movement": -1
+      "movement": 0
     },
     {
       "rank": 41,
       "name": "João Geraldo",
       "country": "POR",
       "points": 1187,
-      "movement": -1
+      "movement": 0
     },
     {
       "rank": 42,
@@ -345,14 +345,14 @@
       "name": "Andre Bertelsmeier",
       "country": "GER",
       "points": 745,
-      "movement": 8
+      "movement": 0
     },
     {
       "rank": 50,
       "name": "Ryoichi Yoshiyama",
       "country": "JPN",
       "points": 730,
-      "movement": -1
+      "movement": 0
     },
     {
       "rank": 51,
@@ -373,112 +373,112 @@
       "name": "Nicholas Lum",
       "country": "AUS",
       "points": 683,
-      "movement": 1
+      "movement": 0
     },
     {
       "rank": 54,
       "name": "Cedric Nuytinck",
       "country": "BEL",
       "points": 676,
-      "movement": 1
+      "movement": 0
     },
     {
       "rank": 55,
       "name": "Csaba Andras",
       "country": "HUN",
       "points": 674,
-      "movement": 1
+      "movement": 0
     },
     {
       "rank": 56,
       "name": "Youssef Abdelaziz",
       "country": "EGY",
       "points": 673,
-      "movement": 4
+      "movement": 0
     },
     {
       "rank": 57,
       "name": "Guilherme Teodoro",
       "country": "BRA",
       "points": 663,
-      "movement": 1
+      "movement": 0
     },
     {
       "rank": 58,
       "name": "Huang Youzheng",
       "country": "CHN",
       "points": 650,
-      "movement": 1
+      "movement": 0
     },
     {
       "rank": 59,
       "name": "Tom Jarvis",
       "country": "ENG",
       "points": 638,
-      "movement": -6
+      "movement": 0
     },
     {
       "rank": 60,
-      "name": "Joe Seyfried",
-      "country": "FRA",
-      "points": 630,
-      "movement": -10
-    },
-    {
-      "rank": 61,
       "name": "Kirill Gerassimenko",
       "country": "KAZ",
       "points": 618,
       "movement": 1
     },
     {
-      "rank": 62,
+      "rank": 61,
       "name": "Adrien Rassenfosse",
       "country": "BEL",
       "points": 601,
-      "movement": -1
+      "movement": 1
     },
     {
-      "rank": 63,
+      "rank": 62,
       "name": "Ryuusei Kawakami",
       "country": "JPN",
       "points": 580,
-      "movement": 0
+      "movement": 1
     },
     {
-      "rank": 64,
+      "rank": 63,
       "name": "Léo de Nodrest",
       "country": "FRA",
       "points": 580,
-      "movement": 0
+      "movement": 1
     },
     {
-      "rank": 65,
+      "rank": 64,
       "name": "Alvaro Robles",
       "country": "ESP",
       "points": 580,
       "movement": 1
     },
     {
-      "rank": 66,
+      "rank": 65,
       "name": "Fang Bo",
       "country": "KAZ",
       "points": 575,
-      "movement": -1
+      "movement": 1
+    },
+    {
+      "rank": 66,
+      "name": "Iulian Chirita",
+      "country": "ROU",
+      "points": 555,
+      "movement": 4
     },
     {
       "rank": 67,
       "name": "Andrej Gacina",
       "country": "CRO",
       "points": 553,
-      "movement": 1
+      "movement": 0
     },
     {
       "rank": 68,
       "name": "Kang Dongsoo",
       "country": "KOR",
       "points": 551,
-      "movement": -1
+      "movement": 0
     },
     {
       "rank": 69,
@@ -489,51 +489,51 @@
     },
     {
       "rank": 70,
-      "name": "Iulian Chirita",
-      "country": "ROU",
-      "points": 540,
-      "movement": 0
+      "name": "Joe Seyfried",
+      "country": "FRA",
+      "points": 535,
+      "movement": -10
     },
     {
       "rank": 71,
-      "name": "Darius Movileanu",
-      "country": "ROU",
-      "points": 520,
-      "movement": 0
+      "name": "Chan Baldwin",
+      "country": "HKG",
+      "points": 533,
+      "movement": 8
     },
     {
       "rank": 72,
-      "name": "Mehdi Bouloussa",
-      "country": "ALG",
-      "points": 515,
-      "movement": 0
+      "name": "Darius Movileanu",
+      "country": "ROU",
+      "points": 520,
+      "movement": -1
     },
     {
       "rank": 73,
-      "name": "Evgeny Tikhonov",
-      "country": "RUS",
-      "points": 505,
-      "movement": 0
+      "name": "Mehdi Bouloussa",
+      "country": "ALG",
+      "points": 510,
+      "movement": -1
     },
     {
       "rank": 74,
-      "name": "Yuan Licen",
-      "country": "CHN",
-      "points": 485,
-      "movement": 0
+      "name": "Evgeny Tikhonov",
+      "country": "RUS",
+      "points": 505,
+      "movement": -1
     },
     {
       "rank": 75,
-      "name": "Sathiyan Gnanasekaran",
-      "country": "IND",
-      "points": 483,
-      "movement": 5
+      "name": "Yuan Licen",
+      "country": "CHN",
+      "points": 485,
+      "movement": -1
     },
     {
       "rank": 76,
-      "name": "Marcos Freitas",
-      "country": "POR",
-      "points": 477,
+      "name": "Sathiyan Gnanasekaran",
+      "country": "IND",
+      "points": 483,
       "movement": -1
     },
     {
@@ -541,56 +541,56 @@
       "name": "Ankur Bhattacharjee",
       "country": "IND",
       "points": 470,
-      "movement": -1
+      "movement": 0
     },
     {
       "rank": 78,
       "name": "Nikita Artemenko",
       "country": "RUS",
       "points": 466,
-      "movement": -1
+      "movement": 0
     },
     {
       "rank": 79,
-      "name": "Chan Baldwin",
-      "country": "HKG",
-      "points": 464,
-      "movement": -1
-    },
-    {
-      "rank": 80,
       "name": "Park Gyuhyeon",
       "country": "KOR",
       "points": 463,
-      "movement": -1
+      "movement": 1
+    },
+    {
+      "rank": 80,
+      "name": "Milosz Redzimski",
+      "country": "POL",
+      "points": 451,
+      "movement": 1
     },
     {
       "rank": 81,
-      "name": "Milosz Redzimski",
-      "country": "POL",
-      "points": 442,
-      "movement": 0
-    },
-    {
-      "rank": 82,
       "name": "Vladislav Ursu",
       "country": "MDA",
       "points": 437,
-      "movement": 0
+      "movement": 1
     },
     {
-      "rank": 83,
+      "rank": 82,
       "name": "Kwon Hyuk",
       "country": "KOR",
       "points": 437,
-      "movement": 0
+      "movement": 1
     },
     {
-      "rank": 84,
+      "rank": 83,
       "name": "Lubomir Pistej",
       "country": "SVK",
       "points": 434,
-      "movement": 0
+      "movement": 1
+    },
+    {
+      "rank": 84,
+      "name": "Marcos Freitas",
+      "country": "POR",
+      "points": 427,
+      "movement": -8
     },
     {
       "rank": 85,
@@ -608,318 +608,318 @@
     },
     {
       "rank": 87,
-      "name": "Izaac Quek",
-      "country": "SGP",
-      "points": 392,
-      "movement": 0
+      "name": "Wang Yang",
+      "country": "SVK",
+      "points": 399,
+      "movement": 7
     },
     {
       "rank": 88,
-      "name": "Ricardo Walther",
-      "country": "GER",
-      "points": 387,
-      "movement": 0
+      "name": "Izaac Quek",
+      "country": "SGP",
+      "points": 392,
+      "movement": -1
     },
     {
       "rank": 89,
-      "name": "Kazuki Hamada",
-      "country": "JPN",
-      "points": 386,
-      "movement": 0
+      "name": "Alexis Kouraichi",
+      "country": "FRA",
+      "points": 387,
+      "movement": 12
     },
     {
       "rank": 90,
-      "name": "John Oyebode",
-      "country": "ITA",
-      "points": 384,
-      "movement": 0
+      "name": "Ricardo Walther",
+      "country": "GER",
+      "points": 387,
+      "movement": -2
     },
     {
       "rank": 91,
-      "name": "Eduard Ionescu",
-      "country": "ROU",
-      "points": 383,
-      "movement": 0
+      "name": "Kazuki Hamada",
+      "country": "JPN",
+      "points": 386,
+      "movement": -2
     },
     {
       "rank": 92,
-      "name": "Yuto Kizukuri",
-      "country": "JPN",
-      "points": 381,
-      "movement": 0
+      "name": "Kay Stumper",
+      "country": "GER",
+      "points": 385,
+      "movement": 19
     },
     {
       "rank": 93,
-      "name": "Hwan Bae",
-      "country": "AUS",
-      "points": 378,
-      "movement": 0
+      "name": "John Oyebode",
+      "country": "ITA",
+      "points": 384,
+      "movement": -3
     },
     {
       "rank": 94,
-      "name": "Wang Yang",
-      "country": "SVK",
-      "points": 377,
-      "movement": 0
+      "name": "Eduard Ionescu",
+      "country": "ROU",
+      "points": 383,
+      "movement": -3
     },
     {
       "rank": 95,
-      "name": "Tiago Apolonia",
-      "country": "POR",
-      "points": 372,
-      "movement": 0
+      "name": "Yuto Kizukuri",
+      "country": "JPN",
+      "points": 381,
+      "movement": -3
     },
     {
       "rank": 96,
-      "name": "Ivor Ban",
-      "country": "CRO",
-      "points": 366,
-      "movement": 0
+      "name": "Hwan Bae",
+      "country": "AUS",
+      "points": 378,
+      "movement": -3
     },
     {
       "rank": 97,
-      "name": "Horacio Cifuentes",
-      "country": "ARG",
-      "points": 363,
-      "movement": 0
+      "name": "Lilian Bardet",
+      "country": "FRA",
+      "points": 377,
+      "movement": 3
     },
     {
       "rank": 98,
-      "name": "Jules Rolland",
-      "country": "FRA",
-      "points": 349,
-      "movement": 0
+      "name": "Tiago Apolonia",
+      "country": "POR",
+      "points": 372,
+      "movement": -3
     },
     {
       "rank": 99,
-      "name": "Chang Yu-An",
-      "country": "TPE",
-      "points": 346,
-      "movement": 0
+      "name": "Ivor Ban",
+      "country": "CRO",
+      "points": 366,
+      "movement": -3
     },
     {
       "rank": 100,
-      "name": "Lilian Bardet",
-      "country": "FRA",
-      "points": 342,
-      "movement": 0
+      "name": "Horacio Cifuentes",
+      "country": "ARG",
+      "points": 363,
+      "movement": -3
     },
     {
       "rank": 101,
-      "name": "Alexis Kouraichi",
+      "name": "Jules Rolland",
       "country": "FRA",
-      "points": 331,
-      "movement": 0
+      "points": 349,
+      "movement": -3
     },
     {
       "rank": 102,
-      "name": "Snehit Suravajjula",
-      "country": "IND",
-      "points": 330,
-      "movement": 0
+      "name": "Chang Yu-An",
+      "country": "TPE",
+      "points": 346,
+      "movement": -3
     },
     {
       "rank": 103,
       "name": "Rogelio Castro",
       "country": "MEX",
       "points": 328,
-      "movement": 6
+      "movement": 0
     },
     {
       "rank": 104,
+      "name": "Snehit Suravajjula",
+      "country": "IND",
+      "points": 325,
+      "movement": -2
+    },
+    {
+      "rank": 105,
       "name": "Mattias Karlsson",
       "country": "SWE",
       "points": 324,
       "movement": -1
     },
     {
-      "rank": 105,
+      "rank": 106,
       "name": "Quadri Aruna",
       "country": "NGR",
       "points": 323,
       "movement": -1
     },
     {
-      "rank": 106,
+      "rank": 107,
       "name": "Borgar Haug",
       "country": "NOR",
       "points": 322,
       "movement": -1
     },
     {
-      "rank": 107,
+      "rank": 108,
       "name": "Emanuel Otalvaro",
       "country": "COL",
       "points": 320,
       "movement": -1
     },
     {
-      "rank": 108,
+      "rank": 109,
       "name": "Payas Jain",
       "country": "IND",
       "points": 316,
       "movement": -1
     },
     {
-      "rank": 109,
+      "rank": 110,
       "name": "Aditya Sareen",
       "country": "AUS",
       "points": 315,
-      "movement": 3
-    },
-    {
-      "rank": 110,
-      "name": "Harmeet Desai",
-      "country": "IND",
-      "points": 315,
-      "movement": -2
+      "movement": -1
     },
     {
       "rank": 111,
-      "name": "Kay Stumper",
-      "country": "GER",
-      "points": 303,
-      "movement": 0
-    },
-    {
-      "rank": 112,
       "name": "Xue Fei",
       "country": "CHN",
       "points": 300,
       "movement": 1
     },
     {
+      "rank": 112,
+      "name": "Harmeet Desai",
+      "country": "IND",
+      "points": 298,
+      "movement": -2
+    },
+    {
       "rank": 113,
-      "name": "Esteban Dorr",
-      "country": "FRA",
-      "points": 297,
-      "movement": 1
+      "name": "Lam Siu Hang",
+      "country": "HKG",
+      "points": 295,
+      "movement": 2
     },
     {
       "rank": 114,
       "name": "Jo Yokotani",
       "country": "JPN",
-      "points": 295,
-      "movement": -4
+      "points": 292,
+      "movement": 0
     },
     {
       "rank": 115,
-      "name": "Lam Siu Hang",
-      "country": "HKG",
-      "points": 295,
-      "movement": 0
+      "name": "Esteban Dorr",
+      "country": "FRA",
+      "points": 292,
+      "movement": -2
     },
     {
       "rank": 116,
-      "name": "Eugene Wang",
-      "country": "CAN",
-      "points": 288,
-      "movement": 0
+      "name": "Luka Mladenovic",
+      "country": "LUX",
+      "points": 290,
+      "movement": 10
     },
     {
       "rank": 117,
-      "name": "Marek Badowski",
-      "country": "POL",
-      "points": 284,
-      "movement": 0
+      "name": "Eugene Wang",
+      "country": "CAN",
+      "points": 288,
+      "movement": -1
     },
     {
       "rank": 118,
-      "name": "Edward Ly",
-      "country": "CAN",
-      "points": 283,
-      "movement": 0
+      "name": "Gustavo Gomez",
+      "country": "CHI",
+      "points": 288,
+      "movement": 3
     },
     {
       "rank": 119,
-      "name": "Xu Yingbin",
-      "country": "CHN",
-      "points": 271,
-      "movement": 0
+      "name": "Edward Ly",
+      "country": "CAN",
+      "points": 283,
+      "movement": -1
     },
     {
       "rank": 120,
-      "name": "Hung Jing-Kai",
-      "country": "TPE",
-      "points": 260,
-      "movement": 0
+      "name": "Xu Yingbin",
+      "country": "CHN",
+      "points": 271,
+      "movement": -1
     },
     {
       "rank": 121,
-      "name": "Gustavo Gomez",
-      "country": "CHI",
-      "points": 258,
-      "movement": 0
+      "name": "Marek Badowski",
+      "country": "POL",
+      "points": 261,
+      "movement": -4
     },
     {
       "rank": 122,
-      "name": "Connor Green",
-      "country": "ENG",
-      "points": 256,
-      "movement": 0
+      "name": "Hung Jing-Kai",
+      "country": "TPE",
+      "points": 260,
+      "movement": -2
     },
     {
       "rank": 123,
-      "name": "Samuel Walker",
+      "name": "Connor Green",
       "country": "ENG",
-      "points": 253,
-      "movement": 0
+      "points": 256,
+      "movement": -1
     },
     {
       "rank": 124,
-      "name": "Dean Shu",
-      "country": "NZL",
-      "points": 241,
-      "movement": 1
+      "name": "Samuel Walker",
+      "country": "ENG",
+      "points": 253,
+      "movement": -1
     },
     {
       "rank": 125,
-      "name": "Wassim Essid",
-      "country": "TUN",
-      "points": 240,
-      "movement": 5
+      "name": "Dean Shu",
+      "country": "NZL",
+      "points": 241,
+      "movement": -1
     },
     {
       "rank": 126,
-      "name": "Luka Mladenovic",
-      "country": "LUX",
+      "name": "Wassim Essid",
+      "country": "TUN",
       "points": 240,
-      "movement": -2
+      "movement": -1
     },
     {
       "rank": 127,
       "name": "Koen Pang",
       "country": "SGP",
       "points": 239,
-      "movement": -1
-    },
-    {
-      "rank": 128,
-      "name": "Hung Che-Yen",
-      "country": "TPE",
-      "points": 235,
       "movement": 0
     },
     {
-      "rank": 129,
+      "rank": 128,
       "name": "Mizuki Oikawa",
       "country": "JPN",
-      "points": 233,
-      "movement": 12
+      "points": 235,
+      "movement": 1
+    },
+    {
+      "rank": 129,
+      "name": "Hung Che-Yen",
+      "country": "TPE",
+      "points": 235,
+      "movement": -1
     },
     {
       "rank": 130,
       "name": "Maciej Kubik",
       "country": "POL",
       "points": 228,
-      "movement": 10
+      "movement": 0
     },
     {
       "rank": 131,
       "name": "Filip Zeljko",
       "country": "CRO",
       "points": 228,
-      "movement": -2
+      "movement": 0
     },
     {
       "rank": 132,
@@ -933,19 +933,19 @@
       "name": "Alan Kurmangaliyev",
       "country": "KAZ",
       "points": 225,
-      "movement": -2
+      "movement": 0
     },
     {
       "rank": 134,
-      "name": "Dimitrije Levajac",
-      "country": "SRB",
-      "points": 224,
+      "name": "Sun Yang",
+      "country": "CHN",
+      "points": 222,
       "movement": 1
     },
     {
       "rank": 135,
-      "name": "Sun Yang",
-      "country": "CHN",
+      "name": "Dimitrije Levajac",
+      "country": "SRB",
       "points": 222,
       "movement": -1
     },
@@ -954,105 +954,105 @@
       "name": "Badr Mostafa",
       "country": "EGY",
       "points": 220,
-      "movement": -3
+      "movement": 0
     },
     {
       "rank": 137,
       "name": "Denis Ivonin",
       "country": "RUS",
       "points": 219,
-      "movement": -1
+      "movement": 0
     },
     {
       "rank": 138,
       "name": "Liam Pitchford",
       "country": "ENG",
       "points": 218,
-      "movement": -1
+      "movement": 0
     },
     {
       "rank": 139,
       "name": "Andreas Levenko",
       "country": "AUT",
       "points": 214,
-      "movement": -1
+      "movement": 0
     },
     {
       "rank": 140,
       "name": "Timothy Choi",
       "country": "NZL",
       "points": 210,
-      "movement": -1
+      "movement": 0
     },
     {
       "rank": 141,
       "name": "Florian Bourrassaud",
       "country": "FRA",
       "points": 209,
-      "movement": -14
+      "movement": 0
     },
     {
       "rank": 142,
-      "name": "Panagiotis Gionis",
-      "country": "GRE",
-      "points": 205,
-      "movement": 30
+      "name": "Stephane Ouaiche",
+      "country": "ALG",
+      "points": 203,
+      "movement": 2
     },
     {
       "rank": 143,
       "name": "Matteo Mutti",
       "country": "ITA",
-      "points": 205,
-      "movement": -1
+      "points": 202,
+      "movement": 0
     },
     {
       "rank": 144,
-      "name": "Stephane Ouaiche",
-      "country": "ALG",
-      "points": 203,
-      "movement": -1
-    },
-    {
-      "rank": 145,
-      "name": "Cedric Meissner",
-      "country": "GER",
-      "points": 202,
-      "movement": -1
-    },
-    {
-      "rank": 146,
       "name": "Leonardo Iizuka",
       "country": "BRA",
       "points": 201,
-      "movement": -1
+      "movement": 2
     },
     {
-      "rank": 147,
+      "rank": 145,
       "name": "Juan Perez",
       "country": "ESP",
-      "points": 194,
-      "movement": 17
+      "points": 197,
+      "movement": 2
     },
     {
-      "rank": 148,
+      "rank": 146,
       "name": "Noshad Alamiyan",
       "country": "IRI",
       "points": 192,
-      "movement": -2
+      "movement": 2
     },
     {
-      "rank": 149,
-      "name": "Niagol Stoyanov",
-      "country": "ITA",
-      "points": 190,
-      "movement": 8
+      "rank": 147,
+      "name": "Panagiotis Gionis",
+      "country": "GRE",
+      "points": 192,
+      "movement": -5
     },
     {
-      "rank": 150,
+      "rank": 148,
       "name": "Angel Naranjo",
       "country": "PUR",
       "points": 190,
-      "movement": -3
+      "movement": 2
+    },
+    {
+      "rank": 149,
+      "name": "Cedric Meissner",
+      "country": "GER",
+      "points": 187,
+      "movement": -4
+    },
+    {
+      "rank": 150,
+      "name": "Martin Allegro",
+      "country": "BEL",
+      "points": 186,
+      "movement": 1
     }
   ]
 }

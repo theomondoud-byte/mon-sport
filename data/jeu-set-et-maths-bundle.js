@@ -3,7 +3,7 @@
 export const jeuSetMathsBundledData = {
  "source": "https://x.com/JeuSetMaths",
  "retrievedFrom": "https://teapawt.org/JeuSetMaths",
- "fetchedAt": "2026-12-06T20:28:36.369564+00:00",
+ "fetchedAt": "2026-12-07T08:03:48.770810+00:00",
  "posts": [
   {
    "title": "📊 Le classement du 3e meilleur joueur par pays (liste non exhaustive) : 🇺🇸 Etats-Unis 🟣 WTA : 13e (Jovic) 🔵 ATP : 9e (Fritz) 🇷🇺 Russie 🟣 WTA : 26e (Kalinskaya) 🔵 ATP :…",
@@ -30,56 +30,6 @@ export const jeuSetMathsBundledData = {
     "https://pbs.twimg.com/media/HYYgKfMXoAAefZs.jpg?name=orig"
    ],
    "video": null
-  },
-  {
-   "title": "📊 L’équipe d’Italie 🇮🇹 de Coupe Davis a désormais remporté les 17 dernières rencontres qu’elle a disputées : 🇨🇱🇸🇪🇳🇱🇷🇸🇦🇺🇧🇷🇧🇪🇳🇱🇦🇷🇦🇺🇳🇱🇦🇹🇧🇪🇪🇸🇰🇷🇨🇿🇪🇸 📸 @DavisCup",
-   "text": "📊 L’équipe d’Italie 🇮🇹 de Coupe Davis a désormais remporté les 17 dernières rencontres qu’elle a disputées :\n🇨🇱🇸🇪🇳🇱🇷🇸🇦🇺🇧🇷🇧🇪🇳🇱🇦🇷🇦🇺🇳🇱🇦🇹🇧🇪🇪🇸🇰🇷🇨🇿🇪🇸\n\n📸 @DavisCup",
-   "link": "https://x.com/JeuSetMaths/status/2127292847292588068",
-   "date": "2026-11-30T06:45:12.641000+00:00",
-   "source": "Jeu, set et maths",
-   "favorite": "Jeu, set et maths",
-   "sport": "Tennis",
-   "image": "https://pbs.twimg.com/media/HYVNZNyXUAEwu_y.jpg?name=orig",
-   "images": [
-    "https://pbs.twimg.com/media/HYVNZNyXUAEwu_y.jpg?name=orig"
-   ],
-   "video": null
-  },
-  {
-   "title": "📊 Lorenzo Musetti 🇮🇹 en Coupe Davis (simples et doubles confondus) : 🗓️ Avant cette année : ❌✅✅❌❌✅❌❌❌❌ ➡️ 3 victoires, 7 défaites 🗓️ Cette année : ✅✅✅✅✅ ➡️ 5 victoires,…",
-   "text": "📊 Lorenzo Musetti 🇮🇹 en Coupe Davis (simples et doubles confondus) :\n\n🗓️ Avant cette année :\n❌✅✅❌❌✅❌❌❌❌\n➡️ 3 victoires, 7 défaites\n\n🗓️ Cette année :\n✅✅✅✅✅\n➡️ 5 victoires, 0 défaites",
-   "link": "https://x.com/JeuSetMaths/status/2127285032716997054",
-   "date": "2026-11-30T06:14:09.501000+00:00",
-   "source": "Jeu, set et maths",
-   "favorite": "Jeu, set et maths",
-   "sport": "Tennis",
-   "image": null,
-   "images": [],
-   "video": "https://video.twimg.com/amplify_video/2127174259805958144/vid/avc1/1080x1920/EvAVr2jhRDjsozmj.mp4?tag=29"
-  },
-  {
-   "title": "📊 Le palmarès de la Coupe Davis depuis le changement de formule : ▪️ 2019 : Espagne 🇪🇸 ▪️ 2020-21 : Russie 🇷🇺 ▪️ 2022 : Canada 🇨🇦 ▪️ 2023 : Italie 🇮🇹 ▪️ 2024 : Italie…",
-   "text": "📊 Le palmarès de la Coupe Davis depuis le changement de formule :\n▪️ 2019 : Espagne 🇪🇸\n▪️ 2020-21 : Russie 🇷🇺\n▪️ 2022 : Canada 🇨🇦\n▪️ 2023 : Italie 🇮🇹\n▪️ 2024 : Italie 🇮🇹\n▪️ 2025 : Italie 🇮🇹\n🆕 2026 : Italie 🇮🇹",
-   "link": "https://x.com/JeuSetMaths/status/2127255376106279029",
-   "date": "2026-11-30T04:16:18.814000+00:00",
-   "source": "Jeu, set et maths",
-   "favorite": "Jeu, set et maths",
-   "sport": "Tennis",
-   "image": null,
-   "images": [],
-   "video": "https://video.twimg.com/amplify_video/2127161711132020737/vid/avc1/1280x720/GipHFnz9hEFRFmry.mp4?tag=29"
-  },
-  {
-   "title": "📊 L’Italie 🇮🇹 a remporté la Coupe Davis pour la 4e année consécutive. Une première dans la compétition depuis les Etats-Unis entre 1968 et 1972 (x5). ✍️ En 1969, 1970…",
-   "text": "📊 L’Italie 🇮🇹 a remporté la Coupe Davis pour la 4e année consécutive. Une première dans la compétition depuis les Etats-Unis entre 1968 et 1972 (x5).\n\n✍️ En 1969, 1970 et 1971 les USA étaient directement qualifiés en finale, à domicile, en tant que tenant du titre.",
-   "link": "https://x.com/JeuSetMaths/status/2127254486653558845",
-   "date": "2026-11-30T04:12:46.752000+00:00",
-   "source": "Jeu, set et maths",
-   "favorite": "Jeu, set et maths",
-   "sport": "Tennis",
-   "image": null,
-   "images": [],
-   "video": "https://video.twimg.com/amplify_video/2127180882674888704/vid/avc1/1440x1080/LJmh7ESPZMj2R3eD.mp4?tag=29"
   }
  ]
 };
