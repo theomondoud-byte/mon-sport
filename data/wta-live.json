@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-wta-live",
-  "fetchedAt": "2026-12-08T01:57:15.721213+00:00",
+  "fetchedAt": "2026-12-08T18:19:16.132900+00:00",
   "rows": [
     {
       "rank": 1,
@@ -1893,10 +1893,6 @@
         {
           "text": "Buenos Aires 8e",
           "lastSeen": "2026-11-26T16:52:07.261235+00:00"
-        },
-        {
-          "text": "Buenos Aires 16e",
-          "lastSeen": "2026-11-24T13:26:00.948057+00:00"
         }
       ]
     },
@@ -2251,12 +2247,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Buenos Aires 16e",
-          "lastSeen": "2026-11-24T13:26:00.948057+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 132,
@@ -2320,10 +2311,6 @@
         {
           "text": "Buenos Aires 8e",
           "lastSeen": "2026-11-26T16:52:07.261235+00:00"
-        },
-        {
-          "text": "Buenos Aires 16e",
-          "lastSeen": "2026-11-24T13:26:00.948057+00:00"
         }
       ]
     },
