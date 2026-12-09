@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-atp-live",
-  "fetchedAt": "2026-12-08T18:19:18.503977+00:00",
+  "fetchedAt": "2026-12-09T11:16:05.637410+00:00",
   "rows": [
     {
       "rank": 1,
@@ -1256,7 +1256,7 @@
       "tournamentHistory": [
         {
           "text": "Finales Next Gen RR (0 V / 0 D)",
-          "lastSeen": "2026-12-08T18:19:18.376505+00:00"
+          "lastSeen": "2026-12-09T11:16:05.342417+00:00"
         }
       ]
     },
@@ -2236,10 +2236,6 @@
         {
           "text": "Playford QF",
           "lastSeen": "2026-11-27T01:43:50.818280+00:00"
-        },
-        {
-          "text": "Playford 8e",
-          "lastSeen": "2026-11-25T01:26:10.640027+00:00"
         }
       ]
     },
@@ -2329,7 +2325,7 @@
       "tournamentHistory": [
         {
           "text": "Finales Next Gen RR (0 V / 0 D)",
-          "lastSeen": "2026-12-08T18:19:18.376505+00:00"
+          "lastSeen": "2026-12-09T11:16:05.342417+00:00"
         }
       ]
     },
@@ -2398,7 +2394,7 @@
       "tournamentHistory": [
         {
           "text": "Finales Next Gen RR (0 V / 0 D)",
-          "lastSeen": "2026-12-08T18:19:18.376505+00:00"
+          "lastSeen": "2026-12-09T11:16:05.342417+00:00"
         }
       ]
     },
@@ -2456,7 +2452,7 @@
       "tournamentHistory": [
         {
           "text": "Finales Next Gen RR (0 V / 0 D)",
-          "lastSeen": "2026-12-08T18:19:18.376505+00:00"
+          "lastSeen": "2026-12-09T11:16:05.342417+00:00"
         }
       ]
     },
@@ -2589,7 +2585,7 @@
       "tournamentHistory": [
         {
           "text": "Finales Next Gen RR (0 V / 0 D)",
-          "lastSeen": "2026-12-08T18:19:18.376505+00:00"
+          "lastSeen": "2026-12-09T11:16:05.342417+00:00"
         }
       ]
     }

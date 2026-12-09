@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-wta-live",
-  "fetchedAt": "2026-12-08T18:19:16.132900+00:00",
+  "fetchedAt": "2026-12-09T11:16:03.107687+00:00",
   "rows": [
     {
       "rank": 1,
@@ -1558,10 +1558,6 @@
         {
           "text": "Angers 16e",
           "lastSeen": "2026-11-30T08:27:38.885576+00:00"
-        },
-        {
-          "text": "Adélaïde 8e",
-          "lastSeen": "2026-11-25T01:26:08.509270+00:00"
         }
       ]
     },
@@ -1675,12 +1671,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Buenos Aires 16e",
-          "lastSeen": "2026-11-24T19:08:17.308666+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 103,
@@ -1716,10 +1707,6 @@
         {
           "text": "Buenos Aires 8e",
           "lastSeen": "2026-11-25T19:01:33.940048+00:00"
-        },
-        {
-          "text": "Buenos Aires 16e",
-          "lastSeen": "2026-11-24T19:08:17.308666+00:00"
         }
       ]
     },
