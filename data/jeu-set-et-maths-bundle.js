@@ -3,7 +3,7 @@
 export const jeuSetMathsBundledData = {
  "source": "https://x.com/JeuSetMaths",
  "retrievedFrom": "https://teapawt.org/JeuSetMaths",
- "fetchedAt": "2026-12-10T10:57:43.439416+00:00",
+ "fetchedAt": "2026-12-10T10:59:08.998569+00:00",
  "posts": [
   {
    "title": "📊 Après avoir sauvé 8 balles de match, Moise Kouame 🇫🇷 a renversé Pierluigi Basile pour devenir le plus jeune vainqueur d'un match au Master Next Gen : 1⃣ Moise Kouame…",
