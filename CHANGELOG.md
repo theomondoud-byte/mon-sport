@@ -4,6 +4,18 @@ Les versions les plus récentes sont en haut. Le fonctionnement actuel de l'appl
 
 ---
 
+# L'Épique V18.4 — audit du 10 décembre
+
+- **Tennis Explorer a fermé ses tableaux de matchs** (passage chez Flashscore) : il n'est plus interrogé. Le relais signale désormais une page sans matchs au lieu de renvoyer une liste vide en silence. Les matchs Challenger ne sont plus automatiques ; le circuit principal et la Next Gen restent couverts par ESPN.
+- **Historique tennis sur 12 mois** dans l'onglet Favoris : il est maintenant lu chez ESPN (seul le programme à venir l'était). Fiche de Mirra Andreeva : 117 matchs, dont la finale des WTA Finals ; l'affiche erronée « Andreeva — Muchová » disparaît.
+- **Résultats qui disparaissaient** : World Rugby ne remonte que 10 jours, si bien que la finale France — Afrique du Sud (40–34) était redevenue « Résultat non disponible » dans la fiche du XV de France. Une affiche du calendrier vérifié porte désormais son score une fois connu (13/11 : 21–19, 21/11 : 45–17, 29/11 : 40–34), indépendamment de la source automatique.
+- **Affiches « à vérifier »** : plus montrées au-delà de 14 jours sans résultat.
+- **Coupe du monde mixte de Chengdu** : France éliminée en poule (3e de son groupe), puis matchs de classement 5 à 8 ; classement final non publié.
+- **Articles** : « Mbappé assomme Arsenal » (Franceinfo) et « topples » reconnus comme résultats ; les titres « Nom Prénom : citation » sont écartés même avec des accents (« José Mourinho: … »).
+- **Jeu, set et maths** : le robot de collecte fusionne les nouveaux posts avec ceux de la semaine au lieu de remplacer le relevé (la source n'affiche parfois que les derniers posts). Deux tests qui exigeaient au moins 5 posts récents — une condition qui dépend de l'activité du compte, pas du code — vérifient désormais au moins 1 post.
+
+---
+
 # L'Épique V18.3 — audit du 6 décembre
 
 - **Mondiaux en petit bassin (Pékin)** : les six cartes de Léon Marchand restaient « Résultat non disponible ». Résultats enregistrés avec leur source : 🥇 200 m 4 nages (record du monde), 🥇 200 m papillon, 🥈 relais 4 × 200 m, 🥇 400 m 4 nages (record du monde), 🥉 relais 4 × 100 m 4 nages. Le 200 m brasse, annoncé dans un premier programme, n'a pas été nagé : carte retirée. Sauveur Cristofini : 🥈 avec le relais 4 × 200 m.

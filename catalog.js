@@ -2,7 +2,7 @@
 // Sans réglage, l'appli affiche la sélection d'origine (20 favoris « suivi
 // complet »). Chacun peut la modifier ; elle reste sur son appareil et se
 // partage par un lien (?f=…) qui ne contient que des identifiants.
-import {CLUBS,PLAYERS} from './data/catalog-data.js?v=18.3.0';
+import {CLUBS,PLAYERS} from './data/catalog-data.js?v=18.4.0';
 
 export const LEAGUE_NAMES={
  'soccer/fra.1':'Ligue 1','soccer/esp.1':'LaLiga','soccer/eng.1':'Premier League','soccer/ita.1':'Serie A','soccer/ger.1':'Bundesliga',

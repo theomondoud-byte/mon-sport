@@ -28,6 +28,7 @@ const PEKIN_200PAP='https://www.dhnet.be/dernieres-depeches/2026/12/03/mondiaux-
 const PEKIN_FIN='https://www.france24.com/fr/info-en-continu/20261206-mondiaux-petit-bassin-marchand-conclut-son-r%C3%A9cital-le-relais-fran%C3%A7ais-en-bronze';
 const PEKIN_CRISTOFINI='https://www.corsenetinfos.corsica/Natation-a-17-ans-Sauveur-Cristofini-le-jeune-corse-sacre-vice-champion-du-monde-avec-le-relais-francais_a94023.html';
 const DAVIS_FINAL='https://www.aljazeera.com/sports/2026/11/30/musetti-guides-italy-past-alcarazs-spain-to-fourth-straight-davis-cup-win';
+const CHENGDU='https://www.equipe-france.fr/tennis-de-table/coupe-du-monde-par-equipe-mixte-2026-trois-sur-trois-pour-les-bleus-a-chengdu-avant-le-bresil';
 const SINGAPORE='https://www.straitstimes.com/sport/mexican-young-star-isaac-del-toro-wins-tour-de-france-singapore-criterium';
 // Niveau de vérification : "affiche" pour une rencontre et un adversaire annoncés ;
 // "engagé" pour une participation annoncée à une compétition sans tableau précis ;
@@ -39,13 +40,14 @@ const fixture=(name,id,date,title,competition,sourceUrl,opts={})=>({
  endDate:opts.endDate||null,
  participationLevel:opts.participationLevel||'affiche',
  round:opts.round||'',score:'',home:opts.home||null,away:opts.away||null,
- sport:opts.sport||'',notes:opts.notes||'',teamName:opts.teamName||''
+ sport:opts.sport||'',notes:opts.notes||'',teamName:opts.teamName||'',
+ result:opts.result||null
 });
 const UPCOMING=[
  fixture('Paul Seixas','saitama-2026','2026-11-15T12:00:00+09:00','Paul Seixas — Critérium de Saitama','Critérium ASO d’exhibition · Saitama (Japon)',SAITAMA,{sport:'Cyclisme',type:'cycling-competition',scheduledCompetition:true,endDate:'2026-11-15T23:59:00+09:00',participationLevel:'engagé',organizer:'ASO / Saitama',notes:'Participation confirmée, heure de la course à vérifier ; hors calendrier UCI WorldTour.'}),
- fixture('XV de France','rugby-sa-13','2026-11-13T21:10:00+01:00','France — Afrique du Sud','Championnat des Nations 2026',RUGBY,{sport:'Rugby',type:'rugby',exactTime:true,organizer:'FFR',home:'France',away:'Afrique du Sud'}),
- fixture('XV de France','rugby-final-29','2026-11-29T17:40:00+01:00','France — Afrique du Sud','Championnat des Nations 2026','https://www.ffr.fr/actualites/xv-de-france/championnat-des-nations-le-programme-des-finales',{sport:'Rugby',type:'rugby',exactTime:true,organizer:'FFR',home:'France',away:'Afrique du Sud',round:'Finale',notes:'Finale à Twickenham (Londres), coup d’envoi 17 h 40, en clair sur TF1. Les Bleus ont fini premiers de la poule Nord, les Springboks de la poule Sud.'}),
- fixture('XV de France','rugby-arg-21','2026-11-21T21:10:00+01:00','France — Argentine','Championnat des Nations 2026',RUGBY_TICKET,{sport:'Rugby',type:'rugby',exactTime:true,organizer:'FFR',home:'France',away:'Argentine'}),
+ fixture('XV de France','rugby-sa-13','2026-11-13T21:10:00+01:00','France — Afrique du Sud','Championnat des Nations 2026',RUGBY,{sport:'Rugby',type:'rugby',exactTime:true,organizer:'FFR',home:'France',away:'Afrique du Sud',result:[21,19]}),
+ fixture('XV de France','rugby-final-29','2026-11-29T17:40:00+01:00','France — Afrique du Sud','Championnat des Nations 2026','https://www.ffr.fr/actualites/xv-de-france/championnat-des-nations-le-programme-des-finales',{sport:'Rugby',type:'rugby',exactTime:true,organizer:'FFR',home:'France',away:'Afrique du Sud',round:'Finale',notes:'Finale à Twickenham (Londres), coup d’envoi 17 h 40, en clair sur TF1. Les Bleus ont fini premiers de la poule Nord, les Springboks de la poule Sud.',result:[40,34]}),
+ fixture('XV de France','rugby-arg-21','2026-11-21T21:10:00+01:00','France — Argentine','Championnat des Nations 2026',RUGBY_TICKET,{sport:'Rugby',type:'rugby',exactTime:true,organizer:'FFR',home:'France',away:'Argentine',result:[45,17]}),
  fixture('Félix Lebrun','rouen-proa-2026','2026-11-24T19:30:00+01:00','SPO Rouen — Alliance Nîmes–Montpellier','Pro A messieurs · Journée 7',ROUEN,{sport:'Tennis de table',type:'ping',exactTime:true,organizer:'Ville de Rouen',participationLevel:'engagé',notes:'Présence annoncée des frères Lebrun ; adversaire du simple à déterminer.'}),
  fixture('Alexis Lebrun','rouen-proa-2026','2026-11-24T19:30:00+01:00','SPO Rouen — Alliance Nîmes–Montpellier','Pro A messieurs · Journée 7',ROUEN,{sport:'Tennis de table',type:'ping',exactTime:true,organizer:'Ville de Rouen',participationLevel:'engagé',notes:'Présence annoncée des frères Lebrun ; adversaire du simple à déterminer.'}),
  ...['Félix Lebrun','Alexis Lebrun','Flavien Coton'].map(name=>
@@ -135,6 +137,10 @@ const RESULTS_DEC=[
  swim('Sauveur Cristofini','2026-12-04','12:00','Relais 4 × 200 m nage libre','🥈 Argent',2,PEKIN_CRISTOFINI,'Vice-champion du monde avec le relais français (6:40.51), derrière les États-Unis.'),
  swim('Léon Marchand','2026-12-05','12:00','400 m 4 nages','🥇 Or · record du monde',1,PEKIN_FIN),
  swim('Léon Marchand','2026-12-06','11:00','Relais 4 × 100 m 4 nages','🥉 Bronze',3,PEKIN_FIN,'Troisième relayeur ; derrière les États-Unis et la Russie. Bilan : 5 médailles dont 3 titres.'),
+ ...['Félix Lebrun','Alexis Lebrun','Flavien Coton'].map(name=>({id:'v10-chengdu-2026',date:'2026-12-06T12:00:00+01:00',favorite:name,
+  title:'Coupe du monde mixte — Chengdu',score:'Places 5 à 8',competition:'Tennis de table · 29 nov. – 6 déc.',
+  source:'Équipe de France · décembre 2026',sourceUrl:CHENGDU,status:'Terminé',type:'ping-competition-result',sport:'Tennis de table',
+  notes:'Éliminée en phase de groupes (3e de sa poule après la défaite 5-8 contre la Corée du Sud, malgré les victoires de Félix Lebrun et Prithika Pavade ; 2-8 contre la Chine, 8-2 contre le Brésil), puis matchs de classement 5 à 8. Classement final non publié.'})),
  ...['Carlos Alcaraz','Rafael Jódar'].map(name=>({id:'v10-davis-final-2026',date:'2026-11-29T15:00:00+01:00',favorite:name,
   home:'Italie',away:'Espagne',homeScore:2,awayScore:1,winner:false,exactTime:true,competition:'Coupe Davis · finale · Bologne',
   source:'Al Jazeera · 30 novembre 2026',sourceUrl:DAVIS_FINAL,status:'Terminé',type:'team',sport:'Tennis',
@@ -169,11 +175,19 @@ export function extraProgramFor(favorites,now=new Date()){
  // considérer comme un score terminé. Les résultats manuels restent passés.
  const cutoff=now.getTime()-4*3600000;
  const future=UPCOMING.filter(x=>available.has(x.favorite)&&Date.parse(x.endDate||x.date)>=cutoff);
- const pending=UPCOMING.filter(x=>available.has(x.favorite)&&Date.parse(x.endDate||x.date)<cutoff).map(x=>({
+ // Affiche passée dont le score est connu : résultat définitif (indépendant de
+ // la fenêtre de la source automatique, World Rugby ne remontant que 10 jours).
+ const settled=UPCOMING.filter(x=>available.has(x.favorite)&&x.result&&Date.parse(x.endDate||x.date)<cutoff).map(x=>({
+  ...x,status:'Terminé',homeScore:x.result[0],awayScore:x.result[1],snapshot:false,exactTime:true
+ }));
+ // Au-delà de 14 jours sans résultat trouvé, l'affiche n'est plus montrée :
+ // « Résultat non disponible » ne doit pas rester indéfiniment.
+ const stale=now.getTime()-14*86400000;
+ const pending=UPCOMING.filter(x=>available.has(x.favorite)&&!x.result&&Date.parse(x.endDate||x.date)<cutoff&&Date.parse(x.endDate||x.date)>=stale).map(x=>({
   ...x,status:'Résultat à vérifier',pendingResult:true,
   notes:[x.notes,'Résultat non encore trouvé dans les sources connectées.'].filter(Boolean).join(' ')
  }));
- const past=PAST.filter(x=>available.has(x.favorite)&&Date.parse(x.date)<=now.getTime());
+ const past=[...settled,...PAST.filter(x=>available.has(x.favorite)&&Date.parse(x.date)<=now.getTime())];
  return {future,past,pending};
 }
 // Prochaine échéance connue de chaque favori (vérifiée le 27 novembre 2026),

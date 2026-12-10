@@ -363,7 +363,11 @@ async function tennisMatches(name){
  const url='https://www.tennisexplorer.com/player/'+slug+'/';
  const r=await fetch(url,{cf:{cacheTtl:1800,cacheEverything:true},headers:{'User-Agent':'Mozilla/5.0 (compatible; LEpique/1.0)','Accept':'text/html','Accept-Language':'en'}});
  if(!r.ok)throw Error('Tennis Explorer HTTP '+r.status);
- return {player:name,source:'Tennis Explorer',url,matches:parseTennisExplorer(await r.text()).slice(0,60)};
+ const html=await r.text(),matches=parseTennisExplorer(html).slice(0,60);
+ // Aucun match lu : page déplacée ou mise en page changée (fermeture annoncée
+ // le 16 décembre 2026) — signalé au lieu d'un silence.
+ const note=matches.length?'':'Aucun match lu ('+(r.redirected?'redirigé vers '+new URL(r.url).host:'page de '+html.length+' caractères'+(/flashscore/i.test(html)?', mentionne Flashscore':'')+(/Played matches/.test(html)?', tableau présent':', pas de tableau des matchs'))+')';
+ return {player:name,source:'Tennis Explorer',url,matches,...(note?{error:note}:{})};
 }
 async function raceResult(name,year,{stage=0,gc=false,rider=''}={}){
  const alias=(RACE_ALIASES.find(([re])=>re.test(name))||[])[1]||name.replace(/\(.*?\)|·.*$/g,'').trim();

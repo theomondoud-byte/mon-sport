@@ -1,6 +1,6 @@
-import {sportInfo,sourceImage} from './sports-media.js?v=18.3.0';
-import {filterSportsNews} from './sports-articles.js?v=18.3.0';
-import {sourceIcon} from './source-icons.js?v=18.3.0';
+import {sportInfo,sourceImage} from './sports-media.js?v=18.4.0';
+import {filterSportsNews} from './sports-articles.js?v=18.4.0';
+import {sourceIcon} from './source-icons.js?v=18.4.0';
 // L'Épique — fil chronologique, sélection de sources et lecture intégrée.
 const HOUR=3600000;
 const DAY=24*HOUR;
@@ -274,7 +274,7 @@ export function renderArticleBody(text,esc){
 // Pertinence (hors FFL et Jeu, set et maths) : on garde les comptes rendus
 // de matchs joués et les records, on écarte avant-matchs, interviews,
 // programmes TV, pronostics et rumeurs de transfert.
-const RESULT_WORDS=/\b(s impose|salvage|salvages|rescue|rescues|decroche|decrochent|bronze|titre mondial|record du monde|victorieux|victorieuse|victorieuses|sacres|sacrees|recompense|recompenses|recompensee|elu|elue|velo d or|ballon d or|trophee|halt|halts|halted|stun|stuns|stunned|upset|upsets|breeze|breezes|breeze past|cruise|cruises|thrash|thrashes|hammer|hammers|sink|sinks|hat trick|brace|sent off|comeback|rally|rallies|survive|survives|hold off|holds off|overpower|overpowers|dominate|dominates|crush|crushes|tenu en echec|tenue en echec|tenus en echec|accroche|accrochee|accroches|neutralise|neutralisee|partagent les points|concede le nul|freine|stoppe|enchaine|l emporte|bat|battu|battue|bats|victoire|vainqueur|gagne|remporte|remportee?|elimine|eliminee?|elimination|qualifie|qualifiee?|sacre|sacree?|titre|champion|championne|medaille|podium|defaite|s incline|renverse|domine|ecrase|corrige|triomphe|match nul|score|buteur|marque|doublé|double|triple double|double double|points|rebonds|passes decisives|chrono|s offre|prend sa revanche|revanche|dompte|fait tomber|surclasse|vient a bout|terrasse|balaie|balaye|arrache|sombre|chute|tombe|craque|cede|revivez|heroique|exploit|ne font qu une bouchee|deroule|file en|se hisse|couronne|beat|beats|beaten|defeat|defeats|defeated|win|wins|won|victory|rout|routs|edge|edges|tops|outlast|scores|scored|rebounds|assists|advance|advances|eliminated|loses|lost|falls|title|clinch|clinches)\b/;
+const RESULT_WORDS=/\b(s impose|assomme|assommer|topple|topples|toppled|crucifie|salvage|salvages|rescue|rescues|decroche|decrochent|bronze|titre mondial|record du monde|victorieux|victorieuse|victorieuses|sacres|sacrees|recompense|recompenses|recompensee|elu|elue|velo d or|ballon d or|trophee|halt|halts|halted|stun|stuns|stunned|upset|upsets|breeze|breezes|breeze past|cruise|cruises|thrash|thrashes|hammer|hammers|sink|sinks|hat trick|brace|sent off|comeback|rally|rallies|survive|survives|hold off|holds off|overpower|overpowers|dominate|dominates|crush|crushes|tenu en echec|tenue en echec|tenus en echec|accroche|accrochee|accroches|neutralise|neutralisee|partagent les points|concede le nul|freine|stoppe|enchaine|l emporte|bat|battu|battue|bats|victoire|vainqueur|gagne|remporte|remportee?|elimine|eliminee?|elimination|qualifie|qualifiee?|sacre|sacree?|titre|champion|championne|medaille|podium|defaite|s incline|renverse|domine|ecrase|corrige|triomphe|match nul|score|buteur|marque|doublé|double|triple double|double double|points|rebonds|passes decisives|chrono|s offre|prend sa revanche|revanche|dompte|fait tomber|surclasse|vient a bout|terrasse|balaie|balaye|arrache|sombre|chute|tombe|craque|cede|revivez|heroique|exploit|ne font qu une bouchee|deroule|file en|se hisse|couronne|beat|beats|beaten|defeat|defeats|defeated|win|wins|won|victory|rout|routs|edge|edges|tops|outlast|scores|scored|rebounds|assists|advance|advances|eliminated|loses|lost|falls|title|clinch|clinches)\b/;
 const RECORD_WORDS=/\b(record|records|historique|histoire|inedit|premier joueur|premiere joueuse|plus jeune|career high|franchise record|first player|youngest|all time|milestone)\b/;
 const SCORE_PATTERN=/\b\d{1,3}\s?[-–]\s?\d{1,3}\b/;
 const OFF_TOPIC=/\b(affrontera|affronter|affronte ce|se frottera|defiera|avant le match|avant de jouer|programme|horaire|a quelle heure|chaine|diffusion|en direct|pronostic|pronostics|cote|cotes|compo|composition probable|mercato|transfert|rumeur|contrat|prolongation|interview|confie|estime|selon lui|reagit|conference de presse|blessure|blesse|forfait|preview|how to watch|odds|picks|prediction|betting|injury|injured|trade|rumor|contract|what to watch|ce qu il faut savoir|visit|visits|host|hosts|take on|takes on|to face|faces|square off|matchup|slate|fantasy|best player|ranking the|power rankings|grades)\b/;
@@ -282,7 +282,7 @@ export function articleRelevance(article){
  const title=normalized(noHashtags(article.title)),body=normalized([article.excerpt,article.description].join(' '));
  const record=RECORD_WORDS.test(title);
  const result=RESULT_WORDS.test(title)||SCORE_PATTERN.test(String(article.title||''));
- const quoted=/^[«"“]|:\s*[«"“]|^[A-Z][\w'’.-]+(?: [A-Z][\w'’.-]+)?: /.test(String(article.title||'').trim());
+ const quoted=/^[«"“]|:\s*[«"“]|^\p{Lu}[\p{L}'’.-]+(?: \p{Lu}[\p{L}'’.-]+)?: /u.test(String(article.title||'').trim());
  const offTopic=OFF_TOPIC.test(title)||quoted||/\?\s*$/.test(String(article.title||'').trim());
  if(record)return 'record';
  if(offTopic)return '';

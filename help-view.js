@@ -28,7 +28,7 @@ const SECTIONS=[
   <li><b>↻</b> recharge les résultats et les articles.</li>
   <li>Sans réseau, les dernières données reçues restent consultables.</li>
   <li>Une nouvelle version s’installe d’elle-même ; « Vérifier les mises à jour » (dans ⚙️ ou en bas de page) la récupère tout de suite.</li></ul>`],
- ['🔎','Sources et limites',`<p>ESPN (football, NBA, tennis), World Rugby, CyclingDB, Tennis Explorer (matchs Challenger et Coupe Davis, jusqu’au 16 décembre 2026), médias français (Franceinfo, Tennis Actu, Cyclism’Actu, Basket USA, TrashTalk, FFL) et YouTube pour les vidéos. Ces données ne sont pas officielles : en cas de doute, chaque carte renvoie vers sa source.</p>`]
+ ['🔎','Sources et limites',`<p>ESPN (football, NBA, tennis), World Rugby, CyclingDB, médias français (Franceinfo, Tennis Actu, Cyclism’Actu, Basket USA, TrashTalk, FFL) et YouTube pour les vidéos. Ces données ne sont pas officielles : en cas de doute, chaque carte renvoie vers sa source.</p>`]
 ];
 export function renderHelp({esc=s=>s,version=''}={}){
  return '<section class="panel help-view"><div class="fav-editor-head"><h2>ℹ️ Comment utiliser L’Épique</h2>'

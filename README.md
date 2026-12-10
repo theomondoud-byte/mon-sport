@@ -27,7 +27,7 @@ L'application s'ouvre instantanément avec les dernières données mémorisées,
 - **Relevés tennis et tennis de table** (`data/*.json`) : classements ATP/WTA live, Race, Next Gen, ITTF, collectés toutes les 6 heures par GitHub Actions (`scripts/refresh_*.py`).
 - **Jeu, set et maths** : publications collectées par `scripts/refresh_jeu_set_maths.py`, embarquées dans `data/jeu-set-et-maths-bundle.js` pour fonctionner même sans réseau.
 - **FFL** : API WordPress publique.
-- **Tennis Explorer** (via le relais, `/api/tennis-matches`) : matchs des joueurs suivis absents d'ESPN — Challenger, ITF, qualifications, Coupe Davis. Le site annonce son transfert vers Flashscore le 16 décembre 2026 : la source sera à remplacer.
+- **Tennis Explorer** (`/api/tennis-matches`) : n'est plus interrogé depuis décembre 2026 (tableaux retirés lors du passage chez Flashscore). Les matchs Challenger ne sont plus automatiques ; le relais signale une page sans matchs.
 - **World Rugby** (via le relais, `/api/rugby-live`) : matchs du XV de France — résultats des 8 derniers jours, direct et 60 jours à venir.
 - **Calendrier vérifié** (`verified-program.js`) : événements que les API ne donnent pas (natation, tennis de table, Next Gen, Coupe Davis…), avec leur source, et `NEXT_NOTES` : prochaine échéance connue de chaque favori, affichée quand rien n'est programmé. À revoir à chaque changement de favoris (un test l'exige).
 - **CyclingDB** (via le relais, `/api/race-result`) : classements cyclistes (top 10 et temps).

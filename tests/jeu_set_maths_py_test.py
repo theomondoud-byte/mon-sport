@@ -1,7 +1,7 @@
 """Validation des posts récents @JeuSetMaths et des liens originaux X."""
 import unittest
 from datetime import datetime, timezone, timedelta
-from scripts.refresh_jeu_set_maths import parse_posts, timestamp_from_id, TWITTER_EPOCH_MS
+from scripts.refresh_jeu_set_maths import parse_posts, timestamp_from_id, TWITTER_EPOCH_MS, merge_posts
 from scripts.build_jeu_set_maths_bundle import build
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -126,6 +126,19 @@ class SocialPostsTests(unittest.TestCase):
             source.write_text(json.dumps({"source":"https://x.com/Imposteur","posts":[]}),encoding="utf-8")
             with self.assertRaises(ValueError):
                 build(source,target)
+
+
+    def test_relevé_fusionné_sans_perdre_la_semaine(self):
+        now = datetime(2026, 12, 10, 12, tzinfo=timezone.utc)
+        def post(days, serial):
+            instant = now - timedelta(days=days)
+            return {"link": "https://x.com/JeuSetMaths/status/" + post_id(instant, serial), "date": instant.isoformat(), "title": str(serial)}
+        previous = [post(2, 1), post(3, 2), post(9, 3)]
+        fresh = [post(0.1, 4), post(2, 1)]
+        merged = merge_posts(fresh, previous, now=now)
+        self.assertEqual([p["title"] for p in merged], ["4", "1", "2"])  # plus de 7 jours : écarté
+        self.assertEqual(merge_posts([], previous, now=now)[0]["title"], "1")
+        self.assertEqual(merge_posts([{"link": "https://x.com/Autre/status/1", "date": now.isoformat()}], [], now=now), [])
 
 
 if __name__ == '__main__':

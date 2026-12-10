@@ -99,11 +99,44 @@ def parse_posts(html, *, now=None):
     return sorted(output, key=lambda x: x["date"], reverse=True)[:25]
 
 
+def merge_posts(fresh, previous, *, now=None, days=7, limit=25):
+    """Ajoute les posts lus aux posts déjà relevés (même lien = même post).
+
+    Le miroir public ne montre parfois que les un ou deux derniers posts :
+    remplacer le relevé ferait disparaître le reste de la semaine.
+    """
+    now = now or datetime.now(timezone.utc)
+    if now.tzinfo is None:
+        now = now.replace(tzinfo=timezone.utc)
+    by_link = {}
+    for post in list(previous or []) + list(fresh or []):
+        link = str(post.get("link") or "")
+        if not re.match(r"^https://x\.com/JeuSetMaths/status/\d{16,20}$", link):
+            continue
+        try:
+            date = datetime.fromisoformat(str(post.get("date")).replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if date.tzinfo is None:
+            date = date.replace(tzinfo=timezone.utc)
+        if not (0 <= (now - date).total_seconds() <= days * 86400):
+            continue
+        by_link[link] = post  # le relevé le plus récent l'emporte
+    return sorted(by_link.values(), key=lambda x: x["date"], reverse=True)[:limit]
+
+
 def refresh():
     response = requests.get(PUBLIC_MIRROR, headers=HEADERS, timeout=25)
     response.raise_for_status()
-    posts = parse_posts(response.text)
-    print("JSM_SOURCE", response.status_code, "POSTS_7D", len(posts), flush=True)
+    fresh = parse_posts(response.text)
+    previous = []
+    if OUTPUT.exists():
+        try:
+            previous = json.loads(OUTPUT.read_text(encoding="utf-8")).get("posts") or []
+        except (ValueError, OSError):
+            previous = []
+    posts = merge_posts(fresh, previous)
+    print("JSM_SOURCE", response.status_code, "POSTS_LUS", len(fresh), "POSTS_7D", len(posts), flush=True)
     if not posts:
         raise ValueError("Aucun post récent vérifiable, conservation du relevé précédent.")
     content = {

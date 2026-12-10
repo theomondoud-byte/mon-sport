@@ -21,7 +21,7 @@ export const COVERAGE={
  'Jannik Sinner':{level:'automatique partielle',source:'ATP · résultats',url:'https://www.atptour.com/en/players',scope:'ATP/Wimbledon/ATP Finals et archives ; tableaux et doubles incomplets'},
  'Carlos Alcaraz':{level:'automatique partielle',source:'ATP · résultats',url:'https://www.atptour.com/en/players',scope:'ATP 2026 et Finals ; sources hebdomadaires, doubles incomplets'},
  'Rafael Jódar':{level:'automatique partielle',source:'ATP · Challenger',url:'https://www.atptour.com/en/players',scope:'ATP 2026 et Challenger selon disponibilité ; ATP Finals'},
- 'Moïse Kouamé':{level:'automatique',source:'ESPN + Tennis Explorer (Challenger, ITF, qualifications)',url:'https://www.tennisexplorer.com/player/kouame-d4969/',scope:'Tous les matchs joués, circuit principal et Challenger, avec score et tour'},
+ 'Moïse Kouamé':{level:'automatique partielle',source:'ESPN (circuit principal, Next Gen) + relevés vérifiés',url:'https://www.atptour.com/en/players/moise-kouame/k0hb/overview',scope:'Matchs du circuit principal et Next Gen automatiques ; les Challenger ne sont plus lus automatiquement depuis la fermeture de Tennis Explorer (décembre 2026).'},
  'Mirra Andreeva':{level:'automatique partielle',source:'WTA · résultats',url:'https://www.wtatennis.com/players',scope:'WTA 2026 et Finals ; tableaux et doubles incomplets'}
 };
 export function registerCoverage(favorites){
