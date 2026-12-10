@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-wta-live",
-  "fetchedAt": "2026-12-09T11:16:03.107687+00:00",
+  "fetchedAt": "2026-12-10T02:58:17.276139+00:00",
   "rows": [
     {
       "rank": 1,
@@ -1703,12 +1703,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Buenos Aires 8e",
-          "lastSeen": "2026-11-25T19:01:33.940048+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 105,
@@ -2168,14 +2163,6 @@
         {
           "text": "Trnava 5 QF",
           "lastSeen": "2026-11-27T01:43:48.611480+00:00"
-        },
-        {
-          "text": "Trnava 5 8e",
-          "lastSeen": "2026-11-26T01:26:47.333713+00:00"
-        },
-        {
-          "text": "Trnava 5 16e",
-          "lastSeen": "2026-11-25T13:31:14.068781+00:00"
         }
       ]
     },
@@ -2213,17 +2200,13 @@
         {
           "text": "Buenos Aires QF",
           "lastSeen": "2026-11-27T16:37:37.782546+00:00"
-        },
-        {
-          "text": "Buenos Aires 8e",
-          "lastSeen": "2026-11-25T19:01:33.940048+00:00"
         }
       ]
     },
     {
       "rank": 131,
       "name": "Lucia Bronzetti",
-      "age": 27,
+      "age": 28,
       "country": "ITA",
       "livePoints": 603,
       "careerHigh": "46",

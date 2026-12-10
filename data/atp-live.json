@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-atp-live",
-  "fetchedAt": "2026-12-09T11:16:05.637410+00:00",
+  "fetchedAt": "2026-12-10T02:58:19.545940+00:00",
   "rows": [
     {
       "rank": 1,
@@ -1248,12 +1248,16 @@
       "age": 20,
       "country": "ESP",
       "careerHigh": "55",
-      "tournament": "Finales Next Gen RR (0 V / 0 D)",
+      "tournament": "Finales Next Gen RR (1 V / 0 D)",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
+        {
+          "text": "Finales Next Gen RR (1 V / 0 D)",
+          "lastSeen": "2026-12-10T02:58:19.380250+00:00"
+        },
         {
           "text": "Finales Next Gen RR (0 V / 0 D)",
           "lastSeen": "2026-12-09T11:16:05.342417+00:00"
@@ -2006,10 +2010,6 @@
         {
           "text": "Playford QF",
           "lastSeen": "2026-11-27T01:43:50.818280+00:00"
-        },
-        {
-          "text": "Playford 8e",
-          "lastSeen": "2026-11-26T01:26:50.034509+00:00"
         }
       ]
     },
@@ -2285,12 +2285,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Florianópolis 8e",
-          "lastSeen": "2026-11-26T01:26:50.034509+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 134,
@@ -2317,12 +2312,16 @@
       "age": 17,
       "country": "FRA",
       "careerHigh": "132",
-      "tournament": "Finales Next Gen RR (0 V / 0 D)",
+      "tournament": "Finales Next Gen RR (1 V / 0 D)",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
+        {
+          "text": "Finales Next Gen RR (1 V / 0 D)",
+          "lastSeen": "2026-12-10T02:58:19.380250+00:00"
+        },
         {
           "text": "Finales Next Gen RR (0 V / 0 D)",
           "lastSeen": "2026-12-09T11:16:05.342417+00:00"
@@ -2386,12 +2385,16 @@
       "age": 20,
       "country": "JPN",
       "careerHigh": "122",
-      "tournament": "Finales Next Gen RR (0 V / 0 D)",
+      "tournament": "Finales Next Gen RR (0 V / 1 D)",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
+        {
+          "text": "Finales Next Gen RR (0 V / 1 D)",
+          "lastSeen": "2026-12-10T02:58:19.380250+00:00"
+        },
         {
           "text": "Finales Next Gen RR (0 V / 0 D)",
           "lastSeen": "2026-12-09T11:16:05.342417+00:00"
@@ -2444,12 +2447,16 @@
       "age": 19,
       "country": "ITA",
       "careerHigh": "135",
-      "tournament": "Finales Next Gen RR (0 V / 0 D)",
+      "tournament": "Finales Next Gen RR (0 V / 1 D)",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
+        {
+          "text": "Finales Next Gen RR (0 V / 1 D)",
+          "lastSeen": "2026-12-10T02:58:19.380250+00:00"
+        },
         {
           "text": "Finales Next Gen RR (0 V / 0 D)",
           "lastSeen": "2026-12-09T11:16:05.342417+00:00"
@@ -2577,12 +2584,16 @@
       "age": 19,
       "country": "USA",
       "careerHigh": "139",
-      "tournament": "Finales Next Gen RR (0 V / 0 D)",
+      "tournament": "Finales Next Gen RR (1 V / 0 D)",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
+        {
+          "text": "Finales Next Gen RR (1 V / 0 D)",
+          "lastSeen": "2026-12-10T02:58:19.380250+00:00"
+        },
         {
           "text": "Finales Next Gen RR (0 V / 0 D)",
           "lastSeen": "2026-12-09T11:16:05.342417+00:00"
