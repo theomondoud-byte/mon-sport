@@ -59,6 +59,11 @@ jobs:
     if: github.ref == 'refs/heads/main'
     needs: refresh
     runs-on: ubuntu-latest
+    # Même file que « Publier L'Épique » : deux publications Pages simultanées
+    # se gênent (« No artifacts named github-pages were found »).
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
