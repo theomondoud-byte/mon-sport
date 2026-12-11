@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-wta-live",
-  "fetchedAt": "2026-12-10T22:37:02.949770+00:00",
+  "fetchedAt": "2026-12-11T15:00:49.144400+00:00",
   "rows": [
     {
       "rank": 1,
@@ -2155,10 +2155,6 @@
         {
           "text": "Trnava 5 DF",
           "lastSeen": "2026-11-28T15:28:54.096938+00:00"
-        },
-        {
-          "text": "Trnava 5 QF",
-          "lastSeen": "2026-11-27T01:43:48.611480+00:00"
         }
       ]
     },

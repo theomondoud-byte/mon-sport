@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-atp-live",
-  "fetchedAt": "2026-12-10T22:37:05.067215+00:00",
+  "fetchedAt": "2026-12-11T15:00:51.722139+00:00",
   "rows": [
     {
       "rank": 1,
@@ -1256,7 +1256,7 @@
       "tournamentHistory": [
         {
           "text": "Finales Next Gen RR (2 V / 0 D)",
-          "lastSeen": "2026-12-10T22:37:04.714242+00:00"
+          "lastSeen": "2026-12-11T15:00:51.537629+00:00"
         },
         {
           "text": "Finales Next Gen RR (1 V / 0 D)",
@@ -2010,10 +2010,6 @@
         {
           "text": "Playford DF",
           "lastSeen": "2026-11-28T01:27:20.607971+00:00"
-        },
-        {
-          "text": "Playford QF",
-          "lastSeen": "2026-11-27T01:43:50.818280+00:00"
         }
       ]
     },
@@ -2236,10 +2232,6 @@
         {
           "text": "Playford DF",
           "lastSeen": "2026-11-28T01:27:20.607971+00:00"
-        },
-        {
-          "text": "Playford QF",
-          "lastSeen": "2026-11-27T01:43:50.818280+00:00"
         }
       ]
     },
@@ -2324,7 +2316,7 @@
       "tournamentHistory": [
         {
           "text": "Finales Next Gen RR (1 V / 1 D)",
-          "lastSeen": "2026-12-10T22:37:04.714242+00:00"
+          "lastSeen": "2026-12-11T15:00:51.537629+00:00"
         },
         {
           "text": "Finales Next Gen RR (1 V / 0 D)",
@@ -2401,7 +2393,7 @@
       "tournamentHistory": [
         {
           "text": "Finales Next Gen RR (1 V / 1 D)",
-          "lastSeen": "2026-12-10T22:37:04.714242+00:00"
+          "lastSeen": "2026-12-11T15:00:51.537629+00:00"
         },
         {
           "text": "Finales Next Gen RR (0 V / 1 D)",
@@ -2467,7 +2459,7 @@
       "tournamentHistory": [
         {
           "text": "Finales Next Gen RR (0 V / 2 D)",
-          "lastSeen": "2026-12-10T22:37:04.714242+00:00"
+          "lastSeen": "2026-12-11T15:00:51.537629+00:00"
         },
         {
           "text": "Finales Next Gen RR (0 V / 1 D)",
@@ -2608,7 +2600,7 @@
       "tournamentHistory": [
         {
           "text": "Finales Next Gen RR (1 V / 1 D)",
-          "lastSeen": "2026-12-10T22:37:04.714242+00:00"
+          "lastSeen": "2026-12-11T15:00:51.537629+00:00"
         },
         {
           "text": "Finales Next Gen RR (1 V / 0 D)",
