@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-wta-live",
-  "fetchedAt": "2026-12-11T15:00:49.144400+00:00",
+  "fetchedAt": "2026-12-12T09:31:02.630726+00:00",
   "rows": [
     {
       "rank": 1,
@@ -1867,10 +1867,6 @@
         {
           "text": "Quito 16e",
           "lastSeen": "2026-12-01T01:58:31.876831+00:00"
-        },
-        {
-          "text": "Buenos Aires QF",
-          "lastSeen": "2026-11-27T16:37:37.782546+00:00"
         }
       ]
     },
@@ -2188,10 +2184,6 @@
         {
           "text": "Buenos Aires DF",
           "lastSeen": "2026-11-28T15:28:54.096938+00:00"
-        },
-        {
-          "text": "Buenos Aires QF",
-          "lastSeen": "2026-11-27T16:37:37.782546+00:00"
         }
       ]
     },
@@ -2265,10 +2257,6 @@
         {
           "text": "Buenos Aires DF",
           "lastSeen": "2026-11-28T15:28:54.096938+00:00"
-        },
-        {
-          "text": "Buenos Aires QF",
-          "lastSeen": "2026-11-27T16:37:37.782546+00:00"
         }
       ]
     },
@@ -2354,10 +2342,6 @@
         {
           "text": "Adélaïde F",
           "lastSeen": "2026-11-28T23:39:18.787846+00:00"
-        },
-        {
-          "text": "Adélaïde DF",
-          "lastSeen": "2026-11-28T01:27:19.162465+00:00"
         }
       ]
     },
