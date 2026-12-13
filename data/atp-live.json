@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-atp-live",
-  "fetchedAt": "2026-12-12T09:31:04.472508+00:00",
+  "fetchedAt": "2026-12-13T04:22:44.896513+00:00",
   "rows": [
     {
       "rank": 1,
@@ -129,10 +129,6 @@
         {
           "text": "Coupe Davis (0 V / 2 D) (DF )",
           "lastSeen": "2026-11-29T07:22:57.064803+00:00"
-        },
-        {
-          "text": "Coupe Davis (0 V / 2 D) (QF )",
-          "lastSeen": "2026-11-28T15:28:55.634055+00:00"
         }
       ]
     },
@@ -190,10 +186,6 @@
         {
           "text": "Coupe Davis (2 V / 0 D) (QF )",
           "lastSeen": "2026-11-29T07:22:57.064803+00:00"
-        },
-        {
-          "text": "Coupe Davis (2 V / 0 D) (DF )",
-          "lastSeen": "2026-11-28T15:28:55.634055+00:00"
         }
       ]
     },
@@ -475,10 +467,6 @@
         {
           "text": "Coupe Davis (2 V / 0 D) (DF )",
           "lastSeen": "2026-11-29T07:22:57.064803+00:00"
-        },
-        {
-          "text": "Coupe Davis (2 V / 0 D) (QF )",
-          "lastSeen": "2026-11-28T15:28:55.634055+00:00"
         }
       ]
     },
@@ -592,12 +580,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Coupe Davis (0 V / 2 D) (DF )",
-          "lastSeen": "2026-11-28T15:28:55.634055+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 35,
@@ -890,12 +873,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Coupe Davis (1 V / 1 D) (DF )",
-          "lastSeen": "2026-11-28T15:28:55.634055+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 53,
@@ -1194,12 +1172,16 @@
       "age": 20,
       "country": "ESP",
       "careerHigh": "55",
-      "tournament": "Finales Next Gen DF",
+      "tournament": "Finales Next Gen F (DF )",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
+        {
+          "text": "Finales Next Gen F (DF )",
+          "lastSeen": "2026-12-13T04:22:44.662459+00:00"
+        },
         {
           "text": "Finales Next Gen DF",
           "lastSeen": "2026-12-12T09:31:04.240045+00:00"
@@ -1952,12 +1934,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Playford F",
-          "lastSeen": "2026-11-28T23:39:20.457194+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 118,
@@ -2165,12 +2142,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Playford F",
-          "lastSeen": "2026-11-28T23:39:20.457194+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 131,
@@ -2322,9 +2294,9 @@
       "age": 20,
       "country": "JPN",
       "careerHigh": "122",
-      "tournament": "Finales Next Gen DF",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
+      "tournament": "",
+      "previousTournaments": "Défaite Finales Next Gen DF",
+      "tournamentStatus": "defaite",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
@@ -2528,12 +2500,16 @@
       "age": 19,
       "country": "USA",
       "careerHigh": "139",
-      "tournament": "Finales Next Gen DF",
+      "tournament": "Finales Next Gen F (DF )",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
+        {
+          "text": "Finales Next Gen F (DF )",
+          "lastSeen": "2026-12-13T04:22:44.662459+00:00"
+        },
         {
           "text": "Finales Next Gen DF",
           "lastSeen": "2026-12-12T09:31:04.240045+00:00"

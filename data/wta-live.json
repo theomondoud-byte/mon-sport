@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-wta-live",
-  "fetchedAt": "2026-12-12T09:31:02.630726+00:00",
+  "fetchedAt": "2026-12-13T04:22:42.497281+00:00",
   "rows": [
     {
       "rank": 1,
@@ -507,12 +507,17 @@
       "careerHigh": "10",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Limoges 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Limoges 16e",
+          "lastSeen": "2026-12-13T04:22:42.497281+00:00"
+        }
+      ]
     },
     {
       "rank": 33,
@@ -1137,12 +1142,17 @@
       "careerHigh": "63",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Limoges 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Limoges 16e",
+          "lastSeen": "2026-12-13T04:22:42.497281+00:00"
+        }
+      ]
     },
     {
       "rank": 71,
@@ -1169,12 +1179,17 @@
       "careerHigh": "46",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Limoges 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Limoges 16e",
+          "lastSeen": "2026-12-13T04:22:42.497281+00:00"
+        }
+      ]
     },
     {
       "rank": 73,
@@ -1537,12 +1552,16 @@
       "careerHigh": "22",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Limoges 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
+        {
+          "text": "Limoges 16e",
+          "lastSeen": "2026-12-13T04:22:42.497281+00:00"
+        },
         {
           "text": "Angers DF",
           "lastSeen": "2026-12-05T07:42:10.814573+00:00"
@@ -1794,12 +1813,17 @@
       "careerHigh": "99",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Limoges 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Limoges 16e",
+          "lastSeen": "2026-12-13T04:22:42.497281+00:00"
+        }
+      ]
     },
     {
       "rank": 111,
@@ -1879,12 +1903,16 @@
       "careerHigh": "102",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Limoges 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
+        {
+          "text": "Limoges 16e",
+          "lastSeen": "2026-12-13T04:22:42.497281+00:00"
+        },
         {
           "text": "Angers 8e",
           "lastSeen": "2026-12-02T02:20:54.561258+00:00"
@@ -2147,10 +2175,6 @@
         {
           "text": "Trnava 5 F",
           "lastSeen": "2026-11-29T07:22:55.211262+00:00"
-        },
-        {
-          "text": "Trnava 5 DF",
-          "lastSeen": "2026-11-28T15:28:54.096938+00:00"
         }
       ]
     },
@@ -2180,10 +2204,6 @@
         {
           "text": "Quito 16e",
           "lastSeen": "2026-12-01T01:58:31.876831+00:00"
-        },
-        {
-          "text": "Buenos Aires DF",
-          "lastSeen": "2026-11-28T15:28:54.096938+00:00"
         }
       ]
     },
@@ -2206,7 +2226,7 @@
     {
       "rank": 132,
       "name": "Marina Bassols Ribera",
-      "age": 26,
+      "age": 27,
       "country": "ESP",
       "livePoints": 599,
       "careerHigh": "105",
@@ -2253,10 +2273,6 @@
         {
           "text": "Buenos Aires F",
           "lastSeen": "2026-11-29T07:22:55.211262+00:00"
-        },
-        {
-          "text": "Buenos Aires DF",
-          "lastSeen": "2026-11-28T15:28:54.096938+00:00"
         }
       ]
     },
@@ -2301,12 +2317,17 @@
       "careerHigh": "117",
       "movement": 1,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Limoges 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Limoges 16e",
+          "lastSeen": "2026-12-13T04:22:42.497281+00:00"
+        }
+      ]
     },
     {
       "rank": 138,
@@ -2338,12 +2359,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Adélaïde F",
-          "lastSeen": "2026-11-28T23:39:18.787846+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 140,
@@ -2381,7 +2397,7 @@
     {
       "rank": 141,
       "name": "Simona Waltert",
-      "age": 25,
+      "age": 26,
       "country": "SUI",
       "livePoints": 561,
       "careerHigh": "81",
@@ -2419,12 +2435,16 @@
       "careerHigh": "139",
       "movement": 1,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Limoges 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
+        {
+          "text": "Limoges 16e",
+          "lastSeen": "2026-12-13T04:22:42.497281+00:00"
+        },
         {
           "text": "Angers 16e",
           "lastSeen": "2026-12-01T01:58:31.876831+00:00"
@@ -2498,12 +2518,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Adélaïde F (16e )",
-          "lastSeen": "2026-11-28T23:39:18.787846+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 148,
@@ -2546,12 +2561,16 @@
       "careerHigh": "53",
       "movement": -18,
       "pointsChange": -77,
-      "tournament": "",
+      "tournament": "Limoges 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
+        {
+          "text": "Limoges 16e",
+          "lastSeen": "2026-12-13T04:22:42.497281+00:00"
+        },
         {
           "text": "Angers 8e",
           "lastSeen": "2026-12-03T07:12:34.805305+00:00"
