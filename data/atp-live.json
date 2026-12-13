@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-atp-live",
-  "fetchedAt": "2026-12-13T04:22:44.896513+00:00",
+  "fetchedAt": "2026-12-13T21:29:19.489581+00:00",
   "rows": [
     {
       "rank": 1,
@@ -48,16 +48,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Coupe Davis (2 V / 0 D) (F )",
-          "lastSeen": "2026-11-29T20:29:10.567463+00:00"
-        },
-        {
-          "text": "Coupe Davis (1 V / 0 D) (DF )",
-          "lastSeen": "2026-11-29T07:22:57.064803+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 4,
@@ -121,16 +112,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Coupe Davis (0 V / 3 D) (F )",
-          "lastSeen": "2026-11-29T20:29:10.567463+00:00"
-        },
-        {
-          "text": "Coupe Davis (0 V / 2 D) (DF )",
-          "lastSeen": "2026-11-29T07:22:57.064803+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 8,
@@ -178,16 +160,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Coupe Davis (2 V / 1 D) (F )",
-          "lastSeen": "2026-11-29T20:29:10.567463+00:00"
-        },
-        {
-          "text": "Coupe Davis (2 V / 0 D) (QF )",
-          "lastSeen": "2026-11-29T07:22:57.064803+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 11,
@@ -459,16 +432,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Coupe Davis (3 V / 0 D) (F )",
-          "lastSeen": "2026-11-29T20:29:10.567463+00:00"
-        },
-        {
-          "text": "Coupe Davis (2 V / 0 D) (DF )",
-          "lastSeen": "2026-11-29T07:22:57.064803+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 28,
@@ -724,12 +688,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Coupe Davis (1 V / 0 D) (QF )",
-          "lastSeen": "2026-11-29T20:29:10.567463+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 44,
@@ -1172,9 +1131,9 @@
       "age": 20,
       "country": "ESP",
       "careerHigh": "55",
-      "tournament": "Finales Next Gen F (DF )",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
+      "tournament": "",
+      "previousTournaments": "Finales Next Gen V (DF )",
+      "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
@@ -2500,9 +2459,9 @@
       "age": 19,
       "country": "USA",
       "careerHigh": "139",
-      "tournament": "Finales Next Gen F (DF )",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
+      "tournament": "",
+      "previousTournaments": "Défaite Finales Next Gen F (DF )",
+      "tournamentStatus": "defaite",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
