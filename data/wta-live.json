@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-wta-live",
-  "fetchedAt": "2026-12-13T21:29:17.644905+00:00",
+  "fetchedAt": "2026-12-14T13:58:58.979157+00:00",
   "rows": [
     {
       "rank": 1,
@@ -510,12 +510,12 @@
       "tournament": "Limoges 16e",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
-      "nextPoints": null,
-      "maxPoints": null,
+      "nextPoints": 1641,
+      "maxPoints": 1706,
       "tournamentHistory": [
         {
           "text": "Limoges 16e",
-          "lastSeen": "2026-12-13T21:29:17.644905+00:00"
+          "lastSeen": "2026-12-14T13:58:58.979157+00:00"
         }
       ]
     },
@@ -702,7 +702,7 @@
       "country": "USA",
       "livePoints": 1153,
       "careerHigh": "25",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -718,7 +718,7 @@
       "country": "CZE",
       "livePoints": 1143,
       "careerHigh": "27",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -734,7 +734,7 @@
       "country": "AUS",
       "livePoints": 1137,
       "careerHigh": "40",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -750,8 +750,8 @@
       "country": "ESP",
       "livePoints": 1137,
       "careerHigh": "30",
-      "movement": -3,
-      "pointsChange": -39,
+      "movement": null,
+      "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
       "tournamentStatus": "non_communique",
@@ -798,7 +798,7 @@
       "country": "POL",
       "livePoints": 1110,
       "careerHigh": "22",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -814,8 +814,8 @@
       "country": "GBR",
       "livePoints": 1109,
       "careerHigh": "44",
-      "movement": -1,
-      "pointsChange": -15,
+      "movement": null,
+      "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
       "tournamentStatus": "non_communique",
@@ -829,10 +829,6 @@
         {
           "text": "Angers 8e",
           "lastSeen": "2026-12-02T02:20:54.561258+00:00"
-        },
-        {
-          "text": "Angers 16e",
-          "lastSeen": "2026-11-30T08:27:38.885576+00:00"
         }
       ]
     },
@@ -891,7 +887,7 @@
       "country": "ESP",
       "livePoints": 1076,
       "careerHigh": "2",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -907,7 +903,7 @@
       "country": "DEN",
       "livePoints": 1074,
       "careerHigh": "12",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -923,7 +919,7 @@
       "country": "USA",
       "livePoints": 1064,
       "careerHigh": "40",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -939,7 +935,7 @@
       "country": "UZB",
       "livePoints": 1059,
       "careerHigh": "44",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -955,7 +951,7 @@
       "country": "INA",
       "livePoints": 1033,
       "careerHigh": "35",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -971,7 +967,7 @@
       "country": "TUR",
       "livePoints": 1011,
       "careerHigh": "48",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -987,7 +983,7 @@
       "country": "KAZ",
       "livePoints": 1000,
       "careerHigh": "20",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -1003,7 +999,7 @@
       "country": "THA",
       "livePoints": 1000,
       "careerHigh": "53",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -1019,7 +1015,7 @@
       "country": "USA",
       "livePoints": 999,
       "careerHigh": "50",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -1035,7 +1031,7 @@
       "country": "GER",
       "livePoints": 996,
       "careerHigh": "36",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -1060,8 +1056,8 @@
       "country": "UKR",
       "livePoints": 992,
       "careerHigh": "25",
-      "movement": -10,
-      "pointsChange": -95,
+      "movement": null,
+      "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
       "tournamentStatus": "non_communique",
@@ -1119,12 +1115,37 @@
     },
     {
       "rank": 69,
+      "name": "Maria Timofeeva",
+      "age": 23,
+      "country": "UZB",
+      "livePoints": 938,
+      "careerHigh": "63",
+      "movement": 1,
+      "pointsChange": 6,
+      "tournament": "Limoges 8e",
+      "previousTournaments": "",
+      "tournamentStatus": "en_lice",
+      "nextPoints": 950,
+      "maxPoints": 1048,
+      "tournamentHistory": [
+        {
+          "text": "Limoges 8e",
+          "lastSeen": "2026-12-14T13:58:58.979157+00:00"
+        },
+        {
+          "text": "Limoges 16e",
+          "lastSeen": "2026-12-13T21:29:17.644905+00:00"
+        }
+      ]
+    },
+    {
+      "rank": 70,
       "name": "Kaitlin Quevedo",
       "age": 20,
       "country": "ESP",
       "livePoints": 937,
-      "careerHigh": "MC",
-      "movement": null,
+      "careerHigh": "69",
+      "movement": -1,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -1132,27 +1153,6 @@
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": []
-    },
-    {
-      "rank": 70,
-      "name": "Maria Timofeeva",
-      "age": 23,
-      "country": "UZB",
-      "livePoints": 932,
-      "careerHigh": "63",
-      "movement": null,
-      "pointsChange": null,
-      "tournament": "Limoges 16e",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
-      "nextPoints": null,
-      "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Limoges 16e",
-          "lastSeen": "2026-12-13T21:29:17.644905+00:00"
-        }
-      ]
     },
     {
       "rank": 71,
@@ -1182,12 +1182,12 @@
       "tournament": "Limoges 16e",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
-      "nextPoints": null,
-      "maxPoints": null,
+      "nextPoints": 930,
+      "maxPoints": 1040,
       "tournamentHistory": [
         {
           "text": "Limoges 16e",
-          "lastSeen": "2026-12-13T21:29:17.644905+00:00"
+          "lastSeen": "2026-12-14T13:58:58.979157+00:00"
         }
       ]
     },
@@ -1358,7 +1358,7 @@
       "country": "ARM",
       "livePoints": 859,
       "careerHigh": "82",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -1374,8 +1374,8 @@
       "country": "CRO",
       "livePoints": 855,
       "careerHigh": "50",
-      "movement": -1,
-      "pointsChange": -12,
+      "movement": null,
+      "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
       "tournamentStatus": "non_communique",
@@ -1555,12 +1555,12 @@
       "tournament": "Limoges 16e",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
-      "nextPoints": null,
-      "maxPoints": null,
+      "nextPoints": 791,
+      "maxPoints": 891,
       "tournamentHistory": [
         {
           "text": "Limoges 16e",
-          "lastSeen": "2026-12-13T21:29:17.644905+00:00"
+          "lastSeen": "2026-12-14T13:58:58.979157+00:00"
         },
         {
           "text": "Angers DF",
@@ -1573,10 +1573,6 @@
         {
           "text": "Angers 8e",
           "lastSeen": "2026-12-02T02:20:54.561258+00:00"
-        },
-        {
-          "text": "Angers 16e",
-          "lastSeen": "2026-11-30T08:27:38.885576+00:00"
         }
       ]
     },
@@ -1587,7 +1583,7 @@
       "country": "GBR",
       "livePoints": 778,
       "careerHigh": "65",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -1603,7 +1599,7 @@
       "country": "FRA",
       "livePoints": 776,
       "careerHigh": "34",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -1619,7 +1615,7 @@
       "country": "RUS",
       "livePoints": 772,
       "careerHigh": "65",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -1635,7 +1631,7 @@
       "country": "UKR",
       "livePoints": 770,
       "careerHigh": "21",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -1651,7 +1647,7 @@
       "country": "ESP",
       "livePoints": 769,
       "careerHigh": "40",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -1667,8 +1663,8 @@
       "country": "FRA",
       "livePoints": 768,
       "careerHigh": "39",
-      "movement": -5,
-      "pointsChange": -14,
+      "movement": null,
+      "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
       "tournamentStatus": "non_communique",
@@ -1813,9 +1809,9 @@
       "careerHigh": "99",
       "movement": null,
       "pointsChange": null,
-      "tournament": "Limoges 16e",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
+      "tournament": "",
+      "previousTournaments": "Défaite Limoges 16e",
+      "tournamentStatus": "defaite",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
@@ -1906,20 +1902,16 @@
       "tournament": "Limoges 16e",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
-      "nextPoints": null,
-      "maxPoints": null,
+      "nextPoints": 688,
+      "maxPoints": 798,
       "tournamentHistory": [
         {
           "text": "Limoges 16e",
-          "lastSeen": "2026-12-13T21:29:17.644905+00:00"
+          "lastSeen": "2026-12-14T13:58:58.979157+00:00"
         },
         {
           "text": "Angers 8e",
           "lastSeen": "2026-12-02T02:20:54.561258+00:00"
-        },
-        {
-          "text": "Angers 16e",
-          "lastSeen": "2026-11-30T08:27:38.885576+00:00"
         }
       ]
     },
@@ -2117,7 +2109,7 @@
       "livePoints": 625,
       "careerHigh": "MC",
       "movement": null,
-      "pointsChange": -4,
+      "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
       "tournamentStatus": "non_communique",
@@ -2225,7 +2217,7 @@
       "country": "ESP",
       "livePoints": 599,
       "careerHigh": "105",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2241,7 +2233,7 @@
       "country": "SUI",
       "livePoints": 592,
       "careerHigh": "62",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2256,8 +2248,8 @@
       "age": 27,
       "country": "ESP",
       "livePoints": 591,
-      "careerHigh": "NMC (135)",
-      "movement": 1,
+      "careerHigh": "MC",
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2273,7 +2265,7 @@
       "country": "USA",
       "livePoints": 584,
       "careerHigh": "95",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2289,7 +2281,7 @@
       "country": "CZE",
       "livePoints": 572,
       "careerHigh": "108",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2305,17 +2297,17 @@
       "country": "TWN",
       "livePoints": 569,
       "careerHigh": "117",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "Limoges 16e",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
-      "nextPoints": null,
-      "maxPoints": null,
+      "nextPoints": 583,
+      "maxPoints": 693,
       "tournamentHistory": [
         {
           "text": "Limoges 16e",
-          "lastSeen": "2026-12-13T21:29:17.644905+00:00"
+          "lastSeen": "2026-12-14T13:58:58.979157+00:00"
         }
       ]
     },
@@ -2326,7 +2318,7 @@
       "country": "ESP",
       "livePoints": 566,
       "careerHigh": "136",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2342,7 +2334,7 @@
       "country": "GBR",
       "livePoints": 565,
       "careerHigh": "118",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2358,7 +2350,7 @@
       "country": "SRB",
       "livePoints": 562,
       "careerHigh": "139",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2377,10 +2369,6 @@
         {
           "text": "Angers 8e",
           "lastSeen": "2026-12-02T02:20:54.561258+00:00"
-        },
-        {
-          "text": "Angers 16e",
-          "lastSeen": "2026-11-30T08:27:38.885576+00:00"
         }
       ]
     },
@@ -2391,7 +2379,7 @@
       "country": "SUI",
       "livePoints": 561,
       "careerHigh": "81",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2407,7 +2395,7 @@
       "country": "BEL",
       "livePoints": 555,
       "careerHigh": "123",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2423,17 +2411,17 @@
       "country": "FRA",
       "livePoints": 543,
       "careerHigh": "139",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "Limoges 16e",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
-      "nextPoints": null,
-      "maxPoints": null,
+      "nextPoints": 555,
+      "maxPoints": 665,
       "tournamentHistory": [
         {
           "text": "Limoges 16e",
-          "lastSeen": "2026-12-13T21:29:17.644905+00:00"
+          "lastSeen": "2026-12-14T13:58:58.979157+00:00"
         },
         {
           "text": "Angers 16e",
@@ -2448,7 +2436,7 @@
       "country": "USA",
       "livePoints": 539,
       "careerHigh": "136",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2464,7 +2452,7 @@
       "country": "LAT",
       "livePoints": 533,
       "careerHigh": "87",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2485,7 +2473,7 @@
       "country": "CHN",
       "livePoints": 531,
       "careerHigh": "140",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2501,7 +2489,7 @@
       "country": "AUS",
       "livePoints": 531,
       "careerHigh": "122",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2517,7 +2505,7 @@
       "country": "SLO",
       "livePoints": 531,
       "careerHigh": "84",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2533,7 +2521,7 @@
       "country": "SLO",
       "livePoints": 527,
       "careerHigh": "22",
-      "movement": 1,
+      "movement": null,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2549,17 +2537,17 @@
       "country": "FRA",
       "livePoints": 525,
       "careerHigh": "53",
-      "movement": -18,
-      "pointsChange": -77,
+      "movement": null,
+      "pointsChange": null,
       "tournament": "Limoges 16e",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
-      "nextPoints": null,
-      "maxPoints": null,
+      "nextPoints": 536,
+      "maxPoints": 646,
       "tournamentHistory": [
         {
           "text": "Limoges 16e",
-          "lastSeen": "2026-12-13T21:29:17.644905+00:00"
+          "lastSeen": "2026-12-14T13:58:58.979157+00:00"
         },
         {
           "text": "Angers 8e",
