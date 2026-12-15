@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-wta-live",
-  "fetchedAt": "2026-12-14T13:58:58.979157+00:00",
+  "fetchedAt": "2026-12-15T13:54:04.883867+00:00",
   "rows": [
     {
       "rank": 1,
@@ -515,7 +515,7 @@
       "tournamentHistory": [
         {
           "text": "Limoges 16e",
-          "lastSeen": "2026-12-14T13:58:58.979157+00:00"
+          "lastSeen": "2026-12-15T13:54:04.883867+00:00"
         }
       ]
     },
@@ -794,7 +794,7 @@
     {
       "rank": 50,
       "name": "Magdalena Fręch",
-      "age": 28,
+      "age": 29,
       "country": "POL",
       "livePoints": 1110,
       "careerHigh": "22",
@@ -1042,10 +1042,6 @@
         {
           "text": "Quito 8e",
           "lastSeen": "2026-12-03T07:12:34.805305+00:00"
-        },
-        {
-          "text": "Quito 16e",
-          "lastSeen": "2026-12-01T01:58:31.876831+00:00"
         }
       ]
     },
@@ -1130,7 +1126,7 @@
       "tournamentHistory": [
         {
           "text": "Limoges 8e",
-          "lastSeen": "2026-12-14T13:58:58.979157+00:00"
+          "lastSeen": "2026-12-15T13:54:04.883867+00:00"
         },
         {
           "text": "Limoges 16e",
@@ -1187,7 +1183,7 @@
       "tournamentHistory": [
         {
           "text": "Limoges 16e",
-          "lastSeen": "2026-12-14T13:58:58.979157+00:00"
+          "lastSeen": "2026-12-15T13:54:04.883867+00:00"
         }
       ]
     },
@@ -1560,7 +1556,7 @@
       "tournamentHistory": [
         {
           "text": "Limoges 16e",
-          "lastSeen": "2026-12-14T13:58:58.979157+00:00"
+          "lastSeen": "2026-12-15T13:54:04.883867+00:00"
         },
         {
           "text": "Angers DF",
@@ -1839,28 +1835,41 @@
     },
     {
       "rank": 112,
+      "name": "Lisa Pigato",
+      "age": 23,
+      "country": "ITA",
+      "livePoints": 688,
+      "careerHigh": "102",
+      "movement": 3,
+      "pointsChange": 9,
+      "tournament": "Limoges 8e",
+      "previousTournaments": "",
+      "tournamentStatus": "en_lice",
+      "nextPoints": 700,
+      "maxPoints": 798,
+      "tournamentHistory": [
+        {
+          "text": "Limoges 8e",
+          "lastSeen": "2026-12-15T13:54:04.883867+00:00"
+        },
+        {
+          "text": "Limoges 16e",
+          "lastSeen": "2026-12-14T13:58:58.979157+00:00"
+        },
+        {
+          "text": "Angers 8e",
+          "lastSeen": "2026-12-02T02:20:54.561258+00:00"
+        }
+      ]
+    },
+    {
+      "rank": 113,
       "name": "Julia Grabher",
       "age": 30,
       "country": "AUT",
       "livePoints": 685,
       "careerHigh": "54",
-      "movement": null,
-      "pointsChange": null,
-      "tournament": "",
-      "previousTournaments": "",
-      "tournamentStatus": "non_communique",
-      "nextPoints": null,
-      "maxPoints": null,
-      "tournamentHistory": []
-    },
-    {
-      "rank": 113,
-      "name": "Renata Zarazúa",
-      "age": 29,
-      "country": "MEX",
-      "livePoints": 685,
-      "careerHigh": "51",
-      "movement": null,
+      "movement": -1,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -1871,49 +1880,35 @@
     },
     {
       "rank": 114,
-      "name": "Laura Samson",
-      "age": 18,
-      "country": "CZE",
-      "livePoints": 684,
-      "careerHigh": "107",
-      "movement": null,
+      "name": "Renata Zarazúa",
+      "age": 29,
+      "country": "MEX",
+      "livePoints": 685,
+      "careerHigh": "51",
+      "movement": -1,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Quito 16e",
-          "lastSeen": "2026-12-01T01:58:31.876831+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 115,
-      "name": "Lisa Pigato",
-      "age": 23,
-      "country": "ITA",
-      "livePoints": 679,
-      "careerHigh": "102",
-      "movement": null,
+      "name": "Laura Samson",
+      "age": 18,
+      "country": "CZE",
+      "livePoints": 684,
+      "careerHigh": "107",
+      "movement": -1,
       "pointsChange": null,
-      "tournament": "Limoges 16e",
+      "tournament": "",
       "previousTournaments": "",
-      "tournamentStatus": "en_lice",
-      "nextPoints": 688,
-      "maxPoints": 798,
-      "tournamentHistory": [
-        {
-          "text": "Limoges 16e",
-          "lastSeen": "2026-12-14T13:58:58.979157+00:00"
-        },
-        {
-          "text": "Angers 8e",
-          "lastSeen": "2026-12-02T02:20:54.561258+00:00"
-        }
-      ]
+      "tournamentStatus": "non_communique",
+      "nextPoints": null,
+      "maxPoints": null,
+      "tournamentHistory": []
     },
     {
       "rank": 116,
@@ -2187,10 +2182,6 @@
         {
           "text": "Quito 8e",
           "lastSeen": "2026-12-02T02:20:54.561258+00:00"
-        },
-        {
-          "text": "Quito 16e",
-          "lastSeen": "2026-12-01T01:58:31.876831+00:00"
         }
       ]
     },
@@ -2276,12 +2267,37 @@
     },
     {
       "rank": 136,
+      "name": "Joanna Garland",
+      "age": 25,
+      "country": "TWN",
+      "livePoints": 583,
+      "careerHigh": "117",
+      "movement": 1,
+      "pointsChange": 14,
+      "tournament": "Limoges 8e",
+      "previousTournaments": "",
+      "tournamentStatus": "en_lice",
+      "nextPoints": 595,
+      "maxPoints": 693,
+      "tournamentHistory": [
+        {
+          "text": "Limoges 8e",
+          "lastSeen": "2026-12-15T13:54:04.883867+00:00"
+        },
+        {
+          "text": "Limoges 16e",
+          "lastSeen": "2026-12-14T13:58:58.979157+00:00"
+        }
+      ]
+    },
+    {
+      "rank": 137,
       "name": "Dominika Šálková",
       "age": 22,
       "country": "CZE",
       "livePoints": 572,
       "careerHigh": "108",
-      "movement": null,
+      "movement": -1,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2289,27 +2305,6 @@
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": []
-    },
-    {
-      "rank": 137,
-      "name": "Joanna Garland",
-      "age": 25,
-      "country": "TWN",
-      "livePoints": 569,
-      "careerHigh": "117",
-      "movement": null,
-      "pointsChange": null,
-      "tournament": "Limoges 16e",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
-      "nextPoints": 583,
-      "maxPoints": 693,
-      "tournamentHistory": [
-        {
-          "text": "Limoges 16e",
-          "lastSeen": "2026-12-14T13:58:58.979157+00:00"
-        }
-      ]
     },
     {
       "rank": 138,
@@ -2421,11 +2416,7 @@
       "tournamentHistory": [
         {
           "text": "Limoges 16e",
-          "lastSeen": "2026-12-14T13:58:58.979157+00:00"
-        },
-        {
-          "text": "Angers 16e",
-          "lastSeen": "2026-12-01T01:58:31.876831+00:00"
+          "lastSeen": "2026-12-15T13:54:04.883867+00:00"
         }
       ]
     },
@@ -2547,15 +2538,11 @@
       "tournamentHistory": [
         {
           "text": "Limoges 16e",
-          "lastSeen": "2026-12-14T13:58:58.979157+00:00"
+          "lastSeen": "2026-12-15T13:54:04.883867+00:00"
         },
         {
           "text": "Angers 8e",
           "lastSeen": "2026-12-03T07:12:34.805305+00:00"
-        },
-        {
-          "text": "Angers 16e",
-          "lastSeen": "2026-12-01T01:58:31.876831+00:00"
         }
       ]
     }
