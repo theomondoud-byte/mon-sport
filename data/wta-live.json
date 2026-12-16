@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-wta-live",
-  "fetchedAt": "2026-12-15T13:54:04.883867+00:00",
+  "fetchedAt": "2026-12-16T08:31:25.879020+00:00",
   "rows": [
     {
       "rank": 1,
@@ -507,12 +507,16 @@
       "careerHigh": "10",
       "movement": null,
       "pointsChange": null,
-      "tournament": "Limoges 16e",
+      "tournament": "Limoges 8e",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
       "nextPoints": 1641,
       "maxPoints": 1706,
       "tournamentHistory": [
+        {
+          "text": "Limoges 8e",
+          "lastSeen": "2026-12-16T08:31:25.879020+00:00"
+        },
         {
           "text": "Limoges 16e",
           "lastSeen": "2026-12-15T13:54:04.883867+00:00"
@@ -825,10 +829,6 @@
         {
           "text": "Angers QF",
           "lastSeen": "2026-12-04T07:53:44.693433+00:00"
-        },
-        {
-          "text": "Angers 8e",
-          "lastSeen": "2026-12-02T02:20:54.561258+00:00"
         }
       ]
     },
@@ -1126,7 +1126,7 @@
       "tournamentHistory": [
         {
           "text": "Limoges 8e",
-          "lastSeen": "2026-12-15T13:54:04.883867+00:00"
+          "lastSeen": "2026-12-16T08:31:25.879020+00:00"
         },
         {
           "text": "Limoges 16e",
@@ -1175,11 +1175,11 @@
       "careerHigh": "46",
       "movement": null,
       "pointsChange": null,
-      "tournament": "Limoges 16e",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
-      "nextPoints": 930,
-      "maxPoints": 1040,
+      "tournament": "",
+      "previousTournaments": "Défaite Limoges 16e",
+      "tournamentStatus": "defaite",
+      "nextPoints": null,
+      "maxPoints": null,
       "tournamentHistory": [
         {
           "text": "Limoges 16e",
@@ -1556,7 +1556,7 @@
       "tournamentHistory": [
         {
           "text": "Limoges 16e",
-          "lastSeen": "2026-12-15T13:54:04.883867+00:00"
+          "lastSeen": "2026-12-16T08:31:25.879020+00:00"
         },
         {
           "text": "Angers DF",
@@ -1565,10 +1565,6 @@
         {
           "text": "Angers QF",
           "lastSeen": "2026-12-04T07:53:44.693433+00:00"
-        },
-        {
-          "text": "Angers 8e",
-          "lastSeen": "2026-12-02T02:20:54.561258+00:00"
         }
       ]
     },
@@ -1850,15 +1846,11 @@
       "tournamentHistory": [
         {
           "text": "Limoges 8e",
-          "lastSeen": "2026-12-15T13:54:04.883867+00:00"
+          "lastSeen": "2026-12-16T08:31:25.879020+00:00"
         },
         {
           "text": "Limoges 16e",
           "lastSeen": "2026-12-14T13:58:58.979157+00:00"
-        },
-        {
-          "text": "Angers 8e",
-          "lastSeen": "2026-12-02T02:20:54.561258+00:00"
         }
       ]
     },
@@ -2008,10 +2000,6 @@
         {
           "text": "Angers 8e",
           "lastSeen": "2026-12-03T07:12:34.805305+00:00"
-        },
-        {
-          "text": "Angers 16e",
-          "lastSeen": "2026-12-02T02:20:54.561258+00:00"
         }
       ]
     },
@@ -2178,10 +2166,6 @@
         {
           "text": "Quito QF",
           "lastSeen": "2026-12-04T07:53:44.693433+00:00"
-        },
-        {
-          "text": "Quito 8e",
-          "lastSeen": "2026-12-02T02:20:54.561258+00:00"
         }
       ]
     },
@@ -2282,7 +2266,7 @@
       "tournamentHistory": [
         {
           "text": "Limoges 8e",
-          "lastSeen": "2026-12-15T13:54:04.883867+00:00"
+          "lastSeen": "2026-12-16T08:31:25.879020+00:00"
         },
         {
           "text": "Limoges 16e",
@@ -2360,10 +2344,6 @@
         {
           "text": "Angers QF",
           "lastSeen": "2026-12-04T20:48:01.431914+00:00"
-        },
-        {
-          "text": "Angers 8e",
-          "lastSeen": "2026-12-02T02:20:54.561258+00:00"
         }
       ]
     },
@@ -2404,16 +2384,20 @@
       "name": "Alice Tubello",
       "age": 25,
       "country": "FRA",
-      "livePoints": 543,
+      "livePoints": 555,
       "careerHigh": "139",
       "movement": null,
-      "pointsChange": null,
-      "tournament": "Limoges 16e",
+      "pointsChange": 12,
+      "tournament": "Limoges 8e",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
-      "nextPoints": 555,
+      "nextPoints": 567,
       "maxPoints": 665,
       "tournamentHistory": [
+        {
+          "text": "Limoges 8e",
+          "lastSeen": "2026-12-16T08:31:25.879020+00:00"
+        },
         {
           "text": "Limoges 16e",
           "lastSeen": "2026-12-15T13:54:04.883867+00:00"
@@ -2538,7 +2522,7 @@
       "tournamentHistory": [
         {
           "text": "Limoges 16e",
-          "lastSeen": "2026-12-15T13:54:04.883867+00:00"
+          "lastSeen": "2026-12-16T08:31:25.879020+00:00"
         },
         {
           "text": "Angers 8e",
