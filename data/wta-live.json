@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-wta-live",
-  "fetchedAt": "2026-12-16T08:31:25.879020+00:00",
+  "fetchedAt": "2026-12-16T21:01:32.813107+00:00",
   "rows": [
     {
       "rank": 1,
@@ -515,7 +515,7 @@
       "tournamentHistory": [
         {
           "text": "Limoges 8e",
-          "lastSeen": "2026-12-16T08:31:25.879020+00:00"
+          "lastSeen": "2026-12-16T21:01:32.813107+00:00"
         },
         {
           "text": "Limoges 16e",
@@ -1126,7 +1126,7 @@
       "tournamentHistory": [
         {
           "text": "Limoges 8e",
-          "lastSeen": "2026-12-16T08:31:25.879020+00:00"
+          "lastSeen": "2026-12-16T21:01:32.813107+00:00"
         },
         {
           "text": "Limoges 16e",
@@ -1548,12 +1548,16 @@
       "careerHigh": "22",
       "movement": null,
       "pointsChange": null,
-      "tournament": "Limoges 16e",
+      "tournament": "Limoges 8e",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
-      "nextPoints": 791,
+      "nextPoints": 793,
       "maxPoints": 891,
       "tournamentHistory": [
+        {
+          "text": "Limoges 8e",
+          "lastSeen": "2026-12-16T21:01:32.813107+00:00"
+        },
         {
           "text": "Limoges 16e",
           "lastSeen": "2026-12-16T08:31:25.879020+00:00"
@@ -1762,28 +1766,41 @@
     },
     {
       "rank": 108,
+      "name": "Lisa Pigato",
+      "age": 23,
+      "country": "ITA",
+      "livePoints": 700,
+      "careerHigh": "102",
+      "movement": 7,
+      "pointsChange": 21,
+      "tournament": "Limoges QF",
+      "previousTournaments": "",
+      "tournamentStatus": "en_lice",
+      "nextPoints": 722,
+      "maxPoints": 798,
+      "tournamentHistory": [
+        {
+          "text": "Limoges QF",
+          "lastSeen": "2026-12-16T21:01:32.813107+00:00"
+        },
+        {
+          "text": "Limoges 8e",
+          "lastSeen": "2026-12-16T08:31:25.879020+00:00"
+        },
+        {
+          "text": "Limoges 16e",
+          "lastSeen": "2026-12-14T13:58:58.979157+00:00"
+        }
+      ]
+    },
+    {
+      "rank": 109,
       "name": "Mccartney Kessler",
       "age": 27,
       "country": "USA",
       "livePoints": 699,
       "careerHigh": "30",
-      "movement": null,
-      "pointsChange": null,
-      "tournament": "",
-      "previousTournaments": "",
-      "tournamentStatus": "non_communique",
-      "nextPoints": null,
-      "maxPoints": null,
-      "tournamentHistory": []
-    },
-    {
-      "rank": 109,
-      "name": "Petra Marčinko",
-      "age": 21,
-      "country": "CRO",
-      "livePoints": 698,
-      "careerHigh": "45",
-      "movement": null,
+      "movement": -1,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -1794,12 +1811,28 @@
     },
     {
       "rank": 110,
+      "name": "Petra Marčinko",
+      "age": 21,
+      "country": "CRO",
+      "livePoints": 698,
+      "careerHigh": "45",
+      "movement": -1,
+      "pointsChange": null,
+      "tournament": "",
+      "previousTournaments": "",
+      "tournamentStatus": "non_communique",
+      "nextPoints": null,
+      "maxPoints": null,
+      "tournamentHistory": []
+    },
+    {
+      "rank": 111,
       "name": "Lucrezia Stefanini",
       "age": 28,
       "country": "ITA",
       "livePoints": 696,
       "careerHigh": "99",
-      "movement": null,
+      "movement": -1,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "Défaite Limoges 16e",
@@ -1814,13 +1847,13 @@
       ]
     },
     {
-      "rank": 111,
+      "rank": 112,
       "name": "Hanne Vandewinkel",
       "age": 22,
       "country": "BEL",
       "livePoints": 690,
       "careerHigh": "77",
-      "movement": null,
+      "movement": -1,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -1828,31 +1861,6 @@
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": []
-    },
-    {
-      "rank": 112,
-      "name": "Lisa Pigato",
-      "age": 23,
-      "country": "ITA",
-      "livePoints": 688,
-      "careerHigh": "102",
-      "movement": 3,
-      "pointsChange": 9,
-      "tournament": "Limoges 8e",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
-      "nextPoints": 700,
-      "maxPoints": 798,
-      "tournamentHistory": [
-        {
-          "text": "Limoges 8e",
-          "lastSeen": "2026-12-16T08:31:25.879020+00:00"
-        },
-        {
-          "text": "Limoges 16e",
-          "lastSeen": "2026-12-14T13:58:58.979157+00:00"
-        }
-      ]
     },
     {
       "rank": 113,
@@ -2266,7 +2274,7 @@
       "tournamentHistory": [
         {
           "text": "Limoges 8e",
-          "lastSeen": "2026-12-16T08:31:25.879020+00:00"
+          "lastSeen": "2026-12-16T21:01:32.813107+00:00"
         },
         {
           "text": "Limoges 16e",
@@ -2396,7 +2404,7 @@
       "tournamentHistory": [
         {
           "text": "Limoges 8e",
-          "lastSeen": "2026-12-16T08:31:25.879020+00:00"
+          "lastSeen": "2026-12-16T21:01:32.813107+00:00"
         },
         {
           "text": "Limoges 16e",
@@ -2514,11 +2522,11 @@
       "careerHigh": "53",
       "movement": null,
       "pointsChange": null,
-      "tournament": "Limoges 16e",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
-      "nextPoints": 536,
-      "maxPoints": 646,
+      "tournament": "",
+      "previousTournaments": "Défaite Limoges 16e",
+      "tournamentStatus": "defaite",
+      "nextPoints": null,
+      "maxPoints": null,
       "tournamentHistory": [
         {
           "text": "Limoges 16e",
