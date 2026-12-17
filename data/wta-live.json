@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-wta-live",
-  "fetchedAt": "2026-12-17T12:58:45.261963+00:00",
+  "fetchedAt": "2026-12-17T22:01:51.456391+00:00",
   "rows": [
     {
       "rank": 1,
@@ -507,12 +507,16 @@
       "careerHigh": "10",
       "movement": null,
       "pointsChange": null,
-      "tournament": "Limoges 8e",
+      "tournament": "Limoges QF",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
       "nextPoints": 1641,
       "maxPoints": 1706,
       "tournamentHistory": [
+        {
+          "text": "Limoges QF",
+          "lastSeen": "2026-12-17T22:01:51.456391+00:00"
+        },
         {
           "text": "Limoges 8e",
           "lastSeen": "2026-12-17T12:58:45.261963+00:00"
@@ -1551,7 +1555,7 @@
       "tournamentHistory": [
         {
           "text": "Limoges QF",
-          "lastSeen": "2026-12-17T12:58:45.261963+00:00"
+          "lastSeen": "2026-12-17T22:01:51.456391+00:00"
         },
         {
           "text": "Limoges 8e",
@@ -1780,7 +1784,7 @@
       "tournamentHistory": [
         {
           "text": "Limoges QF",
-          "lastSeen": "2026-12-17T12:58:45.261963+00:00"
+          "lastSeen": "2026-12-17T22:01:51.456391+00:00"
         },
         {
           "text": "Limoges 8e",
@@ -2216,7 +2220,7 @@
       "tournamentHistory": [
         {
           "text": "Limoges QF",
-          "lastSeen": "2026-12-17T12:58:45.261963+00:00"
+          "lastSeen": "2026-12-17T22:01:51.456391+00:00"
         },
         {
           "text": "Limoges 8e",
@@ -2294,28 +2298,41 @@
     },
     {
       "rank": 138,
+      "name": "Alice Tubello",
+      "age": 25,
+      "country": "FRA",
+      "livePoints": 567,
+      "careerHigh": "NMC (139)",
+      "movement": 5,
+      "pointsChange": 24,
+      "tournament": "Limoges QF",
+      "previousTournaments": "",
+      "tournamentStatus": "en_lice",
+      "nextPoints": 589,
+      "maxPoints": 665,
+      "tournamentHistory": [
+        {
+          "text": "Limoges QF",
+          "lastSeen": "2026-12-17T22:01:51.456391+00:00"
+        },
+        {
+          "text": "Limoges 8e",
+          "lastSeen": "2026-12-17T12:58:45.261963+00:00"
+        },
+        {
+          "text": "Limoges 16e",
+          "lastSeen": "2026-12-15T13:54:04.883867+00:00"
+        }
+      ]
+    },
+    {
+      "rank": 139,
       "name": "Andrea Lazáro García",
       "age": 32,
       "country": "ESP",
       "livePoints": 566,
       "careerHigh": "136",
-      "movement": null,
-      "pointsChange": null,
-      "tournament": "",
-      "previousTournaments": "",
-      "tournamentStatus": "non_communique",
-      "nextPoints": null,
-      "maxPoints": null,
-      "tournamentHistory": []
-    },
-    {
-      "rank": 139,
-      "name": "Katie Swan",
-      "age": 27,
-      "country": "GBR",
-      "livePoints": 565,
-      "careerHigh": "118",
-      "movement": null,
+      "movement": -1,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2326,12 +2343,28 @@
     },
     {
       "rank": 140,
+      "name": "Katie Swan",
+      "age": 27,
+      "country": "GBR",
+      "livePoints": 565,
+      "careerHigh": "118",
+      "movement": -1,
+      "pointsChange": null,
+      "tournament": "",
+      "previousTournaments": "",
+      "tournamentStatus": "non_communique",
+      "nextPoints": null,
+      "maxPoints": null,
+      "tournamentHistory": []
+    },
+    {
+      "rank": 141,
       "name": "Teodora Kostović",
       "age": 19,
       "country": "SRB",
       "livePoints": 562,
       "careerHigh": "139",
-      "movement": null,
+      "movement": -1,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2350,29 +2383,13 @@
       ]
     },
     {
-      "rank": 141,
+      "rank": 142,
       "name": "Simona Waltert",
       "age": 26,
       "country": "SUI",
       "livePoints": 561,
       "careerHigh": "81",
-      "movement": null,
-      "pointsChange": null,
-      "tournament": "",
-      "previousTournaments": "",
-      "tournamentStatus": "non_communique",
-      "nextPoints": null,
-      "maxPoints": null,
-      "tournamentHistory": []
-    },
-    {
-      "rank": 142,
-      "name": "Jeline Vandromme",
-      "age": 19,
-      "country": "BEL",
-      "livePoints": 555,
-      "careerHigh": "123",
-      "movement": null,
+      "movement": -1,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2383,28 +2400,19 @@
     },
     {
       "rank": 143,
-      "name": "Alice Tubello",
-      "age": 25,
-      "country": "FRA",
+      "name": "Jeline Vandromme",
+      "age": 19,
+      "country": "BEL",
       "livePoints": 555,
-      "careerHigh": "139",
-      "movement": null,
-      "pointsChange": 12,
-      "tournament": "Limoges 8e",
+      "careerHigh": "123",
+      "movement": -1,
+      "pointsChange": null,
+      "tournament": "",
       "previousTournaments": "",
-      "tournamentStatus": "en_lice",
-      "nextPoints": 567,
-      "maxPoints": 665,
-      "tournamentHistory": [
-        {
-          "text": "Limoges 8e",
-          "lastSeen": "2026-12-17T12:58:45.261963+00:00"
-        },
-        {
-          "text": "Limoges 16e",
-          "lastSeen": "2026-12-15T13:54:04.883867+00:00"
-        }
-      ]
+      "tournamentStatus": "non_communique",
+      "nextPoints": null,
+      "maxPoints": null,
+      "tournamentHistory": []
     },
     {
       "rank": 144,
