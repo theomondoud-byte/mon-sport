@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-wta-live",
-  "fetchedAt": "2026-12-17T05:48:25.701304+00:00",
+  "fetchedAt": "2026-12-17T12:58:45.261963+00:00",
   "rows": [
     {
       "rank": 1,
@@ -515,7 +515,7 @@
       "tournamentHistory": [
         {
           "text": "Limoges 8e",
-          "lastSeen": "2026-12-17T05:48:25.701304+00:00"
+          "lastSeen": "2026-12-17T12:58:45.261963+00:00"
         },
         {
           "text": "Limoges 16e",
@@ -1038,12 +1038,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Quito 8e",
-          "lastSeen": "2026-12-03T07:12:34.805305+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 65,
@@ -1544,16 +1539,20 @@
       "name": "Shuai Zhang",
       "age": 37,
       "country": "CHN",
-      "livePoints": 791,
+      "livePoints": 793,
       "careerHigh": "22",
       "movement": null,
-      "pointsChange": null,
-      "tournament": "Limoges 8e",
+      "pointsChange": 2,
+      "tournament": "Limoges QF",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
-      "nextPoints": 793,
+      "nextPoints": 815,
       "maxPoints": 891,
       "tournamentHistory": [
+        {
+          "text": "Limoges QF",
+          "lastSeen": "2026-12-17T12:58:45.261963+00:00"
+        },
         {
           "text": "Limoges 8e",
           "lastSeen": "2026-12-17T05:48:25.701304+00:00"
@@ -1781,7 +1780,7 @@
       "tournamentHistory": [
         {
           "text": "Limoges QF",
-          "lastSeen": "2026-12-17T05:48:25.701304+00:00"
+          "lastSeen": "2026-12-17T12:58:45.261963+00:00"
         },
         {
           "text": "Limoges 8e",
@@ -2004,12 +2003,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Angers 8e",
-          "lastSeen": "2026-12-03T07:12:34.805305+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 122,
@@ -2069,10 +2063,6 @@
         {
           "text": "Angers QF",
           "lastSeen": "2026-12-04T07:53:44.693433+00:00"
-        },
-        {
-          "text": "Angers 8e",
-          "lastSeen": "2026-12-03T07:12:34.805305+00:00"
         }
       ]
     },
@@ -2211,28 +2201,41 @@
     },
     {
       "rank": 133,
+      "name": "Joanna Garland",
+      "age": 25,
+      "country": "TWN",
+      "livePoints": 595,
+      "careerHigh": "117",
+      "movement": 4,
+      "pointsChange": 26,
+      "tournament": "Limoges QF",
+      "previousTournaments": "",
+      "tournamentStatus": "en_lice",
+      "nextPoints": 617,
+      "maxPoints": 693,
+      "tournamentHistory": [
+        {
+          "text": "Limoges QF",
+          "lastSeen": "2026-12-17T12:58:45.261963+00:00"
+        },
+        {
+          "text": "Limoges 8e",
+          "lastSeen": "2026-12-17T05:48:25.701304+00:00"
+        },
+        {
+          "text": "Limoges 16e",
+          "lastSeen": "2026-12-14T13:58:58.979157+00:00"
+        }
+      ]
+    },
+    {
+      "rank": 134,
       "name": "Rebeka Masarova",
       "age": 27,
       "country": "SUI",
       "livePoints": 592,
       "careerHigh": "62",
-      "movement": null,
-      "pointsChange": null,
-      "tournament": "",
-      "previousTournaments": "",
-      "tournamentStatus": "non_communique",
-      "nextPoints": null,
-      "maxPoints": null,
-      "tournamentHistory": []
-    },
-    {
-      "rank": 134,
-      "name": "Guiomar Maristany",
-      "age": 27,
-      "country": "ESP",
-      "livePoints": 591,
-      "careerHigh": "MC",
-      "movement": null,
+      "movement": -1,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2243,12 +2246,12 @@
     },
     {
       "rank": 135,
-      "name": "Robin Montgomery",
-      "age": 22,
-      "country": "USA",
-      "livePoints": 584,
-      "careerHigh": "95",
-      "movement": null,
+      "name": "Guiomar Maristany",
+      "age": 27,
+      "country": "ESP",
+      "livePoints": 591,
+      "careerHigh": "134",
+      "movement": -1,
       "pointsChange": null,
       "tournament": "",
       "previousTournaments": "",
@@ -2259,28 +2262,19 @@
     },
     {
       "rank": 136,
-      "name": "Joanna Garland",
-      "age": 25,
-      "country": "TWN",
-      "livePoints": 583,
-      "careerHigh": "117",
-      "movement": 1,
-      "pointsChange": 14,
-      "tournament": "Limoges 8e",
+      "name": "Robin Montgomery",
+      "age": 22,
+      "country": "USA",
+      "livePoints": 584,
+      "careerHigh": "95",
+      "movement": -1,
+      "pointsChange": null,
+      "tournament": "",
       "previousTournaments": "",
-      "tournamentStatus": "en_lice",
-      "nextPoints": 595,
-      "maxPoints": 693,
-      "tournamentHistory": [
-        {
-          "text": "Limoges 8e",
-          "lastSeen": "2026-12-17T05:48:25.701304+00:00"
-        },
-        {
-          "text": "Limoges 16e",
-          "lastSeen": "2026-12-14T13:58:58.979157+00:00"
-        }
-      ]
+      "tournamentStatus": "non_communique",
+      "nextPoints": null,
+      "maxPoints": null,
+      "tournamentHistory": []
     },
     {
       "rank": 137,
@@ -2404,7 +2398,7 @@
       "tournamentHistory": [
         {
           "text": "Limoges 8e",
-          "lastSeen": "2026-12-17T05:48:25.701304+00:00"
+          "lastSeen": "2026-12-17T12:58:45.261963+00:00"
         },
         {
           "text": "Limoges 16e",
@@ -2531,10 +2525,6 @@
         {
           "text": "Limoges 16e",
           "lastSeen": "2026-12-16T08:31:25.879020+00:00"
-        },
-        {
-          "text": "Angers 8e",
-          "lastSeen": "2026-12-03T07:12:34.805305+00:00"
         }
       ]
     }
