@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-wta-live",
-  "fetchedAt": "2026-12-16T21:01:32.813107+00:00",
+  "fetchedAt": "2026-12-17T05:48:25.701304+00:00",
   "rows": [
     {
       "rank": 1,
@@ -515,7 +515,7 @@
       "tournamentHistory": [
         {
           "text": "Limoges 8e",
-          "lastSeen": "2026-12-16T21:01:32.813107+00:00"
+          "lastSeen": "2026-12-17T05:48:25.701304+00:00"
         },
         {
           "text": "Limoges 16e",
@@ -1118,11 +1118,11 @@
       "careerHigh": "63",
       "movement": 1,
       "pointsChange": 6,
-      "tournament": "Limoges 8e",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
-      "nextPoints": 950,
-      "maxPoints": 1048,
+      "tournament": "",
+      "previousTournaments": "Défaite Limoges 8e",
+      "tournamentStatus": "defaite",
+      "nextPoints": null,
+      "maxPoints": null,
       "tournamentHistory": [
         {
           "text": "Limoges 8e",
@@ -1556,7 +1556,7 @@
       "tournamentHistory": [
         {
           "text": "Limoges 8e",
-          "lastSeen": "2026-12-16T21:01:32.813107+00:00"
+          "lastSeen": "2026-12-17T05:48:25.701304+00:00"
         },
         {
           "text": "Limoges 16e",
@@ -1781,7 +1781,7 @@
       "tournamentHistory": [
         {
           "text": "Limoges QF",
-          "lastSeen": "2026-12-16T21:01:32.813107+00:00"
+          "lastSeen": "2026-12-17T05:48:25.701304+00:00"
         },
         {
           "text": "Limoges 8e",
@@ -2274,7 +2274,7 @@
       "tournamentHistory": [
         {
           "text": "Limoges 8e",
-          "lastSeen": "2026-12-16T21:01:32.813107+00:00"
+          "lastSeen": "2026-12-17T05:48:25.701304+00:00"
         },
         {
           "text": "Limoges 16e",
@@ -2404,7 +2404,7 @@
       "tournamentHistory": [
         {
           "text": "Limoges 8e",
-          "lastSeen": "2026-12-16T21:01:32.813107+00:00"
+          "lastSeen": "2026-12-17T05:48:25.701304+00:00"
         },
         {
           "text": "Limoges 16e",

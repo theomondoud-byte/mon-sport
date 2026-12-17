@@ -3,7 +3,7 @@
 export const jeuSetMathsBundledData = {
  "source": "https://x.com/JeuSetMaths",
  "retrievedFrom": "https://teapawt.org/JeuSetMaths",
- "fetchedAt": "2026-12-16T21:01:39.763106+00:00",
+ "fetchedAt": "2026-12-17T05:48:31.156566+00:00",
  "posts": [
   {
    "title": "📊 Les plus jeunes joueurs ayant bénéficié d'une WC de réciprocité : 1⃣ OA 2003 : Gasquet 🇫🇷 (16 ans et 209 jours) 2⃣ RG 2009 : Tomic 🇦🇺 (16 ans et 215 jours) 3⃣ RG 2015…",
@@ -117,7 +117,7 @@ export const jeuSetMathsBundledData = {
    "sport": "Tennis",
    "image": null,
    "images": [],
-   "video": "https://video.twimg.com/amplify_video/2131867536895492096/vid/avc1/1080x1920/wjAH6F4Af6wNFHp7.mp4"
+   "video": "https://video.twimg.com/amplify_video/2131867536895492096/vid/avc1/1080x1920/wjAH6F4Af6wNFHp7.mp4?tag=29"
   },
   {
    "title": "📊 Jan Kumstat 🇨🇿 est devenu le PREMIER joueur à se qualifier en 1/2 finale du Master Next Gen sans avoir concédé le moindre set.",
@@ -155,7 +155,7 @@ export const jeuSetMathsBundledData = {
    "sport": "Tennis",
    "image": null,
    "images": [],
-   "video": "https://video.twimg.com/amplify_video/2131055259711643649/vid/avc1/1080x1920/QKzsOPbFs3nOOIZz.mp4"
+   "video": "https://video.twimg.com/amplify_video/2131055259711643649/vid/avc1/1080x1920/QKzsOPbFs3nOOIZz.mp4?tag=29"
   }
  ]
 };
