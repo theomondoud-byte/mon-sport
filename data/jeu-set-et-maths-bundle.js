@@ -3,7 +3,7 @@
 export const jeuSetMathsBundledData = {
  "source": "https://x.com/JeuSetMaths",
  "retrievedFrom": "https://teapawt.org/JeuSetMaths",
- "fetchedAt": "2026-12-18T05:17:35.152835+00:00",
+ "fetchedAt": "2026-12-18T12:41:08.721111+00:00",
  "posts": [
   {
    "title": "📊 Les plus jeunes joueurs ayant bénéficié d'une WC de réciprocité : 1⃣ OA 2003 : Gasquet 🇫🇷 (16 ans et 209 jours) 2⃣ RG 2009 : Tomic 🇦🇺 (16 ans et 215 jours) 3⃣ RG 2015…",

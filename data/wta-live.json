@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-wta-live",
-  "fetchedAt": "2026-12-18T05:17:30.132991+00:00",
+  "fetchedAt": "2026-12-18T12:41:03.360334+00:00",
   "rows": [
     {
       "rank": 1,
@@ -515,7 +515,7 @@
       "tournamentHistory": [
         {
           "text": "Limoges QF",
-          "lastSeen": "2026-12-18T05:17:30.132991+00:00"
+          "lastSeen": "2026-12-18T12:41:03.360334+00:00"
         },
         {
           "text": "Limoges 8e",
@@ -829,12 +829,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Angers QF",
-          "lastSeen": "2026-12-04T07:53:44.693433+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 52,
@@ -1555,7 +1550,7 @@
       "tournamentHistory": [
         {
           "text": "Limoges QF",
-          "lastSeen": "2026-12-18T05:17:30.132991+00:00"
+          "lastSeen": "2026-12-18T12:41:03.360334+00:00"
         },
         {
           "text": "Limoges 8e",
@@ -1568,10 +1563,6 @@
         {
           "text": "Angers DF",
           "lastSeen": "2026-12-05T07:42:10.814573+00:00"
-        },
-        {
-          "text": "Angers QF",
-          "lastSeen": "2026-12-04T07:53:44.693433+00:00"
         }
       ]
     },
@@ -1776,11 +1767,11 @@
       "careerHigh": "102",
       "movement": 7,
       "pointsChange": 21,
-      "tournament": "Limoges QF",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
-      "nextPoints": 722,
-      "maxPoints": 798,
+      "tournament": "",
+      "previousTournaments": "Défaite Limoges QF",
+      "tournamentStatus": "defaite",
+      "nextPoints": null,
+      "maxPoints": null,
       "tournamentHistory": [
         {
           "text": "Limoges QF",
@@ -2063,10 +2054,6 @@
         {
           "text": "Angers DF",
           "lastSeen": "2026-12-05T07:42:10.814573+00:00"
-        },
-        {
-          "text": "Angers QF",
-          "lastSeen": "2026-12-04T07:53:44.693433+00:00"
         }
       ]
     },
@@ -2164,12 +2151,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Quito QF",
-          "lastSeen": "2026-12-04T07:53:44.693433+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 131,
@@ -2220,7 +2202,7 @@
       "tournamentHistory": [
         {
           "text": "Limoges QF",
-          "lastSeen": "2026-12-18T05:17:30.132991+00:00"
+          "lastSeen": "2026-12-18T12:41:03.360334+00:00"
         },
         {
           "text": "Limoges 8e",
@@ -2313,7 +2295,7 @@
       "tournamentHistory": [
         {
           "text": "Limoges QF",
-          "lastSeen": "2026-12-18T05:17:30.132991+00:00"
+          "lastSeen": "2026-12-18T12:41:03.360334+00:00"
         },
         {
           "text": "Limoges 8e",
