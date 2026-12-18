@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-wta-live",
-  "fetchedAt": "2026-12-18T12:41:03.360334+00:00",
+  "fetchedAt": "2026-12-18T21:57:13.632609+00:00",
   "rows": [
     {
       "rank": 1,
@@ -507,12 +507,16 @@
       "careerHigh": "10",
       "movement": null,
       "pointsChange": null,
-      "tournament": "Limoges QF",
+      "tournament": "Limoges DF",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
-      "nextPoints": 1641,
+      "nextPoints": 1662,
       "maxPoints": 1706,
       "tournamentHistory": [
+        {
+          "text": "Limoges DF",
+          "lastSeen": "2026-12-18T21:57:13.632609+00:00"
+        },
         {
           "text": "Limoges QF",
           "lastSeen": "2026-12-18T12:41:03.360334+00:00"
@@ -1487,67 +1491,23 @@
     },
     {
       "rank": 92,
-      "name": "Sinja Kraus",
-      "age": 24,
-      "country": "AUT",
-      "livePoints": 814,
-      "careerHigh": "75",
-      "movement": null,
-      "pointsChange": null,
-      "tournament": "",
-      "previousTournaments": "",
-      "tournamentStatus": "non_communique",
-      "nextPoints": null,
-      "maxPoints": null,
-      "tournamentHistory": []
-    },
-    {
-      "rank": 93,
-      "name": "Darja Viďmanová",
-      "age": 23,
-      "country": "CZE",
-      "livePoints": 812,
-      "careerHigh": "75",
-      "movement": null,
-      "pointsChange": null,
-      "tournament": "",
-      "previousTournaments": "",
-      "tournamentStatus": "non_communique",
-      "nextPoints": null,
-      "maxPoints": null,
-      "tournamentHistory": []
-    },
-    {
-      "rank": 94,
-      "name": "Taylah Preston",
-      "age": 21,
-      "country": "AUS",
-      "livePoints": 808,
-      "careerHigh": "83",
-      "movement": null,
-      "pointsChange": null,
-      "tournament": "",
-      "previousTournaments": "",
-      "tournamentStatus": "non_communique",
-      "nextPoints": null,
-      "maxPoints": null,
-      "tournamentHistory": []
-    },
-    {
-      "rank": 95,
       "name": "Shuai Zhang",
       "age": 37,
       "country": "CHN",
-      "livePoints": 793,
+      "livePoints": 815,
       "careerHigh": "22",
-      "movement": null,
-      "pointsChange": 2,
-      "tournament": "Limoges QF",
+      "movement": 3,
+      "pointsChange": 24,
+      "tournament": "Limoges DF",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
-      "nextPoints": 815,
+      "nextPoints": 847,
       "maxPoints": 891,
       "tournamentHistory": [
+        {
+          "text": "Limoges DF",
+          "lastSeen": "2026-12-18T21:57:13.632609+00:00"
+        },
         {
           "text": "Limoges QF",
           "lastSeen": "2026-12-18T12:41:03.360334+00:00"
@@ -1565,6 +1525,54 @@
           "lastSeen": "2026-12-05T07:42:10.814573+00:00"
         }
       ]
+    },
+    {
+      "rank": 93,
+      "name": "Sinja Kraus",
+      "age": 24,
+      "country": "AUT",
+      "livePoints": 814,
+      "careerHigh": "75",
+      "movement": -1,
+      "pointsChange": null,
+      "tournament": "",
+      "previousTournaments": "",
+      "tournamentStatus": "non_communique",
+      "nextPoints": null,
+      "maxPoints": null,
+      "tournamentHistory": []
+    },
+    {
+      "rank": 94,
+      "name": "Darja Viďmanová",
+      "age": 23,
+      "country": "CZE",
+      "livePoints": 812,
+      "careerHigh": "75",
+      "movement": -1,
+      "pointsChange": null,
+      "tournament": "",
+      "previousTournaments": "",
+      "tournamentStatus": "non_communique",
+      "nextPoints": null,
+      "maxPoints": null,
+      "tournamentHistory": []
+    },
+    {
+      "rank": 95,
+      "name": "Taylah Preston",
+      "age": 21,
+      "country": "AUS",
+      "livePoints": 808,
+      "careerHigh": "83",
+      "movement": -1,
+      "pointsChange": null,
+      "tournament": "",
+      "previousTournaments": "",
+      "tournamentStatus": "non_communique",
+      "nextPoints": null,
+      "maxPoints": null,
+      "tournamentHistory": []
     },
     {
       "rank": 96,
@@ -2107,99 +2115,23 @@
     },
     {
       "rank": 128,
-      "name": "Mary Stoiana",
-      "age": 23,
-      "country": "USA",
-      "livePoints": 616,
-      "careerHigh": "113",
-      "movement": null,
-      "pointsChange": null,
-      "tournament": "",
-      "previousTournaments": "",
-      "tournamentStatus": "non_communique",
-      "nextPoints": null,
-      "maxPoints": null,
-      "tournamentHistory": []
-    },
-    {
-      "rank": 129,
-      "name": "Elizara Yaneva",
-      "age": 19,
-      "country": "BUL",
-      "livePoints": 615,
-      "careerHigh": "128",
-      "movement": null,
-      "pointsChange": null,
-      "tournament": "",
-      "previousTournaments": "",
-      "tournamentStatus": "non_communique",
-      "nextPoints": null,
-      "maxPoints": null,
-      "tournamentHistory": []
-    },
-    {
-      "rank": 130,
-      "name": "Julia Riera",
-      "age": 24,
-      "country": "ARG",
-      "livePoints": 607,
-      "careerHigh": "93",
-      "movement": null,
-      "pointsChange": null,
-      "tournament": "",
-      "previousTournaments": "",
-      "tournamentStatus": "non_communique",
-      "nextPoints": null,
-      "maxPoints": null,
-      "tournamentHistory": []
-    },
-    {
-      "rank": 131,
-      "name": "Lucia Bronzetti",
-      "age": 28,
-      "country": "ITA",
-      "livePoints": 603,
-      "careerHigh": "46",
-      "movement": null,
-      "pointsChange": null,
-      "tournament": "",
-      "previousTournaments": "",
-      "tournamentStatus": "non_communique",
-      "nextPoints": null,
-      "maxPoints": null,
-      "tournamentHistory": []
-    },
-    {
-      "rank": 132,
-      "name": "Marina Bassols Ribera",
-      "age": 27,
-      "country": "ESP",
-      "livePoints": 599,
-      "careerHigh": "105",
-      "movement": null,
-      "pointsChange": null,
-      "tournament": "",
-      "previousTournaments": "",
-      "tournamentStatus": "non_communique",
-      "nextPoints": null,
-      "maxPoints": null,
-      "tournamentHistory": []
-    },
-    {
-      "rank": 133,
       "name": "Joanna Garland",
       "age": 25,
       "country": "TWN",
-      "livePoints": 595,
+      "livePoints": 617,
       "careerHigh": "117",
-      "movement": 4,
-      "pointsChange": 26,
-      "tournament": "Limoges QF",
+      "movement": 9,
+      "pointsChange": 48,
+      "tournament": "Limoges DF",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
-      "nextPoints": 617,
+      "nextPoints": 649,
       "maxPoints": 693,
       "tournamentHistory": [
+        {
+          "text": "Limoges DF",
+          "lastSeen": "2026-12-18T21:57:13.632609+00:00"
+        },
         {
           "text": "Limoges QF",
           "lastSeen": "2026-12-18T12:41:03.360334+00:00"
@@ -2213,6 +2145,86 @@
           "lastSeen": "2026-12-14T13:58:58.979157+00:00"
         }
       ]
+    },
+    {
+      "rank": 129,
+      "name": "Mary Stoiana",
+      "age": 23,
+      "country": "USA",
+      "livePoints": 616,
+      "careerHigh": "113",
+      "movement": -1,
+      "pointsChange": null,
+      "tournament": "",
+      "previousTournaments": "",
+      "tournamentStatus": "non_communique",
+      "nextPoints": null,
+      "maxPoints": null,
+      "tournamentHistory": []
+    },
+    {
+      "rank": 130,
+      "name": "Elizara Yaneva",
+      "age": 19,
+      "country": "BUL",
+      "livePoints": 615,
+      "careerHigh": "128",
+      "movement": -1,
+      "pointsChange": null,
+      "tournament": "",
+      "previousTournaments": "",
+      "tournamentStatus": "non_communique",
+      "nextPoints": null,
+      "maxPoints": null,
+      "tournamentHistory": []
+    },
+    {
+      "rank": 131,
+      "name": "Julia Riera",
+      "age": 24,
+      "country": "ARG",
+      "livePoints": 607,
+      "careerHigh": "93",
+      "movement": -1,
+      "pointsChange": null,
+      "tournament": "",
+      "previousTournaments": "",
+      "tournamentStatus": "non_communique",
+      "nextPoints": null,
+      "maxPoints": null,
+      "tournamentHistory": []
+    },
+    {
+      "rank": 132,
+      "name": "Lucia Bronzetti",
+      "age": 28,
+      "country": "ITA",
+      "livePoints": 603,
+      "careerHigh": "46",
+      "movement": -1,
+      "pointsChange": null,
+      "tournament": "",
+      "previousTournaments": "",
+      "tournamentStatus": "non_communique",
+      "nextPoints": null,
+      "maxPoints": null,
+      "tournamentHistory": []
+    },
+    {
+      "rank": 133,
+      "name": "Marina Bassols Ribera",
+      "age": 27,
+      "country": "ESP",
+      "livePoints": 599,
+      "careerHigh": "105",
+      "movement": -1,
+      "pointsChange": null,
+      "tournament": "",
+      "previousTournaments": "",
+      "tournamentStatus": "non_communique",
+      "nextPoints": null,
+      "maxPoints": null,
+      "tournamentHistory": []
     },
     {
       "rank": 134,
@@ -2287,11 +2299,11 @@
       "careerHigh": "NMC (139)",
       "movement": 5,
       "pointsChange": 24,
-      "tournament": "Limoges QF",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
-      "nextPoints": 589,
-      "maxPoints": 665,
+      "tournament": "",
+      "previousTournaments": "Défaite Limoges QF",
+      "tournamentStatus": "defaite",
+      "nextPoints": null,
+      "maxPoints": null,
       "tournamentHistory": [
         {
           "text": "Limoges QF",
@@ -2357,10 +2369,6 @@
         {
           "text": "Angers DF",
           "lastSeen": "2026-12-05T07:42:10.814573+00:00"
-        },
-        {
-          "text": "Angers QF",
-          "lastSeen": "2026-12-04T20:48:01.431914+00:00"
         }
       ]
     },

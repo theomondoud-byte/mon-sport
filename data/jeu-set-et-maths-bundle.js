@@ -3,7 +3,7 @@
 export const jeuSetMathsBundledData = {
  "source": "https://x.com/JeuSetMaths",
  "retrievedFrom": "https://teapawt.org/JeuSetMaths",
- "fetchedAt": "2026-12-18T12:41:08.721111+00:00",
+ "fetchedAt": "2026-12-18T21:57:18.251180+00:00",
  "posts": [
   {
    "title": "📊 Les plus jeunes joueurs ayant bénéficié d'une WC de réciprocité : 1⃣ OA 2003 : Gasquet 🇫🇷 (16 ans et 209 jours) 2⃣ RG 2009 : Tomic 🇦🇺 (16 ans et 215 jours) 3⃣ RG 2015…",
@@ -118,32 +118,6 @@ export const jeuSetMathsBundledData = {
    "image": null,
    "images": [],
    "video": "https://video.twimg.com/amplify_video/2131867536895492096/vid/avc1/1080x1920/wjAH6F4Af6wNFHp7.mp4?tag=29"
-  },
-  {
-   "title": "📊 Jan Kumstat 🇨🇿 est devenu le PREMIER joueur à se qualifier en 1/2 finale du Master Next Gen sans avoir concédé le moindre set.",
-   "text": "📊 Jan Kumstat 🇨🇿 est devenu le PREMIER joueur à se qualifier en 1/2 finale du Master Next Gen sans avoir concédé le moindre set.",
-   "link": "https://x.com/JeuSetMaths/status/2131391280466833457",
-   "date": "2026-12-11T14:10:55.255000+00:00",
-   "source": "Jeu, set et maths",
-   "favorite": "Jeu, set et maths",
-   "sport": "Tennis",
-   "image": null,
-   "images": [],
-   "video": "https://video.twimg.com/amplify_video/2131388713250742272/vid/avc1/576x720/tvZk429tk1EsYr6k.mp4?tag=16"
-  },
-  {
-   "title": "📊 Jan Kumstat 🇨🇿 en démonstration ! Le Tchèque n'a perdu que 8 petits jeux pour se qualifier en 1/2 finale du Master Next Gen : un RECORD 💎 ! ✅ 4/1 4/1 4/1 vs Rei…",
-   "text": "📊 Jan Kumstat 🇨🇿 en démonstration !\n\nLe Tchèque n'a perdu que 8 petits jeux pour se qualifier en 1/2 finale du Master Next Gen : un RECORD 💎 !\n✅ 4/1 4/1 4/1 vs Rei Sakamoto\n✅ 4/0 4/1 4/2 vs Moise Kouame\n✅ 4/1 4/0 4/1 vs Perluigi Basile\n\n✍️ Le précédent record était détenu par Alex De Minaur 🇦🇺 qui avait concédé 18 jeux pour s'extraire des poules en 2018.",
-   "link": "https://x.com/JeuSetMaths/status/2131390132083191870",
-   "date": "2026-12-11T14:06:21.459000+00:00",
-   "source": "Jeu, set et maths",
-   "favorite": "Jeu, set et maths",
-   "sport": "Tennis",
-   "image": "https://pbs.twimg.com/media/HZQ36-GWoAAsUmo.jpg?name=orig",
-   "images": [
-    "https://pbs.twimg.com/media/HZQ36-GWoAAsUmo.jpg?name=orig"
-   ],
-   "video": null
   }
  ]
 };
