@@ -3,7 +3,7 @@
 export const jeuSetMathsBundledData = {
  "source": "https://x.com/JeuSetMaths",
  "retrievedFrom": "https://teapawt.org/JeuSetMaths",
- "fetchedAt": "2026-12-19T11:59:57.773692+00:00",
+ "fetchedAt": "2026-12-19T17:00:28.129682+00:00",
  "posts": [
   {
    "title": "📊 En 2026, Matthew Dellavedova 🇦🇺 a été engagé dans des tournois pendant 46 des 52 semaines de l'année. 🤯 Au terme d'une saison marathon de 147 matchs (dont 111…",
