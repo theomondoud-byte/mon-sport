@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-wta-live",
-  "fetchedAt": "2026-12-20T04:56:03.776562+00:00",
+  "fetchedAt": "2026-12-20T12:10:06.849298+00:00",
   "rows": [
     {
       "rank": 1,
@@ -515,7 +515,7 @@
       "tournamentHistory": [
         {
           "text": "Limoges F",
-          "lastSeen": "2026-12-20T04:56:03.776562+00:00"
+          "lastSeen": "2026-12-20T12:10:06.849298+00:00"
         },
         {
           "text": "Limoges DF",
@@ -1993,7 +1993,7 @@
       "tournamentHistory": [
         {
           "text": "Limoges F",
-          "lastSeen": "2026-12-20T04:56:03.776562+00:00"
+          "lastSeen": "2026-12-20T12:10:06.849298+00:00"
         },
         {
           "text": "Limoges DF",
@@ -2091,12 +2091,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Angers F",
-          "lastSeen": "2026-12-06T07:27:58.977230+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 126,
@@ -2429,12 +2424,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Quito F",
-          "lastSeen": "2026-12-06T07:27:58.977230+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 146,
