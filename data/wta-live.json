@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-wta-live",
-  "fetchedAt": "2026-12-20T17:18:51.671554+00:00",
+  "fetchedAt": "2026-12-20T21:34:19.555035+00:00",
   "rows": [
     {
       "rank": 1,
@@ -484,34 +484,18 @@
     },
     {
       "rank": 31,
-      "name": "Ann Li",
-      "age": 26,
-      "country": "USA",
-      "livePoints": 1681,
-      "careerHigh": "25",
-      "movement": null,
-      "pointsChange": null,
-      "tournament": "",
-      "previousTournaments": "",
-      "tournamentStatus": "non_communique",
-      "nextPoints": null,
-      "maxPoints": null,
-      "tournamentHistory": []
-    },
-    {
-      "rank": 32,
       "name": "Ekaterina Alexandrova",
       "age": 32,
       "country": "RUS",
-      "livePoints": 1662,
+      "livePoints": 1706,
       "careerHigh": "10",
-      "movement": null,
-      "pointsChange": 21,
-      "tournament": "Limoges F",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
-      "nextPoints": 1706,
-      "maxPoints": 1706,
+      "movement": 1,
+      "pointsChange": 65,
+      "tournament": "",
+      "previousTournaments": "Limoges V",
+      "tournamentStatus": "non_communique",
+      "nextPoints": null,
+      "maxPoints": null,
       "tournamentHistory": [
         {
           "text": "Limoges F",
@@ -534,6 +518,22 @@
           "lastSeen": "2026-12-15T13:54:04.883867+00:00"
         }
       ]
+    },
+    {
+      "rank": 32,
+      "name": "Ann Li",
+      "age": 26,
+      "country": "USA",
+      "livePoints": 1681,
+      "careerHigh": "25",
+      "movement": -1,
+      "pointsChange": null,
+      "tournament": "",
+      "previousTournaments": "",
+      "tournamentStatus": "non_communique",
+      "nextPoints": null,
+      "maxPoints": null,
+      "tournamentHistory": []
     },
     {
       "rank": 33,
@@ -1985,11 +1985,11 @@
       "careerHigh": "117",
       "movement": 17,
       "pointsChange": 80,
-      "tournament": "Limoges F",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
-      "nextPoints": 693,
-      "maxPoints": 693,
+      "tournament": "",
+      "previousTournaments": "Défaite Limoges F",
+      "tournamentStatus": "defaite",
+      "nextPoints": null,
+      "maxPoints": null,
       "tournamentHistory": [
         {
           "text": "Limoges F",
