@@ -1,22 +1,22 @@
 {
   "source": "https://www.eleventabletennis.com/rankings",
   "officialSource": "https://www.ittf.com/rankings/",
-  "fetchedAt": "2026-12-21T05:35:35.304809+00:00",
-  "week": 51,
+  "fetchedAt": "2026-12-21T15:11:50.782168+00:00",
+  "week": 52,
   "rows": [
     {
       "rank": 1,
       "name": "Sun Yingsha",
       "country": "CHN",
       "points": 9761,
-      "movement": 1
+      "movement": 0
     },
     {
       "rank": 2,
       "name": "Wang Manyu",
       "country": "CHN",
       "points": 7807,
-      "movement": -1
+      "movement": 0
     },
     {
       "rank": 3,
@@ -30,14 +30,14 @@
       "name": "Wang Yidi",
       "country": "CHN",
       "points": 5860,
-      "movement": 1
+      "movement": 0
     },
     {
       "rank": 5,
       "name": "Kuai Man",
       "country": "CHN",
       "points": 5660,
-      "movement": -1
+      "movement": 0
     },
     {
       "rank": 6,
@@ -79,21 +79,21 @@
       "name": "Honoka Hashimoto",
       "country": "JPN",
       "points": 3544,
-      "movement": 2
+      "movement": 0
     },
     {
       "rank": 12,
       "name": "Sabine Winter",
       "country": "GER",
       "points": 3528,
-      "movement": -1
+      "movement": 0
     },
     {
       "rank": 13,
       "name": "Zhu Yuling",
       "country": "MAC",
       "points": 3500,
-      "movement": -1
+      "movement": 0
     },
     {
       "rank": 14,
@@ -128,14 +128,14 @@
       "name": "Bernadette Szőcs",
       "country": "ROU",
       "points": 1900,
-      "movement": 1
+      "movement": 0
     },
     {
       "rank": 19,
       "name": "Joo Cheonhui",
       "country": "KOR",
       "points": 1895,
-      "movement": -1
+      "movement": 0
     },
     {
       "rank": 20,
@@ -240,14 +240,14 @@
       "name": "Kim Nayeong",
       "country": "KOR",
       "points": 1163,
-      "movement": 1
+      "movement": 0
     },
     {
       "rank": 35,
       "name": "Mima Ito",
       "country": "JPN",
       "points": 1110,
-      "movement": -1
+      "movement": 0
     },
     {
       "rank": 36,

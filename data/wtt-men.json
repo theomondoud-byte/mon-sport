@@ -1,8 +1,8 @@
 {
   "source": "https://www.eleventabletennis.com/rankings",
   "officialSource": "https://www.ittf.com/rankings/",
-  "fetchedAt": "2026-12-21T05:35:35.304809+00:00",
-  "week": 51,
+  "fetchedAt": "2026-12-21T15:11:50.782168+00:00",
+  "week": 52,
   "rows": [
     {
       "rank": 1,
@@ -16,42 +16,42 @@
       "name": "Wang Chuqin",
       "country": "CHN",
       "points": 6738,
-      "movement": 1
+      "movement": 0
     },
     {
       "rank": 3,
       "name": "Félix Lebrun",
       "country": "FRA",
       "points": 6559,
-      "movement": 1
+      "movement": 0
     },
     {
       "rank": 4,
       "name": "Tomokazu Harimoto",
       "country": "JPN",
       "points": 5913,
-      "movement": -2
+      "movement": 0
     },
     {
       "rank": 5,
       "name": "Hugo Calderano",
       "country": "BRA",
       "points": 5910,
-      "movement": 2
+      "movement": 0
     },
     {
       "rank": 6,
       "name": "Lin Yun-Ju",
       "country": "TPE",
       "points": 5780,
-      "movement": -1
+      "movement": 0
     },
     {
       "rank": 7,
       "name": "Truls Moregardh",
       "country": "SWE",
       "points": 5260,
-      "movement": -1
+      "movement": 0
     },
     {
       "rank": 8,
@@ -65,7 +65,7 @@
       "name": "Shunsuke Togami",
       "country": "JPN",
       "points": 4148,
-      "movement": 3
+      "movement": 0
     },
     {
       "rank": 10,
@@ -79,42 +79,42 @@
       "name": "Lin Shidong",
       "country": "CHN",
       "points": 3281,
-      "movement": -2
+      "movement": 0
     },
     {
       "rank": 12,
       "name": "Patrick Franziska",
       "country": "GER",
       "points": 3275,
-      "movement": -1
+      "movement": 0
     },
     {
       "rank": 13,
       "name": "Wen Ruibo",
       "country": "CHN",
       "points": 3050,
-      "movement": 1
+      "movement": 0
     },
     {
       "rank": 14,
       "name": "Zhou Qihao",
       "country": "CHN",
       "points": 3030,
-      "movement": -1
+      "movement": 0
     },
     {
       "rank": 15,
       "name": "Dang Qiu",
       "country": "GER",
       "points": 2900,
-      "movement": 1
+      "movement": 0
     },
     {
       "rank": 16,
       "name": "Darko Jorgic",
       "country": "SLO",
       "points": 2895,
-      "movement": -1
+      "movement": 0
     },
     {
       "rank": 17,
@@ -212,35 +212,35 @@
       "name": "Kuo Guan-Hong",
       "country": "TPE",
       "points": 1423,
-      "movement": 1
+      "movement": 0
     },
     {
       "rank": 31,
       "name": "Lim Jonghoon",
       "country": "KOR",
       "points": 1415,
-      "movement": 1
+      "movement": 0
     },
     {
       "rank": 32,
       "name": "Feng Yi-hsin",
       "country": "TPE",
       "points": 1395,
-      "movement": 1
+      "movement": 0
     },
     {
       "rank": 33,
       "name": "Yukiya Uda",
       "country": "JPN",
       "points": 1355,
-      "movement": 1
+      "movement": 0
     },
     {
       "rank": 34,
       "name": "Liang Jingkun",
       "country": "CHN",
       "points": 1351,
-      "movement": -4
+      "movement": 0
     },
     {
       "rank": 35,
@@ -254,49 +254,49 @@
       "name": "Park Ganghyeon",
       "country": "KOR",
       "points": 1210,
-      "movement": 2
+      "movement": 0
     },
     {
       "rank": 37,
       "name": "Wim Verdonschot",
       "country": "GER",
       "points": 1210,
-      "movement": 2
+      "movement": 0
     },
     {
       "rank": 38,
       "name": "Benedikt Duda",
       "country": "GER",
       "points": 1207,
-      "movement": 2
+      "movement": 0
     },
     {
       "rank": 39,
       "name": "João Geraldo",
       "country": "POR",
       "points": 1187,
-      "movement": 2
+      "movement": 0
     },
     {
       "rank": 40,
       "name": "An Jaehyun",
       "country": "KOR",
       "points": 1183,
-      "movement": -3
+      "movement": 0
     },
     {
       "rank": 41,
       "name": "Li Tianyang",
       "country": "CHN",
       "points": 1115,
-      "movement": 1
+      "movement": 0
     },
     {
       "rank": 42,
       "name": "Xiang Peng",
       "country": "CHN",
       "points": 1100,
-      "movement": -6
+      "movement": 0
     },
     {
       "rank": 43,
