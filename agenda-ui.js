@@ -30,7 +30,7 @@ function eventHtml(item,esc,safeUrl,photos,chosen,extras={}){
  const isFuture=!item.finished;
  const nowMs=(extras.now?new Date(extras.now):new Date()).getTime();
  const running=item.isCompetition&&!item.pendingResult&&Date.parse(item.date)<=nowMs&&Date.parse(item.endDate||item.date)>nowMs;
- const state=item.pendingResult?'À vérifier':running?'En cours':item.isCompetition?'Compétition':item.live?'En cours':isFuture?'À venir':'Terminé';
+ const state=item.pendingResult?'À vérifier':running?'En cours':item.isCompetition?'Compétition':item.live?(item.origin?.retained?'Direct interrompu':'En cours'):isFuture?'À venir':'Terminé';
  const people=item.favorites.map(name=>{
   const sport=sportInfo(extras.sportOf?.[name]||'',name,item.competition,item.type);
   return '<span class="agenda-person-tag compact" title="'+esc(name)+' · '+esc(sport.name)+'" aria-label="'+esc(name)+' · '+esc(sport.name)+'">'
@@ -70,6 +70,7 @@ function eventHtml(item,esc,safeUrl,photos,chosen,extras={}){
    +extra.hero
    +'<div class="agenda-event-top"><div class="agenda-people">'+people+'</div>'
    +(item.finished?'':'<span class="agenda-status '+(item.pendingResult?'pending':item.live?'live':'upcoming')+'">'+esc(state)+'</span>')+'</div>'
+   +(item.origin?.retained?'<small class="agenda-caution">Dernier relevé le '+esc(dateLabel(item.origin.observedAt,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))+'</small>':'')
    +'<h3>'+esc(item.title)+'</h3>'
    +'<div class="agenda-scoreline"><strong>'+esc(scoreText)+'</strong>'+(timing?'<span>'+esc(timing)+'</span>':'')+'</div>'
    +'<div class="agenda-detail">'+esc([item.competition,item.round].filter(Boolean).join(' · '))+'</div>'

@@ -1103,6 +1103,10 @@ button.header-count:hover,button.header-count:focus-visible{background:#1a1a1a14
 .app-header-v11 .header-actions{gap:6px;flex:none}
 .app-header-v11 .icon-btn,.app-header-v11 #refresh{min-width:42px;min-height:42px;padding:6px;font-size:1.15rem;display:inline-flex;align-items:center;justify-content:center}
 @media (max-width:380px){.app-header-v11 .app-title{font-size:1.3rem;gap:7px}.app-logo{width:32px;height:32px;border-radius:9px}.app-header-v11 .icon-btn,.app-header-v11 #refresh{min-width:38px;min-height:38px;font-size:1.05rem}.app-header-v11 button.header-count{font-size:.68rem}}
+.rank-archive summary{cursor:pointer;font-weight:750}
+.rank-archive table{width:100%;border-collapse:collapse;font-size:.9rem}
+.rank-archive :is(td,th,caption){text-align:left;padding:8px 4px;border-bottom:1px solid var(--border)}
+.rank-archive td:last-child,.rank-archive th:last-child{text-align:right;font-variant-numeric:tabular-nums}
 
 /* Ajustements propres au thème clair (ajoutés tels quels après la conversion). */
 .agenda-event.verdict-win,.agenda-event.verdict-win[open]{border-color:#34a56b;background:linear-gradient(130deg,#e9f8ef,#f1fbf5)}

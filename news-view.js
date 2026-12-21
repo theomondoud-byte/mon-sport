@@ -538,7 +538,7 @@ const SPORTS_NEWS=[
  'soccer/esp.1','soccer/fra.1','soccer/uefa.champions',
  'basketball/nba','tennis/atp','tennis/wta'
 ];
-export async function fetchSportsNews(favorites,now=new Date(),workerUrl=''){
+export async function fetchSportsNews(favorites,now=new Date(),workerUrl='',failures=new Set()){
  const aliases=favorite=>favoriteAliases(favorite);
  const leagueSport=path=>path.startsWith('soccer/')?'Football':path.startsWith('basketball/')?'Basketball':path.startsWith('tennis/')?'Tennis':'';
  const settled=await Promise.allSettled(SPORTS_NEWS.map(async path=>{
@@ -565,6 +565,7 @@ export async function fetchSportsNews(favorites,now=new Date(),workerUrl=''){
   }).filter(Boolean);
  }));
 
+ if(settled.some(r=>r.status==='rejected'))failures.add('ESPN');
  const curated=workerUrl?await (async()=>{
   try{
    const response=await fetch(new URL('/api/sports-news',workerUrl),{signal:AbortSignal.timeout(25000),cache:'no-store'});
@@ -576,7 +577,7 @@ export async function fetchSportsNews(favorites,now=new Date(),workerUrl=''){
     const favorite=favorites.find(f=>matchesFavorite(cleaned,f));
     return {...cleaned,...(favorite?{favorite:favorite.name}:{})};
    });
-  }catch{return []}
+  }catch{failures.add('RSS');return [];}
  })():[];
  return newsLastWeek([...settled.flatMap(x=>x.status==='fulfilled'?x.value:[]),...curated],now);
 }

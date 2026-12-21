@@ -126,6 +126,7 @@ def main():
         except Exception as error:
             print("SOURCE_FAILED", kind, type(error).__name__, str(error)[:250], flush=True)
             failures.append(kind)
+            print(f"::warning title=Classement {kind}::Collecte indisponible. Dernier fichier conservé.", flush=True)
     print("COLLECTION_SUMMARY", {"success": successes, "failed": failures}, flush=True)
     if not successes:
         raise SystemExit("Aucun classement tennis récupéré.")

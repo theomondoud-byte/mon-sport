@@ -225,12 +225,21 @@ export async function fetchRankings({fetchFn=fetch,force=false}={}){
  await Promise.all(RANKINGS.filter(spec=>spec.mode==='tennis-live').map(async spec=>{
   const saved=cache.get(spec.id);
   if(!force&&saved&&Date.now()-saved.at<20*60000){result[spec.id]=saved.result;return;}
+  let archive=null;
   try{
    const response=await fetchFn('./data/'+spec.file,{cache:'no-store',signal:AbortSignal.timeout(7000)});
    if(!response.ok)throw Error('Relevé '+spec.id+' HTTP '+response.status);
    const payload=await response.json();
    const rows=parseATPLiveSnapshot(payload);
-   if(!rows)throw Error('Relevé '+spec.id+' incomplet ou périmé');
+   if(!rows){
+    const stamp=Date.parse(payload?.fetchedAt);
+    // Une archive est consultable à part et n'entre jamais dans les statistiques live.
+    if(Date.now()-stamp>36*3600000){
+     const oldRows=parseATPLiveSnapshot(payload,new Date(stamp));
+     if(oldRows)archive={asOf:payload.fetchedAt,rows:oldRows};
+    }
+    throw Error('Relevé '+spec.id+' incomplet ou périmé');
+   }
    const value={rows,asOf:payload.fetchedAt,live:true,kind:'tennis-live',source:payload.source};
    cache.set(spec.id,{result:value,at:Date.now()});
    storeRanking(spec.id,value);result[spec.id]=value;
@@ -239,7 +248,7 @@ export async function fetchRankings({fetchFn=fetch,force=false}={}){
    const age=saved?.asOf?Date.now()-Date.parse(saved.asOf):Infinity;
    const fresh=saved?.kind==='tennis-live'&&age>=0&&age<=36*3600000;
    result[spec.id]=fresh?{...saved,live:false,stale:true,error:'Dernier relevé enregistré localement'}
-    :{rows:[],live:false,kind:'tennis-live',error:'Classement '+spec.id+' live indisponible'};
+    :{rows:[],live:false,kind:'tennis-live',archive,error:'Classement '+spec.id+' live indisponible'};
   }
  }));
 
@@ -406,7 +415,10 @@ export function renderRankingsView({selected='atp',live={},favorites=[],loading=
  const hasCareer=spec.id==='atp'||spec.id==='wta';
  const saved=live[spec.id];
  const asOf=saved?.asOf?new Date(saved.asOf).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
- const label=spec.mode==='snapshot'?'Relevé du 9 novembre 2026 · pas en direct'
+ const archive=saved?.archive;
+ const archiveDate=archive?new Date(archive.asOf).toLocaleDateString('fr-FR',{year:'numeric',month:'long',day:'numeric'}):'';
+ const label=archive?'Dernier relevé le '+archiveDate+' · direct indisponible'
+  :loading&&!saved?'Recherche du classement…':spec.mode==='snapshot'?'Relevé du 9 novembre 2026 · pas en direct'
   :spec.mode==='wtt-weekly'?(saved?.live
     ?'Classement ITTF · semaine '+(saved.week||'non précisée')+' · consulté le '+asOf
     :saved?.stale?'Dernier classement ITTF enregistré le '+asOf+' · hors connexion'
@@ -416,12 +428,12 @@ export function renderRankingsView({selected='atp',live={},favorites=[],loading=
   :saved?.live?(tennisLive?'Relevé '+spec.title+' du '+asOf+' · actualisation toutes les six heures':'Classement ESPN consulté le '+asOf)
   :'Classement non disponible depuis la source';
  const nav='<div class="rank-tabs" role="group" aria-label="Types de classements">'+RANKINGS.map(r=>
-  '<button type="button" data-rank-select="'+esc(r.id)+'" class="'+(r.id===spec.id?'selected':'')+'" aria-pressed="'+(r.id===spec.id?'true':'false')+'">'+esc(r.title)+'</button>').join('')+'</div>';
+  '<button type="button" data-rank-select="'+esc(r.id)+'" class="'+(r.id===spec.id?'selected':'')+'" aria-pressed="'+(r.id===spec.id?'true':'false')+'">'+esc(live[r.id]?.archive?r.title.replace(' live','')+' · archive':r.title)+'</button>').join('')+'</div>';
  const localeCompare=(a,b)=>a.localeCompare(b,'fr',{sensitivity:'base'});
  const nations=filterEnabled?[...new Set(rows.map(r=>String(r.country||'').toUpperCase()).filter(Boolean))]
   .sort((a,b)=>a==='FRA'?-1:b==='FRA'?1:localeCompare(COUNTRY_FR[a]||a,COUNTRY_FR[b]||b)):[];
  const ages=Array.from({length:36},(_,i)=>i+16);
- const filterPanel=filterEnabled?'<div class="atp-filters" aria-label="Filtres des classements tennis">'
+ const filterPanel=filterEnabled&&rows.length?'<div class="atp-filters" aria-label="Filtres des classements tennis">'
   +'<label for="rankAgeMax">Âge maximum <select id="rankAgeMax"><option value="">Tous les âges</option>'
   +ages.map(n=>'<option value="'+n+'" '+(String(ageMax)===String(n)?'selected':'')+'>Moins de '+n+' ans</option>').join('')
   +'</select></label>'
@@ -536,18 +548,22 @@ export function renderRankingsView({selected='atp',live={},favorites=[],loading=
    ?'<p class="rank-horizontal-hint">↔ Fais défiler le tableau vers la droite pour voir les projections.</p><div class="rank-table-scroll" tabindex="0" role="region" aria-label="Classement '+esc(spec.title)+' : défilement horizontal"><div class="rank-table tennis-rank-table"><div class="rank-table-head tennis-rank-row"><span>Rang</span><span>Joueur · variation</span><span>Officiels</span><span>Live</span><span>Δ pts</span><span>Tournoi en cours</span><span>Prochain</span><span>Maximum</span></div>'+cards+'</div></div>'
    :renderOtherRankingTable({spec,rows:displayedRows,favorites,esc,safeUrl}))
   :rows.length&&filterEnabled?'<div class="agenda-empty"><h3>Aucun joueur ne correspond aux filtres</h3><p>Choisis un autre âge ou une autre nationalité, ou efface les filtres.</p></div>'
-   :'<div class="agenda-empty"><h3>Source non accessible</h3><p>Consulte le tableau officiel avec le lien ci-dessus. Aucun rang fictif n’est affiché.</p></div>')
+   :archive?'<details class="rank-archive panel"><summary>Consulter l’archive du '+esc(archiveDate)+'</summary>'
+     +'<p class="sub">Ces positions datent de plus de 36 heures. Elles ne sont pas utilisées dans tes statistiques actuelles.</p>'
+     +'<table><caption>'+esc(spec.title.replace(' live',''))+' · '+esc(archiveDate)+'</caption><thead><tr><th>Rang</th><th>Nom</th><th>Points</th></tr></thead><tbody>'
+     +archive.rows.map(row=>'<tr><td>'+row.rank+'</td><td>'+esc(row.name)+'</td><td>'+esc(row.points)+'</td></tr>').join('')+'</tbody></table></details>'
+   :loading?'':'<div class="agenda-empty"><h3>Source non accessible</h3><p>Consulte le tableau officiel avec le lien ci-dessus. Aucun rang fictif n’est affiché.</p></div>')
   +(spec.mode==='espn'?'<p class="agenda-footnote">'+(spec.west
     ?'NBA Ouest : V/D, pourcentage, écart au leader, série, dix derniers matchs, bilan domicile/extérieur, points marqués/encaissés et différence moyenne par match, selon ESPN. '
     :'Football : J, V, N, D, buts pour/contre, différence, points et variation de rang, selon ESPN. ')
     +'« — » signifie que la statistique n’est pas fournie par la source. Statistiques actualisées depuis ESPN ; horodatage de la consultation affiché ci-dessus.</p>':'')
   +(spec.mode==='wtt-weekly'?'<p class="agenda-footnote">Tennis de table : top 150 '+(spec.id==='wtt'?'hommes':'femmes')+' du classement mondial ITTF hebdomadaire repris par Eleven. Pays, points et évolution par rapport à la semaine précédente selon la source. Ce n’est pas un classement en direct. '
     +'<a href="https://www.ittf.com/rankings/" target="_blank" rel="noopener noreferrer">Source officielle ITTF ↗</a>.</p>':'')
-  +(tennisLive?'<p class="agenda-footnote">'+esc(spec.title)+' : relevé du '+esc(asOf||'non communiqué')
+  +(tennisLive&&rows.length?'<p class="agenda-footnote">'+esc(spec.title)+' : relevé du '+esc(asOf||'non communiqué')
     +' sur '+esc(spec.source)+'. Tournoi en cours et tournoi précédent sont deux colonnes distinctes. '
     +'Lorsque la source ne mentionne pas de tournoi précédent, un ancien tournoi observé par L’Épique dans les 14 derniers jours peut apparaître avec l’étiquette « Observé récemment ». '
     +'Les dates d’observation ne sont pas des dates de match. Δ rang = évolution depuis le dernier classement officiel ; Δ pts = variation nette des points. '
     +'Les statuts « En lice / prévu » et « Défaite » sont intégrés aux deux colonnes de tournoi, sans déduire une défaite d’une variation de points. Suiv. et Max n’affichent que les projections publiées. '
     +'<a href="'+esc(safeUrl(spec.url))+'" target="_blank" rel="noopener noreferrer">Voir la source live ↗</a>.</p>':'')
-  +'<p class="agenda-footnote">ATP, WTA, Race ATP, Race WTA et Next Gen : top 150 live vérifié. WTT / ITTF est un classement de tennis de table distinct et reste un relevé daté. Football : J, V, N, D, BP et BC selon ESPN.</p></section>';
+  +'<p class="agenda-footnote">ATP, WTA, Race ATP, Race WTA et Next Gen : les relevés de plus de 36 h sont classés en archives. WTT / ITTF est un classement de tennis de table distinct et reste un relevé daté. Football : J, V, N, D, BP et BC selon ESPN.</p></section>';
 }

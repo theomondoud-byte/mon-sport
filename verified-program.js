@@ -223,5 +223,11 @@ export function nextCompetitionNote(name,now=new Date()){
   const detail=list[0].competition.startsWith(label)?list[0].competition:label+' · '+list[0].competition;
   return {text:'Prochain événement : '+detail+' (à partir du '+day+')',url:list[0].sourceUrl};
  }
- return NEXT_NOTES[name]||null;
+ const note=NEXT_NOTES[name];
+ if(!note)return null;
+ // Une note manuelle ne doit pas promettre un programme après sa période de validité.
+ if(note!==ESPN_AUTO&&now.getTime()-Date.parse(NEXT_CHECKED)>14*86400000){
+  return {text:'Aucune nouvelle échéance vérifiée. Consulter le calendrier de la source.',url:note.url};
+ }
+ return note;
 }

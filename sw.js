@@ -6,6 +6,7 @@ const ASSETS = [
   './style.css?v=18.4.0',
   './style-light.css?v=18.4.0',
   './src.js?v=18.4.0',
+  './refresh-state.js?v=18.4.0',
   './session-loader.js?v=18.4.0',
   './tennis-history.js?v=18.4.0',
   './audit-2026.js?v=18.4.0',

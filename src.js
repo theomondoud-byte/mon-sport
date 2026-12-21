@@ -1,4 +1,5 @@
 import {recentKouameSnapshot,recentSinnerSnapshot,tennisSnapshot2026,loadArchiveTennis,TENNIS_HISTORY_SOURCE,TENNIS_LATEST_SOURCE,SINNER_MATCH_SOURCE} from './tennis-history.js?v=18.4.0';
+import {readSnapshot,reconcileResults} from './refresh-state.js?v=18.4.0';
 import {createOnceLoader} from './session-loader.js?v=18.4.0';
 import {makeAgenda,mergeSpursAndWembanyama} from './agenda-model.js?v=18.4.0';
 import {renderAgendaView} from './agenda-ui.js?v=18.4.0';
@@ -41,25 +42,21 @@ function setRead(key,read){if(!key)return;if(read)readArticles[key]=Date.now();e
 let jeuSetMathsPosts=readAvailableJeuSetMathsNews(),jeuSetMathsPending=null;
 let starting=true;
 // Dernières données affichées, réutilisées à l'ouverture suivante pour un affichage immédiat.
-const SNAPSHOT_KEY='monsport-snapshot-v1',SNAPSHOT_MAX_AGE=3*86400000;
-let lastUpdated=0,pendingRender=false;
-function readSnapshot(){
- try{
-  const data=JSON.parse(localStorage.getItem(SNAPSHOT_KEY));
-  if(!data||!Number.isFinite(data.saved)||Date.now()-data.saved>SNAPSHOT_MAX_AGE)return null;
-  if(![data.matches,data.individualResults,data.news].every(Array.isArray))return null;
-  return data;
- }catch{return null;}
-}
+const SNAPSHOT_KEY='monsport-snapshot-v1';
+const selectionId=JSON.stringify(favorites.map(f=>f.id));
+let lastUpdated=0,pendingRender=false,partial=false,cacheWarning=false;
 function writeSnapshot(){
- try{localStorage.setItem(SNAPSHOT_KEY,JSON.stringify({saved:lastUpdated,matches,individualResults,news,scoreNotes,individualNotes}));}catch{}
+ try{
+  appStorage.setItem(SNAPSHOT_KEY,JSON.stringify({selection:selectionId,saved:lastUpdated,partial,matches,individualResults,news,scoreNotes,individualNotes}));
+  cacheWarning=false;
+ }catch{cacheWarning=true;}
 }
-const snapshot=readSnapshot();
+const snapshot=readSnapshot(appStorage,SNAPSHOT_KEY,selectionId);
 if(snapshot){
  ({matches,individualResults,news}=snapshot);
  scoreNotes=Array.isArray(snapshot.scoreNotes)?snapshot.scoreNotes:[];
  individualNotes=Array.isArray(snapshot.individualNotes)?snapshot.individualNotes:[];
- lastUpdated=snapshot.saved;
+ lastUpdated=snapshot.saved;partial=!!snapshot.partial;
  starting=false;
 }
 function ago(time){
@@ -139,7 +136,7 @@ async function espnDailyFallback(url,start,end){
  return {events,failed:!events.length&&settled.some(r=>r.status==='rejected')};
 }
 async function espnResults(){
- const result=[],notes=[],now=new Date();
+ const result=[],notes=[],failed=[],now=new Date();
  const start=new Date(now.getTime()-21*DAY_MS),end=new Date(now.getTime()+21*DAY_MS);
  const from=start.getTime(),to=end.getTime();
  const months=monthsInRange(start,end);
@@ -152,10 +149,15 @@ async function espnResults(){
     issues.push(month+' : '+String(e.message||e));
     // Ne pas interroger 15 jours × 3 ligues quand une URL est en panne.
     // Ce repli ne tente qu'une fenêtre courte, dédupliquée ensuite.
-    const fallback=await espnDailyFallback(url,start,end);
-    found.push(...fallback.events);
+    // Les mêmes 15 dates couvrent tous les mois. Aucun nouvel essai
+    // quotidien si le réseau est coupé ou si le serveur est indisponible.
+    if(issues.length===1&&String(e.message).includes('HTTP 400')){
+     const fallback=await espnDailyFallback(url,start,end);
+     found.push(...fallback.events);
+    }
    }
   }
+  if(issues.length)failed.push(league.url);
   const seen=new Set();let count=0;
   for(const event of found){
    if(!event?.id||seen.has(event.id))continue;
@@ -186,7 +188,7 @@ async function espnResults(){
     :'Aucun match de tes favoris en '+league.name+' sur les 21 derniers et 21 prochains jours.');
   }else if(count&&issues.length){notes.push(league.name+' : couverture partielle, certains mois indisponibles.');}
  }));
- return {events:result,notes};
+ return {events:result,notes,failed};
 }
 // V4 — Tennis ATP/WTA et statistiques individuelles NBA.
 // ESPN n'est pas une API officielle garantie : uniquement des données réellement retournées.
@@ -265,7 +267,7 @@ async function tennisResults(){
  const favored=favorites.filter(f=>f.sport==='Tennis'&&f.type==='sportif');
  if(!favored.length)return {events:[],notes:[]};
  const now=new Date(),first=new Date(now.getTime()-21*DAY_MS),last=new Date(now.getTime()+14*DAY_MS);
- const months=monthsInRange(first,last),notes=[],events=[];
+ const months=monthsInRange(first,last),notes=[],events=[],missing=[];
  await Promise.all(['atp','wta'].map(async league=>{
   let tournaments=[],failed=0,firstFailure='';
   // Limiter volontairement les appels à 3 mois max par tour, sans scraping des sites ATP/WTA.
@@ -278,6 +280,7 @@ async function tennisResults(){
     failed++;firstFailure=String(e.message||e);
    }
   }));
+  if(failed)missing.push('tennis/'+league);
   if(!tournaments.length&&failed){
    // Repli : une journée, si le format mois n'est pas accepté.
    try{tournaments=await espnFetch(ESPN_BASE+'tennis/'+league+'/scoreboard?dates='+dayKey(now));}
@@ -290,7 +293,7 @@ async function tennisResults(){
  for(const player of favored){
   if(!all.some(x=>x.favorite===player.name))notes.push(`${player.name} : aucun match ATP/WTA trouvé sur les 21 derniers et 14 prochains jours (Challenger et ITF parfois absents).`);
  }
- return {events:all.slice(0,35),notes};
+ return {events:all,notes,failed:missing};
 }
 function nbaPlayerStats(box,playerName){
  for(const team of box?.boxscore?.players||[]){
@@ -724,7 +727,7 @@ function render(){
  app.innerHTML='<main class="wrap">'
   +'<header class="app-header app-header-v11"><div class="brand"><h1 class="app-title"><img src="./icons/icon.svg?v='+APP_VERSION+'" alt="" class="app-logo"/>L’Épique</h1>'
   +'<button type="button" class="header-count" data-open-favorites aria-label="Modifier mes favoris">⭐ '+favorites.length+' favoris'
-  +(loading?'<small class="header-updated">· Actualisation…</small>':lastUpdated?'<small class="header-updated">· Mis à jour '+ago(lastUpdated)+'</small>':'')+'</button></div>'
+  +(loading?'<small class="header-updated">· Actualisation…</small>':partial?'<small class="header-updated">· Données partielles</small>':lastUpdated?'<small class="header-updated">· Mis à jour '+ago(lastUpdated)+'</small>':'')+'</button></div>'
   +'<div class="header-actions">'
   +'<button type="button" class="button refresh-btn icon-btn'+(active==='aide'?' current':'')+'" data-open-help aria-label="Mode d’emploi" title="Mode d’emploi">ℹ️</button>'
   +'<button type="button" class="button refresh-btn icon-btn'+(active==='reglages'?' current':'')+'" data-open-settings aria-label="Réglages : mes favoris, apparence" title="Réglages">⚙️</button>'
@@ -732,6 +735,8 @@ function render(){
   +(!navigator.onLine?'<div class="connection-notice" role="status">📴 Hors connexion : données conservées disponibles, actualisation suspendue.</div>':'')
   +'<nav class="tabs" aria-label="Navigation principale">'+tabs.map(([id,label])=>
     '<button type="button" data-tab="'+id+'" aria-current="'+(id===active?'page':'false')+'" class="'+(id===active?'active':'')+'"><span class="tab-icon" aria-hidden="true">'+label.split(' ')[0]+'</span><span>'+label.split(' ').slice(1).join(' ')+'</span></button>').join('')+'</nav>'
+  +(partial&&!loading&&navigator.onLine?'<div role="status" class="connection-notice">Actualisation partielle. Certaines sources sont indisponibles.</div>':'')
+  +(cacheWarning?'<div role="status" class="connection-notice">Stockage indisponible. Les derniers résultats ne sont pas sauvegardés hors ligne.</div>':'')
   +sharedBanner()
   +'<div id="content">'+content()+'</div>'
   +'<footer class="muted app-footer">L’Épique '+APP_LABEL+' · <button type="button" class="link-button" data-share-app>Partager</button> · <button type="button" class="link-button" id="checkUpdates">Vérifier les mises à jour</button><span id="updateStatus" role="status"></span></footer></main>';
@@ -1128,11 +1133,12 @@ async function rugbyResults(){
  const teams=favorites.filter(f=>f.sport==='Rugby'&&f.wr);
  if(!teams.length||!workerUrl)return {events:[],notes:[]};
  const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Paris'});
- const events=[],notes=[];
+ const events=[],notes=[],failed=[];
  await Promise.all(teams.map(async fav=>{
   try{
    const data=await request('/api/rugby-live',{date:today,past:8,future:60,team:fav.wr});
-   for(const m of (data.matches||[]).filter(m=>m.teams.some(t=>t.name===fav.wr)&&!/women|féminin|u20|sevens|7s/i.test(m.competition))){
+   if(!Array.isArray(data.matches))throw Error('Réponse incomplète');
+   for(const m of data.matches.filter(m=>m.teams.some(t=>t.name===fav.wr)&&!/women|féminin|u20|sevens|7s/i.test(m.competition))){
     const [home,away]=m.teams.map(t=>RUGBY_FR[t.name]||t.name);
     const status=/^C/.test(m.status)?'Terminé':/^(L|HT)/.test(m.status)?'En cours':'À venir';
     const started=status!=='À venir';
@@ -1143,9 +1149,9 @@ async function rugbyResults(){
      date:m.start,status,favorite:fav.name,competition:String(m.competition).replace(/Nations Championship/,'Championnat des Nations'),
      round:status==='En cours'&&m.clock&&m.clock!=='00:00'?String(m.clock):'',source:'World Rugby (direct)',sourceUrl:'https://www.world.rugby/fixtures'});
    }
-  }catch(e){notes.push('Rugby ('+fav.name+') indisponible : '+String(e.message||e));}
+  }catch(e){failed.push('wr:'+fav.name);notes.push('Rugby ('+fav.name+') indisponible : '+String(e.message||e));}
  }));
- return {events,notes};
+ return {events,notes,failed};
 }
 async function refresh(){
  if(loading)return;
@@ -1154,38 +1160,42 @@ async function refresh(){
  try{
   // Google Actualités refuse les requêtes du relais Cloudflare (HTTP 503) :
   // les médias passent par /api/sports-news, FFL directement ou par le relais.
+  const mediaFailures=new Set();
   const [espn,tennis,extraNews,fflNews,rugby,explorer]=await Promise.all([
    espnResults(),
    tennisResults(),
-   fetchSportsNews(favorites,new Date(),workerUrl).catch(()=>[]),
-   fetchFFLNews().catch(()=>[]),
+   fetchSportsNews(favorites,new Date(),workerUrl,mediaFailures).catch(()=>{mediaFailures.add('all');return [];}),
+   fetchFFLNews().catch(()=>{mediaFailures.add('FFL');return [];}),
    rugbyResults(),
    tennisExplorerResults().catch(()=>[]),
   ]);
   scoreNotes=[...espn.notes,...rugby.notes];individualNotes=[];
-  const seen=new Set();
-  matches=[...espn.events,...rugby.events].filter(m=>m.home&&m.away).filter(m=>{
-   const key=[m.favorite,m.id].join('|');
-   if(seen.has(key))return false;seen.add(key);return true;
-  }).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).slice(0,160);
+  const failed=new Set([...(espn.failed||[]),...(rugby.failed||[]),...(tennis.failed||[])]);
+  const teamResults=reconcileResults(matches,[...espn.events,...rugby.events],failed,lastUpdated);
   // Un échec d'une feuille de match NBA ne doit jamais bloquer les scores des clubs.
-  const nba=await wembanyamaResults(matches);
+  const nba=await wembanyamaResults(teamResults.filter(m=>!m.retained));
   const trackedWemby=favorites.find(f=>f.type==='sportif'&&f.sport==='Basketball'&&/wemban[yi]ama/i.test(cleanName(f.name)));
-  if(trackedWemby)matches=mergeSpursAndWembanyama(matches,nba.events,trackedWemby.name);
+  matches=trackedWemby?mergeSpursAndWembanyama(teamResults,nba.events,trackedWemby.name):teamResults;
   // Les stats NBA sont attachées à la rencontre Spurs : pas de seconde carte individuelle.
   const archived=[...tennis.events,...historyResults,...favorites.flatMap(f=>verified2026For(f.name))];
-  individualResults=[...tennis.events,...tennisExplorerItems(explorer,favorites,archived)].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+  individualResults=reconcileResults(individualResults,[...tennis.events,...tennisExplorerItems(explorer,favorites,archived)],failed,lastUpdated);
   individualNotes.push(...tennis.notes,...nba.notes);
   const relayHasFfl=extraNews.some(a=>a.source==='FFL');
   relayStatus={articles:extraNews.filter(a=>a.source!=='ESPN').length,ffl:relayHasFfl?extraNews.filter(a=>a.source==='FFL').length:fflNews.length,fflSource:relayHasFfl?'relais':fflNews.length?'direct':'aucun'};
+  if(relayHasFfl)mediaFailures.delete('FFL');
+  const retained=news.filter(n=>mediaFailures.has('all')||mediaFailures.has(
+   n.source==='FFL'?'FFL':n.source==='ESPN'?'ESPN':'RSS'));
   rawNews=[...extraNews,...fflNews];
-  news=newsLastWeek([...extraNews,...(relayHasFfl?[]:fflNews)],new Date());
+  news=newsLastWeek([...extraNews,...(relayHasFfl?[]:fflNews),...retained],new Date());
+  partial=!!(failed.size||mediaFailures.size);
+  if(mediaFailures.size)scoreNotes.push('Certains médias sont indisponibles. Les articles de la semaine restent consultables.');
   if(!workerUrl&&!news.length&&!jeuSetMathsPosts.length)errors.push('Aucun article reçu de FFL, ESPN ou Jeu, set et maths. Le relais Cloudflare est facultatif.');
   else if(!news.length&&!jeuSetMathsPosts.length)errors.push('Aucune actualité reçue du relais.');
-  if(!matches.length&&!scoreNotes.length)scoreNotes.push('Aucune rencontre disponible pour PSG, Real Madrid ou Spurs sur la période consultée.');
-  lastUpdated=Date.now();writeSnapshot();
+  if(!partial||matches.some(m=>!m.retained)||individualResults.some(m=>!m.retained)||extraNews.length||fflNews.length){
+   lastUpdated=Date.now();writeSnapshot();
+  }
   prefetchEventMedia().catch(()=>{});
- }catch(e){errors.push('Actualisation impossible : '+String(e.message||e));}
+ }catch(e){partial=true;errors.push('Actualisation impossible : '+String(e.message||e));}
  finally{loading=false;softRender();scheduleLiveRefresh();}
 }
 // Match d'un favori en cours : nouvelle actualisation dans 60 s, tant que
@@ -1239,5 +1249,5 @@ if('serviceWorker' in navigator){
 }
 
 // Mise à jour du bandeau réseau sans rechargement : les données locales restent consultables.
-window.addEventListener('online',()=>render());
-window.addEventListener('offline',()=>render());
+window.addEventListener('online',()=>{softRender();refresh();refreshRankings(true);loadJeuSetMathsPosts();});
+window.addEventListener('offline',softRender);
