@@ -32,7 +32,7 @@ let weekSport='',compactAgenda=false;
 try{compactAgenda=appStorage?.getItem(compactKey(session.profile.id))==='1';}catch{}
 document.title='L’Épique — '+countLabel(favorites.length)+' · '+APP_LABEL;
 registerLogos(favorites);registerCoverage(favorites);
-let relayStatus=null,active='semaine',loading=false,news=[],matches=[],individualResults=[],individualNotes=[],errors=[],scoreNotes=[],historyResults=tennisSnapshot2026(favorites),historyNotes=[],historyLoading=false,historyFilter=favorites.some(f=>f.name==='Moïse Kouamé')?'Moïse Kouamé':'Tous',historyAll=false,historyYear='2026',historyRequest=0,auditSelected='Moïse Kouamé',yearAudit=null,yearLoading=false,yearMessage='',weekPhase='past',favoritePhase='past',agendaFavorite=favorites[0]?.name||'',agendaExtended=[],agendaExtendedFor='',agendaExtendedPhase='',agendaExtendedLoading=false,agendaExtendedMessage='',agendaRequest=0,agendaCache=new Map(),photoMap={},photoRequest=0,rankingSelected='mine',rankQuery='',rankingsData={},rankingsLoading=false,rankAgeMax='',rankCountry='',newsSelectedSources=[],newsShowAll=false,eventMedia=new Map(),rawNews=[],newsReadView='unread',newsKeep=new Set(),tweetMedia=new Map();
+let relayStatus=null,active='semaine',loading=false,news=[],matches=[],individualResults=[],individualNotes=[],errors=[],scoreNotes=[],historyResults=tennisSnapshot2026(favorites),historyNotes=[],historyLoading=false,historyFilter=favorites.some(f=>f.name==='Moïse Kouamé')?'Moïse Kouamé':'Tous',historyAll=false,historyYear='2026',historyRequest=0,auditSelected='Moïse Kouamé',yearAudit=null,yearLoading=false,yearMessage='',weekPhase='past',favoritePhase='past',agendaFavorite=favorites[0]?.name||'',agendaExtended=[],agendaExtendedFor='',agendaExtendedPhase='',agendaExtendedLoading=false,agendaExtendedMessage='',agendaRequest=0,agendaCache=new Map(),photoMap={},photoRequest=0,rankingSelected='mine',rankQuery='',rankingsData={},rankingsLoading=false,rankAgeMax='',rankCountry='',newsFocus='',newsSelectedSources=[],newsShowAll=false,eventMedia=new Map(),rawNews=[],newsReadView='unread',newsKeep=new Set(),tweetMedia=new Map();
 // Articles lus : mémorisés sur l'appareil 21 jours (le fil couvre 7 jours).
 const READ_KEY=readKey(session.profile.id),READ_TTL=21*86400000;
 let readArticles=(()=>{try{const v=JSON.parse(localStorage.getItem(READ_KEY)||'{}');const now=Date.now();return Object.fromEntries(Object.entries(v).filter(([,t])=>Number.isFinite(t)&&now-t<READ_TTL));}catch{return {}}})();
@@ -457,7 +457,7 @@ const loadRankingsOnce=createOnceLoader(async(force)=>{
  }
 });
 function refreshRankings(force=false){return loadRankingsOnce(force);}
-function newsHtml(){return renderNewsView({news:[...news,...jeuSetMathsPosts],loading,hasWorker:!!workerUrl,photos:photoMap,esc,safeUrl,now:new Date(),selectedSources:newsSelectedSources,showAllRelated:newsShowAll,readKeys:new Set(Object.keys(readArticles)),readView:newsReadView,keepVisible:newsKeep,tweets:tweetMedia,matches:agendaItems().filter(i=>i.finished||i.live).map(i=>({title:i.title,date:i.date,favorites:i.favorites})),favorites});}
+function newsHtml(){return renderNewsView({favoriteFilter:newsFocus,news:[...news,...jeuSetMathsPosts],loading,hasWorker:!!workerUrl,photos:photoMap,esc,safeUrl,now:new Date(),selectedSources:newsSelectedSources,showAllRelated:newsShowAll,readKeys:new Set(Object.keys(readArticles)),readView:newsReadView,keepVisible:newsKeep,tweets:tweetMedia,matches:agendaItems().filter(i=>i.finished||i.live).map(i=>({title:i.title,date:i.date,favorites:i.favorites})),favorites});}
 function loadJeuSetMathsPosts(){
  if(jeuSetMathsPending)return jeuSetMathsPending;
  // Le fil de tennis se charge indépendamment des API scores : l'attente
@@ -702,6 +702,7 @@ function render(){
   +'<div id="content">'+content()+'</div>'
   +'<footer class="muted app-footer">L’Épique '+APP_LABEL+' · <button type="button" class="link-button" data-share-selection>Partager mes favoris</button> · <button type="button" class="link-button" id="checkUpdates">Vérifier les mises à jour</button><span id="updateStatus" role="status"></span></footer></main>';
  document.querySelectorAll('[data-tab]').forEach(el=>el.onclick=()=>{
+  if(newsFocus)resetNewsScope();
   active=el.dataset.tab;newsKeep.clear();render();window.scrollTo({top:0});
   if(active==='favori'&&favoritePhase!=='stats')loadAgendaExpanded();
   // Tableau déjà en mémoire : aucun rechargement au changement d'onglet.
@@ -867,7 +868,16 @@ function moveArticle(wrapper,toRead){
  wrapper.classList.add('news-swipe-out');
  setTimeout(()=>render(),220);
 }
+function resetNewsScope(name=''){
+ newsFocus=name;newsSelectedSources=[];newsKeep.clear();newsReadView='unread';newsShowAll=false;
+}
 function bindReadState(){
+ const openPress=document.querySelector('[data-favorite-articles]');
+ if(openPress)openPress.onclick=()=>{
+  resetNewsScope(agendaFavorite);active='actualites';render();window.scrollTo({top:0});
+ };
+ const allNews=document.querySelector('[data-all-news]');
+ if(allNews)allNews.onclick=()=>{resetNewsScope();render();window.scrollTo({top:0});};
  document.querySelectorAll('[data-news-view]').forEach(b=>b.onclick=()=>{newsReadView=b.dataset.newsView;newsKeep.clear();newsSelectedSources=[];render();window.scrollTo({top:0});});
  const all=document.querySelector('#newsMarkAll');
  if(all)all.onclick=()=>{

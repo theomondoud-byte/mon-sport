@@ -203,7 +203,7 @@ export function renderAgendaView({
    +'<div class="favorite-profile-name"><h3>'+esc(chosen)+'</h3>'
    +'<p>'+esc(which?.sport||'Sport')+'</p>'
    +(image?.creditUrl?'<a href="'+esc(safeUrl(image.creditUrl))+'" target="_blank" rel="noopener noreferrer">Image · crédit ↗</a>':'')
-   +'</div></div>':'';
+   +'</div><button type="button" class="link-button favorite-press" data-favorite-articles>Ses articles</button></div>':'';
  const segments='<div class="agenda-segments three" role="group" aria-label="Afficher les matchs ou les statistiques">'
   +'<button type="button" data-agenda-phase="past" aria-pressed="'+(phase==='past')+'" class="'+(phase==='past'?'selected':'')+'">En cours et passés <small>'+(single?'12 mois':'7 jours')+'</small></button>'
   +(single?'':'<button type="button" data-agenda-phase="today" aria-pressed="'+today+'" class="'+(today?'selected':'')+'">Aujourd’hui<small>'+esc(dateLabel(now,{day:'numeric',month:'short'}))+'</small></button>')
@@ -229,7 +229,7 @@ export function renderAgendaView({
  const extras={summaryFor,mediaFor,now,compact,sportOf:Object.fromEntries(favorites.map(f=>[f.name,f.sport]))};
  const details=groups.map(g=>'<section class="agenda-day-group"><h3 class="agenda-day">'+esc(g.label||fullDay(g.day))+'</h3>'
   +g.items.map(e=>eventHtml(e,esc,safeUrl,photos,single?chosen:null,extras)).join('')+'</section>').join('');
- const empty=which?.level==='articles'?'<div class="agenda-empty"><h3>Suivi des articles uniquement</h3><p>Ce favori libre n’a pas de calendrier automatique.</p><button class="button ghost" data-goto="actualites">Consulter les articles</button></div>':!cards.length&&!loading&&!extendedLoading?'<div class="agenda-empty"><div class="agenda-empty-icon">📅</div>'
+ const empty=which?.level==='articles'?'<div class="agenda-empty"><h3>Suivi des articles uniquement</h3><p>Ce favori libre n’a pas de calendrier automatique.</p></div>':!cards.length&&!loading&&!extendedLoading?'<div class="agenda-empty"><div class="agenda-empty-icon">📅</div>'
   +(today?'<h3>Aucun événement trouvé aujourd’hui</h3><button class="button ghost" data-agenda-phase="future">Voir les 7 prochains jours</button>':'<h3>Aucun événement trouvé</h3><p>Les sources peuvent être incomplètes.</p>')
   +(filtered?'<button class="button ghost" type="button" data-all-sports>Voir tous les sports</button>':'')
   +(single?'<a href="'+esc(safeUrl(auditInfo(chosen).url))+'" target="_blank" rel="noopener noreferrer">Vérifier le calendrier source ↗</a>':'')+'</div>':'';

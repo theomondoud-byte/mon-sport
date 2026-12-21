@@ -1243,3 +1243,11 @@ button:disabled{cursor:default;opacity:.62}
 .app-header-v11 .icon-btn{color:#d8e6f4}
 .tabs button svg{flex-shrink:0;margin-bottom:2px}
 @media(max-width:390px){.tabs{grid-template-columns:1fr .9fr 1.18fr .92fr;gap:5px}}
+.favorite-profile-name h3,.news-focus strong{overflow-wrap:anywhere}
+.favorite-press,.news-focus button{flex:none;font-size:.85rem;min-height:42px;font-weight:700}
+.news-focus{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 12px;background:#103735;border:1px solid #34776e;border-radius:12px}
+@media(max-width:380px){.favorite-profile{flex-wrap:wrap;gap:8px}.favorite-profile-name{flex-basis:100px}}
+@media(max-width:600px){
+ .news-link-card>.article-visual-empty,.news-link-card>.article-visual.image-failed{display:none}
+ .news-link-card:has(>.article-visual-empty,>.image-failed) .news-card-top{padding-right:36px}
+}

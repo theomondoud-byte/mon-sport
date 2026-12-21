@@ -102,7 +102,8 @@ const KNOWN_ALIASES={
  'Paul Seixas':['paul seixas','seixas']
 };
 export function favoriteAliases(favorite){
- const base=[favorite.name,favorite.apiName,...(KNOWN_ALIASES[favorite.name]||[])];
+ const club=favorite.id?.startsWith('club-');
+ const base=[favorite.name,favorite.apiName,...(Object.hasOwn(KNOWN_ALIASES,favorite.name)?KNOWN_ALIASES[favorite.name]:[]),...(club?favorite.espn?.names||[]:[])];
  return [...new Set(base.map(normalized).filter(alias=>alias.length>=3))];
 }
 // Un favori de football ne peut pas être associé à un article de tennis :
@@ -119,6 +120,9 @@ export function titleMentions(article,favorite){
   // et entier (jamais une sous-chaîne d'un autre nom).
   if(alias.includes(' '))return title.includes(' '+alias+' ');
   if(alias==='psg')return title.includes(' psg ');
+  // Lens, Lyon et Nice ont quatre lettres, on exige le sport et un mot entier.
+  if(alias.length===4&&favorite.id?.startsWith('club-')&&article.sport===favorite.sport)
+   return title.includes(' '+alias+' ');
   return alias.length>=5&&title.includes(' '+alias+' ');
  });
 }
@@ -438,14 +442,17 @@ export function competitionResultFromNews(item,news=[],favorites=[]){
  const label=best.exit||(tennis&&best.rank===1?'Titre':swimming&&best.rank<=3?['🥇 Or','🥈 Argent','🥉 Bronze'][best.rank-1]:best.rank===1?'1er':best.rank+'e');
  return {rank:best.rank,label,article:{title:cleanTitle(a.title),excerpt:safeExcerpt(a.excerpt||a.description),link:a.link,source:newsSourceName(a),image:a.image||''}};
 }
-export function renderNewsView({news=[],loading=false,hasWorker=false,photos={},esc,safeUrl,now=new Date(),sourceFilter='Tous',selectedSources=[],sportFilter='Tous',favoriteFilter='Tous',favorites=[],showAllRelated=false,readKeys=new Set(),readView='unread',keepVisible=new Set(),tweets=null,matches=[]}={}){
- const recentAll=newsLastWeek(news,now);
+export function renderNewsView({news=[],loading=false,hasWorker=false,photos={},esc,safeUrl,now=new Date(),sourceFilter='Tous',selectedSources=[],sportFilter='Tous',favoriteFilter='',favorites=[],showAllRelated=false,readKeys=new Set(),readView='unread',keepVisible=new Set(),tweets=null,matches=[]}={}){
+ const focus=favorites.find(f=>f.name===favoriteFilter);
+ // Cibler les mentions avant le tri et la limite de 100 articles.
+ if(focus)favorites=[focus];
+ const recentAll=newsLastWeek(focus?news.filter(n=>matchesFavorite(n,focus)):news,now);
  const always=n=>['FFL','Jeu, set et maths'].includes(newsSourceName(n));
- const linked=recentAll.filter(n=>!always(n)&&findFavorite(n,favorites));
+ const linked=focus?[]:recentAll.filter(n=>!always(n)&&findFavorite(n,favorites));
  const relevant=limitPerMatch(linked.filter(n=>relevantFavoriteNews(n,favorites)),favorites,matches,2);
  const free=linked.filter(n=>favorites.some(f=>f.level==='articles'&&matchesFavorite(n,f)));
- const hidden=linked.length-new Set([...relevant,...free]).size;
- const visible=recentAll.filter(n=>always(n)||relevant.has(n)||free.includes(n)||(showAllRelated&&linked.includes(n)));
+ const hidden=focus?0:linked.length-new Set([...relevant,...free]).size;
+ const visible=focus?recentAll:recentAll.filter(n=>always(n)||relevant.has(n)||free.includes(n)||(showAllRelated&&linked.includes(n)));
  // Un article ouvert reste visible dans « À lire » jusqu'au prochain passage
  // dans l'onglet, pour ne pas disparaître pendant la lecture.
  const isRead=n=>readKeys.has(articleKey(n))&&!keepVisible.has(articleKey(n));
@@ -460,11 +467,12 @@ export function renderNewsView({news=[],loading=false,hasWorker=false,photos={},
  const sourceControls='<div class="news-filter-block"><span class="news-filter-label">Sources à afficher</span><div class="news-source-filters" role="group" aria-label="Sélectionner les sources">'+sourceOptions.map(sourceButton).join('')+'</div><button type="button" class="button ghost" id="newsSourcesAll">Toutes les sources</button></div>';
  const ordered=recent;
  const details='<details class="feed-controls" id="feedControls"><summary>Sources et options'+(chosen.length?' · '+esc(chosen.join(', ')):'')+'</summary>'
-   +sourceControls+'<p>FFL et Jeu, set et maths en entier. Autres médias : résultats et records de tes favoris, 2 articles au plus par rencontre.</p><div class="jsm-feed-indicator" role="status">'+sourceIcon('Jeu, set et maths',esc,'small')+' Jeu, set et maths : <b>'+mathsTotal+' publication'+(mathsTotal!==1?'s':'')+'</b><button id="jsmRefresh" class="button ghost" type="button">↻ Posts</button></div>'
+   +sourceControls+(focus?'<p>Tous les titres qui citent ce favori dans les sources reçues.</p>':'<p>FFL et Jeu, set et maths en entier. Autres médias : résultats et records de tes favoris, 2 articles au plus par rencontre.</p>')+'<div class="jsm-feed-indicator" role="status">'+sourceIcon('Jeu, set et maths',esc,'small')+' Jeu, set et maths : <b>'+mathsTotal+' publication'+(mathsTotal!==1?'s':'')+'</b><button id="jsmRefresh" class="button ghost" type="button">↻ Posts</button></div>'
    +'<p class="news-swipe-hint">Tri chronologique, plus récent d’abord · '+(readView!=='read'?'glisse un article vers la gauche pour le ranger dans « Lus ».':'glisse un article vers la gauche pour le remettre dans « À lire ».')+'</p>'
   +(hidden>0?'<div class="news-hidden-note"><span>'+(showAllRelated?hidden+' article'+(hidden>1?'s':'')+' hors résultats/records affiché'+(hidden>1?'s':''):hidden+' article'+(hidden>1?'s':'')+' sur tes favoris écarté'+(hidden>1?'s':'')+' (avant-match, interview, au-delà de 2 par rencontre…)')+'</span><button type="button" class="button ghost" id="newsShowAll">'+(showAllRelated?'Masquer':'Afficher quand même')+'</button></div>':'')
    +'</details>';
  const head='<section class="news-feed"><div class="news-intro"><h2>Articles <small>7 derniers jours</small></h2>'
+   +(focus?'<div class="news-focus"><strong>'+esc(focus.name)+'</strong><button class="link-button" type="button" data-all-news>Tout le fil</button></div>':'')
    +'<div class="news-read-tabs" role="tablist" aria-label="Articles lus ou non">'
    +'<button type="button" role="tab" data-news-view="unread" aria-selected="'+(readView!=='read')+'" class="'+(readView!=='read'?'active':'')+'">À lire <span>'+unreadList.length+'</span></button>'
    +'<button type="button" role="tab" data-news-view="read" aria-selected="'+(readView==='read')+'" class="'+(readView==='read'?'active':'')+'">Lus <span>'+readList.length+'</span></button></div>'
@@ -474,8 +482,8 @@ export function renderNewsView({news=[],loading=false,hasWorker=false,photos={},
   const link=safeUrl(n.link);
   if(link==='#')return '';
   const published=new Date(n.date||n.published).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
-  const sport=sportInfo(n.sport,n.favorite,n.title,n.excerpt);
   const linkedFavorite=findFavorite(n,favorites);
+  const sport=sportInfo(linkedFavorite?.sport,n.sport,n.favorite,n.title,n.excerpt);
   const firstBodyImage=(Array.isArray(n.blocks)?n.blocks:[]).find(b=>b.type==='img')?.src;
   const image=sourceImage(n.image)||sourceImage(firstBodyImage)||sourceImage(photos?.[linkedFavorite?.name||n.favorite]?.src);
   const sportClass='sport-'+normalized(sport.name).replace(/\s+/g,'-');
@@ -531,6 +539,7 @@ export function renderNewsView({news=[],loading=false,hasWorker=false,photos={},
  return head+(loading?'<p class="agenda-progress">Actualisation du fil…</p>':'')
   +(cards||(readView!=='read'&&!unreadList.length&&visible.length
    ?'<div class="agenda-empty"><h3>Tout est lu 🎉</h3><p>Les nouveaux articles apparaîtront ici. Les articles lus restent dans l’onglet « Lus ».</p></div>'
+   :focus&&!chosen.length?'<div class="agenda-empty"><h3>'+(readView==='read'?'Aucun article lu':'Aucun titre trouvé pour ce favori')+'</h3><p>Le fil couvre les sept derniers jours.</p></div>'
    :'<div class="agenda-empty"><h3>Aucun article ici</h3><p>Essaie de sélectionner d’autres sources.</p></div>'))
   +(!hasWorker?'<p class="agenda-footnote">Les flux RSS Tennis Actu, Franceinfo, Basket USA, TrashTalk et Cyclism’Actu nécessitent l’URL du Worker Cloudflare dans Paramétrage. Sans cette URL, seuls les flux FFL, ESPN et Jeu, set et maths sont affichés.</p>':'')
   +'<p class="agenda-footnote">Les publications de Jeu, set et maths sont affichées directement dans L’Épique. Un lien discret permet de retrouver la source ; aucun lecteur X externe n’est nécessaire.</p>'
@@ -544,7 +553,6 @@ const SPORTS_NEWS=[
  'basketball/nba','tennis/atp','tennis/wta'
 ];
 export async function fetchSportsNews(favorites,now=new Date(),workerUrl='',failures=new Set()){
- const aliases=favorite=>favoriteAliases(favorite);
  const leagueSport=path=>path.startsWith('soccer/')?'Football':path.startsWith('basketball/')?'Basketball':path.startsWith('tennis/')?'Tennis':'';
  const paths=new Set(SPORTS_NEWS.filter(path=>favorites.some(f=>f.sport===leagueSport(path))));
  for(const f of favorites)for(const league of f.espn?.leagues||[]){
@@ -560,13 +568,8 @@ export async function fetchSportsNews(favorites,now=new Date(),workerUrl='',fail
    const title=a.headline||a.title||'';
    const description=safeExcerpt(a.description||a.story||'');
    const date=a.published||a.lastModified||'';
-   const text=normalized(title);
-   const words=new Set(text.split(/\s+/));
    const sport=leagueSport(path);
-   const fav=favorites.find(f=>sportCompatible({sport},f)&&aliases(f).some(alias=>{
-    if(alias.includes(' '))return text.includes(alias);
-    return alias.length>=5&&words.has(alias);
-   }));
+   const fav=findFavorite({title,sport},favorites);
    if(!fav||!/^https?:\/\//.test(link))return null;
    const image=(a.images||a.image||[]);
    const editorial=Array.isArray(image)?image.find(v=>v?.url||v?.href):image;

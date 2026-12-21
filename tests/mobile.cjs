@@ -31,6 +31,9 @@ try{
    }
    const events=String(url).includes('soccer/fra.1/scoreboard')?[-1,1].map(n=>({id:'7777'+n,date:new Date(Date.now()+n*3600000).toISOString(),competitions:[{status:{type:{completed:n<0,state:n<0?'post':'pre'}},competitors:[{homeAway:'home',team:{displayName:'Paris Saint-Germain'},score:3},{homeAway:'away',team:{displayName:n<0?'Club Test':'Club Demain'},score:2}]}]})):[];
    if(String(url).includes('wp-json'))return Response.json([{
+    title:{rendered:'Arsenal remporte le derby à Londres'},date_gmt:new Date(Date.now()-120000).toISOString().slice(0,19),
+    link:'https://fflose.com/test-arsenal',content:{rendered:'<p>Contenu de test.</p>'}
+   },{
     title:{rendered:'Une actualité de football'},date_gmt:new Date(Date.now()-60000).toISOString().slice(0,19),
     link:'https://fflose.com/test-article',content:{rendered:'<p>Contenu de test.</p>'}
    }]);
@@ -79,7 +82,13 @@ try{
  await p.fill('#rankSearch','chels');assert.equal(await p.locator('.rank-row:visible').count(),1);
  await click('[data-rank-add]');await check('addChelsea');assert.match(await p.locator('.fav-status').innerText(),/Chelsea/);
  assert.equal((await state()).profiles[1].ids.length,1);await click('#favCancel');await click('#favDone');
- await click('[data-tab=actualites]');await check('feed');await click('#feedControls summary');await check('filters');
+ await click('[data-rank-select=mine]');await click('.mine-entry');await click('[data-rank-favorite]');await check('profileStats');
+ await click('[data-favorite-articles]');await check('arsenalNews');
+ assert.match(await p.locator('.news-focus').innerText(),/Arsenal/);
+ assert.equal(await p.locator('.news-card').count(),1);
+ assert.match(await p.locator('.news-card').innerText(),/derby/);
+ await click('[data-all-news]');assert.ok(await p.locator('.news-card').count()>=2);
+ await check('feed');await click('#feedControls summary');await check('filters');
  await click('#feedControls summary');await p.locator('[data-mark-read]').first().click();await p.waitForSelector('.news-swipe-out',{state:'detached'});await click('[data-news-view=read]');assert.ok(await p.locator('.news-card').count());
  await click('[data-open-settings]');await click('#profileTools summary');await p.fill('#profileName','Léa 2');
  await done();assert.equal((await state()).profiles[1].name,'Léa 2');
