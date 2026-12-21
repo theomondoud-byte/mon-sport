@@ -25,6 +25,10 @@ try{
    if(!String(url).startsWith('https://'))return actual(url,...args);
    window.calls.push(String(url));
    if(window.failure||!navigator.onLine)throw new TypeError('Simulation indisponible');
+   if(String(url).endsWith('/standings')){
+    const names=String(url).includes('/eng.1/')?['Arsenal','Chelsea']:String(url).includes('/fra.1/')?['Paris Saint-Germain','Marseille']:[];
+    return Response.json({standings:{entries:names.map((displayName,i)=>({team:{displayName},rank:i+1,stats:[{name:'points',displayValue:String(25-i)}]}))}});
+   }
    const events=String(url).includes('soccer/fra.1/scoreboard')?[-1,1].map(n=>({id:'7777'+n,date:new Date(Date.now()+n*3600000).toISOString(),competitions:[{status:{type:{completed:n<0,state:n<0?'post':'pre'}},competitors:[{homeAway:'home',team:{displayName:'Paris Saint-Germain'},score:3},{homeAway:'away',team:{displayName:n<0?'Club Test':'Club Demain'},score:2}]}]})):[];
    if(String(url).includes('wp-json'))return Response.json([{
     title:{rendered:'Une actualité de football'},date_gmt:new Date(Date.now()-60000).toISOString().slice(0,19),
@@ -59,13 +63,24 @@ try{
  await click('[data-sport=Football]');await p.fill('#favSearch','Arsenal');await p.locator('[data-fav-add]').first().click();
  await check('new');await done();await check('arsenal');
  assert.equal((await state()).profiles[1].name,'Léa');assert.ok(!((await p.locator('body').innerText()).includes('Club Test')));
+ await click('[data-tab=classements]');await p.waitForSelector('.mine-entry');await check('mineArsenal');
+ assert.equal(await p.locator('.mine-entry').count(),1);assert.match(await p.locator('.mine-board').innerText(),/Arsenal/);
+ await click('.mine-entry');await check('england');
+ assert.equal(await p.locator('#rankBoard').inputValue(),'premierleague');
+ await p.fill('#rankSearch','absent');assert.match(await p.locator('#rankMatches').innerText(),/Aucun résultat/);
+ await p.fill('#rankSearch','chels');assert.equal(await p.locator('.rank-row:visible').count(),1);
+ await click('[data-rank-add]');await check('addChelsea');assert.match(await p.locator('.fav-status').innerText(),/Chelsea/);
+ assert.equal((await state()).profiles[1].ids.length,1);await click('#favCancel');await click('#favDone');
  await click('[data-tab=actualites]');await check('feed');await click('#feedControls summary');await check('filters');
  await click('#feedControls summary');await p.locator('[data-mark-read]').first().click();await p.waitForSelector('.news-swipe-out',{state:'detached'});await click('[data-news-view=read]');assert.ok(await p.locator('.news-card').count());
  await click('[data-open-settings]');await click('#profileTools summary');await p.fill('#profileName','Léa 2');
  await done();assert.equal((await state()).profiles[1].name,'Léa 2');
  await click('[data-open-settings]');await check('profiles');await done('[data-profile=first]');await check('switch');
  await click('[data-tab=actualites]');await click('[data-news-view=read]');assert.equal(await p.locator('.news-card').count(),0);
- await click('[data-tab=classements]');await click('[data-rank-select=atprace]');await check('archive');
+ await click('[data-tab=classements]');await p.waitForSelector('.mine-entry');assert.match(await p.locator('.mine-board').innerText(),/PSG/);
+ await click('.mine-entry');await p.fill('#rankSearch','psg');assert.equal(await p.locator('.rank-row:visible').count(),1);
+ await click('[data-rank-favorite]');await p.waitForSelector('.stat-rank-card');
+ await click('[data-view-ranking=ligue1]');await p.selectOption('#rankBoard','atprace');await check('archive');
  // Panne des sources, puis réouverture hors ligne
  await click('[data-tab=semaine]');await p.evaluate(()=>{window.failure=true;window.calls=[]});
  await click('#refresh');await p.waitForSelector('#refresh:enabled');await check('retained');

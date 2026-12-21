@@ -1,4 +1,4 @@
-// L'Épique V14.7 · Tennis compact, football et NBA ESPN détaillés, ITTF hebdomadaire top 150.
+import {catalog,norm} from './catalog.js?v=19.0.0';
 // WTT : top 150 hebdomadaire hommes/femmes ; repli partiel daté si la source échoue.
 // Football/NBA : accès direct aux tableaux ESPN, en cache pour 20 min.
 const ESPN='https://site.api.espn.com/apis/v2/sports/';
@@ -11,9 +11,13 @@ export const RANKINGS=[
  {id:'nextgen',title:'Next Gen live',sport:'Tennis',url:'https://live-tennis.eu/fr/classement-atp-race-next-gen',source:'Live Tennis',mode:'tennis-live',file:'nextgen-live.json'},
  {id:'ligue1',title:'Ligue 1',sport:'Football',url:'https://www.espn.com/soccer/standings/_/league/fra.1',source:'ESPN',mode:'espn',path:'soccer/fra.1'},
  {id:'liga',title:'Liga',sport:'Football',url:'https://www.espn.com/soccer/standings/_/league/esp.1',source:'ESPN',mode:'espn',path:'soccer/esp.1'},
+ {id:'premierleague',title:'Premier League',sport:'Football',url:'https://www.espn.com/soccer/standings/_/league/eng.1',source:'ESPN',mode:'espn',path:'soccer/eng.1'},
+ {id:'seriea',title:'Serie A',sport:'Football',url:'https://www.espn.com/soccer/standings/_/league/ita.1',source:'ESPN',mode:'espn',path:'soccer/ita.1'},
+ {id:'bundesliga',title:'Bundesliga',sport:'Football',url:'https://www.espn.com/soccer/standings/_/league/ger.1',source:'ESPN',mode:'espn',path:'soccer/ger.1'},
  {id:'ucl',title:'Ligue des champions',sport:'Football',url:'https://www.uefa.com/uefachampionsleague/standings/',source:'ESPN · UEFA',mode:'espn',path:'soccer/uefa.champions'},
  {id:'wtt',title:'WTT hommes',sport:'Tennis de table',url:'https://www.eleventabletennis.com/rankings',source:'Classement ITTF · Eleven',mode:'wtt-weekly',file:'wtt-men.json'},
  {id:'wttwomen',title:'WTT femmes',sport:'Tennis de table',url:'https://www.eleventabletennis.com/rankings',source:'Classement ITTF · Eleven',mode:'wtt-weekly',file:'wtt-women.json'},
+ {id:'nbaest',title:'NBA Est',sport:'Basketball',url:'https://www.nba.com/standings',source:'ESPN · NBA',mode:'espn',path:'basketball/nba',east:true},
  {id:'nbaouest',title:'NBA Ouest',sport:'Basketball',url:'https://www.nba.com/standings',source:'ESPN · NBA',mode:'espn',path:'basketball/nba',west:true}
 ];
 const fromTuple=(list)=>list.map(([name,rank,points])=>({name,rank,points:points==null?'':String(points)}));
@@ -36,19 +40,24 @@ function savedRanking(id){
 function storeRanking(id,value){
  try{localStorage.setItem('monsport-ranking-v14-'+id,JSON.stringify(value));}catch{}
 }
-const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
- .replace(/[^a-z0-9]/g,' ').trim().replace(/\s+/g,' ');
-const knownTeams={
- 'FC Barcelone':['barcelona','barca','fc barcelona'],PSG:['psg','paris saint germain','paris sg'],
- 'Real Madrid':['real madrid'],'San Antonio Spurs':['san antonio spurs','spurs']
-};
-export function matchRankingFavorite(name,favorites=[]){
+// Même identité dans le catalogue, les tableaux et les fiches, y compris les noms ESPN.
+const bySport=new Map();
+for(const f of catalog()){
+ const names=[f.name,...(f.espn?.names||[])];
+ if(f.name==='FC Barcelone')names.push('Barça');
+ if(f.name==='San Antonio Spurs')names.push('Spurs');
+ for(const name of names)bySport.set(f.sport+'|'+norm(name),f);
+}
+const catalogEntry=(name,sport)=>bySport.get(sport+'|'+norm(name));
+function sameName(name,candidate,sport){
+ if(!name||!candidate)return false;
+ return norm(name)===norm(candidate)||catalogEntry(candidate,sport)?.name===name;
+}
+export function matchRankingFavorite(name,favorites=[],sport){
+ const entry=sport?catalogEntry(name,sport):null;
  const key=norm(name);
- for(const f of favorites){
-  const aliases=[norm(f.name),...(knownTeams[f.name]||[])];
-  if(aliases.some(a=>a===key))return f.name;
- }
- return null;
+ return favorites.find(f=>(!sport||!f.sport||f.sport===sport||f.sport==='Autre')&&
+  (f.name===entry?.name||norm(f.name)===key||(!sport&&sameName(f.name,name,f.sport||'Football'))))?.name||null;
 }
 export function rankingForFavorite(favorite){
  const name=typeof favorite==='string'?favorite:favorite?.name||'';
@@ -72,9 +81,9 @@ export function rankingsForFavorite(favorite,live={}){
   ['FC Barcelone','Real Madrid','Kylian Mbappé'].includes(name)?['liga','ucl']:
   ['San Antonio Spurs','Victor Wembanyama'].includes(name)?['nbaouest']:[];
  // Un favori créé par l'utilisateur est aussi reconnu lorsqu'il apparaît dans un classement chargé.
- const direct=RANKINGS.filter(spec=>Array.isArray(live?.[spec.id]?.rows)&&
-  live[spec.id].rows.some(row=>norm(row.name)===norm(name)||
-   (knownTeams[name]||[]).some(alias=>norm(row.name)===norm(alias)))).map(spec=>spec.id);
+ const direct=RANKINGS.filter(spec=>live?.[spec.id]?.rows?.length&&
+  (!favorite?.sport||favorite.sport==='Autre'||favorite.sport===spec.sport)&&
+  rankingEntry(spec.id,name,live)).map(spec=>spec.id);
  return [...new Set([...predefined,...direct])];
 }
 const displayStat=(list,keys)=>{
@@ -135,11 +144,11 @@ export function parseWTTRankings(payload,now=new Date()){
  }
  return rows.length===150?rows:null;
 }
-export function parseESPNStandings(body,{west=false}={}){
- const groups=extractGroups(body);
- const picked=west?groups.filter(g=>/western|(?:^|\b)west(?:ern)?(?:\b|$)/i.test(String(g.name))):groups;
- if(west&&!picked.length)return [];
- const raw=(picked.length?picked:groups).flatMap(g=>g.rows.map(item=>({item,group:g.name})));
+export function parseESPNStandings(body,{west=false,east=false}={}){
+ const nba=west||east;
+ const conference=west?/\bwest(?:ern)?\b/i:/\beast(?:ern)?\b/i;
+ const picked=extractGroups(body).filter(g=>!nba||conference.test(g.name));
+ const raw=picked.flatMap(g=>g.rows.map(item=>({item,group:g.name})));
  const used=new Set(),out=[];
  for(const {item,group} of raw){
   const team=item.team||item.athlete||{};
@@ -151,27 +160,27 @@ export function parseESPNStandings(body,{west=false}={}){
   const displayed=Number.isFinite(rank)&&rank>0?rank:null;
   const wins=displayStat(stats,['wins','W','win']),draws=displayStat(stats,['ties','draws','draw','D']),
   losses=displayStat(stats,['losses','L','loss']);
-  const points=west?(wins&&losses?wins+' V · '+losses+' D':'')
+  const points=nba?(wins&&losses?wins+' V · '+losses+' D':'')
    :displayStat(stats,['points','PTS','totalPoints']);
   const played=displayStat(stats,['gamesPlayed','GP','played','matchesPlayed','MP']);
   const goalsFor=displayStat(stats,['pointsFor','goalsFor','GF','goalsScored']);
   const goalsAgainst=displayStat(stats,['pointsAgainst','goalsAgainst','GA','goalsConceded']);
   const diff=displayStat(stats,['pointDifferential','goalDifference','goalDifferential','goalDiff','GD']);
-  const pct=west?displayStat(stats,['winPercent','PCT']):'';
-  const gamesBehind=west?displayStat(stats,['gamesBehind','GB']):'';
-  const streak=west?displayStat(stats,['streak','STRK']):'';
-  const home=west?displayStat(stats,['home','HOME']):'';
-  const away=west?displayStat(stats,['road','away','AWAY']):'';
-  const lastTen=west?displayStat(stats,['last ten games','Last 10 Games','last10','L10']):'';
-  const avgPointsFor=west?displayStat(stats,['avgPointsFor','PPG']):'';
-  const avgPointsAgainst=west?displayStat(stats,['avgPointsAgainst','OPP PPG']):'';
-  const avgDiff=west?displayStat(stats,['differential','DIFF']):'';
-  const rankChange=west?'':displayStat(stats,['rankChange']);
+  const pct=nba?displayStat(stats,['winPercent','PCT']):'';
+  const gamesBehind=nba?displayStat(stats,['gamesBehind','GB']):'';
+  const streak=nba?displayStat(stats,['streak','STRK']):'';
+  const home=nba?displayStat(stats,['home','HOME']):'';
+  const away=nba?displayStat(stats,['road','away','AWAY']):'';
+  const lastTen=nba?displayStat(stats,['last ten games','Last 10 Games','last10','L10']):'';
+  const avgPointsFor=nba?displayStat(stats,['avgPointsFor','PPG']):'';
+  const avgPointsAgainst=nba?displayStat(stats,['avgPointsAgainst','OPP PPG']):'';
+  const avgDiff=nba?displayStat(stats,['differential','DIFF']):'';
+  const rankChange=nba?'':displayStat(stats,['rankChange']);
   const logos=Array.isArray(team.logos)?team.logos:[];
   const logo=String(logos.find(logo=>/^https:\/\//i.test(logo?.href||''))?.href||'');
   out.push({name,rank:displayed,points:points.trim(),played,diff,wins,draws,losses,goalsFor,goalsAgainst,
    pct,gamesBehind,streak,home,away,lastTen,avgPointsFor,avgPointsAgainst,avgDiff,rankChange,group,logo,
-   detail:(west?[played?played+' MJ':'']:[
+   detail:(nba?[played?played+' MJ':'']:[
     played?played+' J':'',wins!==''?wins+' V':'',draws!==''?draws+' N':'',losses!==''?losses+' D':'',
     goalsFor!==''?'BP '+goalsFor:'',goalsAgainst!==''?'BC '+goalsAgainst:'',diff?'Diff. '+diff:''
    ]).filter(Boolean).join(' · '),
@@ -182,15 +191,21 @@ export function parseESPNStandings(body,{west=false}={}){
 }
 export async function fetchRankings({fetchFn=fetch,force=false}={}){
  const result={};
- await Promise.all(RANKINGS.filter(x=>x.mode==='espn'||x.mode==='tennis-espn').map(async spec=>{
+ // Les deux conférences NBA partagent la même requête et le même décodage JSON.
+ const requests=new Map();
+ async function readESPN(url){
+  const res=await fetchFn(url,{cache:'no-store',signal:AbortSignal.timeout(10000)});
+  if(!res.ok)throw Error('ESPN '+res.status);
+  return res.json();
+ }
+ const espn=Promise.all(RANKINGS.filter(x=>x.mode==='espn'||x.mode==='tennis-espn').map(async spec=>{
   const saved=cache.get(spec.id);
   if(!force&&saved&&Date.now()-saved.at<20*60000){result[spec.id]=saved.result;return;}
   try{
    const url=spec.mode==='tennis-espn'?TENNIS_API+spec.tour+'/rankings':ESPN+spec.path+'/standings';
-   const res=await fetchFn(url,{cache:'no-store',signal:AbortSignal.timeout(10000)});
-   if(!res.ok)throw Error('ESPN '+res.status);
-   const body=await res.json();
-   const data=spec.mode==='tennis-espn'?parseESPNTennisRankings(body):parseESPNStandings(body,{west:!!spec.west});
+   if(!requests.has(url))requests.set(url,readESPN(url));
+   const body=await requests.get(url);
+   const data=spec.mode==='tennis-espn'?parseESPNTennisRankings(body):parseESPNStandings(body,spec);
    if(!data.length)throw Error('Tableau vide');
    const value={rows:data,asOf:new Date().toISOString(),live:true,
     kind:spec.mode==='tennis-espn'?'published':'standings'};
@@ -202,7 +217,7 @@ export async function fetchRankings({fetchFn=fetch,force=false}={}){
   }
  }));
  // ITTF : deux classements hebdomadaires, conservés localement avec leur semaine.
- await Promise.all(RANKINGS.filter(x=>x.mode==='wtt-weekly').map(async spec=>{
+ const ittf=Promise.all(RANKINGS.filter(x=>x.mode==='wtt-weekly').map(async spec=>{
   const cached=cache.get(spec.id);
   if(!force&&cached&&Date.now()-cached.at<20*60000){result[spec.id]=cached.result;return;}
   try{
@@ -222,7 +237,7 @@ export async function fetchRankings({fetchFn=fetch,force=false}={}){
   }
  }));
  // Les cinq tableaux tennis proviennent directement des relevés live français.
- await Promise.all(RANKINGS.filter(spec=>spec.mode==='tennis-live').map(async spec=>{
+ const tennis=Promise.all(RANKINGS.filter(spec=>spec.mode==='tennis-live').map(async spec=>{
   const saved=cache.get(spec.id);
   if(!force&&saved&&Date.now()-saved.at<20*60000){result[spec.id]=saved.result;return;}
   let archive=null;
@@ -252,6 +267,7 @@ export async function fetchRankings({fetchFn=fetch,force=false}={}){
   }
  }));
 
+ await Promise.all([espn,ittf,tennis]);
  return result;
 }
 // Compatibilité avec les vues historiques ; les cinq tableaux actuels sont entièrement live.
@@ -351,13 +367,88 @@ export function rankingRows(id,live={}){
  if(data?.rows?.length)return data.rows;
  return SNAPSHOTS[id]||[];
 }
+export const rankAssociation=(id,favorite)=>{
+ if(favorite==='Victor Wembanyama'&&id==='nbaouest')return 'San Antonio Spurs';
+ if(favorite==='Kylian Mbappé'&&['liga','ucl'].includes(id))return 'Real Madrid';
+ return favorite;
+};
 export function rankingEntry(id,name,live={}){
- return rankingRows(id,live).find(x=>norm(x.name)===norm(name)||
-  (knownTeams[name]||[]).some(alias=>norm(x.name)===norm(alias)))||null;
+ const sport=RANKINGS.find(r=>r.id===id)?.sport;
+ return rankingRows(id,live).find(x=>sameName(name,x.name,sport))||null;
+}
+function rankingChooser(selected,live,esc){
+ const sports=[...new Set(RANKINGS.map(r=>r.sport))];
+ return '<div class="rank-picker"><button type="button" class="button ghost" data-rank-select="mine" aria-pressed="'+(selected==='mine')+'">★ Mes classements</button>'
+  +'<select id="rankBoard" aria-label="Choisir un classement"><option value="mine">Parcourir…</option>'
+  +sports.map(sport=>'<optgroup label="'+esc(sport)+'">'+RANKINGS.filter(r=>r.sport===sport).map(r=>
+   '<option value="'+r.id+'" '+(r.id===selected?'selected':'')+'>'
+    +esc(live[r.id]?.archive?r.title.replace(' live','')+' · archive':r.title)+'</option>').join('')+'</optgroup>').join('')
+  +'</select></div>';
+}
+// Le bilan collectif est présenté une seule fois si le profil suit aussi un joueur de l'équipe.
+export function favoriteStandings(favorites,live){
+ const found=new Set(),groups=[];
+ for(const spec of RANKINGS){
+  const data=live[spec.id];
+  if(!data?.rows?.length)continue;
+  const targets=new Map();
+  for(const f of favorites){
+   if(f.sport&&f.sport!==spec.sport&&f.sport!=='Autre')continue;
+   const name=rankAssociation(spec.id,f.name);
+   const key=norm(name);
+   if(!targets.has(key))targets.set(key,[]);
+   targets.get(key).push(f.name);
+  }
+  const entries=[];
+  for(const row of data.rows){
+   const name=catalogEntry(row.name,spec.sport)?.name||row.name;
+   const followers=targets.get(norm(name))||targets.get(norm(row.name));
+   if(!followers)continue;
+   followers.forEach(f=>found.add(f));
+   entries.push({name,row,players:followers.filter(f=>rankAssociation(spec.id,f)!==f)});
+  }
+  if(entries.length)groups.push({spec,data,entries});
+ }
+ return {groups,missing:favorites.filter(f=>!found.has(f.name))};
+}
+function renderMyStandings({live,favorites,loading,esc}){
+ const {groups,missing}=favoriteStandings(favorites,live);
+ const cards=groups.map(({spec,data,entries})=>{
+  const stamp=data.asOf?new Date(data.asOf).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
+  const date=[data.stale?'Copie enregistrée':'',stamp].filter(Boolean).join(' · ');
+  return '<section class="mine-board"><h3>'+esc(spec.title)+'</h3>'
+   +entries.map(({name,row,players})=>{
+    const points=row.livePoints??row.points;
+    const value=points==null||points===''||points==='-'?'':points+(spec.sport==='Basketball'?'':' pts');
+    const move=Number(row.movement??row.rankChange);
+    const change=Number.isFinite(move)&&move?'<small class="rank-movement '+(move>0?'up':'down')+'">'+(move>0?'▲ ':'▼ ')+Math.abs(move)+'</small>':'';
+    return '<button class="mine-entry" type="button" data-rank-select="'+spec.id+'" data-rank-target="'+esc(row.name)+'">'
+     +'<span class="mine-rank">'+(row.rank?'#'+esc(row.rank):'—')+'</span>'
+     +'<span class="mine-name">'+esc(name)+(players.length?'<small>Équipe de '+esc(players.join(', '))+'</small>':'')+'</span>'
+     +'<span class="mine-points">'+esc(value)+change+'</span><span aria-hidden="true">›</span></button>';
+   }).join('')
+   +'<small>'+esc(spec.source)+(date?' · '+esc(date):'')+'</small></section>';
+ }).join('');
+ const absent=missing.length&&!loading?'<details class="agenda-missing"><summary>Sans classement disponible ('+missing.length+')</summary>'
+  +'<p>'+missing.map(f=>esc(f.name)).join(' · ')+'</p><p>Le sport peut ne pas être couvert, le favori hors du tableau ou la source indisponible.</p></details>':'';
+ return (loading?'<p role="status" class="agenda-progress">Actualisation des classements…</p>':'')
+  +(cards?'<div class="mine-boards">'+cards+'</div>':loading?'':'<div class="agenda-empty"><h3>Aucun rang disponible pour tes favoris</h3>'
+    +'<p>Choisis un tableau pour le consulter ou ajouter un favori.</p><button class="button ghost" data-open-favorites>Modifier mes favoris</button></div>')
+  +absent;
+}
+function rankingName(row,spec,favorite,esc){
+ if(favorite)return '<button type="button" class="rank-favorite-link" data-rank-favorite="'+esc(favorite)+'" title="Ouvrir la fiche de '+esc(favorite)+'">'+esc(row.name)+'</button>';
+ const entry=catalogEntry(row.name,spec.sport);
+ if(!entry)return '<span>'+esc(row.name)+'</span>';
+ return '<button type="button" class="rank-add" data-rank-add="'+esc(entry.id)+'" aria-label="Ajouter '+esc(entry.name)+' à mes favoris" title="Ajouter '+esc(entry.name)+' à mes favoris"><span>'+esc(row.name)+'</span><b aria-hidden="true">＋</b></button>';
+}
+export function rankingSearchKey(name,sport){
+ const entry=catalogEntry(name,sport);
+ return norm([name,entry?.name,...(entry?.espn?.names||[])].filter(Boolean).join(' '));
 }
 // Colonnes spécifiques à chaque sport : ESPN pour football/NBA, ITTF pour tennis de table.
 export function renderOtherRankingTable({spec,rows,favorites=[],esc,safeUrl}){
- const nba=!!spec.west,tableTennis=spec.mode==='wtt-weekly',mode=tableTennis?'tabletennis':nba?'nba':'football';
+ const nba=!!(spec.west||spec.east),tableTennis=spec.mode==='wtt-weekly',mode=tableTennis?'tabletennis':nba?'nba':'football';
  const blank=value=>value===undefined||value===null||value===''||value==='-'?'—':String(value);
  const cell=(value,extra='',hint='')=>'<span class="rank-data '+extra+'"'+(hint?' title="'+esc(hint)+'"':'')+'>'+esc(blank(value))+'</span>';
  const pct=value=>{
@@ -369,21 +460,22 @@ export function renderOtherRankingTable({spec,rows,favorites=[],esc,safeUrl}){
  const streak=value=>{const v=String(value||'');return /^W\d+$/i.test(v)?'V'+v.slice(1):/^L\d+$/i.test(v)?'D'+v.slice(1):v;};
  const head=tableTennis?['#','Joueur','Pays','Pts','Δ rang']:
   nba?['#','Équipe','V','D','%','Écart','Série','10 der.','Dom.','Ext.','PP/m','PA/m','Diff./m']:
-  ['#','Club','J','V','N','D','BP','BC','Diff.','Pts','Δ rang'];
+  ['#','Club','Pts','J','V','N','D','BP','BC','Diff.','Δ rang'];
  const logo=r=>/^https:\/\//i.test(r.logo||'')
   ?'<img class="standings-team-logo" loading="lazy" decoding="async" src="'+esc(safeUrl(r.logo))+'" alt="" />':'';
  const cards=rows.map(row=>{
-  const fav=matchRankingFavorite(row.name,favorites);
-  const name=fav?'<button type="button" class="rank-favorite-link" data-rank-favorite="'+esc(fav)+'" title="Ouvrir '+esc(fav)+' dans Favoris">'+esc(row.name)+'</button>':esc(row.name);
+  const fav=matchRankingFavorite(row.name,favorites,spec.sport);
+  const name=rankingName(row,spec,fav,esc);
+  const start='<div class="rank-row standings-row'+(fav?' rank-tracked':'')+'">';
   const who='<span class="rank-person" title="'+esc(row.name)+'">'+logo(row)+name+'</span>';
   if(tableTennis){
    const mv=row.movement;
    const mark=typeof mv==='number'?(mv>0?'▲ '+mv:mv<0?'▼ '+Math.abs(mv):'▬'):'—';
-   return '<div class="rank-row standings-row">'+cell(row.rank,'rank-place')+who
+   return start+cell(row.rank,'rank-place')+who
     +cell(row.country,'rank-country')+cell(row.points,'rank-number')
     +'<span class="rank-data rank-number '+(mv>0?'rise':mv<0?'fall':'')+'">'+esc(mark)+'</span></div>';
   }
-  if(nba)return '<div class="rank-row standings-row">'+cell(row.rank,'rank-place')+who
+  if(nba)return start+cell(row.rank,'rank-place')+who
    +cell(row.wins,'rank-number')+cell(row.losses,'rank-number')+pctCell(row.pct)
    +cell(row.gamesBehind,'rank-number')+cell(streak(row.streak),'rank-streak')
    +cell(row.lastTen,'rank-number')+cell(row.home,'rank-number')+cell(row.away,'rank-number')
@@ -392,10 +484,11 @@ export function renderOtherRankingTable({spec,rows,favorites=[],esc,safeUrl}){
   const n=Number(row.rankChange),valid=row.rankChange!==''&&row.rankChange!=null&&Number.isFinite(n);
   const movement=valid&&n!==0?' <span class="rank-movement '+(n>0?'up':'down')+'">'+
    (n>0?'▲ ':'▼ ')+Math.abs(n)+'</span>':valid?'▬':'—';
-  return '<div class="rank-row standings-row">'+cell(row.rank,'rank-place')+who
+  return start+cell(row.rank,'rank-place')+who
+   +cell(row.points,'rank-number rank-points-highlight')
    +cell(row.played,'rank-number')+cell(row.wins,'rank-number')+cell(row.draws,'rank-number')
    +cell(row.losses,'rank-number')+cell(row.goalsFor,'rank-number')+cell(row.goalsAgainst,'rank-number')
-   +cell(row.diff,'rank-number')+cell(row.points,'rank-number rank-points-highlight')
+   +cell(row.diff,'rank-number')
    +'<span class="rank-data rank-number">'+movement+'</span></div>';
  }).join('');
  const captions=head;
@@ -407,6 +500,11 @@ export function renderOtherRankingTable({spec,rows,favorites=[],esc,safeUrl}){
 }
 export function renderRankingsView({selected='atp',live={},favorites=[],loading=false,ageMax='',country='',esc,safeUrl}){
  const spec=RANKINGS.find(r=>r.id===selected)||RANKINGS[0];
+ const mine=selected==='mine';
+ const header='<section class="rankings-shell"><div class="rankings-heading"><h2>Classements</h2>'
+  +'<p>'+(mine?'Sélectionne un favori pour le situer dans le tableau complet.':'Ouvre la fiche d’un favori ou touche ＋ pour en ajouter un.')+'</p></div>'
+  +rankingChooser(mine?'mine':spec.id,live,esc);
+ if(mine)return header+renderMyStandings({live,favorites,loading,esc})+'</section>';
  const rows=rankingRows(spec.id,live);
  const filterEnabled=spec.mode==='tennis-live'||spec.mode==='tennis-espn';
  const displayedRows=filterEnabled?filterTennisRankingRows(rows,{ageMax,country}):rows;
@@ -427,8 +525,8 @@ export function renderRankingsView({selected='atp',live={},favorites=[],loading=
   :saved?.stale?'Dernier relevé '+spec.title+' sauvegardé le '+asOf+' · connexion indisponible'
   :saved?.live?(tennisLive?'Relevé '+spec.title+' du '+asOf+' · actualisation toutes les six heures':'Classement ESPN consulté le '+asOf)
   :'Classement non disponible depuis la source';
- const nav='<div class="rank-tabs" role="group" aria-label="Types de classements">'+RANKINGS.map(r=>
-  '<button type="button" data-rank-select="'+esc(r.id)+'" class="'+(r.id===spec.id?'selected':'')+'" aria-pressed="'+(r.id===spec.id?'true':'false')+'">'+esc(live[r.id]?.archive?r.title.replace(' live','')+' · archive':r.title)+'</button>').join('')+'</div>';
+ const search=displayedRows.length?'<div class="rank-search"><input type="search" id="rankSearch" maxlength="80" autocomplete="off" placeholder="Rechercher dans ce tableau" aria-label="Rechercher dans ce tableau" data-sport="'+esc(spec.sport)+'">'
+  +'<span id="rankMatches" role="status"></span></div>':'';
  const localeCompare=(a,b)=>a.localeCompare(b,'fr',{sensitivity:'base'});
  const nations=filterEnabled?[...new Set(rows.map(r=>String(r.country||'').toUpperCase()).filter(Boolean))]
   .sort((a,b)=>a==='FRA'?-1:b==='FRA'?1:localeCompare(COUNTRY_FR[a]||a,COUNTRY_FR[b]||b)):[];
@@ -444,11 +542,10 @@ export function renderRankingsView({selected='atp',live={},favorites=[],loading=
   +'<button type="button" class="atp-filter-clear" id="rankFilterReset" '+(!ageMax&&!country?'disabled':'')+'>Effacer</button>'
   +'<span class="atp-filter-count" role="status" aria-live="polite">'+displayedRows.length+' joueur'
   +(displayedRows.length!==1?'s':'')+' sur '+rows.length+'</span></div>':'';
- const cards=displayedRows.map(r=>{
-  const fav=matchRankingFavorite(r.name,favorites);
+ const cards=(tennisLive||tennisColumns?displayedRows:[]).map(r=>{
+  const fav=matchRankingFavorite(r.name,favorites,spec.sport);
   const clickable=!!fav;
-  const attrs=clickable?' data-rank-favorite="'+esc(fav)+'" title="Ouvrir '+esc(fav)+' dans Favoris"':'';
-  const name=clickable?'<button type="button" class="rank-favorite-link"'+attrs+'>'+esc(r.name)+' <span aria-hidden="true">↗</span></button>':'<span>'+esc(r.name)+'</span>';
+  const name=rankingName(r,spec,fav,esc);
   const portrait=spec.mode==='tennis-espn'&&/^https:\/\//.test(r.image||'')
    ?'<img class="rank-player-photo" src="'+esc(safeUrl(r.image))+'" loading="lazy" decoding="async" alt="" />':'';
   const number=r.rank!==null&&r.rank!==undefined&&Number.isFinite(Number(r.rank))?String(r.rank):'—';
@@ -530,14 +627,10 @@ export function renderRankingsView({selected='atp',live={},favorites=[],loading=
    +'<span class="rank-person">'+portrait+name+movement+(r.detail?'<small>'+esc(r.detail)+'</small>':'')+tennisDetail+'</span>'
    +'<b class="rank-points">'+esc(r.points||'—')+'</b></div>';
  }).join('');
- const tracked=spec.mode==='snapshot'?favorites.map(f=>({name:f.name,entry:rankingEntry(spec.id,f.name)}))
-  .filter(x=>x.entry&&!rows.some(r=>norm(r.name)===norm(x.name))):[];
- return '<section class="rankings-shell"><div class="rankings-heading"><h2>🏆 Classements</h2>'
-  +'<p>Le nom d’un favori reste cliquable. Un tiret signifie que la source ne communique pas la valeur.</p></div>'
-  +nav+filterPanel+'<div class="rankings-source"><span>'+esc(label)+'</span>'
+ return header+filterPanel+search+'<div class="rankings-source"><span>'+esc(label)+'</span>'
   +'<a href="'+esc(safeUrl(spec.url))+'" target="_blank" rel="noopener noreferrer">Voir le classement complet ↗</a></div>'
   +(loading?'<p class="agenda-progress">Actualisation des classements…</p>':'')
-  +(cards?(tennisLive
+  +(displayedRows.length?(tennisLive
    ?'<p class="rank-horizontal-hint">↔ Fais défiler pour voir les tournois et projections. Résultats signalés dans les deux colonnes de tournoi.</p>'
     +'<div class="rank-table-scroll" tabindex="0" role="region" aria-label="Classement '+esc(spec.title)+' : tableau défilant">'
     +'<div class="rank-table atp-live-table '+(hasCareer?'':'race-no-career')+'"><div class="rank-table-head atp-live-row">'
@@ -553,10 +646,10 @@ export function renderRankingsView({selected='atp',live={},favorites=[],loading=
      +'<table><caption>'+esc(spec.title.replace(' live',''))+' · '+esc(archiveDate)+'</caption><thead><tr><th>Rang</th><th>Nom</th><th>Points</th></tr></thead><tbody>'
      +archive.rows.map(row=>'<tr><td>'+row.rank+'</td><td>'+esc(row.name)+'</td><td>'+esc(row.points)+'</td></tr>').join('')+'</tbody></table></details>'
    :loading?'':'<div class="agenda-empty"><h3>Source non accessible</h3><p>Consulte le tableau officiel avec le lien ci-dessus. Aucun rang fictif n’est affiché.</p></div>')
-  +(spec.mode==='espn'?'<p class="agenda-footnote">'+(spec.west
-    ?'NBA Ouest : V/D, pourcentage, écart au leader, série, dix derniers matchs, bilan domicile/extérieur, points marqués/encaissés et différence moyenne par match, selon ESPN. '
-    :'Football : J, V, N, D, buts pour/contre, différence, points et variation de rang, selon ESPN. ')
-    +'« — » signifie que la statistique n’est pas fournie par la source. Statistiques actualisées depuis ESPN ; horodatage de la consultation affiché ci-dessus.</p>':'')
+  +(spec.mode==='espn'&&rows.length?'<p class="agenda-footnote">'+(spec.west||spec.east
+    ?'V et D indiquent les victoires et défaites. Les trois dernières colonnes donnent les points marqués, encaissés et la différence par match.'
+    :'J indique les matchs joués, V les victoires, N les nuls et D les défaites. BP et BC correspondent aux buts marqués et encaissés.')
+    +' Un tiret indique une valeur indisponible.</p>':'')
   +(spec.mode==='wtt-weekly'?'<p class="agenda-footnote">Tennis de table : top 150 '+(spec.id==='wtt'?'hommes':'femmes')+' du classement mondial ITTF hebdomadaire repris par Eleven. Pays, points et évolution par rapport à la semaine précédente selon la source. Ce n’est pas un classement en direct. '
     +'<a href="https://www.ittf.com/rankings/" target="_blank" rel="noopener noreferrer">Source officielle ITTF ↗</a>.</p>':'')
   +(tennisLive&&rows.length?'<p class="agenda-footnote">'+esc(spec.title)+' : relevé du '+esc(asOf||'non communiqué')
@@ -565,5 +658,5 @@ export function renderRankingsView({selected='atp',live={},favorites=[],loading=
     +'Les dates d’observation ne sont pas des dates de match. Δ rang = évolution depuis le dernier classement officiel ; Δ pts = variation nette des points. '
     +'Les statuts « En lice / prévu » et « Défaite » sont intégrés aux deux colonnes de tournoi, sans déduire une défaite d’une variation de points. Suiv. et Max n’affichent que les projections publiées. '
     +'<a href="'+esc(safeUrl(spec.url))+'" target="_blank" rel="noopener noreferrer">Voir la source live ↗</a>.</p>':'')
-  +'<p class="agenda-footnote">ATP, WTA, Race ATP, Race WTA et Next Gen : les relevés de plus de 36 h sont classés en archives. WTT / ITTF est un classement de tennis de table distinct et reste un relevé daté. Football : J, V, N, D, BP et BC selon ESPN.</p></section>';
+  +'</section>';
 }

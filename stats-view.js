@@ -1,18 +1,13 @@
 // L'Épique V14.9 : données de classement par favori, provenant des mêmes relevés que l'onglet Classements.
 import {profileFor} from './sports-profiles.js?v=19.0.0';
 import {auditInfo} from './audit-2026.js?v=19.0.0';
-import {RANKINGS,rankingForFavorite,rankingsForFavorite,rankingEntry,tournamentColumns,tournamentStatusInColumns,RANKING_DATE} from './rankings-view.js?v=19.0.0';
+import {RANKINGS,rankAssociation,rankingsForFavorite,rankingEntry,tournamentColumns,tournamentStatusInColumns,RANKING_DATE} from './rankings-view.js?v=19.0.0';
 const fmt=s=>new Date(s).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
 const tile=(label,value,subtitle='',esc=s=>s)=>'<div class="stat-tile"><b>'+esc(String(value))+'</b><span>'+esc(label)+'</span>'
  +(subtitle?'<small>'+esc(subtitle)+'</small>':'')+'</div>';
 const shown=value=>value===null||value===undefined||value===''||value==='-'?'—':String(value);
 const signed=(value)=>value===null||value===undefined||value===''?'—':
  Number.isFinite(Number(value))?(Number(value)>0?'+'+Number(value):String(Number(value))):'—';
-const rankAssociation=(id,favorite)=>{
- if(favorite==='Victor Wembanyama'&&id==='nbaouest')return 'San Antonio Spurs';
- if(favorite==='Kylian Mbappé'&&['liga','ucl'].includes(id))return 'Real Madrid';
- return favorite;
-};
 export function renderFavoriteRankingDetails({favorite,rankingId,rankings={},seen=null,esc,safeUrl=(url)=>url}){
  const spec=RANKINGS.find(r=>r.id===rankingId);
  if(!spec)return '';
@@ -67,7 +62,7 @@ export function renderFavoriteRankingDetails({favorite,rankingId,rankings={},see
  }else if(kind==='wtt-weekly'||rankingId==='wtt'){
   add('Points ITTF',row.points);
   add('Évolution hebdomadaire',signed(row.movement));
- }else if(spec.west){
+ }else if(spec.west||spec.east){
   const pct=Number(row.pct);
   const percent=row.pct===null||row.pct===undefined||row.pct===''||!Number.isFinite(pct)||pct<0||pct>1
    ?'—':new Intl.NumberFormat('fr-FR',{style:'percent',minimumFractionDigits:1,maximumFractionDigits:1}).format(pct);

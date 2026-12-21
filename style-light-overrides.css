@@ -25,3 +25,5 @@ button.header-count:hover,button.header-count:focus-visible{background:#0b1f3a10
 .welcome .button,.profiles .button:not(.ghost),.fav-editor .button:not(.ghost){background:#087753;color:#fff}
 .sport-options button[aria-pressed=true]{color:#065239;background:#d3f2e4}
 .profiles .danger,.fav-editor .danger{color:#9e2929}
+.rank-picker [aria-pressed=true],.mine-rank{color:#07593d;border-color:#14825c;background:#d9f3e8}
+.rank-person .rank-add b{color:#086348}

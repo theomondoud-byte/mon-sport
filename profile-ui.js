@@ -75,9 +75,21 @@ export function profileControls({session,storage,esc,render,open,close}){
    button.textContent='Lien copié';
   }catch(e){if(e.name!=='AbortError')window.prompt('Copie ce lien pour le partager',url.href);}
  }
+ function stage(f){
+  if(draft.some(x=>x.id===f.id))status='Déjà dans ta sélection.';
+  else if(draft.length>=MAX_FAVORITES)status='Retire un favori pour pouvoir ajouter '+f.name+'.';
+  else{draft.push(f);status=f.name+' · ajout en attente';}
+ }
  function bind(){
   const click=(sel,fn)=>document.querySelectorAll(sel).forEach(b=>b.onclick=()=>fn(b));
   click('[data-open-favorites],[data-open-settings]',open);
+  click('[data-rank-add]',b=>{
+   const f=favoriteFromToken(b.dataset.rankAdd);
+   if(!f)return;
+   stage(f);
+   open();
+   document.querySelector('.fav-editor-head')?.scrollIntoView({block:'center'});
+  });
   click('[data-share-app]',b=>share(null,b));
   click('[data-share-selection]',b=>share(favorites,b));
   click('#startPersonal',()=>{
@@ -123,12 +135,7 @@ export function profileControls({session,storage,esc,render,open,close}){
   const search=document.querySelector('#favSearch');
   const results=document.querySelector('#favResults');
   const refreshResults=()=>{results.innerHTML=renderResults({query,draft,sport,limit,esc});bindResults();};
-  function add(f){
-   if(!f||draft.length>=MAX_FAVORITES)return;
-   if(draft.some(x=>x.id===f.id))status='Déjà dans ta sélection.';
-   else{draft.push(f);status=f.name+' · ajout en attente';}
-   render();
-  }
+  function add(f){if(f){stage(f);render();}}
   function bindResults(){
    click('[data-fav-add]',b=>add(favoriteFromToken(b.dataset.favAdd)));
    click('[data-fav-custom]',()=>add(customFavorite(query,document.querySelector('#favFreeSport')?.value)));

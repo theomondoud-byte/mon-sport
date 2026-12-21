@@ -4,7 +4,7 @@ import {readSnapshot,reconcileResults} from './refresh-state.js?v=19.0.0';
 import {createOnceLoader} from './session-loader.js?v=19.0.0';
 import {makeAgenda,mergeSpursAndWembanyama} from './agenda-model.js?v=19.0.0';
 import {renderAgendaView} from './agenda-ui.js?v=19.0.0';
-import {RANKINGS,renderRankingsView,fetchRankings,rankingForFavorite} from './rankings-view.js?v=19.0.0';
+import {renderRankingsView,fetchRankings,rankingSearchKey} from './rankings-view.js?v=19.0.0';
 import {fetchFFLNews,fetchJeuSetMathsNews,readAvailableJeuSetMathsNews,findMatchArticles} from './sports-articles.js?v=19.0.0';
 import {fetchAgendaFavorite} from './agenda-fetch.js?v=19.0.0';
 import {loadFavoritePhotos,clearPhotoCache,photoInitials,registerLogos} from './photos.js?v=19.0.0';
@@ -18,7 +18,7 @@ import {renderAudit2026} from './audit-ui.js?v=19.0.0';
 import {auditEspn2026} from './audit-espn-2026.js?v=19.0.0';
 import {APP_LABEL,APP_VERSION} from './version.js?v=19.0.0';
 import {tennisExplorerItems} from './tennis-explorer.js?v=19.0.0';
-import {espnLeaguesFor,linkedTeamsFor} from './catalog.js?v=19.0.0';
+import {espnLeaguesFor,linkedTeamsFor,norm} from './catalog.js?v=19.0.0';
 import {openProfiles,readKey,snapshotKey,countLabel} from './profiles.js?v=19.0.0';
 import {profileControls} from './profile-ui.js?v=19.0.0';
 import {renderHelp} from './help-view.js?v=19.0.0';
@@ -30,7 +30,7 @@ if(shareToken&&!session.warning)try{history.replaceState(null,'',location.pathna
 const favorites=session.favorites, workerUrl=DEFAULT_WORKER_URL;
 document.title='L’Épique — '+countLabel(favorites.length)+' · '+APP_LABEL;
 registerLogos(favorites);registerCoverage(favorites);
-let relayStatus=null,active='semaine',loading=false,news=[],matches=[],individualResults=[],individualNotes=[],errors=[],scoreNotes=[],historyResults=tennisSnapshot2026(favorites),historyNotes=[],historyLoading=false,historyFilter=favorites.some(f=>f.name==='Moïse Kouamé')?'Moïse Kouamé':'Tous',historyAll=false,historyYear='2026',historyRequest=0,auditSelected='Moïse Kouamé',yearAudit=null,yearLoading=false,yearMessage='',weekPhase='past',favoritePhase='past',agendaFavorite=favorites[0]?.name||'',agendaExtended=[],agendaExtendedFor='',agendaExtendedPhase='',agendaExtendedLoading=false,agendaExtendedMessage='',agendaRequest=0,agendaCache=new Map(),photoMap={},photoRequest=0,rankingSelected='atp',rankingsData={},rankingsLoading=false,rankAgeMax='',rankCountry='',newsSelectedSources=[],newsShowAll=false,eventMedia=new Map(),rawNews=[],newsReadView='unread',newsKeep=new Set(),tweetMedia=new Map();
+let relayStatus=null,active='semaine',loading=false,news=[],matches=[],individualResults=[],individualNotes=[],errors=[],scoreNotes=[],historyResults=tennisSnapshot2026(favorites),historyNotes=[],historyLoading=false,historyFilter=favorites.some(f=>f.name==='Moïse Kouamé')?'Moïse Kouamé':'Tous',historyAll=false,historyYear='2026',historyRequest=0,auditSelected='Moïse Kouamé',yearAudit=null,yearLoading=false,yearMessage='',weekPhase='past',favoritePhase='past',agendaFavorite=favorites[0]?.name||'',agendaExtended=[],agendaExtendedFor='',agendaExtendedPhase='',agendaExtendedLoading=false,agendaExtendedMessage='',agendaRequest=0,agendaCache=new Map(),photoMap={},photoRequest=0,rankingSelected='mine',rankQuery='',rankingsData={},rankingsLoading=false,rankAgeMax='',rankCountry='',newsSelectedSources=[],newsShowAll=false,eventMedia=new Map(),rawNews=[],newsReadView='unread',newsKeep=new Set(),tweetMedia=new Map();
 // Articles lus : mémorisés sur l'appareil 21 jours (le fil couvre 7 jours).
 const READ_KEY=readKey(session.profile.id),READ_TTL=21*86400000;
 let readArticles=(()=>{try{const v=JSON.parse(localStorage.getItem(READ_KEY)||'{}');const now=Date.now();return Object.fromEntries(Object.entries(v).filter(([,t])=>Number.isFinite(t)&&now-t<READ_TTL));}catch{return {}}})();
@@ -1019,23 +1019,49 @@ function bindContent(){
  document.querySelectorAll('img.athlete-photo').forEach(img=>{
   img.addEventListener('error',()=>handlePhotoError(img));
  });
- document.querySelectorAll('[data-rank-select]').forEach(el=>el.onclick=()=>{
-  rankingSelected=el.dataset.rankSelect;render();
- });
+ function showBoard(id,target=''){
+  rankingSelected=id;rankAgeMax='';rankCountry='';rankQuery='';active='classements';
+  render();
+  const person=target&&Array.from(document.querySelectorAll('.rank-row .rank-person')).find(el=>el.title===target);
+  if(person){
+   const row=person.closest('.rank-row');
+   row.tabIndex=-1;row.focus({preventScroll:true});row.scrollIntoView({block:'center'});
+  }else window.scrollTo({top:0});
+ }
+ const board=document.querySelector('#rankBoard');
+ if(board)board.onchange=()=>showBoard(board.value);
+ document.querySelectorAll('[data-rank-select]').forEach(el=>el.onclick=()=>showBoard(el.dataset.rankSelect,el.dataset.rankTarget));
+ const find=document.querySelector('#rankSearch');
+ if(find){
+  const entries=Array.from(document.querySelectorAll('.rank-row .rank-person'),el=>
+   ({row:el.closest('.rank-row'),key:rankingSearchKey(el.title,find.dataset.sport)}));
+  find.value=rankQuery;
+  find.oninput=()=>{
+   rankQuery=find.value;
+   const q=norm(rankQuery);
+   let count=0;
+   for(const {row,key} of entries){
+    row.hidden=!key.includes(q);
+    if(!row.hidden)count++;
+   }
+   document.querySelector('#rankMatches').textContent=!q?'':count?count+' sur '+entries.length:'Aucun résultat';
+   const wrap=document.querySelector('.rank-table-scroll');
+   if(wrap){wrap.hidden=!count;wrap.scrollTop=0;}
+  };
+  if(rankQuery)find.oninput();
+ }
  const rankAge=document.querySelector('#rankAgeMax');
  if(rankAge)rankAge.onchange=()=>{rankAgeMax=rankAge.value;render();};
  const rankNation=document.querySelector('#rankCountry');
  if(rankNation)rankNation.onchange=()=>{rankCountry=rankNation.value;render();};
  const rankReset=document.querySelector('#rankFilterReset');
- if(rankReset)rankReset.onclick=()=>{rankAgeMax='';rankCountry='';render();};
+ if(rankReset)rankReset.onclick=()=>{rankAgeMax='';rankCountry='';rankQuery='';render();};
  document.querySelectorAll('[data-rank-favorite]').forEach(el=>el.onclick=()=>{
   const name=el.dataset.rankFavorite;
   if(!favorites.some(f=>f.name===name))return;
-  agendaFavorite=name;favoritePhase='stats';active='favori';render();
+  agendaFavorite=name;favoritePhase='stats';active='favori';render();window.scrollTo({top:0});
  });
- document.querySelectorAll('[data-view-ranking]').forEach(el=>el.onclick=()=>{
-  rankingSelected=el.dataset.viewRanking;active='classements';render();
- });
+ document.querySelectorAll('[data-view-ranking]').forEach(el=>el.onclick=()=>showBoard(el.dataset.viewRanking));
 
  document.querySelectorAll('[data-agenda-phase]').forEach(button=>button.onclick=()=>{
   if(active==='favori'){
