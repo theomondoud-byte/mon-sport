@@ -1106,3 +1106,49 @@ button.header-count:hover,button.header-count:focus-visible{background:#ffffff14
 .rank-archive table{width:100%;border-collapse:collapse;font-size:.9rem}
 .rank-archive :is(td,th,caption){text-align:left;padding:8px 4px;border-bottom:1px solid var(--border)}
 .rank-archive td:last-child,.rank-archive th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+/* V19 · Profils et personnalisation */
+.welcome,.welcome-actions,.profile-line,.profile-list,.sport-options{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.welcome,.profile-line{justify-content:space-between}
+.welcome{background:linear-gradient(120deg,#14364a,#15433d);border:1px solid #337966;border-radius:18px;padding:18px;margin-bottom:16px}
+.welcome h2,.profile-line h2,.profile-line h3{margin:0}
+.welcome p,.profiles p,.fav-editor p{font-size:.87rem;line-height:1.45;margin:6px 0}
+.welcome-actions{gap:16px}
+.welcome-actions button,.profiles .button,.fav-editor-actions button,.fav-btn{font-size:.87rem;min-height:42px}
+.welcome-actions .link-button{font-weight:650}
+.profiles,.fav-editor,.welcome,.header-count,.share-banner{overflow-wrap:anywhere}
+.profile-line small,.profile-list small{font-size:.75rem;color:inherit;font-weight:550}
+.profile-list{margin:12px 0}
+.profile-list .button{display:grid;gap:2px;max-width:100%;padding:8px 14px;text-align:left}
+.profiles summary{cursor:pointer;font-size:.88rem;font-weight:680;min-height:30px}
+.profiles .sub{font-size:.78rem;margin-bottom:0}
+.profile-name{font-size:.87rem;display:grid;gap:5px;font-weight:700;margin-bottom:10px}
+.profile-name input,.fav-search{font-weight:450;font-size:1rem;padding:11px;width:100%;min-width:0;border-radius:11px;background:var(--bg);color:inherit;border:1px solid var(--border)}
+.fav-editor .fav-editor-head{position:sticky;top:0;background:var(--panel);z-index:5;padding:9px 0;border-bottom:1px solid var(--border);margin:-8px 0 8px}
+.fav-editor .fav-editor-head h2{font-size:1rem}
+.fav-editor .fav-editor-actions{gap:6px}
+.fav-editor-actions .button{padding:9px 12px}
+.fav-editor p.pending-edits{font-size:.8rem;color:var(--muted)}
+.fav-editor .fav-status{word-break:normal;overflow-wrap:anywhere}
+.fav-results,.fav-row,.fav-free,.fav-free select{min-width:0;max-width:100%}
+.sport-options{gap:6px;margin:2px 0 10px}
+.sport-options button{background:var(--bg);font-size:.8rem;color:inherit;border:1px solid var(--border);border-radius:20px;padding:7px 10px;min-height:37px}
+.sport-options button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);font-weight:750}
+.fav-editor .profile-line{margin:16px 0 0}
+.fav-editor .link-button{font-size:.85rem}
+button:disabled{cursor:default;opacity:.62}
+:focus-visible{outline:3px solid #65b0ff;outline-offset:3px}
+@media(min-width:740px){
+ .fav-results,.fav-editor{scroll-margin:20px}
+ .welcome-actions{margin-left:auto}
+ .profile-name{max-width:360px}
+}
+@media(max-width:420px){
+ .profiles,.fav-editor,.welcome{padding:13px}
+ .welcome-actions{gap:12px}
+ .welcome-actions .button,.profiles .button{padding:9px 10px}
+ .welcome-actions .link-button{font-size:.8rem}
+ .fav-row{gap:7px;padding:8px}
+ .fav-btn{padding:7px 10px}
+ .fav-editor .fav-editor-head{gap:5px}
+ .fav-editor .fav-editor-head h2{font-size:.94rem}
+}

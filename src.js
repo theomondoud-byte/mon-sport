@@ -17,32 +17,27 @@ import {renderAudit2026} from './audit-ui.js?v=18.4.0';
 import {auditEspn2026} from './audit-espn-2026.js?v=18.4.0';
 import {APP_LABEL,APP_VERSION} from './version.js?v=18.4.0';
 import {tennisExplorerItems} from './tennis-explorer.js?v=18.4.0';
-import {DEFAULT_FAVORITES,startupSelection,writeSelection,isDefaultSelection,shareUrl,espnLeaguesFor,favoriteFromToken,customFavorite,MAX_FAVORITES} from './catalog.js?v=18.4.0';
-import {renderFavoritesEditor,renderResults} from './favorites-editor.js?v=18.4.0';
+import {espnLeaguesFor} from './catalog.js?v=18.4.0';
+import {openProfiles,readKey,snapshotKey,countLabel} from './profiles.js?v=18.4.0';
+import {profileControls} from './profile-ui.js?v=18.4.0';
 import {renderHelp} from './help-view.js?v=18.4.0';
-// Relais fixé dans l'application. Favoris : sélection d'origine (20) tant que
-// l'appareil n'en a pas choisi d'autres ; un lien partagé (?f=…) s'applique
-// directement s'il n'y a pas de sélection personnelle, sinon il est proposé.
 const DEFAULT_WORKER_URL='https://mon-sport-api.theomondoud.workers.dev';
 const appStorage=(()=>{try{return window.localStorage;}catch{return null;}})();
-const selection=startupSelection({search:location.search,storage:appStorage});
-if(selection.adoptShared&&appStorage)writeSelection(appStorage,selection.favorites);
-if(new URLSearchParams(location.search).has('f'))try{history.replaceState(null,'',location.pathname+location.hash);}catch{}
-let pendingShared=selection.pendingShared,sharedNotice=selection.adoptShared?selection.favorites.length:0;
-const load=()=>selection.favorites.map(f=>({...f}));
-
-const favorites=load(), workerUrl=DEFAULT_WORKER_URL;
+const shareToken=new URLSearchParams(location.hash.slice(1)).get('f')||new URLSearchParams(location.search).get('f');
+const session=openProfiles(appStorage,shareToken);
+if(shareToken&&!session.warning)try{history.replaceState(null,'',location.pathname);}catch{}
+const favorites=session.favorites, workerUrl=DEFAULT_WORKER_URL;
+document.title='L’Épique — '+countLabel(favorites.length)+' · '+APP_LABEL;
 registerLogos(favorites);registerCoverage(favorites);
-let relayStatus=null,active='semaine',loading=false,news=[],matches=[],individualResults=[],individualNotes=[],errors=[],scoreNotes=[],historyResults=tennisSnapshot2026(favorites),historyNotes=[],historyLoading=false,historyFilter=favorites.some(f=>f.name==='Moïse Kouamé')?'Moïse Kouamé':'Tous',historyAll=false,historyYear='2026',historyRequest=0,auditSelected='Moïse Kouamé',yearAudit=null,yearLoading=false,yearMessage='',weekPhase='past',favoritePhase='past',agendaFavorite=favorites.some(f=>f.name==='Moïse Kouamé')?'Moïse Kouamé':favorites[0]?.name||'',agendaExtended=[],agendaExtendedFor='',agendaExtendedPhase='',agendaExtendedLoading=false,agendaExtendedMessage='',agendaRequest=0,agendaCache=new Map(),photoMap={},photoRequest=0,rankingSelected='atp',rankingsData={},rankingsLoading=false,rankAgeMax='',rankCountry='',newsSelectedSources=[],newsShowAll=false,eventMedia=new Map(),rawNews=[],newsReadView='unread',newsKeep=new Set(),tweetMedia=new Map();
+let relayStatus=null,active='semaine',loading=false,news=[],matches=[],individualResults=[],individualNotes=[],errors=[],scoreNotes=[],historyResults=tennisSnapshot2026(favorites),historyNotes=[],historyLoading=false,historyFilter=favorites.some(f=>f.name==='Moïse Kouamé')?'Moïse Kouamé':'Tous',historyAll=false,historyYear='2026',historyRequest=0,auditSelected='Moïse Kouamé',yearAudit=null,yearLoading=false,yearMessage='',weekPhase='past',favoritePhase='past',agendaFavorite=favorites[0]?.name||'',agendaExtended=[],agendaExtendedFor='',agendaExtendedPhase='',agendaExtendedLoading=false,agendaExtendedMessage='',agendaRequest=0,agendaCache=new Map(),photoMap={},photoRequest=0,rankingSelected='atp',rankingsData={},rankingsLoading=false,rankAgeMax='',rankCountry='',newsSelectedSources=[],newsShowAll=false,eventMedia=new Map(),rawNews=[],newsReadView='unread',newsKeep=new Set(),tweetMedia=new Map();
 // Articles lus : mémorisés sur l'appareil 21 jours (le fil couvre 7 jours).
-const READ_KEY='monsport-read-v1',READ_TTL=21*86400000;
+const READ_KEY=readKey(session.profile.id),READ_TTL=21*86400000;
 let readArticles=(()=>{try{const v=JSON.parse(localStorage.getItem(READ_KEY)||'{}');const now=Date.now();return Object.fromEntries(Object.entries(v).filter(([,t])=>Number.isFinite(t)&&now-t<READ_TTL));}catch{return {}}})();
 const saveRead=()=>{try{localStorage.setItem(READ_KEY,JSON.stringify(readArticles));}catch{}};
 function setRead(key,read){if(!key)return;if(read)readArticles[key]=Date.now();else delete readArticles[key];saveRead();}
 let jeuSetMathsPosts=readAvailableJeuSetMathsNews(),jeuSetMathsPending=null;
-let starting=true;
 // Dernières données affichées, réutilisées à l'ouverture suivante pour un affichage immédiat.
-const SNAPSHOT_KEY='monsport-snapshot-v1';
+const SNAPSHOT_KEY=snapshotKey(session.profile.id);
 const selectionId=JSON.stringify(favorites.map(f=>f.id));
 let lastUpdated=0,pendingRender=false,partial=false,cacheWarning=false;
 function writeSnapshot(){
@@ -57,7 +52,6 @@ if(snapshot){
  scoreNotes=Array.isArray(snapshot.scoreNotes)?snapshot.scoreNotes:[];
  individualNotes=Array.isArray(snapshot.individualNotes)?snapshot.individualNotes:[];
  lastUpdated=snapshot.saved;partial=!!snapshot.partial;
- starting=false;
 }
 function ago(time){
  const minutes=Math.round((Date.now()-time)/60000);
@@ -68,7 +62,13 @@ function ago(time){
 }
 // Rafraîchissement en arrière-plan : jamais pendant une saisie, pour ne pas effacer le champ.
 function softRender(){
- if(starting)return;
+ if(active==='reglages'){
+  const button=document.querySelector('#refresh');
+  if(button){button.disabled=loading;button.textContent=loading?'…':'↻';}
+  const stamp=document.querySelector('.header-updated');
+  if(stamp)stamp.textContent=updateLabel();
+  return;
+ }
  const focused=document.activeElement;
  if(focused&&focused.closest?.('#content')&&/^(INPUT|SELECT|TEXTAREA)$/.test(focused.tagName)){pendingRender=true;return;}
  // Article ouvert ou vidéo affichée : l'écran n'est pas recréé sous les yeux du lecteur.
@@ -588,9 +588,8 @@ async function prefetchEventMedia(){
  }finally{mediaLoading=false;}
  if(active==='semaine'||active==='favori')softRender();
 }
-async function loadAgendaExpanded(force=false,preload=false){
- if(preload&&(!agendaFavorite||!favorites.some(f=>f.name===agendaFavorite)))return;
- if(active!=='favori'&&!preload)return;
+async function loadAgendaExpanded(force=false){
+ if(active!=='favori'||!navigator.onLine)return;
  const selected=favorites.find(f=>f.name===agendaFavorite);
  if(!selected){agendaExtended=[];agendaExtendedFor='';return;}
  const mode=favoritePhase==='future'?'future':'past';
@@ -598,12 +597,12 @@ async function loadAgendaExpanded(force=false,preload=false){
  const cacheKey=selected.name+'|'+mode+'|'+day,local=agendaCache.get(cacheKey);
  if(!force&&local){
   agendaExtended=local.events;agendaExtendedFor=selected.name;agendaExtendedPhase=mode;
-  agendaExtendedMessage=local.message;agendaExtendedLoading=false;if(!preload)render();return;
+  agendaExtendedMessage=local.message;agendaExtendedLoading=false;render();return;
  }
  const token=++agendaRequest;
  agendaExtended=[];agendaExtendedFor=selected.name;agendaExtendedPhase=mode;
  agendaExtendedLoading=true;agendaExtendedMessage='';
- if(!preload)render();
+ render();
  try{
   const fetches=[
    fetchAgendaFavorite(selected,{
@@ -611,7 +610,7 @@ async function loadAgendaExpanded(force=false,preload=false){
     getTennisMatches,espnName,espnScore,nationName
    },(done,total)=>{
     if(token!==agendaRequest)return;
-    const status=document.querySelector('.agenda-progress');
+    const status=active==='favori'&&document.querySelector('.agenda-progress');
     if(status)status.textContent='Recherche des calendriers : '+done+'/'+total+' périodes';
    },new Date(),mode)
   ];
@@ -646,88 +645,28 @@ async function loadAgendaExpanded(force=false,preload=false){
   if(token!==agendaRequest)return;
   agendaExtendedMessage='Calendrier étendu indisponible : '+String(e.message||e);
  }finally{
-  if(token===agendaRequest){agendaExtendedLoading=false;if(preload)softRender();else render();}
+  if(token===agendaRequest){agendaExtendedLoading=false;softRender();}
  }
 }
 
-// --- « Mes favoris » : sélection propre à l'appareil, partage par lien ------
-let editorDraft=[],editorQuery='',editorStatus='',editorReturn='semaine',helpReturn='semaine';
-const editorDirty=()=>editorDraft.map(f=>f.id).join(',')!==favorites.map(f=>f.id).join(',');
-function openFavoritesEditor(){
- if(active!=='reglages'){editorReturn=active==='aide'?helpReturn:active;editorDraft=favorites.map(f=>({...f}));editorQuery='';editorStatus='';}
- active='reglages';render();window.scrollTo({top:0});
-}
-function sharedBanner(){
- if(pendingShared?.length){
-  const names=pendingShared.slice(0,4).map(f=>f.name).join(', ')+(pendingShared.length>4?'…':'');
-  return '<div class="share-banner" role="status"><span>🔗 Lien partagé : <b>'+pendingShared.length+' favoris</b> ('+esc(names)+')</span>'
-   +'<span class="share-banner-actions"><button type="button" class="button" data-shared-use>Utiliser cette sélection</button>'
-   +'<button type="button" class="button ghost" data-shared-keep>Garder la mienne</button></span></div>';
- }
- if(sharedNotice)return '<div class="share-banner" role="status"><span>🔗 Sélection partagée chargée : <b>'+sharedNotice+' favoris</b>. Touche ⭐ pour la modifier.</span>'
-  +'<button type="button" class="button ghost" data-shared-ok>OK</button></div>';
- return '';
-}
-async function shareSelection(list,statusTarget){
- const url=shareUrl(list,location.href);
- const say=text=>{editorStatus=text;const el=document.querySelector('.fav-status');if(el){el.hidden=false;el.textContent=text;}else if(statusTarget)statusTarget.textContent=text;};
- try{
-  if(navigator.share){await navigator.share({title:'L’Épique',text:'Mes favoris sportifs sur L’Épique',url});return;}
-  await navigator.clipboard.writeText(url);say('Lien copié : '+url);
- }catch(e){if(e?.name!=='AbortError')say('Lien à partager : '+url);}
-}
-function saveFavorites(list){
- writeSelection(appStorage,list);
- // Rechargement : toutes les sources repartent de la nouvelle sélection.
- location.replace(location.pathname);
-}
-function bindFavoritesEditor(){
- document.querySelectorAll('[data-open-favorites],[data-open-settings]').forEach(b=>b.onclick=openFavoritesEditor);
- document.querySelectorAll('[data-share-app]').forEach(b=>b.onclick=()=>shareSelection(favorites,b));
- const use=document.querySelector('[data-shared-use]');if(use)use.onclick=()=>{const list=pendingShared;pendingShared=null;saveFavorites(list);};
- const keep=document.querySelector('[data-shared-keep]');if(keep)keep.onclick=()=>{pendingShared=null;render();};
- const ok=document.querySelector('[data-shared-ok]');if(ok)ok.onclick=()=>{sharedNotice=0;render();};
- if(active!=='reglages')return;
- const results=document.querySelector('#favResults');
- const refreshResults=()=>{if(results){results.innerHTML=renderResults({query:editorQuery,draft:editorDraft,esc});bindResults();}};
- const rerender=()=>{const y=window.scrollY;render();window.scrollTo({top:y});};
- function bindResults(){
-  document.querySelectorAll('[data-fav-add]').forEach(b=>b.onclick=()=>{
-   const f=favoriteFromToken(b.dataset.favAdd);
-   if(f&&editorDraft.length<MAX_FAVORITES&&!editorDraft.some(x=>x.id===f.id)){editorDraft.push(f);editorStatus=f.name+' ajouté.';rerender();}
-  });
-  const custom=document.querySelector('[data-fav-custom]');
-  if(custom)custom.onclick=()=>{
-   const f=customFavorite(editorQuery,document.querySelector('#favFreeSport')?.value);
-   if(f&&editorDraft.length<MAX_FAVORITES&&!editorDraft.some(x=>x.id===f.id)){editorDraft.push(f);editorQuery='';editorStatus=f.name+' ajouté (articles seulement).';rerender();}
-  };
- }
- bindResults();
- const search=document.querySelector('#favSearch');
- if(search){
-  search.oninput=()=>{editorQuery=search.value;refreshResults();};
-  if(editorQuery)search.focus();
- }
- document.querySelectorAll('[data-fav-remove]').forEach(b=>b.onclick=()=>{editorDraft=editorDraft.filter(f=>f.id!==b.dataset.favRemove);editorStatus='';rerender();});
- const reset=document.querySelector('#favReset');
- if(reset)reset.onclick=()=>{if(confirm('Revenir à la sélection d’origine (20 favoris) ?')){editorDraft=DEFAULT_FAVORITES.map(f=>({...f}));editorStatus='Sélection d’origine rétablie : touche « Enregistrer ».';rerender();}};
- const share=document.querySelector('#favShare');if(share)share.onclick=()=>shareSelection(editorDraft);
- const done=document.querySelector('#favDone');
- if(done)done.onclick=()=>{if(!editorDraft.length)return;if(editorDirty())saveFavorites(editorDraft);else{active=editorReturn;render();}};
+let editorReturn='semaine',helpReturn='semaine';
+const profiles=profileControls({
+ session,storage:appStorage,esc,render,
+ open(){
+  if(active!=='reglages')editorReturn=active==='aide'?helpReturn:active;
+  active='reglages';render();window.scrollTo({top:0});
+ },
+ close(){active=editorReturn;render();window.scrollTo({top:0});}
+});
+function updateLabel(){
+ if(!navigator.onLine)return lastUpdated?'Dernier relevé '+ago(lastUpdated):'Hors connexion';
+ return loading?'Actualisation…':partial?'Données partielles':lastUpdated?'Mis à jour '+ago(lastUpdated):'';
 }
 function render(){
- if(starting){
-  app.innerHTML='<main class="wrap startup-shell" role="status" aria-live="polite">'
-   +'<h1 class="app-title"><img src="./icons/icon.svg?v='+APP_VERSION+'" alt="" class="app-logo"/>L’Épique</h1><div class="startup-spinner" aria-hidden="true"></div>'
-   +'<h2>Chargement des données sportives</h2>'
-   +'<p>Résultats, actualités et classements chargés une seule fois pour cette session.</p>'
-   +'</main>';
-  return;
- }
  app.innerHTML='<main class="wrap">'
   +'<header class="app-header app-header-v11"><div class="brand"><h1 class="app-title"><img src="./icons/icon.svg?v='+APP_VERSION+'" alt="" class="app-logo"/>L’Épique</h1>'
-  +'<button type="button" class="header-count" data-open-favorites aria-label="Modifier mes favoris">⭐ '+favorites.length+' favoris'
-  +(loading?'<small class="header-updated">· Actualisation…</small>':partial?'<small class="header-updated">· Données partielles</small>':lastUpdated?'<small class="header-updated">· Mis à jour '+ago(lastUpdated)+'</small>':'')+'</button></div>'
+  +'<button type="button" class="header-count" data-open-favorites aria-label="Modifier mes favoris">⭐ '+esc(session.profile.name)+' · '+countLabel(favorites.length)
+  +'<small class="header-updated">'+updateLabel()+'</small></button></div>'
   +'<div class="header-actions">'
   +'<button type="button" class="button refresh-btn icon-btn'+(active==='aide'?' current':'')+'" data-open-help aria-label="Mode d’emploi" title="Mode d’emploi">ℹ️</button>'
   +'<button type="button" class="button refresh-btn icon-btn'+(active==='reglages'?' current':'')+'" data-open-settings aria-label="Réglages : mes favoris, apparence" title="Réglages">⚙️</button>'
@@ -737,11 +676,11 @@ function render(){
     '<button type="button" data-tab="'+id+'" aria-current="'+(id===active?'page':'false')+'" class="'+(id===active?'active':'')+'"><span class="tab-icon" aria-hidden="true">'+label.split(' ')[0]+'</span><span>'+label.split(' ').slice(1).join(' ')+'</span></button>').join('')+'</nav>'
   +(partial&&!loading&&navigator.onLine?'<div role="status" class="connection-notice">Actualisation partielle. Certaines sources sont indisponibles.</div>':'')
   +(cacheWarning?'<div role="status" class="connection-notice">Stockage indisponible. Les derniers résultats ne sont pas sauvegardés hors ligne.</div>':'')
-  +sharedBanner()
+  +profiles.banner(active)
   +'<div id="content">'+content()+'</div>'
-  +'<footer class="muted app-footer">L’Épique '+APP_LABEL+' · <button type="button" class="link-button" data-share-app>Partager</button> · <button type="button" class="link-button" id="checkUpdates">Vérifier les mises à jour</button><span id="updateStatus" role="status"></span></footer></main>';
+  +'<footer class="muted app-footer">L’Épique '+APP_LABEL+' · <button type="button" class="link-button" data-share-selection>Partager mes favoris</button> · <button type="button" class="link-button" id="checkUpdates">Vérifier les mises à jour</button><span id="updateStatus" role="status"></span></footer></main>';
  document.querySelectorAll('[data-tab]').forEach(el=>el.onclick=()=>{
-  active=el.dataset.tab;newsKeep.clear();render();
+  active=el.dataset.tab;newsKeep.clear();render();window.scrollTo({top:0});
   if(active==='favori'&&favoritePhase!=='stats')loadAgendaExpanded();
   // Tableau déjà en mémoire : aucun rechargement au changement d'onglet.
  });
@@ -762,9 +701,9 @@ function render(){
  const showAll=document.querySelector('#newsShowAll');if(showAll)showAll.onclick=()=>{newsShowAll=!newsShowAll;render();};
  bindReadState();
  document.querySelectorAll('[data-theme-choice]').forEach(b=>b.onclick=()=>{applyTheme(b.dataset.themeChoice);render();});
- document.querySelectorAll('[data-open-help]').forEach(b=>b.onclick=()=>{if(active!=='aide'){helpReturn=active==='reglages'?editorReturn:active;}active='aide';render();window.scrollTo({top:0});});
+ document.querySelectorAll('[data-open-help]').forEach(b=>b.onclick=()=>{if(active!=='aide'){helpReturn=active;}active='aide';render();window.scrollTo({top:0});});
  document.querySelectorAll('[data-help-close]').forEach(b=>b.onclick=()=>{active=helpReturn||'semaine';render();window.scrollTo({top:0});});
- bindFavoritesEditor();
+ profiles.bind();
  document.querySelectorAll('[data-read-article]').forEach(button=>button.onclick=async()=>{
   const link=button.dataset.readArticle,slot=document.querySelector('[data-article-content="'+CSS.escape(link)+'"]');
   if(!slot)return;
@@ -789,10 +728,10 @@ function settingsPanels(){
   +'<button type="button" class="button '+(theme==='light'?'':'ghost')+'" data-theme-choice="light" aria-pressed="'+(theme==='light')+'">☀️ Clair</button>'
   +'<button type="button" class="button '+(theme==='dark'?'':'ghost')+'" data-theme-choice="dark" aria-pressed="'+(theme==='dark')+'">🌙 Sombre</button></div></section>'
   +'<section class="panel settings-panel"><h2>📲 Application</h2><p class="sub">L’Épique '+esc(APP_LABEL)+' · version '+esc(APP_VERSION)+'</p>'
-  +'<div class="theme-choice"><button type="button" class="button ghost" data-share-app>🔗 Partager L’Épique</button>'
+  +'<div class="theme-choice"><button type="button" class="button ghost" data-share-app>Inviter sans mes favoris</button>'
   +'<button type="button" class="button ghost" data-open-help>ℹ️ Mode d’emploi</button></div></section>';
 }
-function content(){if(active==='reglages')return '<h2 class="page-title">⚙️ Réglages</h2>'+renderFavoritesEditor({draft:editorDraft,query:editorQuery,dirty:editorDirty(),isDefault:isDefaultSelection(editorDraft),status:editorStatus,esc})+settingsPanels();
+function content(){if(active==='reglages')return profiles.settings()+settingsPanels();
 if(active==='aide')return renderHelp({esc,version:APP_LABEL});
 if(active==='semaine'||active==='favori')return agendaPage();
 if(active==='classements')return renderRankingsView({selected:rankingSelected,live:rankingsData,favorites,loading:rankingsLoading,ageMax:rankAgeMax,country:rankCountry,esc,safeUrl});
@@ -1207,35 +1146,16 @@ function scheduleLiveRefresh(){
  liveTimer=setTimeout(()=>{if(!document.hidden&&navigator.onLine)refresh();else scheduleLiveRefresh();},60000);
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&agendaItems().some(item=>item.live))refresh();});
-// Chargement initial unique : l'utilisateur navigue ensuite dans les données en mémoire.
+// L'écran est utilisable tout de suite. Les douze mois d'historique ESPN
+// sont chargés à l'ouverture de la fiche du favori, jamais au démarrage.
 async function startApp(){
  render();
- const tasks=Promise.allSettled([
-  refresh(),
-  loadJeuSetMathsPosts(),
-  refreshHistory(),
-  refreshRankings(),
-  loadAgendaExpanded(false,true)
- ]);
- // Une source lente ne doit pas immobiliser l'application indéfiniment.
- let deadline;
- try{
-  await Promise.race([tasks,new Promise(resolve=>{
-   // Premier lancement sans données mémorisées : 4 s d'attente au plus,
-   // l'interface se complète ensuite au fil des réponses.
-   deadline=setTimeout(resolve,starting?4000:0);
-  })]);
- }finally{
-  clearTimeout(deadline);
-  starting=false;render();
- }
- // Les photos s'appliquent à leurs cellules sans réinitialiser l'interface.
- reloadPhotos().catch(()=>{});
+ await Promise.allSettled([refresh(),loadJeuSetMathsPosts(),refreshHistory(),refreshRankings(),reloadPhotos()]);
  prefetchEventMedia().catch(()=>{});
 }
 startApp().catch(error=>{
  console.warn('Initialisation partielle',error);
- starting=false;render();
+ render();
 });
 if('serviceWorker' in navigator){
  // Une mise à jour de la PWA ne doit JAMAIS recharger l'écran d'un favori.

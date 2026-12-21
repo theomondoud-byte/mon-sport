@@ -1,0 +1,67 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {openProfiles,saveProfileChange,readKey,snapshotKey,PROFILE_KEY} from '../profiles.js';
+import {SELECTION_KEY,DEFAULT_FAVORITES,shareParam,customFavorite} from '../catalog.js';
+const storage=()=>{
+ const map=new Map();
+ return {getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};
+};
+const psg=DEFAULT_FAVORITES.filter(f=>f.id==='psg');
+test('Migration locale sans perte, puis changement de profil et isolation des lectures',()=>{
+ const db=storage();
+ db.setItem(SELECTION_KEY,'["psg"]');
+ const first=openProfiles(db);
+ assert.equal(first.welcome,false);
+ assert.deepEqual(first.favorites,psg);
+ db.setItem(readKey(first.profile.id),'ancien');
+ saveProfileChange(db,first,{action:'create',name:' Léa ',list:DEFAULT_FAVORITES});
+ const next=openProfiles(db);
+ assert.equal(next.profile.name,'Léa');
+ assert.equal(db.getItem(readKey(next.profile.id)),null);
+ assert.notEqual(snapshotKey(next.profile.id),snapshotKey(first.profile.id));
+ saveProfileChange(db,next,{action:'switch',id:first.profile.id});
+ const back=openProfiles(db);
+ assert.deepEqual(back.favorites,psg);
+ assert.equal(db.getItem(readKey(back.profile.id)),'ancien');
+ saveProfileChange(db,back,{action:'edit',name:'Théo',list:psg});
+ assert.equal(openProfiles(db).profile.name,'Théo');
+});
+test('Dix profils maximum, nom unique, suppression ciblée et refus des écritures obsolètes',()=>{
+ const db=storage(),old=openProfiles(db);
+ const add=name=>saveProfileChange(db,openProfiles(db),{action:'create',name,list:psg});
+ assert.throws(()=>add('  '),/nom/);
+ add('Emma');
+ assert.throws(()=>add('emma'),/déjà pris/);
+ assert.throws(()=>saveProfileChange(db,old,{action:'edit',name:'X',list:psg}),/autre onglet/);
+ for(let i=2;i<10;i++)add('Compte '+i);
+ const ten=openProfiles(db);
+ assert.equal(ten.state.profiles.length,10);
+ assert.throws(()=>add('Onze'),/10 profils/);
+ const key=readKey(ten.profile.id);
+ db.setItem(key,'lu');
+ saveProfileChange(db,ten,{action:'delete'});
+ assert.equal(db.getItem(key),null);
+ assert.equal(openProfiles(db).state.profiles.length,9);
+});
+test('Partage vers un appareil neuf ou occupé, sans écrasement du profil',()=>{
+ const db=storage();
+ const tokens=shareParam([...psg,customFavorite('Teddy Riner','Judo')]);
+ const fresh=openProfiles(db,tokens);
+ assert.ok(fresh.adopted);
+ assert.equal(openProfiles(db).favorites[1].name,'Teddy Riner');
+ assert.equal(openProfiles(db,'d').pending.length,20);
+ assert.equal(openProfiles(db).favorites.length,2);
+ assert.equal(openProfiles(db,'invalide').pending,null);
+ assert.throws(()=>saveProfileChange(db,fresh,{action:'delete'}),/au moins un/);
+});
+test('Le refus de stockage et les données corrompues ne détruisent pas le profil existant',()=>{
+ const db=storage();
+ const change={action:'edit',list:psg,name:'A'};
+ db.setItem(PROFILE_KEY,'oops');
+ assert.throws(()=>saveProfileChange(db,openProfiles(db),change),/illisibles/);
+ assert.equal(db.getItem(PROFILE_KEY),'oops');
+ assert.throws(()=>saveProfileChange(null,openProfiles(null),change),/stockage/);
+ const full=storage();
+ full.setItem=()=>{throw Error('quota');};
+ assert.throws(()=>saveProfileChange(full,openProfiles(full),change),/stockage/);
+});

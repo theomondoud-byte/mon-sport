@@ -1067,9 +1067,10 @@ test('V16.1 : les extraits décodent les entités numériques et compactent les 
 test('V16.2 : ouverture immédiate avec les dernières données et actualisation en arrière-plan',async()=>{
  const {readFile}=await import('node:fs/promises');
  const app=await readFile(new URL('../src.js',import.meta.url),'utf8');
- assert.match(app,/SNAPSHOT_KEY='monsport-snapshot-v1'/);
+ assert.match(app,/SNAPSHOT_KEY=snapshotKey\(session.profile.id\)/);
  assert.match(app,/lastUpdated=Date\.now\(\);writeSnapshot\(\);/);
- assert.match(app,/setTimeout\(resolve,starting\?4000:0\)/);
+ assert.match(app,/async function startApp\(\)\{\s*render\(\);/);
+ assert.doesNotMatch(app,/loadAgendaExpanded\(false,true\)/);
  assert.doesNotMatch(app,/setTimeout\(resolve,22000\)/);
  // Pas de rendu en arrière-plan pendant une saisie dans un formulaire.
  assert.match(app,/function softRender\(\)/);
