@@ -10,8 +10,14 @@ export function shiftedMonths(date,delta){
  const last=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();
  d.setDate(Math.min(day,last));return d;
 }
+const dayOf=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 export function agendaWindow(view,phase,now=new Date()){
  const t=now instanceof Date?new Date(now):new Date(now);
+ if(phase==='today'){
+  const from=new Date(t),to=new Date(t);
+  from.setHours(0,0,0,0);to.setHours(24,0,0,0);
+  return {from,to,days:1};
+ }
  const past=phase==='past';
  const interval=view==='favori'
   ?shiftedMonths(t,past?-12:2)
@@ -36,7 +42,7 @@ export function makeAgenda({teams=[],individuals=[],history=[],verified=[],expan
   const source=String(item.source||'Source sportive');
   const competition=String(item.competition||source.replace(/^ESPN \(/,'').replace(/\)$/,''));
   const originalDate=item.date;
-  const day=item.pendingResult&&item.endDate?String(item.endDate).slice(0,10):originalDate.slice(0,10);
+  const day=item.pendingResult&&item.endDate?String(item.endDate).slice(0,10):precise(item)&&originalDate.includes('T')?dayOf(new Date(ms)):originalDate.slice(0,10);
   const type=item.type==='nba'?'nba':item.type==='tennis'||item.type==='tennis-history'?'tennis':item.type==='verified2026'||item.type==='manual2026'?'verified':item.home?'team':item.type||'other';
   const noExactHour=!precise(item);
   // L'heure fictive de midi des relevés manuels n'est JAMAIS montrée.
@@ -59,11 +65,14 @@ export function makeAgenda({teams=[],individuals=[],history=[],verified=[],expan
    .replace(/\bfc barcelona\b/g,'barca').replace(/\bfc barcelone\b/g,'barca')
    .replace(/\bbarcelona\b/g,'barca').replace(/\batletico de madrid\b/g,'atletico madrid');
   const teams=item.home&&item.away?[alias(item.home),alias(item.away)].sort().join('|'):null;
-  const key=sameNbaMatch?'nba-espn:'+nbaId
+  let key=sameNbaMatch?'nba-espn:'+nbaId
    :teams&&!item.scheduledCompetition?'fixture:'+day+':'+teams
    :eventKey&&type!=='tennis'?eventKey
    :type==='tennis'?'tennis:'+day+':'+names
    :type+':'+day+':'+names+':'+norm(competition);
+  // Deux confrontations de la même paire le même jour peuvent être distinctes.
+  if(teams&&eventKey&&all.some(row=>row.key===key&&row.origin.espnEventId&&item.espnEventId&&
+    String(row.origin.espnEventId)!==String(item.espnEventId)))key+=':'+eventKey;
   all.push({
    key,id:item.id||key,date:originalDate,day,favorite:item.favorite,title,score,
    competition,round:item.round||'',status:finished?'Terminé':status,finished,live,
@@ -155,6 +164,12 @@ export function agendaMatches(events,{view='semaine',phase='future',favorite=nul
   // Pour une archive datée seulement à la semaine, présenter sa semaine
   // plutôt que laisser croire au jour exact de la rencontre.
   const uncertain=!!e.approximate;
+  if(phase==='today'){
+   if(ongoing)return true;
+   if(uncertain)return false;
+   if(e.pendingResult||e.datePrecision==='jour')return e.day===dayOf(w.from);
+   return dt>=lo&&dt<hi&&(e.finished||dt>=nowMs);
+  }
   if(phase==='past'){
    if(ongoing)return dt<=hi+3600000&&(e.isCompetition||dt>=lo);
    if(!e.finished&&!e.pendingResult)return false;
@@ -170,6 +185,10 @@ export function agendaMatches(events,{view='semaine',phase='future',favorite=nul
   }
   return dt>=lo&&dt<hi;
  });
+ if(phase==='today'){
+  const order=e=>e.live?0:e.finished||e.pendingResult?2:1;
+  return wanted.sort((a,b)=>order(a)-order(b)||(order(a)===2?-1:1)*(Date.parse(a.date)-Date.parse(b.date)));
+ }
  // Prochains matchs chronologiques ; résultats passés du plus récent au plus ancien.
  const relevantTime=e=>Date.parse(phase==='past'&&e.pendingResult&&e.endDate?e.endDate:e.date);
  return wanted.sort((a,b)=>phase==='past'

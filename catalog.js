@@ -171,6 +171,21 @@ export function startupSelection({search='',storage=null}={}){
 // Ligues ESPN à interroger pour la sélection : chaque club ou sélection
 // nationale est reconnu par ses noms exacts chez ESPN.
 const escape=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+// Les calendriers de ces joueurs dépendent de leur club et de leur sélection.
+// Ne jamais ajouter ces équipes au profil ni aux liens de partage.
+export function linkedTeamsFor(list){
+ const teams=new Map();
+ for(const f of list){
+  const ids=f.id==='victor-wembanyama'?['san-antonio-spurs']:
+    f.id==='kylian-mbappe'?['real-madrid','equipe-de-france-de-football']:[];
+  for(const id of ids){
+   if(list.some(x=>x.id===id))continue;
+   const team=DEFAULT_FAVORITES.find(x=>x.id===id);
+   teams.set(team.name,{team,player:f.name});
+  }
+ }
+ return teams;
+}
 export function espnLeaguesFor(list){
  const map=new Map();
  for(const f of list){

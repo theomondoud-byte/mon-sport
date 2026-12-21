@@ -26,10 +26,11 @@ export function renderResults({query='',draft=[],sport='',limit=12,esc}){
   +'<button type="button" class="button ghost fav-btn" data-fav-custom'+(full?' disabled':'')+'>Ajouter</button></div>';
  return (list||'<p class="sub fav-hint">Aucun favori du catalogue ne correspond.</p>')+(results.length>limit?'<button type="button" class="button ghost" id="favMore">Voir plus ('+(results.length-limit)+')</button>':'')+free;
 }
-export function renderProfiles({session,creating,name,editingName,esc}){
+export function renderProfiles({session,creating,name,editingName,onboarding,esc}){
  const {state,profile}=session;
  const full=state.profiles.length>=MAX_PROFILES;
  const identity='<label class="profile-name">Nom du profil<input id="profileName" type="text" autocomplete="off" maxlength="24" placeholder="Ton prénom ou pseudo" value="'+esc(name)+'"></label>';
+ if(onboarding)return '<section class="panel profiles"><h2>Ma première sélection</h2>'+identity+'<p class="sub">Sur ce navigateur, tu peux créer jusqu’à 10 profils locaux dans les réglages.</p></section>';
  if(creating)return '<section class="panel profiles"><h2>Nouveau profil</h2>'+identity+'<p class="sub">Ajoute tes favoris puis enregistre pour créer le profil sur cet appareil.</p></section>';
  return '<section class="panel profiles"><div class="profile-line"><h2>Profils <small>'+state.profiles.length+' / '+MAX_PROFILES+'</small></h2>'
   +(!full?'<button class="button ghost" id="newProfile">+ Nouveau profil</button>':'')+'</div>'

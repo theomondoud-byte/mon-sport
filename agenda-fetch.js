@@ -58,7 +58,7 @@ export async function fetchAgendaFavorite(selected,deps,progress=()=>{},now=new 
     home:h,away:a,
     homeScore:completed||playing?deps.espnScore(home):null,
     awayScore:completed||playing?deps.espnScore(away):null,
-    date:when,favorite:proxy?selected.name:teamName,
+    date:when,timeUnknown:event.timeValid===false||c.timeValid===false,favorite:proxy?selected.name:teamName,
     status:completed?'Terminé':playing?'En cours':'À venir',
     competition:job.league.name,
     source:proxy?'ESPN · match du club, présence du joueur non confirmée':'ESPN · '+job.league.name,

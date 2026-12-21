@@ -1,4 +1,4 @@
-// V18.4 : tri chronologique, filtres sources et lecture intégrée.
+// V18.4 : profils locaux, agenda du jour et calendrier.
 const CACHE = 'lepique-v18-4';
 const ASSETS = [
   './',
@@ -13,6 +13,7 @@ const ASSETS = [
   './audit-espn-2026.js?v=18.4.0',
   './audit-ui.js?v=18.4.0',
   './agenda-model.js?v=18.4.0',
+  './calendar.js?v=18.4.0',
   './agenda-ui.js?v=18.4.0',
   './agenda-fetch.js?v=18.4.0',
   './photos.js?v=18.4.0',
@@ -88,14 +89,18 @@ self.addEventListener('fetch', event => {
     try {
       const response = await fetch(request, {cache: 'no-store'});
       if (response.ok) {
-        const cache = await caches.open(CACHE);
-        await cache.put(request, response.clone());
+        try {
+          const cache = await caches.open(CACHE);
+          // Ne pas conserver une URL personnelle (?f=...) ou de mise à jour.
+          const key=request.mode==='navigate'?new URL('./index.html',self.location.href).href:request;
+          await cache.put(key, response.clone());
+        } catch { /* Un cache saturé ne doit pas masquer la réponse réseau. */ }
       }
       return response;
     } catch {
+      if (request.mode === 'navigate') return (await caches.match('./index.html')) || Response.error();
       const saved = await caches.match(request, {ignoreSearch: true});
       if (saved) return saved;
-      if (request.mode === 'navigate') return (await caches.match('./index.html')) || Response.error();
       return Response.error();
     }
   })());

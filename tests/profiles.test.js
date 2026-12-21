@@ -65,3 +65,14 @@ test('Le refus de stockage et les données corrompues ne détruisent pas le prof
  full.setItem=()=>{throw Error('quota');};
  assert.throws(()=>saveProfileChange(full,openProfiles(full),change),/stockage/);
 });
+test('Suivre Mbappé ou Wembanyama seul donne accès aux calendriers sans ajouter les clubs au profil',async()=>{
+ const {linkedTeamsFor,espnLeaguesFor}=await import('../catalog.js');
+ const athletes=DEFAULT_FAVORITES.filter(f=>['victor-wembanyama','kylian-mbappe'].includes(f.id));
+ const linked=linkedTeamsFor(athletes);
+ assert.equal(linked.get('Real Madrid').player,'Kylian Mbappé');
+ assert.equal(linked.get('San Antonio Spurs').player,'Victor Wembanyama');
+ const leagues=espnLeaguesFor([...linked.values()].map(x=>x.team));
+ assert.ok(leagues.some(l=>l.url==='basketball/nba'));
+ assert.equal(athletes.length,2);
+ assert.equal(linkedTeamsFor(DEFAULT_FAVORITES).size,0);
+});

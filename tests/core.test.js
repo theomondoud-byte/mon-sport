@@ -817,7 +817,9 @@ test('Jeu, set et maths : texte complet et toutes les images sans fenêtre X ni 
  assert.match(html,/<source src="https:\/\/video\.twimg\.com\/amplify_video\/2120297845689638912\/vid\/avc1\/1080x598\/example\.mp4\?tag=29" type="video\/mp4"/);
  assert.match(html,/<source src="https:\/\/video\.twimg\.com\/amplify_video\/2120297845689638912\/vid\/avc1\/1080x598\/example\.mp4" type="video\/mp4"/);
  assert.match(html,/Source originale/);
- assert.doesNotMatch(html,/Voir plus|Voir moins|<details|<iframe|news-x-viewport|data-x-expand/);
+ // Le seul panneau dépliable concerne les filtres du fil, jamais le post.
+ assert.match(html,/<details class="feed-controls"[^>]*>[\s\S]*?<\/details>[\s\S]*?jsm-native-card/);
+ assert.doesNotMatch(html,/Voir plus|Voir moins|<details(?! class="feed-controls")|<iframe|news-x-viewport|data-x-expand/);
  assert.doesNotMatch(html,/class="news-plain-link"[^>]*href="https:\/\/x\.com/);
 });
 

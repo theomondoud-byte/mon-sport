@@ -1152,3 +1152,25 @@ button:disabled{cursor:default;opacity:.62}
  .fav-editor .fav-editor-head{gap:5px}
  .fav-editor .fav-editor-head h2{font-size:.94rem}
 }
+.agenda-head{display:flex;align-items:center;justify-content:space-between}
+.agenda-head .link-button{font-size:.85rem;min-height:36px;font-weight:650}
+.agenda-segments.three{gap:4px;padding:4px}
+.agenda-segments.three button{min-width:0;min-height:53px;overflow-wrap:anywhere}
+.agenda-segments.three button.selected{font-weight:750}
+.agenda-event-clickable .agenda-caution{display:inline-block;margin:5px 0}
+.agenda-event .add-calendar{font-size:.9rem;min-height:44px}
+.header-count .header-updated{flex-basis:100%}
+.news-feed{gap:10px}
+.news-feed .news-intro h2{display:flex;align-items:baseline;gap:12px;margin:0;font-size:1.28rem}
+.news-intro h2 small{font-size:.77rem;letter-spacing:normal;font-weight:600}
+.feed-controls{border:1px solid var(--border);border-radius:14px;padding:0 12px;background:var(--panel)}
+.feed-controls summary{cursor:pointer;font-weight:720;padding:12px 0;font-size:.86rem}
+.feed-controls[open]{padding-bottom:10px}
+.feed-controls .news-filter-block{margin:0 0 12px}
+.feed-controls .jsm-feed-indicator{flex-wrap:wrap}
+.news-feed .agenda-countbar{margin:0}
+@media(max-width:355px){.agenda-segments.three button{font-size:.72rem}.agenda-head h2{font-size:1.15rem}}
+.jsm-native-image[hidden],.fav-editor [hidden]{display:none!important}
+.agenda-event[open] .agenda-recap{overflow-wrap:anywhere}
+.agenda-day{text-transform:none}
+.agenda-day::first-letter{text-transform:uppercase}

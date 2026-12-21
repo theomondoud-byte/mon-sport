@@ -1,24 +1,34 @@
-import {DEFAULT_FAVORITES,isDefaultSelection,shareParam,favoriteFromToken,customFavorite,MAX_FAVORITES} from './catalog.js?v=18.4.0';
+import {DEFAULT_FAVORITES,isDefaultSelection,parseShareParam,shareParam,favoriteFromToken,customFavorite,MAX_FAVORITES} from './catalog.js?v=18.4.0';
 import {MAX_PROFILES,countLabel,saveProfileChange} from './profiles.js?v=18.4.0';
 import {renderFavoritesEditor,renderResults,renderProfiles} from './favorites-editor.js?v=18.4.0';
 
 export function profileControls({session,storage,esc,render,open,close}){
  const {profile,favorites}=session;
+ let onboarding=false;
  let draft=[...favorites],name=profile.name,creating=false,editingName=false;
  let query='',sport='',limit=12,status='',error='',shared=session.pending,notice=session.adopted;
  const dirty=()=>creating||name!==profile.name||JSON.stringify(draft.map(f=>f.id))!==JSON.stringify(profile.ids);
  const allowDiscard=()=>!dirty()||confirm('Abandonner les modifications en attente ?');
  const reset=()=>{
-  draft=[...favorites];name=profile.name;creating=false;editingName=false;
+  onboarding=false;draft=[...favorites];name=profile.name;creating=false;editingName=false;
   query='';sport='';limit=12;status='';error='';
  };
- const start=(list,newProfile=false)=>{
+ const start=(list,newProfile=false,first=false)=>{
   if(!allowDiscard())return;
-  reset();draft=[...list];creating=newProfile;
+  reset();draft=[...list];creating=newProfile;onboarding=first;
   if(creating)name='';
   open();
   if(creating)document.querySelector('#profileName')?.focus();
  };
+ window.addEventListener('hashchange',()=>{
+  const token=new URLSearchParams(location.hash.slice(1)).get('f');
+  if(!token)return;
+  const list=parseShareParam(token);
+  if(!list.length)return;
+  shared=list;notice=false;
+  history.replaceState(null,'',location.pathname);
+  render();window.scrollTo({top:0});
+ });
  let leaving=false;
  window.addEventListener('beforeunload',event=>{
   if(!dirty()||leaving)return;
@@ -52,7 +62,7 @@ export function profileControls({session,storage,esc,render,open,close}){
   return html;
  }
  function settings(){
-  return renderProfiles({session,creating,name,editingName,esc})
+  return renderProfiles({session,creating,name,editingName,onboarding,esc})
    +renderFavoritesEditor({draft,query,sport,limit,dirty:dirty(),isDefault:isDefaultSelection(draft),status,esc});
  }
  async function share(list,button){
@@ -71,8 +81,7 @@ export function profileControls({session,storage,esc,render,open,close}){
   click('[data-share-app]',b=>share(null,b));
   click('[data-share-selection]',b=>share(favorites,b));
   click('#startPersonal',()=>{
-   start([]);
-   document.querySelector('#profileTools').open=true;
+   start([],false,true);
    document.querySelector('#favSearch')?.focus();
   });
   click('#keepDemo',()=>commit({action:'edit',name:profile.name,list:favorites}));

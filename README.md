@@ -15,11 +15,21 @@ Aucune inscription, aucune clé d'API : les favoris sont enregistrés dans le na
 | 🏆 **Classements** | ATP, WTA, Race, Next Gen, ITTF/WTT, Ligue 1, Liga, Ligue des champions, NBA. Favoris mis en évidence. |
 | 📰 **Articles** | Fil des 7 derniers jours : FFL, ESPN, Jeu, set et maths et médias RSS (avec le relais), filtrable par média. |
 
-Rien n'est à paramétrer : l'adresse du site affiche directement la sélection d'origine (20 favoris, `DEFAULT_FAVORITES` dans `catalog.js`) et le relais est fixé dans le code (`DEFAULT_WORKER_URL`).
+## Comment utiliser L’Épique à plusieurs
 
-**Personnalisation (V18.1)** : le bouton ⚙️ (ou « ⭐ N favoris ») de l'en-tête ouvre les Réglages et « Mes favoris » ; le bouton ℹ️ ouvre le mode d'emploi. On y ajoute des favoris depuis un catalogue (clubs de Ligue 1, LaLiga, Premier League, Serie A, Bundesliga, franchises NBA, joueurs et joueuses du classement ATP / WTA, sélections nationales de foot et de rugby) ou un favori libre (articles seulement). La sélection reste sur l'appareil (`localStorage`), sans compte. « Partager » envoie un lien `?f=…` : sur un appareil sans sélection il s'applique directement, sinon il est proposé. Trois niveaux de suivi : complet (programme vérifié à la main), automatique (ESPN / World Rugby), articles seulement. Le catalogue est régénéré par `node scripts/build-catalog.mjs`. Le bouton 🌙/☀️ de l'en-tête change le thème.
+- Sur des téléphones distincts, partager l’adresse du site avec « Inviter sans mes favoris ». Chacun choisit sa sélection au premier lancement ou garde les 20 favoris de démonstration.
+- Sur un même navigateur, ouvrir **Réglages → Nouveau profil**, donner un pseudo, choisir les favoris puis enregistrer. Toucher un profil pour basculer. La rubrique **Gérer mon profil** permet de le renommer ou de le supprimer si un autre existe.
+- Le navigateur garde au maximum 10 profils locaux de 1 à 40 favoris. Chacun retrouve sa sélection, ses lectures et sa dernière copie des résultats. Les relevés publics, les médias et le thème sont communs. La sélection personnelle de la V18 est reprise dans le premier profil.
+- Les profils sont accessibles aux personnes utilisant le même navigateur. Effacer les données du site supprime les profils. Aucun serveur de comptes, mot de passe, abonnement ou envoi de courriel n’est requis.
+- « Partager ma sélection » crée un lien `#f=…` contenant uniquement les identifiants des favoris et les noms saisis librement. Conserver ce lien permet de restaurer les favoris sur un autre navigateur. Les anciens liens `?f=…` restent acceptés. Chaque copie évolue indépendamment et le lien ne contient ni le pseudo ni les lectures.
 
-L'application s'ouvre instantanément avec les dernières données mémorisées, puis s'actualise en arrière-plan. Elle reste consultable hors connexion.
+Les trois niveaux de suivi sont complet (programme vérifié manuellement), automatique (ESPN ou World Rugby) et articles seulement (ajouts libres). Le catalogue se régénère avec `node scripts/build-catalog.mjs`.
+
+## Résultats et rappels
+
+La vue **Aujourd’hui** regroupe les directs, les événements programmés et les résultats du jour en heure locale. Pour les rencontres futures à heure connue, **Ajouter au calendrier** télécharge un fichier iCalendar avec un rappel 15 minutes avant le début. L’agenda de l’utilisateur gère ce rappel selon ses préférences. Les changements d’horaire ne sont pas synchronisés.
+
+L’interface est disponible dès l’ouverture. En cas de panne, les scores de la source concernée peuvent être conservés jusqu’à trois jours. Les relevés de tennis de plus de 36 heures sont séparés des statistiques et consultables dans une archive datée.
 
 ## Sources de données
 
@@ -48,7 +58,9 @@ Application statique en JavaScript natif (modules ES), sans framework ni étape 
 | `news-view.js`, `sports-articles.js`, `sports-media.js` | Fil d'actualités. |
 | `help-view.js` | Mode d'emploi (bouton ℹ️). |
 | `icons/` | Logo L'Épique : `icon.svg` (Android, plein cadre), `favicon.svg` (onglet), PNG 32/48/180/192/512. |
-| `catalog.js`, `favorites-editor.js`, `data/catalog-data.js` | Catalogue des favoris, sélection propre à l'appareil, lien de partage. |
+| `catalog.js`, `favorites-editor.js`, `data/catalog-data.js` | Catalogue et éditeur de favoris. |
+| `profiles.js`, `profile-ui.js` | Stockage local, profils et partage. |
+| `refresh-state.js`, `calendar.js` | Conservation des résultats et rappels iCalendar. |
 | `tennis-explorer.js` | Matchs Challenger / Coupe Davis lus par le relais, sans doublon ESPN. |
 | `tennis-history.js`, `audit-*.js`, `verified-*.js`, `coverage-v11.js` | Historiques et données vérifiées. |
 | `photos.js` | Portraits et logos des favoris. |
@@ -69,15 +81,20 @@ npm run check && npm test
 ```
 
 ```bash
+python3 -m pip install requests beautifulsoup4
 python3 -m unittest discover -s tests -p '*_py_test.py'
 ```
+
+### Test mobile facultatif
+
+Avec Playwright et Chromium installés, lancer `node tests/mobile.cjs`. Définir `CHROMIUM_PATH` pour utiliser un exécutable système et `SHOTS` pour enregistrer des captures dans un dossier existant. Les appels aux services sportifs sont simulés.
 
 ### Publier une nouvelle version
 
 Toute modification d'un fichier JS ou CSS doit changer la version, sinon les téléphones garderont l'ancien fichier en cache :
 
 ```bash
-node scripts/bump-version.mjs 16.4.0
+node scripts/bump-version.mjs 19.0.0
 ```
 
 Le script met à jour `version.js`, `package.json`, `index.html`, le cache de `sw.js` et tous les imports.

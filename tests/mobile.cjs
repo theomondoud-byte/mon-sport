@@ -1,0 +1,87 @@
+// Test facultatif avec Playwright. Réponses externes simulées, données locales réelles.
+const {chromium}=require('playwright'),fs=require('fs'),http=require('http'),path=require('path'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..');
+const server=http.createServer((req,res)=>{
+ let file=path.resolve(root,'.'+new URL(req.url,'http://localhost').pathname);
+ if(file===root)file+='/index.html';
+ if(!file.startsWith(root+'/')||!fs.statSync(file,{throwIfNoEntry:false})?.isFile()){res.writeHead(404);res.end();return}
+ res.setHeader('content-type',({js:'text/javascript',css:'text/css',html:'text/html',png:'image/png',svg:'image/svg+xml',json:'application/json'})[file.split('.').pop()]||'application/json');
+ res.end(fs.readFileSync(file))
+});
+server.listen(0,'127.0.0.1',async()=>{
+let b,p;
+try{
+ b=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
+ let ctx=await b.newContext({viewport:{width:375,height:750},timezoneId:'Europe/Paris',locale:'fr-FR',isMobile:true,hasTouch:true,permissions:['clipboard-read','clipboard-write']});
+ p=await ctx.newPage();
+ const errors=[],local='http://127.0.0.1:'+server.address().port+'/';
+ p.setDefaultTimeout(4500);
+ p.on('pageerror',err=>{errors.push(err.message);console.log('error',err.message)});
+ p.on('dialog',d=>d.accept());
+ await ctx.route(/^https:/,route=>route.abort());
+ await ctx.addInitScript(()=>{
+  const actual=window.fetch;window.calls=[];
+  window.fetch=async (url,...args)=>{
+   if(!String(url).startsWith('https://'))return actual(url,...args);
+   window.calls.push(String(url));
+   if(window.failure||!navigator.onLine)throw new TypeError('Simulation indisponible');
+   const events=String(url).includes('soccer/fra.1/scoreboard')?[-1,1].map(n=>({id:'7777'+n,date:new Date(Date.now()+n*3600000).toISOString(),competitions:[{status:{type:{completed:n<0,state:n<0?'post':'pre'}},competitors:[{homeAway:'home',team:{displayName:'Paris Saint-Germain'},score:3},{homeAway:'away',team:{displayName:n<0?'Club Test':'Club Demain'},score:2}]}]})):[];
+   if(String(url).includes('wp-json'))return Response.json([{
+    title:{rendered:'Une actualité de football'},date_gmt:new Date(Date.now()-60000).toISOString().slice(0,19),
+    link:'https://fflose.com/test-article',content:{rendered:'<p>Contenu de test.</p>'}
+   }]);
+   return Response.json({events,articles:[],matches:[]});
+  };
+ });
+ const check=async label=>{await p.waitForTimeout(300);
+  console.log(label,await p.locator('.header-count').innerText(),await p.evaluate(()=>document.documentElement.scrollWidth));
+  if(process.env.SHOTS)await p.screenshot({path:path.join(process.env.SHOTS,label+'.png')});
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),p.viewportSize().width);
+ };
+ const click=sel=>p.click(sel);
+ const done=async (sel='#favDone')=>{await Promise.all([p.waitForEvent('domcontentloaded'),click(sel)]);await p.waitForSelector('nav');await p.waitForSelector('#refresh:enabled')};
+ const state=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('lepique-profiles-v1')));
+ // Première visite et conservation du brouillon
+ await p.goto(local);await p.waitForSelector('nav');await check('welcome');
+ await click('#startPersonal');await check('start');
+ await p.fill('#favSearch','PSG');await click('[data-fav-add=psg]');await check('personal');
+ await click('[data-tab=semaine]');await click('.share-banner [data-open-favorites]');
+ assert.match(await p.locator('.fav-editor-head').innerText(),/1 \/ 40/);
+ await done();await check('psg');assert.equal((await state()).profiles[0].ids.join(','),'psg');
+ await click('[data-agenda-phase=today]');await check('today');
+ await click('[data-agenda-phase=future]');await p.locator('.agenda-event summary').first().click();await check('calendar');
+ const [download]=await Promise.all([p.waitForEvent('download'),click('[data-calendar]')]);
+ assert.match(fs.readFileSync(await download.path(),'utf8'),/TRIGGER:-PT15M/);
+ await click('[data-open-settings]');await click('#favShare');const shared=await p.evaluate(()=>navigator.clipboard.readText());
+ console.log('Lien',shared);assert.equal(shared,local+'#f=psg');
+ // Deux profils sur le même navigateur, lectures indépendantes
+ await click('#newProfile');await p.fill('#profileName','Léa');
+ await click('[data-sport=Football]');await p.fill('#favSearch','Arsenal');await p.locator('[data-fav-add]').first().click();
+ await check('new');await done();await check('arsenal');
+ assert.equal((await state()).profiles[1].name,'Léa');assert.ok(!((await p.locator('body').innerText()).includes('Club Test')));
+ await click('[data-tab=actualites]');await check('feed');await click('#feedControls summary');await check('filters');
+ await click('#feedControls summary');await p.locator('[data-mark-read]').first().click();await p.waitForSelector('.news-swipe-out',{state:'detached'});await click('[data-news-view=read]');assert.ok(await p.locator('.news-card').count());
+ await click('[data-open-settings]');await click('#profileTools summary');await p.fill('#profileName','Léa 2');
+ await done();assert.equal((await state()).profiles[1].name,'Léa 2');
+ await click('[data-open-settings]');await check('profiles');await done('[data-profile=first]');await check('switch');
+ await click('[data-tab=actualites]');await click('[data-news-view=read]');assert.equal(await p.locator('.news-card').count(),0);
+ await click('[data-tab=classements]');await click('[data-rank-select=atprace]');await check('archive');
+ // Panne des sources, puis réouverture hors ligne
+ await click('[data-tab=semaine]');await p.evaluate(()=>{window.failure=true;window.calls=[]});
+ await click('#refresh');await p.waitForSelector('#refresh:enabled');await check('retained');
+ assert.ok(await p.evaluate(()=>calls.length<40),'Requêtes de secours répétées');
+ await p.waitForFunction(async()=>!!(await navigator.serviceWorker.getRegistration())?.active);await ctx.setOffline(true);await p.reload();await p.waitForSelector('nav');await check('cached');
+ assert.match(await p.locator('body').innerText(),/Club Test/);
+ await ctx.setOffline(false);await p.waitForSelector('#refresh:enabled');
+ await p.setViewportSize({width:320,height:680});await click('[data-open-settings]');await check('narrow');await click('[data-theme-choice=dark]');await check('dark');
+ // Ancien lien et nouveau fragment ouvert dans le même onglet
+ await p.goto(local+'?f=xv-de-france');await p.waitForSelector('[data-import-new]');await click('[data-import-new]');await p.fill('#profileName','Luc');await done();assert.equal((await state()).profiles.length,3);
+ await click('[data-open-settings]');await click('#profileTools summary');await done('#deleteProfile');assert.equal((await state()).profiles.length,2);
+ await p.setViewportSize({width:1280,height:840});await check('large');
+ await p.setViewportSize({width:320,height:680});await check('mini');await click('[data-agenda-phase=today]');await check('miniToday');
+ await p.goto(local+'#f=victor-wembanyama');await p.waitForSelector('[data-shared-use]');await click('[data-shared-use]');await done();
+ assert.ok(await p.evaluate(()=>calls.some(c=>c.includes('basketball/nba/scoreboard'))));
+
+ assert.deepEqual(errors,[]);console.log('Parcours mobile validé');
+}catch(e){console.error(e);if(p)console.log((await p.locator('body').innerText()).slice(0,800));process.exitCode=1}finally{await b?.close();server.close()}
+})

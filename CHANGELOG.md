@@ -4,6 +4,18 @@ Les versions les plus récentes sont en haut. Le fonctionnement actuel de l'appl
 
 ---
 
+# L’Épique V19.0 — Profils et programme du jour
+
+- Jusqu’à 10 profils locaux par navigateur, chacun avec 1 à 40 favoris et ses propres lectures. Les favoris existants sont repris. Les profils sont accessibles sur l’appareil, sans compte distant ni synchronisation.
+- Choix de la sélection au premier lancement, navigation par sport, brouillon conservé entre les onglets et confirmation des changements de profil. Les erreurs de sauvegarde sont signalées.
+- Deux partages distincts pour inviter sur le site ou copier une sélection. Les anciens liens restent acceptés.
+- Affichage immédiat, historique chargé à la demande, vue Aujourd’hui et export iCalendar avec rappel de 15 minutes pour les horaires connus.
+- Calendriers des équipes de Wembanyama et de Mbappé disponibles quand le sportif est suivi seul. Les participations incertaines sont indiquées.
+- Derniers résultats conservés si leur source échoue, avec indication de fraîcheur. Les relevés de tennis de plus de 36 heures sont séparés du direct dans une archive datée.
+- Filtres du fil regroupés sous Sources et options. Vérifications mobiles dans `tests/mobile.cjs`.
+
+---
+
 # L'Épique V18.4 — audit du 10 décembre
 
 - **Tennis Explorer a fermé ses tableaux de matchs** (passage chez Flashscore) : il n'est plus interrogé. Le relais signale désormais une page sans matchs au lieu de renvoyer une liste vide en silence. Les matchs Challenger ne sont plus automatiques ; le circuit principal et la Next Gen restent couverts par ESPN.
