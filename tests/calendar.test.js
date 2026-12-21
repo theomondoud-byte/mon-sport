@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {eventCalendar} from '../calendar.js';
 import {makeAgenda,agendaMatches} from '../agenda-model.js';
+import {renderAgendaView} from '../agenda-ui.js';
 const now=new Date(2026,11,21,12);
 const fixture={status:'À venir',datePrecision:'heure',title:'Paris — Marseille',competition:'Ligue 1',key:'test',date:new Date(2026,11,21,21).toISOString()};
 test('Aujourd’hui respecte la date locale, les directs, le programme et les résultats',()=>{
@@ -29,5 +30,34 @@ test('Agenda iCalendar en UTC, rappel et échappement sans couper les accents',(
  assert.ok(ics.split('\r\n').every(line=>Buffer.byteLength(line)<=75));
  for(const state of [{datePrecision:'jour'},{isCompetition:true},{origin:{retained:true}},{live:true},{finished:true},{date:now.toISOString()}]){
   assert.equal(eventCalendar({...fixture,...state},now),null);
+ }
+});
+test('Le filtre sportif conserve les bons matchs et les bons absents dans les trois périodes',()=>{
+ const favorites=[{name:'PSG',sport:'Football'},{name:'Arthur Fils',sport:'Tennis'}];
+ const items=makeAgenda({teams:[
+  {home:'Paris',away:'Marseille',date:fixture.date,favorite:'PSG',status:'À venir',id:'espn-1'},
+  {home:'Fils',away:'Sinner',date:fixture.date,favorite:'Arthur Fils',status:'À venir',id:'tennis-1'}
+ ]});
+ const render=(phase,sport,pool=items)=>renderAgendaView({phase,sport,items:pool,favorites,esc:String,safeUrl:String,now});
+ for(const phase of ['past','today','future']){
+  const html=render(phase,'Football');
+  assert.match(html,/Marseille/);
+  assert.doesNotMatch(html,/Fils|Sinner/);
+ }
+ assert.match(render('past','Football'),/data-next-fixture/);
+ assert.doesNotMatch(render('past','Football',items.map(e=>({...e,origin:{retained:true}}))),/data-next-fixture/);
+ assert.doesNotMatch(render('past','Football',items.map(e=>({...e,datePrecision:'jour'}))),/data-next-fixture/);
+ assert.match(render('future','Sport retiré'),/Fils/);
+});
+test('En mode compact, les contenus du match restent accessibles en ouvrant la carte',()=>{
+ const items=makeAgenda({teams:[{home:'Paris',away:'Lille',date:new Date(now-3600000).toISOString(),
+  favorite:'PSG',status:'Terminé',homeScore:'3',awayScore:'2',id:'espn-22'}]});
+ const render=compact=>renderAgendaView({phase:'past',compact,items,favorites:[{name:'PSG',sport:'Football'}],
+  now,esc:String,safeUrl:String,mediaFor:()=>({facts:[{label:'Buteur',text:'Test de détail'}]})});
+ for(const compact of [false,true]){
+  const html=render(compact);
+  const position=html.indexOf('Test de détail');
+  assert.ok(position>0);
+  assert.equal(position>html.indexOf('</summary>'),compact);
  }
 });

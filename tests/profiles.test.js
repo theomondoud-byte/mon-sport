@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {openProfiles,saveProfileChange,readKey,snapshotKey,PROFILE_KEY} from '../profiles.js';
+import {openProfiles,saveProfileChange,readKey,compactKey,snapshotKey,PROFILE_KEY} from '../profiles.js';
 import {SELECTION_KEY,DEFAULT_FAVORITES,shareParam,customFavorite} from '../catalog.js';
 const storage=()=>{
  const map=new Map();
@@ -39,8 +39,10 @@ test('Dix profils maximum, nom unique, suppression ciblée et refus des écritur
  assert.throws(()=>add('Onze'),/10 profils/);
  const key=readKey(ten.profile.id);
  db.setItem(key,'lu');
+ db.setItem(compactKey(ten.profile.id),'1');
  saveProfileChange(db,ten,{action:'delete'});
  assert.equal(db.getItem(key),null);
+ assert.equal(db.getItem(compactKey(ten.profile.id)),null);
  assert.equal(openProfiles(db).state.profiles.length,9);
 });
 test('Partage vers un appareil neuf ou occupé, sans écrasement du profil',()=>{

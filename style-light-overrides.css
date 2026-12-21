@@ -27,3 +27,10 @@ button.header-count:hover,button.header-count:focus-visible{background:#0b1f3a10
 .profiles .danger,.fav-editor .danger{color:#9e2929}
 .rank-picker [aria-pressed=true],.mine-rank{color:#07593d;border-color:#14825c;background:#d9f3e8}
 .rank-person .rank-add b{color:#086348}
+.compact-toggle span{background:#667d8c}
+.compact-toggle span:after{background:white}
+.compact-toggle input:checked+span{background:#087753}
+.next-fixture{background:linear-gradient(115deg,#e1f6ef,#e6f0fa);border-color:#9fcfc9;color:#123445}
+.next-fixture small{color:#096044}
+.tabs button.active,.app-header-v11 #refresh{background:#087753;color:#fff}
+.app-header-v11 .icon-btn{color:#1f4257}

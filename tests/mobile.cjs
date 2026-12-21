@@ -47,13 +47,21 @@ try{
  const state=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('lepique-profiles-v1')));
  // Première visite et conservation du brouillon
  await p.goto(local);await p.waitForSelector('nav');await check('welcome');
+ await p.selectOption('#agendaSport','Football');await check('football');
+ assert.ok(await p.locator('[data-next-fixture]').count());
+ await p.selectOption('#agendaSport','Natation');await check('swimming');
+ assert.equal(await p.locator('[data-next-fixture]').count(),0);
+ await p.selectOption('#agendaSport','');
  await click('#startPersonal');await check('start');
  await p.fill('#favSearch','PSG');await click('[data-fav-add=psg]');await check('personal');
  await click('[data-tab=semaine]');await click('.share-banner [data-open-favorites]');
  assert.match(await p.locator('.fav-editor-head').innerText(),/1 \/ 40/);
  await done();await check('psg');assert.equal((await state()).profiles[0].ids.join(','),'psg');
+ await p.check('#compactAgenda');await check('compact');
+ assert.equal(await p.locator('.agenda-event summary .result-replay').count(),0);
+ await p.locator('.agenda-event summary').first().click();await p.waitForSelector('.agenda-recap .result-replay');await check('compactOpen');
  await click('[data-agenda-phase=today]');await check('today');
- await click('[data-agenda-phase=future]');await p.locator('.agenda-event summary').first().click();await check('calendar');
+ await click('[data-agenda-phase=past]');await click('[data-next-fixture]');await check('calendar');
  const [download]=await Promise.all([p.waitForEvent('download'),click('[data-calendar]')]);
  assert.match(fs.readFileSync(await download.path(),'utf8'),/TRIGGER:-PT15M/);
  await click('[data-open-settings]');await click('#favShare');const shared=await p.evaluate(()=>navigator.clipboard.readText());
@@ -61,7 +69,7 @@ try{
  // Deux profils sur le même navigateur, lectures indépendantes
  await click('#newProfile');await p.fill('#profileName','Léa');
  await click('[data-sport=Football]');await p.fill('#favSearch','Arsenal');await p.locator('[data-fav-add]').first().click();
- await check('new');await done();await check('arsenal');
+ await check('new');await done();await check('arsenal');assert.equal(await p.isChecked('#compactAgenda'),false);
  assert.equal((await state()).profiles[1].name,'Léa');assert.ok(!((await p.locator('body').innerText()).includes('Club Test')));
  await click('[data-tab=classements]');await p.waitForSelector('.mine-entry');await check('mineArsenal');
  assert.equal(await p.locator('.mine-entry').count(),1);assert.match(await p.locator('.mine-board').innerText(),/Arsenal/);
@@ -75,7 +83,7 @@ try{
  await click('#feedControls summary');await p.locator('[data-mark-read]').first().click();await p.waitForSelector('.news-swipe-out',{state:'detached'});await click('[data-news-view=read]');assert.ok(await p.locator('.news-card').count());
  await click('[data-open-settings]');await click('#profileTools summary');await p.fill('#profileName','Léa 2');
  await done();assert.equal((await state()).profiles[1].name,'Léa 2');
- await click('[data-open-settings]');await check('profiles');await done('[data-profile=first]');await check('switch');
+ await click('[data-open-settings]');await check('profiles');await done('[data-profile=first]');await check('switch');assert.equal(await p.isChecked('#compactAgenda'),true);
  await click('[data-tab=actualites]');await click('[data-news-view=read]');assert.equal(await p.locator('.news-card').count(),0);
  await click('[data-tab=classements]');await p.waitForSelector('.mine-entry');assert.match(await p.locator('.mine-board').innerText(),/PSG/);
  await click('.mine-entry');await p.fill('#rankSearch','psg');assert.equal(await p.locator('.rank-row:visible').count(),1);
@@ -86,7 +94,10 @@ try{
  await click('#refresh');await p.waitForSelector('#refresh:enabled');await check('retained');
  assert.ok(await p.evaluate(()=>calls.length<40),'Requêtes de secours répétées');
  await p.waitForFunction(async()=>!!(await navigator.serviceWorker.getRegistration())?.active);await ctx.setOffline(true);await p.reload();await p.waitForSelector('nav');await check('cached');
+ assert.equal(await p.locator('[data-next-fixture]').count(),0);
  assert.match(await p.locator('body').innerText(),/Club Test/);
+ await click('[data-tab=classements]');await p.waitForSelector('.mine-entry');await check('offlineRank');
+ assert.match(await p.locator('.mine-board').innerText(),/Copie enregistrée/);
  await ctx.setOffline(false);await p.waitForSelector('#refresh:enabled');
  await p.setViewportSize({width:320,height:680});await click('[data-open-settings]');await check('narrow');await click('[data-theme-choice=dark]');await check('dark');
  // Ancien lien et nouveau fragment ouvert dans le même onglet

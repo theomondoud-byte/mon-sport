@@ -19,7 +19,7 @@ import {auditEspn2026} from './audit-espn-2026.js?v=19.0.0';
 import {APP_LABEL,APP_VERSION} from './version.js?v=19.0.0';
 import {tennisExplorerItems} from './tennis-explorer.js?v=19.0.0';
 import {espnLeaguesFor,linkedTeamsFor,norm} from './catalog.js?v=19.0.0';
-import {openProfiles,readKey,snapshotKey,countLabel} from './profiles.js?v=19.0.0';
+import {openProfiles,readKey,snapshotKey,compactKey,countLabel} from './profiles.js?v=19.0.0';
 import {profileControls} from './profile-ui.js?v=19.0.0';
 import {renderHelp} from './help-view.js?v=19.0.0';
 const DEFAULT_WORKER_URL='https://mon-sport-api.theomondoud.workers.dev';
@@ -28,6 +28,8 @@ const shareToken=new URLSearchParams(location.hash.slice(1)).get('f')||new URLSe
 const session=openProfiles(appStorage,shareToken);
 if(shareToken&&!session.warning)try{history.replaceState(null,'',location.pathname);}catch{}
 const favorites=session.favorites, workerUrl=DEFAULT_WORKER_URL;
+let weekSport='',compactAgenda=false;
+try{compactAgenda=appStorage?.getItem(compactKey(session.profile.id))==='1';}catch{}
 document.title='L’Épique — '+countLabel(favorites.length)+' · '+APP_LABEL;
 registerLogos(favorites);registerCoverage(favorites);
 let relayStatus=null,active='semaine',loading=false,news=[],matches=[],individualResults=[],individualNotes=[],errors=[],scoreNotes=[],historyResults=tennisSnapshot2026(favorites),historyNotes=[],historyLoading=false,historyFilter=favorites.some(f=>f.name==='Moïse Kouamé')?'Moïse Kouamé':'Tous',historyAll=false,historyYear='2026',historyRequest=0,auditSelected='Moïse Kouamé',yearAudit=null,yearLoading=false,yearMessage='',weekPhase='past',favoritePhase='past',agendaFavorite=favorites[0]?.name||'',agendaExtended=[],agendaExtendedFor='',agendaExtendedPhase='',agendaExtendedLoading=false,agendaExtendedMessage='',agendaRequest=0,agendaCache=new Map(),photoMap={},photoRequest=0,rankingSelected='mine',rankQuery='',rankingsData={},rankingsLoading=false,rankAgeMax='',rankCountry='',newsSelectedSources=[],newsShowAll=false,eventMedia=new Map(),rawNews=[],newsReadView='unread',newsKeep=new Set(),tweetMedia=new Map();
@@ -71,7 +73,7 @@ function softRender(){
   return;
  }
  const focused=document.activeElement;
- if(focused&&focused.closest?.('#content')&&/^(INPUT|SELECT|TEXTAREA)$/.test(focused.tagName)){pendingRender=true;return;}
+ if(focused&&focused.type!=='checkbox'&&focused.closest?.('#content')&&/^(INPUT|SELECT|TEXTAREA)$/.test(focused.tagName)){pendingRender=true;return;}
  // Article ouvert ou vidéo affichée : l'écran n'est pas recréé sous les yeux du lecteur.
  if(document.querySelector('#content .news-fulltext:not([hidden]), #content .result-video-slot>*, #content .result-recap-full:not([hidden]), #content details.agenda-event[open]')){pendingRender=true;return;}
  pendingRender=false;render();
@@ -82,7 +84,16 @@ const app=document.querySelector('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=s=>{try{const u=new URL(s);return ['https:','http:'].includes(u.protocol)?u.href:'#'}catch{return '#'}};
 const date=s=>{if(!s)return '';const d=new Date(s);return Number.isNaN(d.valueOf())?s:d.toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};
-const tabs=[['semaine','📅 Résultats'],['favori','👤 Favoris'],['classements','🏆 Classements'],['actualites','📰 Articles']];
+const tabs=[['semaine','Résultats'],['favori','Favoris'],['classements','Classements'],['actualites','Articles']];
+const iconPaths={
+ semaine:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM8 3v4m8-4v4M3 10h18M8 15h2m4 0h2',
+ favori:'M12 2.8l2.9 6 6.6.9-4.8 4.7 1.2 6.5-5.9-3.1-5.9 3.1 1.2-6.5-4.8-4.7 6.6-.9Z',
+ classements:'M6 3h12v5a6 6 0 0 1-12 0ZM6 5H2v1q0 6 6 6m10-7h4v1q0 6-6 6m-4 2v5m-4 2h8',
+ actualites:'M5 3h15v16q0 2-2 2H5q-2 0-2-2V7h3m0 13V3m4 5h6m-6 4h6m-6 4h4',
+ aide:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 11v5m0-9v.4',
+ reglages:'M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10M11 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0Zm6 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0Zm-6 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z'
+};
+const navIcon=id=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+iconPaths[id]+'"/></svg>';
 function resultHtml(){
  if(loading&&!matches.length)return '<p class="muted">Récupération des résultats…</p>';
  const notes=scoreNotes.length?`<div class="notice"><strong>Couverture des résultats :</strong><br>${scoreNotes.map(esc).join('<br>')}</div>`:'';
@@ -516,6 +527,7 @@ function agendaPage(){
  return renderAgendaView({
   view:active==='favori'?'favori':'semaine',
   phase:active==='favori'?favoritePhase:weekPhase,
+  sport:weekSport,compact:compactAgenda,
   favorite:agendaFavorite,favorites,items:agendaItems(),rankings:rankingsData,
   loading,extendedLoading:active==='favori'&&agendaExtendedLoading,
   extendedError:active==='favori'?agendaExtendedMessage:'',
@@ -678,12 +690,12 @@ function render(){
   +'<button type="button" class="header-count" data-open-favorites aria-label="Modifier mes favoris">⭐ '+esc(session.profile.name)+' · '+countLabel(favorites.length)
   +'<small class="header-updated">'+updateLabel()+'</small></button></div>'
   +'<div class="header-actions">'
-  +'<button type="button" class="button refresh-btn icon-btn'+(active==='aide'?' current':'')+'" data-open-help aria-label="Mode d’emploi" title="Mode d’emploi">ℹ️</button>'
-  +'<button type="button" class="button refresh-btn icon-btn'+(active==='reglages'?' current':'')+'" data-open-settings aria-label="Réglages : mes favoris, apparence" title="Réglages">⚙️</button>'
+  +'<button type="button" class="button refresh-btn icon-btn'+(active==='aide'?' current':'')+'" data-open-help aria-label="Mode d’emploi" title="Mode d’emploi">'+navIcon('aide')+'</button>'
+  +'<button type="button" class="button refresh-btn icon-btn'+(active==='reglages'?' current':'')+'" data-open-settings aria-label="Réglages : mes favoris, apparence" title="Réglages">'+navIcon('reglages')+'</button>'
   +'<button id="refresh" class="button refresh-btn" '+(loading?'disabled':'')+' aria-label="Actualiser les résultats">'+(loading?'…':'↻')+'</button></div></header>'
   +(!navigator.onLine?'<div class="connection-notice" role="status">📴 Hors connexion : données conservées disponibles, actualisation suspendue.</div>':'')
   +'<nav class="tabs" aria-label="Navigation principale">'+tabs.map(([id,label])=>
-    '<button type="button" data-tab="'+id+'" aria-current="'+(id===active?'page':'false')+'" class="'+(id===active?'active':'')+'"><span class="tab-icon" aria-hidden="true">'+label.split(' ')[0]+'</span><span>'+label.split(' ').slice(1).join(' ')+'</span></button>').join('')+'</nav>'
+    '<button type="button" data-tab="'+id+'" aria-current="'+(id===active?'page':'false')+'" class="'+(id===active?'active':'')+'">'+navIcon(id)+'<span>'+label+'</span></button>').join('')+'</nav>'
   +(partial&&!loading&&navigator.onLine?'<div role="status" class="connection-notice">Actualisation partielle. Certaines sources sont indisponibles.</div>':'')
   +(cacheWarning?'<div role="status" class="connection-notice">Stockage indisponible. Certaines données ne seront pas conservées hors ligne.</div>':'')
   +profiles.banner(active)
@@ -1063,6 +1075,26 @@ function bindContent(){
  });
  document.querySelectorAll('[data-view-ranking]').forEach(el=>el.onclick=()=>showBoard(el.dataset.viewRanking));
 
+ const sportPicker=document.querySelector('#agendaSport');
+ if(sportPicker)sportPicker.onchange=()=>{weekSport=sportPicker.value;render();};
+ const allSports=document.querySelector('[data-all-sports]');
+ if(allSports)allSports.onclick=()=>{weekSport='';render();};
+ const compact=document.querySelector('#compactAgenda');
+ if(compact)compact.onchange=()=>{
+  compactAgenda=compact.checked;
+  try{appStorage.setItem(compactKey(session.profile.id),compactAgenda?'1':'0');}catch{cacheWarning=true;}
+  render();
+  document.querySelector('#compactAgenda')?.focus({preventScroll:true});
+ };
+ const preview=document.querySelector('[data-next-fixture]');
+ if(preview)preview.onclick=()=>{
+  weekPhase='future';render();
+  const card=Array.from(document.querySelectorAll('[data-event-detail]')).find(el=>el.dataset.eventDetail===preview.dataset.nextFixture);
+  if(card){
+   card.open=true;card.querySelector('summary').focus({preventScroll:true});
+   card.scrollIntoView({block:'center'});
+  }
+ };
  document.querySelectorAll('[data-agenda-phase]').forEach(button=>button.onclick=()=>{
   if(active==='favori'){
    favoritePhase=button.dataset.agendaPhase;

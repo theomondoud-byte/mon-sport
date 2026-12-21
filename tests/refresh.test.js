@@ -17,7 +17,9 @@ test('Un échec conserve uniquement les sources touchées, sans prolonger leur �
 });
 test('Copie hors ligne liée à la sélection, périmée après trois jours',()=>{
  const storage={getItem:()=>JSON.stringify({selection:'A',saved:now,matches:[first],individualResults:[],news:[]})};
- assert.equal(readSnapshot(storage,'key','A',now).matches.length,1);
+ const cached=readSnapshot(storage,'key','A',now);
+ assert.deepEqual(cached.matches,[{...first,retained:true,observedAt:now}]);
+ assert.deepEqual(reconcileResults(cached.matches,[first],new Set(),now),[first]);
  assert.equal(readSnapshot(storage,'key','B',now),null);
  assert.equal(readSnapshot(storage,'key','A',now+MAX_AGE+1),null);
 });

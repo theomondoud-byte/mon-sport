@@ -8,6 +8,7 @@ const initial=(list=DEFAULT_FAVORITES)=>({active:'first',profiles:[{id:'first',n
 const cleanName=name=>String(name||'').trim().replace(/\s+/g,' ').slice(0,24);
 export const profileKey=(id,key)=>id==='first'?key:key+':'+id;
 export const readKey=id=>profileKey(id,'monsport-read-v1');
+export const compactKey=id=>profileKey(id,'lepique-compact-v1');
 export const snapshotKey=id=>profileKey(id,'monsport-snapshot-v1');
 export const countLabel=n=>n+' favori'+(n===1?'':'s');
 
@@ -83,6 +84,7 @@ export function saveProfileChange(storage,session,{action,id,name,list}){
   storage.removeItem(SELECTION_KEY);
   if(action==='delete'){
    storage.removeItem(readKey(profile.id));storage.removeItem(snapshotKey(profile.id));
+   storage.removeItem(compactKey(profile.id));
   }
  }catch{}
 }

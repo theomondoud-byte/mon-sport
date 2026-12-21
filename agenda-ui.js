@@ -56,6 +56,7 @@ function eventHtml(item,esc,safeUrl,photos,chosen,extras={}){
   ?'Du '+dateLabel(item.date,{day:'numeric',month:'short'})+' au '+dateLabel(item.endDate,{day:'numeric',month:'short',year:'numeric'})
   :readableDate(item);
  // Cadre vert / rouge / ambre : uniquement si tous les favoris concernés ont le même verdict.
+ const scheduled=timing&&item.status==='À venir'&&!item.isCompetition&&!item.pendingResult&&!item.finished&&!item.live;
  const verdicts=[...new Set(item.favorites.map(name=>matchVerdict(item,name)).filter(Boolean))];
  const frame=item.finished&&verdicts.length===1?' verdict-'+({V:'win',D:'loss',N:'draw'})[verdicts[0]]
   :item.finished&&item.resultRank===1?' verdict-win':'';
@@ -68,18 +69,19 @@ function eventHtml(item,esc,safeUrl,photos,chosen,extras={}){
   :'<h4>'+esc(recap.title)+'</h4><p>'+esc(recap.text)+'</p>'+stats+(flags?'<div class="agenda-meta">'+flags+'</div>':'')+'<p class="agenda-recap-note">'+esc(recap.caveat)+'</p>';
  return '<details class="agenda-event'+frame+'" data-event-detail="'+esc(item.key)+'">'
    +'<summary class="agenda-event-clickable">'
-   +extra.hero
+   +(extras.compact?'':extra.hero)
    +'<div class="agenda-event-top"><div class="agenda-people">'+people+'</div>'
    +(item.finished?'':'<span class="agenda-status '+(item.pendingResult?'pending':item.live?'live':'upcoming')+'">'+esc(state)+'</span>')+'</div>'
    +(item.origin?.retained?'<small class="agenda-caution">Dernier relevé le '+esc(dateLabel(item.origin.observedAt,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))+'</small>':'')
    +(item.uncertainParticipation?'<small class="agenda-caution">Match de son équipe · présence non confirmée</small>':'')
    +'<h3>'+esc(item.title)+'</h3>'
-   +'<div class="agenda-scoreline"><strong>'+esc(scoreText)+'</strong>'+(timing?'<span>'+esc(timing)+'</span>':'')+'</div>'
+   +'<div class="agenda-scoreline"><strong>'+esc(scheduled?timing:scoreText)+'</strong>'+(timing&&!scheduled?'<span>'+esc(timing)+'</span>':'')+'</div>'
    +'<div class="agenda-detail">'+esc([item.competition,item.round].filter(Boolean).join(' · '))+'</div>'
-   +extra.html
+   +(extras.compact?'':extra.html)
    +'<div class="agenda-open-hint"><span>'+(item.pendingResult?'Voir la source':item.isCompetition?'Voir le programme':played?(/cycl/i.test(String(item.type||''))?'Classement':'Statistiques'):'Détails')+'</span><span aria-hidden="true">⌄</span></div>'
    +'</summary>'
    +'<div class="agenda-recap">'
+   +(extras.compact?extra.hero+extra.html:'')
    +(canSchedule(item,extras.now)?'<button type="button" class="button add-calendar" data-calendar>Ajouter au calendrier</button><p class="agenda-recap-note">Fichier .ics avec rappel 15 min avant, selon ton agenda. Les changements d’horaire ne sont pas synchronisés.</p>':'')
    +about
    +'<div class="detail-live-slot" aria-live="polite"></div>'
@@ -161,8 +163,18 @@ function placeholderMissing(missing,esc,safeUrl,now){
      +(url?' <a href="'+esc(safeUrl(url))+'" target="_blank" rel="noopener noreferrer">Source ↗</a>':'')+'</li>';
    }).join('')+'</ul></details>';
 }
+// Seuls les matchs avec un horaire exploitable ouvrent directement la fiche du rappel.
+function nextFixture(items,now,esc){
+ const next=agendaMatches(items,{view:'semaine',phase:'future',now}).find(e=>canSchedule(e,now));
+ if(!next)return '';
+ const day=dateLabel(next.date,{weekday:'short',day:'numeric',month:'short'});
+ return '<button class="next-fixture" type="button" data-next-fixture="'+esc(next.key)+'">'
+  +'<span><small>Prochain match programmé</small><strong>'+esc(next.title)+'</strong></span>'
+  +'<time datetime="'+esc(next.date)+'">'+esc(day)+'<b>'+esc(readableDate(next))+'</b></time>'
+  +'<span aria-hidden="true">›</span></button>';
+}
 export function renderAgendaView({
- view='semaine',phase='future',favorite='',favorites=[],items=[],loading=false,
+ view='semaine',phase='future',favorite='',favorites=[],items=[],loading=false,sport='',compact=false,
  extendedLoading=false,extendedError='',notes=[],photos={},rankings={},esc,safeUrl,now=new Date(),summaryFor=null,mediaFor=null
 }){
  const single=view==='favori';
@@ -171,11 +183,16 @@ export function renderAgendaView({
  const stats=single&&phase==='stats';
  const periodPhase=stats?'past':phase;
  const periodWindow=agendaWindow(view,periodPhase,now);
- const cards=stats?[]:agendaMatches(items,{view,phase:periodPhase,favorite:single?chosen:null,now});
+ const sports=[...new Set(favorites.map(f=>f.sport).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
+ const filtered=!single&&sports.length>1&&sports.includes(sport);
+ const selection=filtered?favorites.filter(f=>f.sport===sport):favorites;
+ const names=new Set(selection.map(f=>f.name));
+ const pool=filtered?items.filter(item=>item.favorites.some(f=>names.has(f))):items;
+ const cards=stats?[]:agendaMatches(pool,{view,phase:periodPhase,favorite:single?chosen:null,now});
  const today=phase==='today';
  const period=today?dateLabel(now,{day:'numeric',month:'long'}):dateLabel(periodWindow.from,{day:'numeric',month:'short',year:'numeric'})
   +' — '+dateLabel(periodWindow.to,{day:'numeric',month:'short',year:'numeric'});
- const header='<div class="agenda-head"><h2>'+(single?'Favoris':'Tous mes favoris')+'</h2>'
+ const header='<div class="agenda-head"><h2>'+(single?'Favoris':filtered?esc(sport):'Tous mes favoris')+'</h2>'
   +'<button type="button" class="link-button" data-open-favorites>Modifier</button></div>';
  const select=single?'<div class="agenda-controls"><label class="agenda-label" for="agendaFavorite">Choisir mon favori</label>'
   +'<select id="agendaFavorite" class="agenda-select">'+favorites.map(f=>
@@ -193,21 +210,28 @@ export function renderAgendaView({
   +'<button type="button" data-agenda-phase="future" aria-pressed="'+(phase==='future')+'" class="'+(phase==='future'?'selected':'')+'">À venir <small>'+(single?'2 mois':'7 jours')+'</small></button>'
   +(single?'<button type="button" data-agenda-phase="stats" aria-pressed="'+stats+'" class="'+(stats?'selected':'')+'">Statistiques <small>sources</small></button>':'')
   +'</div>';
+ const sportFilter=!single&&sports.length>1?'<select id="agendaSport" aria-label="Filtrer par sport"><option value="">Tous les sports</option>'
+  +sports.map(s=>'<option value="'+esc(s)+'" '+(s===sport?'selected':'')+'>'+esc(s)+'</option>').join('')+'</select>':'';
+ const toolbar=stats?'':'<div class="agenda-toolbar">'+sportFilter
+  +'<label class="compact-toggle"><input type="checkbox" id="compactAgenda" '+(compact?'checked':'')+'><span aria-hidden="true"></span>Vue compacte</label></div>';
+ const preview=!single&&phase==='past'&&!cards.some(e=>e.live)?nextFixture(pool,now,esc):'';
  const progress=(loading||extendedLoading)?'<div class="agenda-progress" role="status"><span class="agenda-spinner"></span>'
   +esc(single?'Vérification des résultats du favori…':'Actualisation des rencontres…')+'</div>':'';
  const error=extendedError?'<div class="agenda-caution-note">'+esc(extendedError)+'</div>':'';
- const count='<div class="agenda-countbar"><strong>'+cards.length+' événement'+(cards.length!==1?'s':'')+' retrouvé'+(cards.length!==1?'s':'')+'</strong>'
+ const count='<div class="agenda-countbar"><strong>'+cards.length+' événement'+(cards.length!==1?'s':'')+'</strong>'
   +'<span>'+esc(period)+'</span></div>';
- const missing=single||loading?[]:agendaCoverage(favorites,cards).missing;
+ const missing=single||loading?[]:agendaCoverage(selection,cards).missing;
  const groups=today?[
   {label:'En direct',items:cards.filter(e=>e.live)},
   {label:'Au programme',items:cards.filter(e=>!e.live&&!e.finished&&!e.pendingResult)},
   {label:'Résultats',items:cards.filter(e=>e.finished||e.pendingResult)}
  ].filter(g=>g.items.length):groupAgenda(cards);
+ const extras={summaryFor,mediaFor,now,compact,sportOf:Object.fromEntries(favorites.map(f=>[f.name,f.sport]))};
  const details=groups.map(g=>'<section class="agenda-day-group"><h3 class="agenda-day">'+esc(g.label||fullDay(g.day))+'</h3>'
-  +g.items.map(e=>eventHtml(e,esc,safeUrl,photos,single?chosen:null,{summaryFor,mediaFor,now,sportOf:Object.fromEntries(favorites.map(f=>[f.name,f.sport]))})).join('')+'</section>').join('');
+  +g.items.map(e=>eventHtml(e,esc,safeUrl,photos,single?chosen:null,extras)).join('')+'</section>').join('');
  const empty=which?.level==='articles'?'<div class="agenda-empty"><h3>Suivi des articles uniquement</h3><p>Ce favori libre n’a pas de calendrier automatique.</p><button class="button ghost" data-goto="actualites">Consulter les articles</button></div>':!cards.length&&!loading&&!extendedLoading?'<div class="agenda-empty"><div class="agenda-empty-icon">📅</div>'
   +(today?'<h3>Aucun événement trouvé aujourd’hui</h3><button class="button ghost" data-agenda-phase="future">Voir les 7 prochains jours</button>':'<h3>Aucun événement trouvé</h3><p>Les sources peuvent être incomplètes.</p>')
+  +(filtered?'<button class="button ghost" type="button" data-all-sports>Voir tous les sports</button>':'')
   +(single?'<a href="'+esc(safeUrl(auditInfo(chosen).url))+'" target="_blank" rel="noopener noreferrer">Vérifier le calendrier source ↗</a>':'')+'</div>':'';
  const reliability=notes.length?'<details class="agenda-missing"><summary>État des sources</summary>'
   +'<p>'+notes.map(esc).join('<br>')+'</p></details>':'';
@@ -218,7 +242,7 @@ export function renderAgendaView({
  const sources=verification?'<details class="agenda-missing"><summary>Sources · '+esc(verification.level)+'</summary>'
   +'<p>'+esc(verification.scope)+'</p><a href="'+esc(safeUrl(verification.url))+'" target="_blank" rel="noopener noreferrer">'
   +esc(verification.source)+' ↗</a></details>':'';
- return '<section class="agenda-shell">'+header+select+picture+segments+extraNext
+ return '<section class="agenda-shell'+(compact?' compact-agenda':'')+'">'+header+select+picture+segments+toolbar+preview+extraNext
   +(stats?progress+error+renderFavoriteStats({favorite:chosen,favoriteData:which,now,rankings,esc,safeUrl}):
     count+progress+error+(details||empty)+placeholderMissing(missing,esc,safeUrl,now)+reliability)
   +sources

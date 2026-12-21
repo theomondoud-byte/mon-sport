@@ -18,7 +18,9 @@ export function readSnapshot(storage,key,selection,now=Date.now()){
   if(!data||data.selection!==selection||!Number.isFinite(data.saved)||now-data.saved>MAX_AGE)return null;
   if(![data.matches,data.individualResults,data.news].every(Array.isArray))return null;
   for(const field of ['matches','individualResults']){
-   data[field]=data[field].filter(row=>!row.retained||now-row.observedAt<=MAX_AGE);
+   // Avant la première réponse, un score en cache n'est pas un direct confirmé.
+   data[field]=data[field].filter(row=>!row.retained||now-row.observedAt<=MAX_AGE)
+    .map(row=>({...row,retained:true,observedAt:row.observedAt||data.saved}));
   }
   return data;
  }catch{return null;}
