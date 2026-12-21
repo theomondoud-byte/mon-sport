@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-wta-live",
-  "fetchedAt": "2026-12-20T21:34:19.555035+00:00",
+  "fetchedAt": "2026-12-21T05:35:30.505097+00:00",
   "rows": [
     {
       "rank": 1,
@@ -906,7 +906,7 @@
     {
       "rank": 56,
       "name": "Clara Tauson",
-      "age": 23,
+      "age": 24,
       "country": "DEN",
       "livePoints": 1074,
       "careerHigh": "12",
@@ -2397,7 +2397,7 @@
     {
       "rank": 144,
       "name": "Carol Lee",
-      "age": 24,
+      "age": 25,
       "country": "USA",
       "livePoints": 539,
       "careerHigh": "136",
