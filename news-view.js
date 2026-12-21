@@ -1,6 +1,6 @@
-import {sportInfo,sourceImage} from './sports-media.js?v=18.4.0';
-import {filterSportsNews} from './sports-articles.js?v=18.4.0';
-import {sourceIcon} from './source-icons.js?v=18.4.0';
+import {sportInfo,sourceImage} from './sports-media.js?v=19.0.0';
+import {filterSportsNews} from './sports-articles.js?v=19.0.0';
+import {sourceIcon} from './source-icons.js?v=19.0.0';
 // L'Épique — fil chronologique, sélection de sources et lecture intégrée.
 const HOUR=3600000;
 const DAY=24*HOUR;
