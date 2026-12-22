@@ -1,15 +1,13 @@
-import {articleLanguage,languageOf,readerLine,cleanBlocks} from './article-reader.js?v=20.0.0';
-import {canSchedule} from './calendar.js?v=20.0.0';
-import {sourceIcon} from './source-icons.js?v=20.0.0';
-import {sportInfo} from './sports-media.js?v=20.0.0';
+import {canSchedule} from './calendar.js?v=20.1.0';
+import {sportInfo} from './sports-media.js?v=20.1.0';
 // L'Épique V8 — deux agendas, portrait des sportifs, verdicts et résumés.
-import {agendaMatches,agendaWindow,groupAgenda,agendaCoverage} from './agenda-model.js?v=20.0.0';
-import {auditInfo} from './audit-2026.js?v=20.0.0';
-import {matchVerdict,summaryForMatch} from './match-details.js?v=20.0.0';
-import {renderFavoriteStats} from './stats-view.js?v=20.0.0';
-import {photoInitials} from './photos.js?v=20.0.0';
-import {nextCompetitionNote} from './verified-program.js?v=20.0.0';
-import {coverageFor} from './coverage-v11.js?v=20.0.0';
+import {agendaMatches,agendaWindow,groupAgenda,agendaCoverage} from './agenda-model.js?v=20.1.0';
+import {auditInfo} from './audit-2026.js?v=20.1.0';
+import {matchVerdict,summaryForMatch} from './match-details.js?v=20.1.0';
+import {renderFavoriteStats} from './stats-view.js?v=20.1.0';
+import {photoInitials} from './photos.js?v=20.1.0';
+import {nextCompetitionNote} from './verified-program.js?v=20.1.0';
+import {coverageFor} from './coverage-v11.js?v=20.1.0';
 const dateLabel=(date,opts)=>new Date(date).toLocaleDateString('fr-FR',opts);
 const readableDate=(item)=>{
  return item.datePrecision==='heure'?new Date(item.date).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'';
@@ -89,45 +87,19 @@ function eventHtml(item,esc,safeUrl,photos,chosen,extras={}){
    +'<div class="agenda-recap-source">'+esc(recap.source)+' '+sourceLink+'</div></div>'
    +'</details>';
 }
-// Résumé d'article et replay pour un résultat terminé.
-function resultExtrasHtml(item,esc,safeUrl,{summaryFor,mediaFor}={}){
+// Faits de jeu et vidéo du match, sans article de presse.
+function resultExtrasHtml(item,esc,safeUrl,{mediaFor}={}){
  if(!item.finished||item.pendingResult||item.isCompetition)return {hero:'',html:''};
- const article=summaryFor?.(item);
  const media=mediaFor?.(item)||{};
  // 1. L'essentiel, en français, tiré de la feuille de match.
  const facts=(media.facts||[]).filter(f=>f&&f.text);
- let summary=facts.length?'<dl class="result-facts">'+facts.map(f=>'<div><dt>'+esc(f.label)+'</dt><dd>'+esc(f.text)+'</dd></div>').join('')+'</dl>':'';
- // 2. Article de presse sur ce match.
- if(article&&(article.excerpt||article.title)){
-  const snippet=readerLine(article.excerpt)||article.title;
-  const english=(languageOf(snippet)||articleLanguage(article))==='en';
-  summary+='<div class="result-summary"><p'+(english?' lang="en" data-auto':'')+'>'+esc(snippet)+'</p>'
-   +'<a class="result-summary-source" href="'+esc(safeUrl(article.link))+'" target="_blank" rel="noopener noreferrer" data-stop>'+sourceIcon(article.source,esc,'small')+esc(article.source)+' · Lire l’article ↗</a></div>';
- }
- // 3. Compte rendu ESPN du match, lisible en entier dans la carte.
- const recap=media.recap;
- if(recap&&(recap.excerpt||recap.paragraphs?.length)){
-  const paragraphs=cleanBlocks((recap.paragraphs||[]).map(text=>({type:'p',text})),{title:recap.title});
-  const full=paragraphs.length>0;
-  const excerpt=readerLine(recap.excerpt);
-  summary+='<div class="result-summary result-recap">'
-   +(excerpt&&excerpt!==readerLine(article?.excerpt)?'<p lang="en" data-auto>'+esc(excerpt)+'</p>':'')
-   +'<div class="result-recap-actions">'
-   +(full?'<button type="button" class="result-recap-toggle" data-toggle-recap data-stop>'+sourceIcon('ESPN',esc,'small')+'<span>Lire le compte rendu complet</span></button>'
-    :'<a class="result-summary-source" href="'+esc(safeUrl(recap.link))+'" target="_blank" rel="noopener noreferrer" data-stop>'+sourceIcon('ESPN',esc,'small')+'ESPN ↗</a>')
-   +'</div>'
-   +(full?'<div class="result-recap-full" lang="en" hidden><h5>'+esc(recap.title)+'</h5>'+paragraphs.map(p=>'<p>'+esc(p.text)+'</p>').join('')
-     +'<a class="result-summary-source" href="'+esc(safeUrl(recap.link))+'" target="_blank" rel="noopener noreferrer" data-stop>Source : ESPN ↗</a></div>':'')
-   +'</div>';
- }
+ const summary=facts.length?'<dl class="result-facts">'+facts.map(f=>'<div><dt>'+esc(f.label)+'</dt><dd>'+esc(f.text)+'</dd></div>').join('')+'</dl>':'';
  const video=(media.videos||[]).find(v=>v.src);
  const page=(media.videos||[]).find(v=>v.page);
  const q=encodeURIComponent(String(item.title||'').replace(/—/g,' ')+' résumé '+new Date(item.date).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}));
  const youtube=media.youtube;
- // Grande photo de la rencontre : photo du compte rendu, de l'article, ou
- // vignette du résumé vidéo. Si une vidéo existe, toucher la photo la lance.
  const https=u=>/^https:\/\//.test(String(u||''))?String(u):'';
- const image=https(recap?.image)||https(article?.image)||https(video?.poster)||(youtube?.id?'https://i.ytimg.com/vi/'+youtube.id+'/hqdefault.jpg':'');
+ const image=https(video?.poster)||(youtube?.id?'https://i.ytimg.com/vi/'+youtube.id+'/hqdefault.jpg':'');
  const playAttrs=video
   ?'data-play-video="'+esc(video.src)+'" data-video-page="'+esc(safeUrl(video.page||''))+'" data-poster="'+esc(video.poster||'')+'"'
   :youtube?.id?'data-youtube-id="'+esc(youtube.id)+'" data-youtube-alt="'+esc((youtube.alternatives||[]).map(v=>v.id).join(','))+'"':'';
@@ -180,7 +152,7 @@ function nextFixture(items,now,esc){
 }
 export function renderAgendaView({
  view='semaine',phase='future',favorite='',favorites=[],items=[],loading=false,sport='',compact=false,
- extendedLoading=false,extendedError='',notes=[],photos={},rankings={},esc,safeUrl,now=new Date(),summaryFor=null,mediaFor=null
+ extendedLoading=false,extendedError='',notes=[],photos={},rankings={},esc,safeUrl,now=new Date(),mediaFor=null
 }){
  const single=view==='favori';
  const which=single?(favorites.find(f=>f.name===favorite)||favorites[0]):null;
@@ -194,8 +166,7 @@ export function renderAgendaView({
  const names=new Set(selection.map(f=>f.name));
  const pool=filtered?items.filter(item=>item.favorites.some(f=>names.has(f))):items;
  const cards=stats?[]:agendaMatches(pool,{view,phase:periodPhase,favorite:single?chosen:null,now});
- const today=phase==='today';
- const period=today?dateLabel(now,{day:'numeric',month:'long'}):dateLabel(periodWindow.from,{day:'numeric',month:'short',year:'numeric'})
+ const period=dateLabel(periodWindow.from,{day:'numeric',month:'short',year:'numeric'})
   +' — '+dateLabel(periodWindow.to,{day:'numeric',month:'short',year:'numeric'});
  const header='<div class="agenda-head"><h2>'+(single?'Favoris':filtered?esc(sport):'Tous mes favoris')+'</h2>'
   +'</div>';
@@ -209,9 +180,8 @@ export function renderAgendaView({
    +'<p>'+esc(which?.sport||'Sport')+'</p>'
    +(image?.creditUrl?'<a href="'+esc(safeUrl(image.creditUrl))+'" target="_blank" rel="noopener noreferrer">Image · crédit ↗</a>':'')
    +'</div><button type="button" class="link-button favorite-press" data-favorite-articles>Ses articles</button></div>':'';
- const segments='<div class="agenda-segments three" role="group" aria-label="Afficher les matchs ou les statistiques">'
+ const segments='<div class="agenda-segments '+(single?'three':'two')+'" role="group" aria-label="Afficher les matchs ou les statistiques">'
   +'<button type="button" data-agenda-phase="past" aria-pressed="'+(phase==='past')+'" class="'+(phase==='past'?'selected':'')+'">En cours et passés <small>'+(single?'12 mois':'7 jours')+'</small></button>'
-  +(single?'':'<button type="button" data-agenda-phase="today" aria-pressed="'+today+'" class="'+(today?'selected':'')+'">Aujourd’hui<small>'+esc(dateLabel(now,{day:'numeric',month:'short'}))+'</small></button>')
   +'<button type="button" data-agenda-phase="future" aria-pressed="'+(phase==='future')+'" class="'+(phase==='future'?'selected':'')+'">À venir <small>'+(single?'2 mois':'7 jours')+'</small></button>'
   +(single?'<button type="button" data-agenda-phase="stats" aria-pressed="'+stats+'" class="'+(stats?'selected':'')+'">Statistiques <small>sources</small></button>':'')
   +'</div>';
@@ -222,16 +192,12 @@ export function renderAgendaView({
  const count='<div class="agenda-countbar"><strong>'+cards.length+' événement'+(cards.length!==1?'s':'')+'</strong>'
   +'<span>'+esc(period)+'</span></div>';
  const missing=single||loading?[]:agendaCoverage(selection,cards).missing;
- const groups=today?[
-  {label:'En direct',items:cards.filter(e=>e.live)},
-  {label:'Au programme',items:cards.filter(e=>!e.live&&!e.finished&&!e.pendingResult)},
-  {label:'Résultats',items:cards.filter(e=>e.finished||e.pendingResult)}
- ].filter(g=>g.items.length):groupAgenda(cards);
- const extras={summaryFor,mediaFor,now,compact,sportOf:Object.fromEntries(favorites.map(f=>[f.name,f.sport]))};
+ const groups=groupAgenda(cards);
+ const extras={mediaFor,now,compact,sportOf:Object.fromEntries(favorites.map(f=>[f.name,f.sport]))};
  const details=groups.map(g=>'<section class="agenda-day-group"><h3 class="agenda-day">'+esc(g.label||fullDay(g.day))+'</h3>'
   +g.items.map(e=>eventHtml(e,esc,safeUrl,photos,single?chosen:null,extras)).join('')+'</section>').join('');
  const empty=which?.level==='articles'?'<div class="agenda-empty"><h3>Suivi des articles uniquement</h3><p>Ce favori libre n’a pas de calendrier automatique.</p></div>':!cards.length&&!loading&&!extendedLoading?'<div class="agenda-empty"><div class="agenda-empty-icon">📅</div>'
-  +(today?'<h3>Aucun événement trouvé aujourd’hui</h3><button class="button ghost" data-agenda-phase="future">Voir les 7 prochains jours</button>':'<h3>Aucun événement trouvé</h3><p>Les sources peuvent être incomplètes.</p>')
+  +'<h3>Aucun événement trouvé</h3><p>Les sources peuvent être incomplètes.</p>'
   +(filtered?'<p>La sélection du sport se trouve dans Paramètres.</p>':'')
   +(single?'<a href="'+esc(safeUrl(auditInfo(chosen).url))+'" target="_blank" rel="noopener noreferrer">Vérifier le calendrier source ↗</a>':'')+'</div>':'';
  const reliability=notes.length?'<details class="agenda-missing"><summary>État des sources</summary>'

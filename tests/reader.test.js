@@ -57,14 +57,16 @@ test('Les deux langues figurent dans le fil et sur la fiche du favori, sans rég
  assert.equal(matchSummaryArticle({title:'Paris Saint-Germain — Monaco',date:now.toISOString(),favorites:['PSG']},args.news,favorites)?.link,english.link);
  assert.deepEqual(renderNewsView({...args,unreadOnly:true,selectedSources:['ESPN']}),['espn.com/test']);
 });
-test('Un texte anglais sous un titre français reste accessible et les résumés sont traduisibles',()=>{
+test('Le lecteur traduit le texte et les résultats restent sans article',()=>{
  const html=renderReader({text:english.excerpt},{title:french.title,esc});
  assert.doesNotMatch(html,/<details|Afficher le texte anglais/);
  assert.match(html,/lang="en"><p>The team won/);
  const result={key:'psg',date:now.toISOString(),day:'2026-12-10',favorites:['PSG'],finished:true,title:'Paris — Monaco',score:'2 – 0'};
  const page=renderAgendaView({phase:'past',items:[result],favorites,esc,safeUrl:String,now,
-  summaryFor:()=>english,mediaFor:()=>({recap:english})});
- assert.match(page,/lang="en" data-auto>The team won/);
+  summaryFor:()=>english,mediaFor:()=>({recap:english,facts:[{label:"Buteur",text:"Doublé de Paris"}]})});
+ assert.doesNotMatch(page,/The team won|PSG beats|data-agenda-phase="today"|data-toggle-recap|result-summary/);
+ assert.match(page,/Doublé de Paris/);
+ assert.equal(page.match(/data-agenda-phase=/g).length,2);
  assert.doesNotMatch(page,/id="compactAgenda"|data-open-favorites/);
 });
 test('Traduction intégrée automatique, requêtes identiques partagées et cache local',async()=>{

@@ -11,7 +11,7 @@ Aucune inscription, aucune clé d'API : les favoris sont enregistrés dans le na
 | Onglet | Contenu |
 | --- | --- |
 | 📰 **Articles** | Accueil, fil de la semaine, traduction automatique sur l’appareil, lecteur plein écran, historique de lecture. |
-| 📅 **Résultats** | Matchs en direct, résultats et programme à sept jours, vue du jour, filtre par sport et vue compacte. |
+| 📅 **Résultats** | Matchs en direct, résultats et programme à sept jours, filtre par sport et vue compacte. |
 | 👤 **Favoris** | Historique sur un an, programme, statistiques sourcées, lien vers son classement et les articles qui le citent. |
 | 🏆 **Classements** | Bilan par profil, ATP, WTA, Race, Next Gen, ITTF/WTT, Ligue 1, Liga, Premier League, Serie A, Bundesliga, Ligue des champions, NBA Est et Ouest. |
 | **Paramètres** | Profils, favoris, sources, affichage, partage, maintenance et mode d’emploi. |
@@ -34,7 +34,7 @@ Sur la fiche d’un favori, **Ses articles** montre les titres reçus qui le men
 
 ## Langue et lecture des articles
 
-Les titres, extraits et comptes rendus en anglais sont traduits automatiquement en français dès leur affichage. Les paragraphes sont traduits à l’ouverture du lecteur. « Source » renvoie vers l’éditeur pour vérifier le texte, les noms et les scores. La détection peut se tromper, notamment sur un titre très court. Les médias suivis et les règles de sélection du fil se règlent dans **Paramètres → Articles et sources**.
+Les titres et extraits en anglais sont traduits automatiquement en français dès leur affichage. Les paragraphes sont traduits à l’ouverture du lecteur. « Source » renvoie vers l’éditeur pour vérifier le texte, les noms et les scores. La détection peut se tromper, notamment sur un titre très court. Les médias suivis et les règles de sélection du fil se règlent dans **Paramètres → Articles et sources**.
 
 Le lecteur nettoie les contenus reçus du relais et les copies déjà enregistrées. Il retire les encarts identifiés, dédoublonne les paragraphes et propose le lien de l’éditeur. Les extraits et résultats restent consultables en cas d’échec de la lecture intégrée. Un échec ne valide pas la lecture.
 
@@ -42,9 +42,9 @@ La traduction utilise l’API Translator du navigateur si la paire anglais-fran�
 
 ## Résultats et rappels
 
-Dans **Paramètres → Affichage et résultats**, le filtre de sport s’applique aux trois périodes de l’agenda. La **Vue compacte** est mémorisée par profil. Les résumés et vidéos restent accessibles en ouvrant la carte. Le raccourci vers le prochain match exclut les horaires imprécis ou en attente de vérification.
+Dans **Paramètres → Affichage et résultats**, le filtre de sport s’applique aux deux périodes de l’agenda. La **Vue compacte** est mémorisée par profil. Les statistiques et les vidéos restent accessibles en ouvrant la carte. Le raccourci vers le prochain match exclut les horaires imprécis ou en attente de vérification.
 
-La vue **Aujourd’hui** regroupe les directs, les événements programmés et les résultats du jour en heure locale. Pour les rencontres futures à heure connue, **Ajouter au calendrier** télécharge un fichier iCalendar avec un rappel 15 minutes avant le début. L’agenda de l’utilisateur gère ce rappel selon ses préférences. Les changements d’horaire ne sont pas synchronisés.
+Les rencontres du jour figurent dans **En cours et passés** ou **À venir** selon leur état. Pour les rencontres futures à heure connue, **Ajouter au calendrier** télécharge un fichier iCalendar avec un rappel 15 minutes avant le début. L’agenda de l’utilisateur gère ce rappel selon ses préférences. Les changements d’horaire ne sont pas synchronisés.
 
 L’interface est disponible dès l’ouverture. En cas de panne, les scores de la source concernée peuvent être conservés jusqu’à trois jours. Les relevés de tennis de plus de 36 heures sont séparés des statistiques et consultables dans une archive datée.
 
@@ -58,6 +58,8 @@ L’interface est disponible dès l’ouverture. En cas de panne, les scores de 
 - **World Rugby** (via le relais, `/api/rugby-live`) : matchs du XV de France — résultats des 8 derniers jours, direct et 60 jours à venir.
 - **Calendrier vérifié** (`verified-program.js`) : événements que les API ne donnent pas (natation, tennis de table, Next Gen, Coupe Davis…), avec leur source, et `NEXT_NOTES` : prochaine échéance connue de chaque favori, affichée quand rien n'est programmé. À revoir à chaque changement de favoris (un test l'exige).
 - **CyclingDB** (via le relais, `/api/race-result`) : classements cyclistes (top 10 et temps).
+- **Presse sportive**. Toutes les six heures, le script `scripts/refresh_press.py` collecte les titres, extraits courts et liens de Rugbyrama, Tennis Majors, BeBasket, Foot Mercato, RFI Sports, HandNews, BBC Sport, Cyclingnews et SwimSwam. La sélection se fait sur l’appareil. Les articles marqués « Extrait » renvoient à l’éditeur pour le texte complet, parfois réservé aux abonnés. La découverte propose au maximum un titre supplémentaire par média dans les sports suivis. Elle se désactive dans **Paramètres → Articles et sources**.
+- **Publications X**. À l’ouverture d’un article, si le relais ne fournit aucun média, le navigateur demande à FxTwitter, puis au besoin à VxTwitter, les médias associés à l’identifiant public de la publication. Ces services reçoivent l’adresse IP de l’appareil et l’identifiant du post. Le lien vers X reste disponible si la photo ou la vidéo est inaccessible.
 - **Relais Cloudflare** (facultatif, `worker/index.js`) : flux RSS (Tennis Actu, Franceinfo, Basket USA, TrashTalk, Cyclism'Actu), recherche d'actualités et lecture des articles, sans problème de CORS.
 
 ## Architecture
@@ -72,7 +74,7 @@ Application statique en JavaScript natif (modules ES), sans framework ni étape 
 | `sw.js` | Service worker : précache versionné, hors connexion. |
 | `agenda-*.js`, `event-details.js`, `match-details.js` | Résultats, programme et comptes rendus. |
 | `rankings-view.js`, `stats-view.js`, `sports-profiles.js` | Classements et statistiques. |
-| `edition.css`, `news-view.js`, `article-reader.js`, `translation*.js`, `sports-articles.js`, `sports-media.js` | Fil, lecteur et traduction locale des articles. |
+| `edition.css`, `news-view.js`, `article-reader.js`, `translation*.js`, `sports-articles.js`, `sports-media.js`, `social-media.js` | Fil, lecteur et traduction locale des articles. |
 | `help-view.js` | Mode d’emploi dans Paramètres. |
 | `icons/` | Logo L'Épique : `icon.svg` (Android, plein cadre), `favicon.svg` (onglet), PNG 32/48/180/192/512. |
 | `catalog.js`, `favorites-editor.js`, `data/catalog-data.js` | Catalogue et éditeur de favoris. |
@@ -111,7 +113,7 @@ Avec Playwright et Chromium installés, lancer `node tests/mobile.cjs`. Définir
 Toute modification d'un fichier JS ou CSS doit changer la version, sinon les téléphones garderont l'ancien fichier en cache :
 
 ```bash
-node scripts/bump-version.mjs 20.0.0
+node scripts/bump-version.mjs 20.1.0
 ```
 
 Le script met à jour `version.js`, `package.json`, `index.html`, le cache de `sw.js` et tous les imports.
@@ -125,6 +127,8 @@ node scripts/build-light-theme.mjs
 ## Déploiement
 
 - **GitHub Pages** : publication automatique depuis `main` (`.github/workflows/deploy.yml`), et après chaque collecte (toutes les 6 heures, `atp-live.yml`).
+- **Presse sportive**. Toutes les six heures, le script `scripts/refresh_press.py` collecte les titres, extraits courts et liens de Rugbyrama, Tennis Majors, BeBasket, Foot Mercato, RFI Sports, HandNews, BBC Sport, Cyclingnews et SwimSwam. La sélection se fait sur l’appareil. Les articles marqués « Extrait » renvoient à l’éditeur pour le texte complet, parfois réservé aux abonnés. La découverte propose au maximum un titre supplémentaire par média dans les sports suivis. Elle se désactive dans **Paramètres → Articles et sources**.
+- **Publications X**. À l’ouverture d’un article, si le relais ne fournit aucun média, le navigateur demande à FxTwitter, puis au besoin à VxTwitter, les médias associés à l’identifiant public de la publication. Ces services reçoivent l’adresse IP de l’appareil et l’identifiant du post. Le lien vers X reste disponible si la photo ou la vidéo est inaccessible.
 - **Relais Cloudflare** : déployer `worker/` (`wrangler deploy`) ; son adresse est `DEFAULT_WORKER_URL` dans `src.js`.
 - Sur une PWA déjà installée : lien **Vérifier les mises à jour** dans **Paramètres → Application** pour récupérer immédiatement une nouvelle version.
 

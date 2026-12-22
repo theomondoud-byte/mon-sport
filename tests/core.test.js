@@ -895,8 +895,8 @@ test('Android : les posts se chargent indépendamment des scores ESPN',async()=>
  const app=await readFile(new URL('../src.js',import.meta.url),'utf8');
  assert.match(app,/let jeuSetMathsPosts=readAvailableJeuSetMathsNews\(\)/);
  assert.match(app,/function loadJeuSetMathsPosts\(\)/);
- assert.match(app,/news:\[\.\.\.news,\.\.\.jeuSetMathsPosts\]/);
- assert.match(app,/refresh\(\),\s*loadJeuSetMathsPosts\(\),\s*refreshHistory\(\)/);
+ assert.match(app,/news:\[\.\.\.news,\.\.\.jeuSetMathsPosts,\.\.\.extra\]/);
+ assert.match(app,/refresh\(\),\s*loadPress\(\),\s*loadJeuSetMathsPosts\(\),\s*refreshHistory\(\)/);
  const sw=await readFile(new URL('../sw.js',import.meta.url),'utf8');
  assert.match(sw,/\.\/data\/jeu-set-et-maths\.json/);
  assert.match(sw,/\.\/data\/jeu-set-et-maths-bundle\.js\?v=/);
@@ -1407,7 +1407,7 @@ test('V17.2 : vrais logos pour FFL et Jeu, set et maths',async()=>{
  assert.match(sourceIcon('Tennis Actu',x=>String(x)),/>TA<\/span>/);
 });
 
-test('V17.2 : carte de résultat — cadre selon le verdict, grande photo, détails sans texte superflu',async()=>{
+test('V17.2 : carte de résultat — cadre selon le verdict, vidéos et statistiques sans presse',async()=>{
  const {renderAgendaView}=await import('../agenda-ui.js');
  const favorites=[{name:'PSG',sport:'Football',apiName:'Paris Saint Germain'}];
  const base={key:'k',date:'2026-11-12T19:45:00Z',day:'2026-11-12',finished:true,favorite:'PSG',favorites:['PSG'],competition:'Ligue 1',type:'team',source:'ESPN (Ligue 1)'};
@@ -1419,7 +1419,7 @@ test('V17.2 : carte de résultat — cadre selon le verdict, grande photo, déta
  const loss=render({...base,title:'Paris Saint-Germain — Lens',score:'0 – 2',origin:{home:'Paris Saint-Germain',away:'Lens',homeScore:'0',awayScore:'2'}},
   {recap:{title:'Lens stun PSG',excerpt:'Lens won.',link:'https://www.espn.com/x',image:'https://a.espncdn.com/photo/x.jpg',paragraphs:[]}});
  assert.match(loss,/class="agenda-event verdict-loss"/);
- assert.match(loss,/<div class="result-hero"><img class="result-hero-image"[^>]*src="https:\/\/a\.espncdn\.com\/photo\/x\.jpg"/);
+ assert.doesNotMatch(loss,/result-hero|Lens won|result-summary|data-toggle-recap|espncdn/);
  assert.match(render({...base,title:'Paris Saint-Germain — Nice',score:'1 – 1',origin:{home:'Paris Saint-Germain',away:'Nice',homeScore:'1',awayScore:'1'}}),/class="agenda-event verdict-draw"/);
  // Textes génériques retirés des résultats joués.
  for(const html of [win,loss])assert.doesNotMatch(html,/Résumé du résultat|La rencontre .* est terminée|Résumé factuel construit|Articles sur cette rencontre|Compte rendu sportif/);

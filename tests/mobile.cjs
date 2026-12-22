@@ -19,6 +19,7 @@ try{
  p.on('pageerror',err=>{errors.push(err.message);console.log('error',err.message)});
  p.on('dialog',d=>d.accept());
  await ctx.route(/^https:/,route=>route.abort());
+ await ctx.route('https://fflose.com/fixture.png',route=>route.fulfill({contentType:'image/png',body:fs.readFileSync(path.join(root,'icons/icon-192.png'))}));
  await ctx.addInitScript(()=>{
   const actual=window.fetch;window.calls=[];
   // Simuler le traducteur local, sans téléchargement de modèle.
@@ -27,9 +28,14 @@ try{
    create:async()=>({translate:async text=>text.startsWith('Arsenal')?'Arsenal bat Liverpool en coupe':'Les joueurs ont marqué trois buts en première période.',destroy:()=>{}})
   }});
   window.fetch=async (url,...args)=>{
+   if(String(url).includes('data/press.json'))return Response.json([]);
    if(!String(url).startsWith('https://'))return actual(url,...args);
    window.calls.push(String(url));
    if(window.failure||!navigator.onLine)throw new TypeError('Simulation indisponible');
+   if(String(url).includes('/api/tweets'))return Response.json({tweets:{'2134388461100838948':{media:[]}}});
+   if(String(url).startsWith('https://api.fxtwitter.com/status/'))return Response.json({tweet:{media:{all:[{
+    type:'video',url:'https://fred-x.global.ssl.fastly.net/amplify_video/123/vid/a.mp4?tag=29'
+   }]}}});
    if(String(url).includes('/api/sports-news'))return Response.json({articles:[
     {title:'Arsenal beats Liverpool in the cup',sport:'Football',source:'ESPN',date:new Date(Date.now()-60000).toISOString(),
      link:'https://espn.com/test-in-english'},
@@ -51,7 +57,9 @@ try{
     link:'https://fflose.com/test-arsenal',content:{rendered:'<nav>Menu</nav><p>Le derby a tenu toutes ses promesses.</p><div class="newsletter"><div>Message parasite</div></div><p>Les supporters ont fêté ce succès.</p>'}
    },{
     title:{rendered:'Une actualité de football'},date_gmt:new Date(Date.now()-60000).toISOString().slice(0,19),
-    link:'https://fflose.com/test-article',content:{rendered:'<p>Contenu de test.</p>'}
+    link:'https://fflose.com/test-article',jetpack_featured_media_url:'https://fflose.com/fixture.png',
+    excerpt:{rendered:'Contenu de test. Second paragraphe…'},
+    content:{rendered:'<p>Contenu de test.</p><p>Second paragraphe complet.</p><blockquote class="twitter-tweet"><p>Le doublé</p><a href="https://x.com/girondins/status/2134388461100838948">Date</a></blockquote>'}
    }]);
    return Response.json({events,articles:[],matches:[]});
   };
@@ -74,6 +82,21 @@ try{
  assert.equal(await p.locator('[data-news-source],#refresh,#compactAgenda,#checkUpdates').count(),0);
  const share=await p.evaluate(()=>(document.querySelector('.sections').getBoundingClientRect().top-document.querySelector('.stories').getBoundingClientRect().top)/innerHeight);
  console.log('Part du fil',share);assert.ok(share>=.87);
+ const illustrated=p.locator('.news-link-card:has(img[src*="fixture.png"])');
+ const mark=await illustrated.locator('.news-mark').boundingBox();
+ const thumb=await illustrated.locator('.article-visual').boundingBox();
+ assert.ok(mark.x+mark.width<=thumb.x||mark.y>=thumb.y+thumb.height,'La coche recouvre la photo');
+ await illustrated.locator('h3').click();
+ await p.waitForSelector('dialog .news-tweet video');
+ assert.equal(await p.locator('dialog .news-excerpt').count(),0);
+ assert.equal(await p.locator('dialog .article-thumb-image').count(),0);
+ assert.ok(await p.evaluate(()=>{
+  const rect=s=>document.querySelector(s).getBoundingClientRect();
+  const cover=rect('dialog .reader-cover');
+  return cover.height>0&&rect('#reader-title').bottom<=cover.top&&cover.bottom<=rect('dialog .reader-original p').top;
+ }));
+ await check('fflReader');
+ await click('[data-back]');await p.waitForSelector('dialog',{state:'detached'});
  await settings('appearance');
  await p.selectOption('#agendaSport','Football');await click('[data-tab=semaine]');await check('football');
  assert.ok(await p.locator('[data-next-fixture]').count());
@@ -88,7 +111,8 @@ try{
  await settings('appearance');await p.check('#compactAgenda');await click('[data-tab=semaine]');await check('compact');
  assert.equal(await p.locator('.agenda-event summary .result-replay').count(),0);
  await p.locator('.agenda-event summary').first().click();await p.waitForSelector('.agenda-recap .result-replay');await check('compactOpen');
- await click('[data-agenda-phase=today]');await check('today');
+ assert.equal(await p.locator('[data-agenda-phase]').count(),2);
+ assert.equal(await p.locator('[data-agenda-phase=today],.result-summary,.event-editorial').count(),0);
  await click('[data-agenda-phase=past]');await click('[data-next-fixture]');await check('calendar');
  const [download]=await Promise.all([p.waitForEvent('download'),click('[data-calendar]')]);
  assert.match(fs.readFileSync(await download.path(),'utf8'),/TRIGGER:-PT15M/);
@@ -121,21 +145,32 @@ try{
  await p.waitForSelector('dialog .reader-original p[lang=fr]');
  const reader=p.locator('dialog');
  assert.doesNotMatch(await reader.innerText(),/Publicité|newsletter|Facebook|three goals/);
- assert.match(await reader.innerText(),/trois buts/);await check('translated');
+ assert.match(await reader.innerText(),/trois buts/);
+ assert.equal(await reader.locator('.reader-label').count(),0);
+ assert.ok(await reader.evaluate(el=>el.clientHeight===innerHeight));
+ await check('translated');
  await p.keyboard.press('Escape');await p.waitForSelector('dialog',{state:'detached'});
  await click('[data-all-news]');assert.match(await p.locator('.news-feed').innerText(),/Une actualité de football/);
  await check('feed');await settings('feedControls');await check('filters');
+ await p.uncheck('#newsDiscover');
+ assert.equal(await p.isChecked('#newsDiscover'),false);
  await click('[data-news-source=FFL]');await click('[data-tab=actualites]');
  assert.doesNotMatch(await p.locator('.news-feed').innerText(),/Liverpool/);
  await settings('feedControls');await click('#newsSourcesAll');await click('[data-tab=actualites]');
  await p.locator('[data-mark-read]').first().click();await p.waitForSelector('.news-swipe-out',{state:'detached'});await click('[data-news-view=read]');assert.ok(await p.locator('.news-card').count());
  await settings();await click('#profileTools summary');await p.fill('#profileName','Léa 2');
  await done();assert.equal((await state()).profiles[1].name,'Léa 2');
- await settings();await check('profiles');await done('[data-profile=first]');await check('switch');await settings('appearance');assert.equal(await p.isChecked('#compactAgenda'),true);
+ await settings('feedControls');assert.equal(await p.isChecked('#newsDiscover'),false);
+ await settings();await check('profiles');await done('[data-profile=first]');await check('switch');
+ await settings('feedControls');assert.equal(await p.isChecked('#newsDiscover'),true);
+ await settings('appearance');assert.equal(await p.isChecked('#compactAgenda'),true);
  await click('[data-tab=actualites]');
  assert.equal(await p.locator('[data-language-switch]').count(),0);
  await click('[data-read-article*="franceinfo.fr"]');await p.waitForSelector('[data-dismiss]');await check('emptyReader');
- await click('[data-dismiss]');await click('[data-news-view=read]');assert.equal(await p.locator('.news-card').count(),0);
+ await click('[data-dismiss]');await click('[data-news-view=read]');
+ assert.equal(await p.locator('.news-card').count(),1);
+ assert.match(await p.locator('.news-card').innerText(),/Une actualité de football/);
+ assert.doesNotMatch(await p.locator('.news-card').innerText(),/Franceinfo|Liverpool/);
  await click('[data-tab=classements]');await p.waitForSelector('.mine-entry');assert.match(await p.locator('.mine-board').innerText(),/PSG/);
  await click('.mine-entry');await p.fill('#rankSearch','psg');assert.equal(await p.locator('.rank-row:visible').count(),1);
  await click('[data-rank-favorite]');await p.waitForSelector('.stat-rank-card');
@@ -155,7 +190,7 @@ try{
  await p.goto(local+'?f=xv-de-france');await p.waitForSelector('[data-import-new]');await click('[data-import-new]');await p.fill('#profileName','Luc');await done();assert.equal((await state()).profiles.length,3);
  await settings();await click('#profileTools summary');await done('#deleteProfile');assert.equal((await state()).profiles.length,2);
  await p.setViewportSize({width:1280,height:840});await check('large');
- await p.setViewportSize({width:320,height:680});await check('mini');await click('[data-tab=semaine]');await click('[data-agenda-phase=today]');await check('miniToday');
+ await p.setViewportSize({width:320,height:680});await check('mini');await click('[data-tab=semaine]');await click('[data-agenda-phase=future]');await check('miniFuture');
  await p.goto(local+'#f=victor-wembanyama');await p.waitForSelector('[data-shared-use]');await click('[data-shared-use]');await done();
  assert.ok(await p.evaluate(()=>calls.some(c=>c.includes('basketball/nba/scoreboard'))));
 

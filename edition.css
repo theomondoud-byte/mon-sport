@@ -46,7 +46,9 @@ button {color:inherit}
  aspect-ratio:1/1;border-radius:6px;overflow:hidden;margin:2px 0 0;background:var(--wash)
 }
 .stories .news-link-card .article-thumb-image {border-radius:0;width:100%;height:100%;object-fit:cover}
-.stories .news-link-card>.article-visual .article-image-fallback {display:none}
+.stories .news-link-card>.club-crest {background:var(--wash)}
+.stories .news-link-card>.club-crest img {object-fit:contain;padding:7%}
+.stories .news-swipe:first-child .club-crest img {padding:9%}
 .stories .news-link-card .news-text {grid-area:1/1;padding:0;gap:8px;align-self:center}
 .stories .news-link-card .news-text .news-card-top {padding:0;justify-content:flex-start;gap:9px;flex-wrap:wrap}
 .stories .news-link-card .news-sport {padding:0;font-size:.66rem;color:var(--clay);letter-spacing:.085em;text-transform:uppercase;background:none;font-weight:800}
@@ -56,14 +58,16 @@ button {color:inherit}
  margin:0;text-wrap:pretty;overflow-wrap:anywhere;hyphens:auto
 }
 .stories .news-link-card .news-excerpt {color:var(--quiet);font-size:.93rem;line-height:1.5;margin:0;-webkit-line-clamp:3}
-.stories .news-meta,.reading .byline {display:flex;align-items:center;gap:7px;min-height:25px;flex-wrap:wrap;padding-right:24px}
+.stories .news-meta,.reading .byline {display:flex;align-items:center;gap:7px;min-height:28px;flex-wrap:wrap}
 .stories .news-source,.reading .news-source,.stories .news-favorite {
  font:550 .715rem/1.35 system-ui;color:var(--quiet);letter-spacing:0;border:0;background:none;
  display:inline-flex;align-items:center;gap:5px;padding:0;border-radius:0;margin:0
 }
 .stories .news-source .source-icon,.reading .news-source .source-icon {--size:17px}
 .stories .news-favorite:before {content:"·"}
-.stories .news-read-inline {min-height:28px;display:inline-flex;align-items:center;gap:6px;color:var(--clay);font-size:.76rem;font-weight:700;padding:0;border:none;background:none;border-radius:0}
+.stories .news-text .news-meta {position:relative;padding-right:42px}
+.stories .news-meta .news-mark {inset:50% 0 auto auto;transform:translateY(-50%)}
+.stories .news-read-inline {margin-left:auto;min-height:30px;display:inline-flex;align-items:center;gap:6px;color:var(--clay);font-size:.76rem;font-weight:700;padding:0;border:none;background:none;border-radius:0}
 .stories .news-read-inline span {font-size:1.05rem}
 .stories .news-mark {top:auto;bottom:13px;right:0;width:32px;height:32px;color:var(--quiet);border:1px solid var(--rule);font-size:.85rem;font-weight:550;background:var(--paper)}
 .stories .news-mark:hover {background:var(--wash);color:var(--clay)}
@@ -71,11 +75,8 @@ button {color:inherit}
 .stories .news-swipe:first-child .news-text {grid-area:auto;gap:10px}
 .stories .news-swipe:first-child .article-visual {grid-area:auto;aspect-ratio:1.9;max-height:39vh;margin:0}
 .stories .news-swipe:first-child h3 {font-size:clamp(1.72rem,6.9vw,2.6rem);letter-spacing:-.04em;line-height:1.07}
-.stories .news-swipe:first-child .news-meta {padding-right:40px}
-.stories .news-swipe:first-child .news-read-inline {margin-left:auto}
 .stories .news-swipe:not(:first-child) .news-link-card:has(>.article-visual-empty,>.image-failed) {grid-template-columns:1fr}
 .stories .news-swipe:not(:first-child) .news-link-card :is(.article-visual-empty,.image-failed) {display:none}
-.stories .news-swipe:not(:first-child) .news-text .news-meta {padding-right:36px}
 .stories .news-swipe:not(:first-child) .news-favorite {display:none}
 .stories .news-swipe:not(:first-child) .news-excerpt {display:none}
 .stories .jsm-native-card {display:flex;flex-direction:column;align-items:stretch}
@@ -106,6 +107,21 @@ button {color:inherit}
  content:"";position:absolute;width:4%;aspect-ratio:1;top:56%;left:62%;border-radius:100%;
  background:radial-gradient(circle at 30% 25%,#fdfac7,#f8eb73 33%,#d1cc31 70%);box-shadow:6px 9px 5px #44261075
 }
+/* Terrain vu des tribunes pour la couverture football sans photographie. */
+.stories .news-link-card>.sport-football:is(.image-failed,.article-visual-empty) {
+ background:linear-gradient(115deg,#07392f55,transparent 65%),repeating-linear-gradient(117deg,#167459 0 11%,#1a805d 11% 22%)
+}
+.stories .sport-football:is(.image-failed,.article-visual-empty)::before {
+ width:48%;height:72%;inset:14% auto auto 26%;box-sizing:border-box;transform:skewX(-27deg);border-radius:50%;
+ border:2px solid #fffce5d9;box-shadow:none;background:none
+}
+.stories .sport-football:is(.image-failed,.article-visual-empty)::after {
+ width:100%;height:100%;inset:0;box-shadow:none;border-radius:0;
+ background:radial-gradient(circle at 50% 50%,#fff8dd 0 1.1%,transparent 1.4%),
+ linear-gradient(117deg,transparent calc(50% - 1px),#fffce5d9 calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),
+ linear-gradient(152deg,#032c2e55 0 27%,transparent 27.1%),
+ linear-gradient(25deg,transparent 0 74%,#032c2e44 74.1%)
+}
 /* Le lecteur utilise la couche modale native, y compris pour le clavier. */
 html:has(dialog.reading[open]) {overflow:hidden}
 dialog.reading {
@@ -118,12 +134,21 @@ dialog.reading {
  border-bottom:1px solid var(--rule);background:var(--paper);padding:env(safe-area-inset-top) var(--gutter) 0
 }
 .reading .reader-bar :is(button,a) {
- font:650 .85rem/44px system-ui;color:var(--ink);text-decoration:none;padding:0;border:none;background:none
+ font:650 .85rem/44px system-ui;color:var(--ink);display:block;text-decoration:none;padding:0;margin:0;border:none;background:none
 }
 .reading .reader-bar a {color:var(--clay)}
 .reading>article {max-width:740px;padding:clamp(16px,3vw,34px) var(--gutter);margin:auto}
 .reading h2 {font-size:clamp(1.95rem,5vw,3.3rem);line-height:1.04;letter-spacing:-.043em;margin:12px auto 20px}
-.reading article>img {display:block;width:100%;border-radius:8px;max-height:46vh;object-fit:cover}
+.reading .reader-cover {display:block;position:static;width:100%;height:auto;border-radius:8px;max-height:48vh;object-fit:contain;background:var(--wash)}
+.reading .news-tweet {color:var(--ink);background:var(--wash);border-color:var(--rule);margin:1em 0;overflow-wrap:anywhere}
+.reading .news-tweet-head b {color:var(--ink)}
+.reading .news-tweet-head span:not(.news-tweet-x) {color:var(--quiet)}
+.reading .news-tweet-link,.reading .publisher-link {color:var(--clay)}
+.reading .publisher-link {display:inline-block;font-size:.95rem;font-weight:650}
+.reading .news-body-video {height:auto;max-height:66svh;object-fit:contain}
+.edition .agenda-segments.two {grid-template-columns:repeat(2,minmax(0,1fr))}
+.edition .agenda-segments.two button {min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 4px;font-size:.86rem}
+.edition .agenda-segments.two small {font-size:.69rem}
 .reading .news-excerpt {color:var(--quiet);font:500 1.08rem/1.53 system-ui;margin:16px 0;display:block}
 .reading .news-fulltext:not([hidden]) {padding:0;margin:18px auto 0;border:none;max-width:none;color:var(--ink)}
 .reading .reader-original>p {font:400 clamp(1.19rem,2.4vw,1.35rem)/1.63 var(--headline);color:var(--ink);margin:0 0 1.05em}
@@ -177,13 +202,11 @@ dialog.reading {
  .stories .news-swipe:first-child .news-text {grid-area:1/2;gap:15px}
  .stories .news-swipe:first-child h3 {font-size:clamp(2rem,3.6vw,2.85rem)}
  .stories .news-swipe:first-child .news-excerpt {font-size:1.02rem;line-height:1.53;-webkit-line-clamp:4}
- .stories .news-swipe:first-child .news-link-card .news-mark {bottom:22px}
  .stories .news-swipe:first-child .jsm-native-card {max-width:765px;margin:auto}
  .stories .news-swipe:first-child .jsm-native-text {font-size:1.45rem}
  .stories .news-swipe:not(:first-child) .news-link-card {grid-template-columns:minmax(0,1fr) 28%}
  .stories .news-swipe:not(:first-child) .news-link-card:has(.article-visual-empty,.image-failed) {grid-template-columns:1fr}
  .stories .news-swipe:not(:first-child) .news-link-card:has(.article-visual-empty,.image-failed) .news-excerpt {display:-webkit-box;-webkit-line-clamp:2}
- .stories .news-swipe:not(:first-child) .news-mark {bottom:20px}
  .stories .news-swipe:not(:first-child) .article-visual {max-height:125px}
 }
 @media(min-width:850px) and (max-width:1030px) {

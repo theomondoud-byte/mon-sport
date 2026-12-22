@@ -5,13 +5,12 @@ const SECTIONS=[
   <p>Un navigateur peut conserver jusqu’à 10 profils. Chacun a sa sélection et ses articles lus. Les profils sont accessibles à tous sur ce navigateur et disparaissent si tu effaces ses données. Pour garder une copie de tes favoris, conserve un lien de partage.</p>`],
  ['📅','Résultats',`<ul>
   <li><b>En cours et passés</b> : matchs en direct, compétitions en cours et résultats des 7 derniers jours. <b>À venir</b> : les 7 prochains jours.</li>
-  <li><b>Aujourd’hui</b> réunit les directs, le programme et les résultats du jour selon l’heure de ton appareil.</li>
   <li>Si tu suis plusieurs sports, choisis celui à afficher dans <b>Paramètres → Affichage et résultats</b>. Le filtre reste actif quand tu changes de période.</li>
-  <li>La <b>Vue compacte des résultats</b> garde les scores et les horaires à l’écran. Ouvre la carte pour accéder aux résumés et aux vidéos. Le choix reste enregistré pour ton profil.</li>
+  <li>La <b>Vue compacte des résultats</b> garde les scores et les horaires à l’écran. Ouvre la carte pour accéder aux statistiques et aux vidéos. Le choix reste enregistré pour ton profil.</li>
   <li>Dans les résultats récents, <b>Prochain match programmé</b> ouvre la prochaine rencontre à horaire précis.</li>
   <li>Pour une rencontre à venir avec un horaire précis, ouvre sa carte et touche <b>Ajouter au calendrier</b>. Importe le fichier dans ton agenda et vérifie le rappel de 15 minutes. Un changement d’horaire exige de modifier le rendez-vous.</li>
   <li>Cadre <span class="help-chip win">vert</span> = victoire (ou 1re place), <span class="help-chip loss">rouge</span> = défaite, <span class="help-chip draw">ambre</span> = match nul.</li>
-  <li>Touche une carte pour le détail : résumé tiré d’un article, <b>▶ vidéo</b> du match quand elle existe, top 10 et temps d’une course cycliste, statistiques.</li>
+  <li>Touche une carte pour voir les faits de jeu, la <b>vidéo</b> du match ou les temps des dix premiers d’une course cycliste, selon les données disponibles.</li>
   <li>En bas de la liste, les favoris sans événement dans la période affichent leur prochaine échéance connue.</li>
   <li>Pendant un match en direct, le score se met à jour tout seul chaque minute.</li></ul>`],
  ['👤','Favoris',`<p>Choisis un favori pour voir ses résultats sur 12 mois, son programme sur 2 mois et ses statistiques. Touche <b>Ses articles</b> pour parcourir les titres de la semaine qui le citent, interviews comprises. <b>Tout le fil</b> rétablit la sélection habituelle.</p>`],
@@ -21,7 +20,9 @@ const SECTIONS=[
   <li>L’application s’ouvre sur les articles des sept derniers jours. Touche un titre pour lire en plein écran. Le bouton <b>← Articles</b> te ramène au même endroit dans le fil.</li>
   <li>Les titres, extraits et paragraphes anglais sont traduits en français sur ton appareil. Si le navigateur a besoin du modèle de traduction, il le télécharge automatiquement. Privilégie le Wi-Fi au premier usage. L’anglais reste visible si la traduction échoue.</li>
   <li>Le lecteur écarte les menus et encarts reconnus. Le bouton <b>Source</b> ouvre l’original, notamment pour vérifier les scores ou retrouver la suite du texte. Si le texte est indisponible, l’article reste dans <b>À lire</b>.</li>
-  <li>Dans <b>Paramètres → Articles et sources</b>, choisis les médias et décide si tu veux inclure aussi les interviews et les avant-matchs.</li>
+  <li>La mention <b>Extrait</b> indique que le texte complet est à lire chez l’éditeur. Certains éditeurs réservent la suite à leurs abonnés.</li>
+  <li>Dans <b>Paramètres → Articles et sources</b>, choisis les médias, les interviews et les avant-matchs. Tu peux aussi désactiver la découverte d’un titre supplémentaire par nouveau média dans les sports que tu suis.</li>
+  <li>Si le relais ne fournit pas les photos et vidéos d’une publication X, le lecteur transmet son identifiant public à FxTwitter puis, si nécessaire, à VxTwitter. <b>Voir sur X</b> ouvre la publication originale.</li>
   <li><b>Glisse un article vers la gauche</b> pour le classer sans le lire, ou utilise « Tout marquer comme lu » dans Paramètres.</li></ul>`],
  ['⭐','Choisir ses favoris',`<ul>
   <li>Dans <b>Paramètres → Profils et favoris</b>, cherche un club, un joueur ou une joueuse, une sélection nationale, puis « Ajouter ». Tu peux aussi parcourir un sport. Touche ✕ pour retirer un favori. Confirme avec « Enregistrer ». Jusqu’à 40 favoris par profil.</li>
@@ -37,7 +38,7 @@ const SECTIONS=[
   <li><b>Paramètres → Application → Actualiser</b> recharge les résultats et les articles.</li>
   <li>Sans réseau, les dernières données reçues restent consultables.</li>
   <li>Une nouvelle version s’installe d’elle-même ; « Vérifier les mises à jour » dans Paramètres → Application la récupère tout de suite.</li></ul>`],
- ['🔎','Sources et limites',`<p>ESPN (football, NBA, tennis), World Rugby, CyclingDB, médias français (Franceinfo, Tennis Actu, Cyclism’Actu, Basket USA, TrashTalk, FFL) et YouTube pour les vidéos. Ces données ne sont pas officielles : en cas de doute, chaque carte renvoie vers sa source.</p>`]
+ ['🔎','Sources et limites',`<p>ESPN (football, NBA, tennis), World Rugby, CyclingDB, médias français et internationaux (dont FFL, Franceinfo, RFI Sports, HandNews, Rugbyrama, Tennis Majors, Foot Mercato, BeBasket, BBC Sport, Cyclingnews et SwimSwam) et YouTube pour les vidéos. Ces données ne sont pas officielles : en cas de doute, chaque carte renvoie vers sa source.</p>`]
 ];
 export function renderHelp({esc=s=>s,version=''}={}){
  return '<section class="panel help-view"><div class="fav-editor-head"><h2>ℹ️ Comment utiliser L’Épique</h2>'

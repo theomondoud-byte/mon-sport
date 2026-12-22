@@ -1,29 +1,29 @@
-import {translatePage} from './translation.js?v=20.0.0';
-import {articleLanguage} from './article-reader.js?v=20.0.0';
-import {downloadEvent} from './calendar.js?v=20.0.0';
-import {recentKouameSnapshot,recentSinnerSnapshot,tennisSnapshot2026,loadArchiveTennis,TENNIS_HISTORY_SOURCE,TENNIS_LATEST_SOURCE,SINNER_MATCH_SOURCE} from './tennis-history.js?v=20.0.0';
-import {readSnapshot,reconcileResults} from './refresh-state.js?v=20.0.0';
-import {createOnceLoader} from './session-loader.js?v=20.0.0';
-import {makeAgenda,mergeSpursAndWembanyama} from './agenda-model.js?v=20.0.0';
-import {renderAgendaView} from './agenda-ui.js?v=20.0.0';
-import {renderRankingsView,fetchRankings,rankingSearchKey} from './rankings-view.js?v=20.0.0';
-import {fetchFFLNews,fetchJeuSetMathsNews,readAvailableJeuSetMathsNews,findMatchArticles} from './sports-articles.js?v=20.0.0';
-import {fetchAgendaFavorite} from './agenda-fetch.js?v=20.0.0';
-import {loadFavoritePhotos,clearPhotoCache,photoInitials,registerLogos} from './photos.js?v=20.0.0';
-import {extraProgramFor} from './verified-program.js?v=20.0.0';
-import {verifiedExtraFor} from './verified-extra-v11.js?v=20.0.0';
-import {coverageFor,registerCoverage} from './coverage-v11.js?v=20.0.0';
-import {renderNewsView,newsLastWeek,fetchSportsNews,renderReader,renderBlocks,matchSummaryArticle,articleKey,competitionResultFromNews} from './news-view.js?v=20.0.0';
-import {loadEventDetails,renderEventDetails,hasEspnSheet,cyclingQuery,renderClassification} from './event-details.js?v=20.0.0';
-import {verified2026For} from './audit-2026.js?v=20.0.0';
-import {renderAudit2026} from './audit-ui.js?v=20.0.0';
-import {auditEspn2026} from './audit-espn-2026.js?v=20.0.0';
-import {APP_LABEL,APP_VERSION} from './version.js?v=20.0.0';
-import {tennisExplorerItems} from './tennis-explorer.js?v=20.0.0';
-import {espnLeaguesFor,linkedTeamsFor,norm} from './catalog.js?v=20.0.0';
-import {openProfiles,readKey,snapshotKey,compactKey,feedKey,countLabel} from './profiles.js?v=20.0.0';
-import {profileControls} from './profile-ui.js?v=20.0.0';
-import {renderHelp} from './help-view.js?v=20.0.0';
+import {translatePage} from './translation.js?v=20.1.0';
+import {lookupMedia} from './social-media.js?v=20.1.0';
+import {downloadEvent} from './calendar.js?v=20.1.0';
+import {recentKouameSnapshot,recentSinnerSnapshot,tennisSnapshot2026,loadArchiveTennis,TENNIS_HISTORY_SOURCE,TENNIS_LATEST_SOURCE,SINNER_MATCH_SOURCE} from './tennis-history.js?v=20.1.0';
+import {readSnapshot,reconcileResults} from './refresh-state.js?v=20.1.0';
+import {createOnceLoader} from './session-loader.js?v=20.1.0';
+import {makeAgenda,mergeSpursAndWembanyama} from './agenda-model.js?v=20.1.0';
+import {renderAgendaView} from './agenda-ui.js?v=20.1.0';
+import {renderRankingsView,fetchRankings,rankingSearchKey} from './rankings-view.js?v=20.1.0';
+import {fetchFFLNews,fetchJeuSetMathsNews,readAvailableJeuSetMathsNews} from './sports-articles.js?v=20.1.0';
+import {fetchAgendaFavorite} from './agenda-fetch.js?v=20.1.0';
+import {loadFavoritePhotos,clearPhotoCache,photoInitials,registerLogos} from './photos.js?v=20.1.0';
+import {extraProgramFor} from './verified-program.js?v=20.1.0';
+import {verifiedExtraFor} from './verified-extra-v11.js?v=20.1.0';
+import {coverageFor,registerCoverage} from './coverage-v11.js?v=20.1.0';
+import {renderNewsView,pressForFavorites,newsLastWeek,fetchSportsNews,renderReader,renderBlocks,articleKey,competitionResultFromNews} from './news-view.js?v=20.1.0';
+import {loadEventDetails,renderEventDetails,hasEspnSheet,cyclingQuery,renderClassification} from './event-details.js?v=20.1.0';
+import {verified2026For} from './audit-2026.js?v=20.1.0';
+import {renderAudit2026} from './audit-ui.js?v=20.1.0';
+import {auditEspn2026} from './audit-espn-2026.js?v=20.1.0';
+import {APP_LABEL,APP_VERSION} from './version.js?v=20.1.0';
+import {tennisExplorerItems} from './tennis-explorer.js?v=20.1.0';
+import {espnLeaguesFor,linkedTeamsFor,norm} from './catalog.js?v=20.1.0';
+import {openProfiles,readKey,snapshotKey,compactKey,feedKey,countLabel} from './profiles.js?v=20.1.0';
+import {profileControls} from './profile-ui.js?v=20.1.0';
+import {renderHelp} from './help-view.js?v=20.1.0';
 const DEFAULT_WORKER_URL='https://mon-sport-api.theomondoud.workers.dev';
 const appStorage=(()=>{try{return window.localStorage;}catch{return null;}})();
 const shareToken=new URLSearchParams(location.hash.slice(1)).get('f')||new URLSearchParams(location.search).get('f');
@@ -31,6 +31,7 @@ const session=openProfiles(appStorage,shareToken);
 if(shareToken&&!session.warning)try{history.replaceState(null,'',location.pathname);}catch{}
 const favorites=session.favorites, workerUrl=DEFAULT_WORKER_URL;
 const FEED_KEY=feedKey(session.profile.id);
+let press=[],discover=true,pressSelection=null;
 let weekSport='',compactAgenda=false;
 try{compactAgenda=appStorage?.getItem(compactKey(session.profile.id))==='1';}catch{}
 document.title='L’Épique — '+countLabel(favorites.length)+' · '+APP_LABEL;
@@ -40,10 +41,11 @@ try{
  const prefs=JSON.parse(appStorage?.getItem(FEED_KEY)||'{}');
  if(Array.isArray(prefs.sources))newsSelectedSources=prefs.sources.filter(v=>typeof v==='string');
  newsShowAll=prefs.showAll===true;
+ discover=prefs.discover!==false;
  if(favorites.some(f=>f.sport===prefs.sport))weekSport=prefs.sport;
 }catch{}
 function saveFeed(){
- try{appStorage.setItem(FEED_KEY,JSON.stringify({sources:newsSelectedSources,showAll:newsShowAll,sport:weekSport}));}catch{cacheWarning=true;}
+ try{appStorage.setItem(FEED_KEY,JSON.stringify({discover,sources:newsSelectedSources,showAll:newsShowAll,sport:weekSport}));}catch{cacheWarning=true;}
  render();
 }
 // Articles lus : mémorisés sur l'appareil 21 jours (le fil couvre 7 jours).
@@ -96,7 +98,7 @@ function softRender(){
  const focused=document.activeElement;
  if(focused&&focused.type!=='checkbox'&&focused.closest?.('#content')&&/^(INPUT|SELECT|TEXTAREA)$/.test(focused.tagName)){pendingRender=true;return;}
  // Article ouvert ou vidéo affichée : l'écran n'est pas recréé sous les yeux du lecteur.
- if(document.querySelector('#content .news-fulltext:not([hidden]), #content .result-video-slot>*, #content .result-recap-full:not([hidden]), #content details.agenda-event[open]')){pendingRender=true;return;}
+ if(document.querySelector('#content .news-fulltext:not([hidden]), #content .result-video-slot>*, #content details.agenda-event[open]')){pendingRender=true;return;}
  pendingRender=false;render();
 }
 document.addEventListener('focusout',()=>{if(pendingRender)setTimeout(()=>{if(pendingRender)softRender();},0);});
@@ -478,7 +480,30 @@ const loadRankingsOnce=createOnceLoader(async(force)=>{
  }
 });
 function refreshRankings(force=false){return loadRankingsOnce(force);}
-function newsHtml(options={}){return renderNewsView({...options,favoriteFilter:newsFocus,news:[...news,...jeuSetMathsPosts],loading,hasWorker:!!workerUrl,photos:photoMap,esc,safeUrl,now:new Date(),selectedSources:newsSelectedSources,showAllRelated:newsShowAll,readKeys:new Set(Object.keys(readArticles)),readView:newsReadView,keepVisible:newsKeep,tweets:tweetMedia,matches:agendaItems().filter(i=>i.finished||i.live).map(i=>({title:i.title,date:i.date,favorites:i.favorites})),favorites});}
+async function loadPress(){
+ try{
+  const response=await fetch('./data/press.json',{cache:'no-store',signal:AbortSignal.timeout(8000)});
+  if(!response.ok)return;
+  const items=await response.json();
+  if(!Array.isArray(items))return;
+  press=items;
+  if(active==='actualites'||active==='reglages')softRender();
+ }catch{/* Les autres médias restent disponibles. */}
+}
+function newsHtml(options={}){
+ const now=new Date();
+ // Éviter de refaire les rapprochements à chaque mise à jour des autres sources.
+ // Les favoris sont fixes pendant la session et leur modification recharge la page.
+ const minute=Math.floor(now.getTime()/60000);
+ if(pressSelection?.minute!==minute||pressSelection.press!==press||pressSelection.discover!==discover){
+  pressSelection={minute,press,discover,items:pressForFavorites(press,favorites,discover,now)};
+ }
+ const extra=pressSelection.items;
+ return renderNewsView({...options,favoriteFilter:newsFocus,news:[...news,...jeuSetMathsPosts,...extra],
+  loading,discover,photos:photoMap,esc,safeUrl,now,selectedSources:newsSelectedSources,showAllRelated:newsShowAll,
+  readKeys:new Set(Object.keys(readArticles)),readView:newsReadView,keepVisible:newsKeep,tweets:tweetMedia,
+  matches:agendaItems().filter(i=>i.finished||i.live).map(i=>({title:i.title,date:i.date,favorites:i.favorites})),favorites});
+}
 function loadJeuSetMathsPosts(){
  if(jeuSetMathsPending)return jeuSetMathsPending;
  // Le fil de tennis se charge indépendamment des API scores : l'attente
@@ -539,7 +564,7 @@ function agendaItems(){
   else found=stored[item.key];
   if(!found)continue;
   Object.assign(item,{finished:true,live:false,pendingResult:false,isCompetition:false,status:'Terminé',score:found.label,resultRank:found.rank,
-   source:found.article.source,sourceUrl:found.article.link,newsResult:found.article,round:''});
+   source:found.article.source,sourceUrl:found.article.link,round:''});
  }
  if(changed)try{localStorage.setItem('monsport-race-results-v1',JSON.stringify(stored));}catch{}
  return items.filter(item=>item.favorites.length);
@@ -554,7 +579,6 @@ function agendaPage(){
   extendedError:active==='favori'?agendaExtendedMessage:'',
   notes:[...scoreNotes,...individualNotes,...historyNotes],photos:photoMap,
   esc,safeUrl,now:new Date(),
-  summaryFor:item=>item.newsResult||matchSummaryArticle(item,news,favorites),
   mediaFor:item=>{const media=eventMedia.get(item.key)||{};return {...media,facts:[...localFacts(item),...(media.facts||[])]};}
  });
 }
@@ -582,13 +606,13 @@ function saveEventMedia(){
  clearTimeout(mediaSaveTimer);
  mediaSaveTimer=setTimeout(()=>{try{localStorage.setItem(MEDIA_KEY,JSON.stringify(Object.fromEntries([...eventMedia].slice(-60))));}catch{}},400);
 }
-// Un match sans vidéo ou sans compte rendu est réessayé (toutes les 2 h le
+// Un match sans vidéo ou sans statistiques est réessayé (toutes les 2 h le
 // premier jour, puis toutes les 12 h) : les résumés paraissent souvent plus tard.
 function mediaIsStale(item,media){
  if(!media)return true;
  const complete=(media.videos||[]).some(v=>v.src)||media.youtube?.id;
- const hasText=!hasEspnSheet(item)||media.recap||(media.facts||[]).length;
- if(complete&&hasText)return false;
+ const hasFacts=!hasEspnSheet(item)||(media.facts||[]).length;
+ if(complete&&hasFacts)return false;
  const age=Date.now()-(media.saved||0),sinceMatch=Date.now()-Date.parse(item.date);
  return age>(sinceMatch<36*3600000?2:12)*3600000;
 }
@@ -605,11 +629,10 @@ async function prefetchEventMedia(){
  const paint=()=>{if(Date.now()-lastPaint>1500&&(active==='semaine'||active==='favori')){lastPaint=Date.now();softRender();}};
  const one=async item=>{
   const previous=eventMedia.get(item.key);
-  const media={saved:Date.now(),recap:previous?.recap||null,videos:previous?.videos||[],youtube:previous?.youtube||null,external:previous?.external||null,facts:previous?.facts||[],appearances:previous?.appearances||{},eventId:String(item.origin?.espnEventId||'')};
+  const media={saved:Date.now(),videos:previous?.videos||[],youtube:previous?.youtube||null,external:previous?.external||null,facts:previous?.facts||[],appearances:previous?.appearances||{},eventId:String(item.origin?.espnEventId||'')};
   if(hasEspnSheet(item)){
    try{
     const details=await loadEventDetails(item,{athletes:trackedFootballers()});
-    if(details.article)media.recap=details.article;
     if(details.videos?.length)media.videos=details.videos;
     if(details.facts?.length)media.facts=details.facts;
     if(details.appearances)media.appearances=details.appearances;
@@ -730,7 +753,7 @@ function render(){
   // Tableau déjà en mémoire : aucun rechargement au changement d'onglet.
  });
  const refreshButton=document.querySelector('#refresh');
- if(refreshButton)refreshButton.onclick=()=>{loadJeuSetMathsPosts();refresh();refreshRankings(true);};
+ if(refreshButton)refreshButton.onclick=()=>{loadPress();loadJeuSetMathsPosts();refresh();refreshRankings(true);};
  bindFeedSettings();
  bindReadState();
  bindReader();
@@ -752,6 +775,8 @@ function bindFeedSettings(){
   newsSelectedSources=newsSelectedSources.includes(name)?newsSelectedSources.filter(x=>x!==name):[...newsSelectedSources,name];saveFeed();
  });
  const allSources=document.querySelector('#newsSourcesAll');if(allSources)allSources.onclick=()=>{newsSelectedSources=[];saveFeed();};
+ const more=document.querySelector('#newsDiscover');
+ if(more)more.onchange=()=>{discover=more.checked;saveFeed();};
  const showAll=document.querySelector('#newsShowAll');if(showAll)showAll.onchange=()=>{newsShowAll=showAll.checked;saveFeed();};
  bindMarkAll();
 }
@@ -772,19 +797,24 @@ function bindReader(){
    const title=card.querySelector('h3');
    const originalTitle=title.dataset.original||title.textContent;
    const dialog=document.createElement('dialog');
-   dialog.className='reading';dialog.setAttribute('aria-labelledby','reader-title');
-   dialog.innerHTML='<div class="reader-bar"><button type="button" autofocus data-back>← Articles</button>'
-    +'<a class="news-tap" href="'+esc(button.dataset.readArticle)+'" target="_blank" rel="noopener noreferrer">Source ↗</a></div>'
+   dialog.className='reading';dialog.autofocus=true;dialog.setAttribute('aria-labelledby','reader-title');
+   dialog.innerHTML='<div class="reader-bar"><button type="button" data-back>← Articles</button>'
+    +'<a class="news-tap" href="'+esc(button.dataset.readArticle)+'" target="_blank" rel="noopener noreferrer">Source <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 14 14 2M3 2h11v11"/></svg></a></div>'
     +'<article><div class="byline"></div><h2 id="reader-title"></h2></article>';
    const article=dialog.querySelector('article'),heading=article.querySelector('h2');
    const byline=dialog.querySelector('.byline');
    for(const name of ['.news-source','.news-date'])byline.append(card.querySelector(name).cloneNode(true));
    heading.textContent=title.textContent;
    if(title.lang==='en'){heading.lang='en';heading.dataset.auto='';}
-   const image=card.querySelector('.article-visual:not(.image-failed) img');
-   if(image)article.append(image.cloneNode(true));
+   const image=card.querySelector('.article-visual:not(.image-failed,.club-crest) img');
+   if(image){
+    // La vignette est positionnée en absolu. La couverture appartient au flux du texte.
+    const cover=new Image();
+    cover.className='reader-cover';cover.alt='';cover.referrerPolicy='no-referrer';
+    cover.src=image.currentSrc||image.src;article.append(cover);
+   }
    const excerpt=card.querySelector('.news-excerpt');
-   if(excerpt){
+   if(excerpt&&!slot.querySelector('.reader-original > p')){
     const summary=excerpt.cloneNode(true);delete summary.dataset.translating;article.append(summary);
    }
    article.append(slot);slot.hidden=false;app.append(dialog);dialog.showModal();
@@ -813,9 +843,7 @@ function bindReader(){
    slot.dataset.loaded='1';
    const key=button.closest('[data-article-key]')?.dataset.articleKey;
    if(key&&newsReadView!=='read'&&!readArticles[key]){newsKeep.add(key);setRead(key,true);}
-   const first=slot.querySelector('.reader-original > p');
-   const lead=article.querySelector('.news-excerpt');
-   if(lead&&first&&(first.dataset.original||first.textContent).startsWith((lead.dataset.original||lead.textContent).replace(/…$/,'')))lead.remove();
+   if(slot.querySelector('.reader-original > p'))article.querySelector('.news-excerpt')?.remove();
    const photo=article.querySelector(':scope > img');
    if(photo&&slot.querySelector('.news-body-image')?.src===photo.src)photo.remove();
    const end=slot.querySelector('[data-reader-close]');
@@ -904,13 +932,16 @@ async function reloadPhotos(clear=false){
 // Photos et vidéos des tweets intégrés à un article, chargées à l'ouverture.
 async function hydrateTweets(slot){
  const holders=[...slot.querySelectorAll('.news-tweet-media[data-tweet-id]:empty')];
- const ids=[...new Set(holders.map(h=>h.dataset.tweetId))].filter(id=>!tweetMedia.has(id)).slice(0,12);
- if(ids.length&&workerUrl){
-  try{const data=await request('/api/tweets',{ids:ids.join(',')});for(const id of ids){const t=data.tweets?.[id];tweetMedia.set(id,{media:Array.isArray(t)?t:Array.isArray(t?.media)?t.media:[],name:t?.name||'',handle:t?.handle||''});}}catch{}
- }
+ if(!holders.length)return;
+ const ids=[...new Set(holders.map(h=>h.dataset.tweetId))];
+ await lookupMedia(ids,tweetMedia,{
+  relay:async ids=>(await request('/api/tweets',{ids:ids.join(',')})).tweets,
+  available:()=>slot.isConnected&&!slot.hidden
+ });
  for(const holder of holders){
   const known=tweetMedia.get(holder.dataset.tweetId);
-  if(known&&holder.isConnected)holder.outerHTML=renderBlocks(known.media,esc);
+  if(!holder.isConnected)continue;
+  if(known?.media.length)holder.outerHTML=renderBlocks(known.media,esc);
  }
 }
 // Image qui ne charge pas (anti-hotlink, réseau) : un second essai passe par
@@ -918,7 +949,7 @@ async function hydrateTweets(slot){
 const PROXY_HOSTS=['static.fflose.com','fflose.com','pbs.twimg.com','i.ytimg.com'];
 document.addEventListener('error',event=>{
  const image=event.target;
- if(!(image instanceof HTMLImageElement)||!image.matches('.article-thumb-image,.news-body-image,.result-hero-image'))return;
+ if(!(image instanceof HTMLImageElement)||!image.matches('.article-thumb-image,.reader-cover,.news-body-image,.result-hero-image'))return;
  let host='';try{host=new URL(image.currentSrc||image.src).hostname;}catch{}
  if(!image.dataset.retried&&workerUrl&&PROXY_HOSTS.includes(host)){
   image.dataset.retried='1';
@@ -926,6 +957,7 @@ document.addEventListener('error',event=>{
   return;
  }
  if(image.matches('.article-thumb-image'))image.closest('.article-visual')?.classList.add('image-failed');
+ else if(image.matches('.reader-cover'))image.remove();
  else if(image.matches('.news-body-image'))image.closest('figure')?.remove();
  else image.closest('.result-hero')?.classList.add('no-image');
 },true);
@@ -1029,11 +1061,8 @@ function bindContent(){
    try{
     const details=await loadEventDetails(item);
     if(card.isConnected&&card.open){
-     const near=findMatchArticles(item,news);
-     const reports=near.length?'<div class="event-editorial">'
-       +near.map(n=>'<a href="'+esc(safeUrl(n.link))+'" target="_blank" rel="noopener noreferrer"><span'+(articleLanguage(n)==='en'?' lang="en" data-auto':'')+'>'+esc(n.title)+'</span> · '+esc(n.source||'Éditeur')+' ↗</a>').join('')+'</div>':'';
      const cycling=/cycl/i.test(String(item.type||''))||/cyclisme/i.test(String(item.origin?.sport||''));
-     slot.innerHTML=(cycling?'':renderEventDetails(details,esc))+reports;translatePage(slot);
+     slot.innerHTML=cycling?'':renderEventDetails(details,esc);
      if(cycling&&workerUrl){
       const holder=document.createElement('div');holder.className='race-classification-slot';holder.textContent='Classement…';
       slot.prepend(holder);
@@ -1075,14 +1104,6 @@ function bindContent(){
   },{once:true});
   showPlayer(button,video);
   video.play?.().catch(()=>{});
- }));
- document.querySelectorAll('[data-toggle-recap]').forEach(button=>button.addEventListener('click',event=>{
-  event.preventDefault();event.stopPropagation();
-  const full=button.closest('.result-recap')?.querySelector('.result-recap-full');
-  if(!full)return;
-  full.hidden=!full.hidden;
-  if(!full.hidden)translatePage(full);
-  button.querySelector('span:last-child').textContent=full.hidden?'Lire le compte rendu complet':'Masquer le compte rendu';
  }));
  document.querySelectorAll('[data-youtube-id]').forEach(button=>button.addEventListener('click',event=>{
   event.preventDefault();event.stopPropagation();
@@ -1331,7 +1352,7 @@ document.addEventListener('visibilitychange',()=>{
 // sont chargés à l'ouverture de la fiche du favori, jamais au démarrage.
 async function startApp(){
  render();
- await Promise.allSettled([refresh(),loadJeuSetMathsPosts(),refreshHistory(),refreshRankings(),reloadPhotos()]);
+ await Promise.allSettled([refresh(),loadPress(),loadJeuSetMathsPosts(),refreshHistory(),refreshRankings(),reloadPhotos()]);
  prefetchEventMedia().catch(()=>{});
 }
 startApp().catch(error=>{
@@ -1350,5 +1371,5 @@ if('serviceWorker' in navigator){
 }
 
 // Mise à jour du bandeau réseau sans rechargement : les données locales restent consultables.
-window.addEventListener('online',()=>{softRender();refresh();refreshRankings(true);loadJeuSetMathsPosts();});
+window.addEventListener('online',()=>{softRender();refresh();refreshRankings(true);loadPress();loadJeuSetMathsPosts();});
 window.addEventListener('offline',softRender);

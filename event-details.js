@@ -303,7 +303,7 @@ export async function loadEventDetails(event,{fetchFn=fetch,athletes=[]}={}){
   const athleteName=origin.wembanyamaName||
    (event.favorites||[]).find(name=>/wemban[yi]ama/i.test(name))||'';
   const parsed={
-   ...data,article:recapArticleFromESPN(body,id),facts:keyFactsFromESPN(body,data.sport,athleteName),appearances:data.sport==='football'?appearancesFromESPN(body,athletes):{},videos:videosFromESPN(body),teamStats:parseTeamData(body.boxscore,data.sport),
+   ...data,facts:keyFactsFromESPN(body,data.sport,athleteName),appearances:data.sport==='football'?appearancesFromESPN(body,athletes):{},videos:videosFromESPN(body),teamStats:parseTeamData(body.boxscore,data.sport),
    players:parsePlayerStats(body.boxscore,data.sport,athleteName||event.favorite,!!athleteName),
    scorers:parseScorers(body),
    note:'ESPN · statistiques de la feuille de match disponibles selon la compétition.',

@@ -1,4 +1,4 @@
-import {languageOf} from './article-reader.js?v=20.0.0';
+import {languageOf} from './article-reader.js?v=20.1.0';
 
 const pair={sourceLanguage:'en',targetLanguage:'fr'};
 // Couper de préférence entre deux phrases pour respecter la taille d'entrée du modèle.
@@ -17,7 +17,7 @@ export function segments(text,limit=460){
 
 // Les deux moteurs partagent une file. Une seule inférence à la fois sur mobile.
 function localWorker(){
- const worker=new Worker(new URL('./translation-worker.js?v=20.0.0',import.meta.url),{type:'module'});
+ const worker=new Worker(new URL('./translation-worker.js?v=20.1.0',import.meta.url),{type:'module'});
  let first=true;
  return {
   translate(text){
@@ -103,21 +103,21 @@ export function createTranslator({native=globalThis.Translator,fallback=localWor
 const translator=createTranslator();
 export function translatePage(root,service=translator){
  const tasks=[];
- for(const node of root.querySelectorAll('[data-auto],.reader-original p,.result-recap-full p,.result-recap-full h5')){
+ for(const node of root.querySelectorAll('[data-auto],.reader-original p')){
   if(node.closest('[hidden]')||node.dataset.translating||node.lang==='fr')continue;
   const source=node.textContent.trim();
   if(!source)continue;
   if(!node.hasAttribute('data-auto')&&(languageOf(source)||node.closest('[lang]')?.lang)!=='en')continue;
   node.lang='en';
   node.dataset.translating='1';
-  const holder=node.closest('.reader-original,.news-text,.result-summary,.event-editorial,.jsm-native-card')||node.parentElement;
+  const holder=node.closest('.reader-original,.news-text,.jsm-native-card')||node.parentElement;
   let info=holder.querySelector(':scope > .translation-state');
   if(!info){
    info=document.createElement('span');info.className='translation-state';info.lang='fr';
    info.setAttribute('role','status');info.textContent='Traduction en cours…';holder.prepend(info);
   }
   info.dataset.pending=String(Number(info.dataset.pending||0)+1);
-  tasks.push(service.get(source,!!node.closest('dialog,.result-recap-full')).then(value=>{
+  tasks.push(service.get(source,!!node.closest('dialog')).then(value=>{
    if(!node.isConnected)return;
    node.dataset.original=source;node.textContent=value;node.lang='fr';
   }).catch(()=>{
@@ -130,7 +130,7 @@ export function translatePage(root,service=translator){
    delete node.dataset.translating;
    info.dataset.pending=String(Number(info.dataset.pending)-1);
    if(info.dataset.pending==='0'&&!info.querySelector('button')){
-    if(holder.matches('.reader-original,.result-recap'))info.textContent='Traduit de l’anglais';
+    if(holder.matches('.reader-original'))info.textContent='Traduit de l’anglais';
     else info.remove();
    }
   }));
