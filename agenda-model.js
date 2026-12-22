@@ -69,6 +69,7 @@ export function makeAgenda({teams=[],individuals=[],history=[],verified=[],expan
    :teams&&!item.scheduledCompetition?'fixture:'+day+':'+teams
    :eventKey&&type!=='tennis'?eventKey
    :type==='tennis'?'tennis:'+day+':'+names
+   :type==='ping'?'ping:'+day+':'+names+':'+norm(competition).replace(/^wtt champions montpellier 2026$/,'wtt montpellier')
    :type+':'+day+':'+names+':'+norm(competition);
   // Deux confrontations de la même paire le même jour peuvent être distinctes.
   if(teams&&eventKey&&all.some(row=>row.key===key&&row.origin.espnEventId&&item.espnEventId&&

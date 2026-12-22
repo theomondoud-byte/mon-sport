@@ -1,29 +1,30 @@
-import {translatePage} from './translation.js?v=20.1.1';
-import {lookupMedia} from './social-media.js?v=20.1.1';
-import {downloadEvent} from './calendar.js?v=20.1.1';
-import {recentKouameSnapshot,recentSinnerSnapshot,tennisSnapshot2026,loadArchiveTennis,TENNIS_HISTORY_SOURCE,TENNIS_LATEST_SOURCE,SINNER_MATCH_SOURCE} from './tennis-history.js?v=20.1.1';
-import {readSnapshot,reconcileResults} from './refresh-state.js?v=20.1.1';
-import {createOnceLoader} from './session-loader.js?v=20.1.1';
-import {makeAgenda,mergeSpursAndWembanyama} from './agenda-model.js?v=20.1.1';
-import {renderAgendaView} from './agenda-ui.js?v=20.1.1';
-import {renderRankingsView,fetchRankings,rankingSearchKey} from './rankings-view.js?v=20.1.1';
-import {fetchFFLNews,fetchJeuSetMathsNews,readAvailableJeuSetMathsNews} from './sports-articles.js?v=20.1.1';
-import {fetchAgendaFavorite} from './agenda-fetch.js?v=20.1.1';
-import {loadFavoritePhotos,clearPhotoCache,photoInitials,registerLogos} from './photos.js?v=20.1.1';
-import {extraProgramFor} from './verified-program.js?v=20.1.1';
-import {verifiedExtraFor} from './verified-extra-v11.js?v=20.1.1';
-import {coverageFor,registerCoverage} from './coverage-v11.js?v=20.1.1';
-import {externalArrow,renderNewsView,pressForFavorites,newsLastWeek,fetchSportsNews,renderReader,renderBlocks,articleKey,competitionResultFromNews} from './news-view.js?v=20.1.1';
-import {loadEventDetails,renderEventDetails,hasEspnSheet,cyclingQuery,renderClassification} from './event-details.js?v=20.1.1';
-import {verified2026For} from './audit-2026.js?v=20.1.1';
-import {renderAudit2026} from './audit-ui.js?v=20.1.1';
-import {auditEspn2026} from './audit-espn-2026.js?v=20.1.1';
-import {APP_LABEL,APP_VERSION} from './version.js?v=20.1.1';
-import {tennisExplorerItems} from './tennis-explorer.js?v=20.1.1';
-import {espnLeaguesFor,linkedTeamsFor,norm} from './catalog.js?v=20.1.1';
-import {openProfiles,readKey,snapshotKey,compactKey,feedKey,countLabel} from './profiles.js?v=20.1.1';
-import {profileControls} from './profile-ui.js?v=20.1.1';
-import {renderHelp} from './help-view.js?v=20.1.1';
+import {spoilerGuard} from './spoilers.js?v=20.2.0';
+import {translatePage} from './translation.js?v=20.2.0';
+import {lookupMedia} from './social-media.js?v=20.2.0';
+import {downloadEvent} from './calendar.js?v=20.2.0';
+import {recentKouameSnapshot,recentSinnerSnapshot,tennisSnapshot2026,loadArchiveTennis,TENNIS_HISTORY_SOURCE,TENNIS_LATEST_SOURCE,SINNER_MATCH_SOURCE} from './tennis-history.js?v=20.2.0';
+import {readSnapshot,reconcileResults} from './refresh-state.js?v=20.2.0';
+import {createOnceLoader} from './session-loader.js?v=20.2.0';
+import {makeAgenda,mergeSpursAndWembanyama} from './agenda-model.js?v=20.2.0';
+import {renderAgendaView} from './agenda-ui.js?v=20.2.0';
+import {renderRankingsView,fetchRankings,rankingSearchKey} from './rankings-view.js?v=20.2.0';
+import {fetchFFLNews,fetchJeuSetMathsNews,readAvailableJeuSetMathsNews} from './sports-articles.js?v=20.2.0';
+import {fetchAgendaFavorite} from './agenda-fetch.js?v=20.2.0';
+import {loadFavoritePhotos,clearPhotoCache,photoInitials,registerLogos} from './photos.js?v=20.2.0';
+import {extraProgramFor} from './verified-program.js?v=20.2.0';
+import {verifiedExtraFor} from './verified-extra-v11.js?v=20.2.0';
+import {coverageFor,registerCoverage} from './coverage-v11.js?v=20.2.0';
+import {externalArrow,renderNewsView,pressForFavorites,recentArticles,fetchSportsNews,renderReader,renderBlocks,articleKey,competitionResultFromNews} from './news-view.js?v=20.2.0';
+import {loadEventDetails,renderEventDetails,hasEspnSheet,cyclingQuery,renderClassification} from './event-details.js?v=20.2.0';
+import {verified2026For} from './audit-2026.js?v=20.2.0';
+import {renderAudit2026} from './audit-ui.js?v=20.2.0';
+import {auditEspn2026} from './audit-espn-2026.js?v=20.2.0';
+import {APP_LABEL,APP_VERSION} from './version.js?v=20.2.0';
+import {tennisExplorerItems} from './tennis-explorer.js?v=20.2.0';
+import {espnLeaguesFor,linkedTeamsFor,norm} from './catalog.js?v=20.2.0';
+import {openProfiles,readKey,snapshotKey,compactKey,feedKey,countLabel} from './profiles.js?v=20.2.0';
+import {profileControls} from './profile-ui.js?v=20.2.0';
+import {renderHelp} from './help-view.js?v=20.2.0';
 const DEFAULT_WORKER_URL='https://mon-sport-api.theomondoud.workers.dev';
 const appStorage=(()=>{try{return window.localStorage;}catch{return null;}})();
 const shareToken=new URLSearchParams(location.hash.slice(1)).get('f')||new URLSearchParams(location.search).get('f');
@@ -31,7 +32,7 @@ const session=openProfiles(appStorage,shareToken);
 if(shareToken&&!session.warning)try{history.replaceState(null,'',location.pathname);}catch{}
 const favorites=session.favorites, workerUrl=DEFAULT_WORKER_URL;
 const FEED_KEY=feedKey(session.profile.id);
-let press=[],discover=true,pressSelection=null;
+let antiSpoiler=false,ping={},press=[],discover=true,pressSelection=null;
 let weekSport='',compactAgenda=false;
 try{compactAgenda=appStorage?.getItem(compactKey(session.profile.id))==='1';}catch{}
 document.title='L’Épique — '+countLabel(favorites.length)+' · '+APP_LABEL;
@@ -42,10 +43,11 @@ try{
  if(Array.isArray(prefs.sources))newsSelectedSources=prefs.sources.filter(v=>typeof v==='string');
  newsShowAll=prefs.showAll===true;
  discover=prefs.discover!==false;
+ antiSpoiler=prefs.antiSpoiler===true;
  if(favorites.some(f=>f.sport===prefs.sport))weekSport=prefs.sport;
 }catch{}
 function saveFeed(){
- try{appStorage.setItem(FEED_KEY,JSON.stringify({discover,sources:newsSelectedSources,showAll:newsShowAll,sport:weekSport}));}catch{cacheWarning=true;}
+ try{appStorage.setItem(FEED_KEY,JSON.stringify({antiSpoiler,discover,sources:newsSelectedSources,showAll:newsShowAll,sport:weekSport}));}catch{cacheWarning=true;}
  render();
 }
 // Articles lus : mémorisés sur l'appareil 21 jours (le fil couvre 7 jours).
@@ -98,7 +100,7 @@ function softRender(){
  const focused=document.activeElement;
  if(focused&&focused.type!=='checkbox'&&focused.closest?.('#content')&&/^(INPUT|SELECT|TEXTAREA)$/.test(focused.tagName)){pendingRender=true;return;}
  // Article ouvert ou vidéo affichée : l'écran n'est pas recréé sous les yeux du lecteur.
- if(document.querySelector('#content .news-fulltext:not([hidden]), #content .result-video-slot>*, #content details.agenda-event[open]')){pendingRender=true;return;}
+ if(document.querySelector('#content .news-fulltext:not([hidden]), #content .result-video-slot>*, #content details.agenda-event[open], #content .story-more[open]')){pendingRender=true;return;}
  pendingRender=false;render();
 }
 document.addEventListener('focusout',()=>{if(pendingRender)setTimeout(()=>{if(pendingRender)softRender();},0);});
@@ -480,6 +482,17 @@ const loadRankingsOnce=createOnceLoader(async(force)=>{
  }
 });
 function refreshRankings(force=false){return loadRankingsOnce(force);}
+async function loadPing(){
+ if(!favorites.some(f=>f.sport==='Tennis de table'))return;
+ try{
+  const response=await fetch('./data/ping.json',{cache:'no-store',signal:AbortSignal.timeout(8000)});
+  if(!response.ok)return;
+  const data=await response.json();
+  if(!data||typeof data!=='object')return;
+  ping=Object.fromEntries(favorites.filter(f=>Array.isArray(data[f.name]?.matches)).map(f=>[f.name,data[f.name]]));
+  if(active==='semaine'||active==='favori'||active==='actualites')softRender();
+ }catch{/* Les résultats FFTT intégrés restent disponibles. */}
+}
 async function loadPress(){
  try{
   const response=await fetch('./data/press.json',{cache:'no-store',signal:AbortSignal.timeout(8000)});
@@ -500,7 +513,7 @@ function newsHtml(options={}){
  }
  const extra=pressSelection.items;
  return renderNewsView({...options,favoriteFilter:newsFocus,news:[...news,...jeuSetMathsPosts,...extra],
-  loading,discover,photos:photoMap,esc,safeUrl,now,selectedSources:newsSelectedSources,showAllRelated:newsShowAll,
+  loading,discover,shield:antiSpoiler?shield:null,photos:photoMap,esc,safeUrl,now,selectedSources:newsSelectedSources,showAllRelated:newsShowAll,
   readKeys:new Set(Object.keys(readArticles)),readView:newsReadView,keepVisible:newsKeep,tweets:tweetMedia,
   matches:agendaItems().filter(i=>i.finished||i.live).map(i=>({title:i.title,date:i.date,favorites:i.favorites})),favorites});
 }
@@ -529,7 +542,7 @@ function agendaItems(){
    const linked=linkedTeams.get(m.favorite);
    return linked?{...m,favorite:linked.player,additionalFavorites:[],uncertainParticipation:!m.stats}:m;
   }),individuals:individualResults,history:historyResults,
-  verified:[...favorites.flatMap(f=>verified2026For(f.name)),...verified.past,...extra.past,...(verified.pending||[]),...(extra.pending||[])],
+  verified:[...Object.values(ping).flatMap(p=>p.matches),...favorites.flatMap(f=>verified2026For(f.name)),...verified.past,...extra.past,...(verified.pending||[]),...(extra.pending||[])],
   expanded:[...expanded,...verified.future,...extra.future]
  });
  // Joueur de football suivi : ajouté aux matchs où la feuille ESPN confirme
@@ -573,8 +586,8 @@ function agendaPage(){
  return renderAgendaView({
   view:active==='favori'?'favori':'semaine',
   phase:active==='favori'?favoritePhase:weekPhase,
-  sport:weekSport,compact:compactAgenda,
-  favorite:agendaFavorite,favorites,items:agendaItems(),rankings:rankingsData,
+  sport:weekSport,compact:compactAgenda,shield:antiSpoiler?shield:null,
+  favorite:agendaFavorite,favorites,items:agendaItems(),rankings:rankingsData,ping,
   loading,extendedLoading:active==='favori'&&agendaExtendedLoading,
   extendedError:active==='favori'?agendaExtendedMessage:'',
   notes:[...scoreNotes,...individualNotes,...historyNotes],photos:photoMap,
@@ -590,6 +603,7 @@ function localFacts(item){
   const side=(seed,name,country)=>name+' ('+(seed?'tête de série n°'+seed+', ':'')+country+')';
   facts.push({label:'Résultat',text:side(m[1],m[2],m[3])+' bat '+side(m[4],m[5],m[6])+' '+m[7]});
  }
+ if(origin.games)facts.push({label:'Manches',text:origin.games});
  if(origin.venueName)facts.push({label:'Lieu',text:origin.venueName});
  return facts;
 }
@@ -727,7 +741,10 @@ function updateLabel(){
  if(!navigator.onLine)return lastUpdated?'Dernier relevé '+ago(lastUpdated):'Hors connexion';
  return loading?'Actualisation…':partial?'Données partielles':lastUpdated?'Mis à jour '+ago(lastUpdated):'';
 }
+const shield=spoilerGuard(esc);
 function render(){
+ shield.view(JSON.stringify([active,weekPhase,favoritePhase,agendaFavorite,newsReadView,newsFocus]));
+ const openStories=new Set([...document.querySelectorAll('.story-more[open]')].map(d=>d.dataset.story));
  const expanded=[...document.querySelectorAll('.preferences > details[open]')].map(el=>el.id);
  const tab=active==='aide'?'reglages':active;
  app.innerHTML='<main class="edition" data-page="'+tab+'" aria-busy="'+loading+'">'
@@ -748,13 +765,26 @@ function render(){
  document.querySelectorAll('[data-tab]').forEach(el=>el.onclick=()=>{
   if(el.dataset.tab==='reglages'&&active!=='reglages'&&active!=='aide')editorReturn=active;
   if(newsFocus)resetNewsScope();
-  active=el.dataset.tab;newsKeep.clear();render();window.scrollTo({top:0});
+  shield.reset();active=el.dataset.tab;newsKeep.clear();render();window.scrollTo({top:0});
   if(active==='favori'&&favoritePhase!=='stats')loadAgendaExpanded();
   // Tableau déjà en mémoire : aucun rechargement au changement d'onglet.
  });
+ document.querySelectorAll('[data-reveal]').forEach(button=>button.onclick=()=>{
+  const id=Number(button.dataset.reveal),top=button.getBoundingClientRect().top;
+  shield.reveal(id);render();
+  const shown=app.querySelector('[data-visible="'+id+'"]');
+  if(shown){
+   window.scrollBy(0,shown.getBoundingClientRect().top-top);
+   shown.focus({preventScroll:true});
+  }
+ });
  const refreshButton=document.querySelector('#refresh');
- if(refreshButton)refreshButton.onclick=()=>{loadPress();loadJeuSetMathsPosts();refresh();refreshRankings(true);};
+ if(refreshButton)refreshButton.onclick=()=>{loadPress();loadPing();loadJeuSetMathsPosts();refresh();refreshRankings(true);};
  bindFeedSettings();
+ document.querySelectorAll('.story-more').forEach(group=>{
+  if(openStories.has(group.dataset.story))group.open=true;
+  group.ontoggle=()=>{if(group.open)translatePage(group);else softRenderIfPending();};
+ });
  bindReadState();
  bindReader();
  translatePage(app);
@@ -859,6 +889,8 @@ function settingsPanels(){
   +'<details id="appearance"><summary>Affichage et résultats</summary><div class="setting-body"><h3>Thème</h3><div class="theme-choice" role="group" aria-label="Thème">'
   +['light','dark'].map(id=>'<button type="button" class="button '+(theme===id?'':'ghost')+'" data-theme-choice="'+id+'" aria-pressed="'+(theme===id)+'">'+(id==='light'?'Clair':'Sombre')+'</button>').join('')+'</div>'
   +(sports.length>1?'<label>Sport dans Résultats<select id="agendaSport"><option value="">Tous les sports</option>'+sports.map(s=>'<option value="'+esc(s)+'" '+(s===weekSport?'selected':'')+'>'+esc(s)+'</option>').join('')+'</select></label>':'')
+  +'<div class="spoiler-setting"><label class="setting-toggle"><input type="checkbox" id="antiSpoiler" aria-describedby="spoilerHint" '+(antiSpoiler?'checked':'')+'>Mode anti-spoiler</label>'
+  +'<p id="spoilerHint">Masque les scores, les articles, les statistiques et les classements de ce profil. Révèle chaque élément à la demande. Le programme à venir reste visible.</p></div>'
   +'<label class="setting-toggle"><input type="checkbox" id="compactAgenda" '+(compactAgenda?'checked':'')+'>Vue compacte des résultats</label></div></details>'
   +'<details id="sharing"><summary>Partager L’Épique</summary><div class="setting-body"><button type="button" class="button ghost" data-share-app>Inviter sans mes favoris</button>'
   +'<button type="button" class="button ghost" data-share-selection>Partager mes favoris</button></div></details>'
@@ -870,7 +902,10 @@ function settingsPanels(){
 function content(){if(active==='reglages')return settingsPanels();
 if(active==='aide')return renderHelp({esc,version:APP_LABEL});
 if(active==='semaine'||active==='favori')return agendaPage();
-if(active==='classements')return renderRankingsView({selected:rankingSelected,live:rankingsData,favorites,loading:rankingsLoading,ageMax:rankAgeMax,country:rankCountry,esc,safeUrl});
+if(active==='classements'){
+ const view=()=>renderRankingsView({selected:rankingSelected,live:rankingsData,favorites,loading:rankingsLoading,ageMax:rankAgeMax,country:rankCountry,esc,safeUrl});
+ return antiSpoiler?shield.cover('rankings','Classements','Les positions peuvent révéler un résultat.','Afficher',view):view();
+}
 if(active==='accueil')return `${latestKouameHtml()}${latestSinnerHtml()}<section class="panel"><div class="row"><h2>🏆 Derniers résultats disponibles</h2><button class="button ghost" data-goto="resultats">Voir tout</button></div>${resultHtml()}</section><section class="panel"><div class="row"><h2>🎾🏀 Résultats individuels</h2><button class="button ghost" data-goto="resultats">Voir tout</button></div>${individualHtml(6)}</section><section class="panel"><div class="row"><h2>📰 Actualités récentes</h2><button class="button ghost" data-goto="actualites">Voir tout</button></div>${newsHtml()}</section><section class="panel"><h2>⭐ Accès rapide aux favoris</h2>${favorites.slice(0,6).map(linkHtml).join('')}</section>`;
 if(active==='resultats')return `${latestKouameHtml()}${latestSinnerHtml()}<section class="panel"><h2>🏆 Résultats et prochains matchs</h2><p class="sub">Scores ESPN pour PSG, Real Madrid et Spurs, avec tentative de couverture des coupes, des Bleus en football et du XV de France aux Six Nations. Les statistiques de Wembanyama apparaissent dans le détail des matchs des Spurs. Données non officielles et non exhaustives.</p>${resultHtml()}</section><section class="panel"><h2>🎾 Tennis ATP / WTA et 🏀 détail NBA dans les matchs des Spurs</h2><p class="sub">Matchs des sportifs suivis au tennis (21 derniers et 14 prochains jours) et statistiques de Victor Wembanyama sur les derniers matchs des Spurs. ESPN : source publique non officielle, couverture partielle.</p>${individualHtml()}</section><section class="panel"><h2>🎾 Historique des matchs — ATP, Challenger et ITF</h2><p class="sub">Moïse Kouamé et tes autres joueurs suivis : résultats historiques, scores et tournois. Les données sont partielles et les relevés manuels sont identifiés.</p>${historyHtml()}</section><section class="panel"><h2>🔎 Rechercher un résultat sur le web</h2>${favorites.map(f=>`<div class="fav"><span class="details">${esc(f.name)}</span><a target="_blank" rel="noopener noreferrer" href="https://www.google.com/search?q=${encodeURIComponent(f.name+' dernier résultat sportif')}">Voir ↗</a></div>`).join('')}</section>`;
 if(active==='bilan')return renderAudit2026({favorites,historyResults,yearAudit,yearLoading,yearMessage,auditSelected,esc,safeUrl,date});
@@ -1207,6 +1242,11 @@ function bindContent(){
 
  const sportPicker=document.querySelector('#agendaSport');
  if(sportPicker)sportPicker.onchange=()=>{weekSport=sportPicker.value;saveFeed();};
+ const protection=document.querySelector('#antiSpoiler');
+ if(protection)protection.onchange=()=>{
+  antiSpoiler=protection.checked;shield.reset();saveFeed();
+  document.querySelector('#antiSpoiler')?.focus({preventScroll:true});
+ };
  const compact=document.querySelector('#compactAgenda');
  if(compact)compact.onchange=()=>{
   compactAgenda=compact.checked;
@@ -1334,7 +1374,7 @@ async function refresh(){
   const retained=news.filter(n=>mediaFailures.has('all')||mediaFailures.has(
    n.source==='FFL'?'FFL':n.source==='ESPN'?'ESPN':'RSS'));
   rawNews=[...extraNews,...fflNews];
-  news=newsLastWeek([...extraNews,...(relayHasFfl?[]:fflNews),...retained],new Date());
+  news=recentArticles([...extraNews,...(relayHasFfl?[]:fflNews),...retained],new Date());
   const primaryFailure=[...failed].some(path=>!ESPN_LEAGUES.find(l=>l.url===path)?.optional);
   partial=primaryFailure||mediaFailures.size>0||matches.some(m=>m.retained);
   if(mediaFailures.size)scoreNotes.push('Certains médias sont indisponibles. Les articles de la semaine restent consultables.');
@@ -1364,7 +1404,7 @@ document.addEventListener('visibilitychange',()=>{
 // sont chargés à l'ouverture de la fiche du favori, jamais au démarrage.
 async function startApp(){
  render();
- await Promise.allSettled([refresh(),loadPress(),loadJeuSetMathsPosts(),refreshHistory(),refreshRankings(),reloadPhotos()]);
+ await Promise.allSettled([refresh(),loadPress(),loadJeuSetMathsPosts(),refreshHistory(),refreshRankings(),reloadPhotos(),loadPing()]);
  prefetchEventMedia().catch(()=>{});
 }
 startApp().catch(error=>{
@@ -1383,5 +1423,5 @@ if('serviceWorker' in navigator){
 }
 
 // Mise à jour du bandeau réseau sans rechargement : les données locales restent consultables.
-window.addEventListener('online',()=>{softRender();refresh();refreshRankings(true);loadPress();loadJeuSetMathsPosts();});
+window.addEventListener('online',()=>{softRender();refresh();refreshRankings(true);loadPress();loadPing();loadJeuSetMathsPosts();});
 window.addEventListener('offline',softRender);

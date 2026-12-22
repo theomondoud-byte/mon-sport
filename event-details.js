@@ -43,6 +43,7 @@ function family(item){
  if(path.startsWith('basketball/'))return 'basketball';
  if(path.startsWith('tennis/'))return 'tennis';
  if(path.startsWith('rugby/'))return 'rugby';
+ if(item.origin?.sport==='Tennis de table')return 'ping';
  if(item.type==='tennis'||/tennis/i.test(item.type||''))return 'tennis';
  if(item.type==='nba')return 'basketball';
  if(/ping|tennis de table/i.test(item.type||''))return 'ping';
@@ -276,12 +277,13 @@ function dataFromEvent(event){
  }else if(sport==='ping'){
   put('Score de la rencontre',event.score);
   const raw=String(event.score||''),m=raw.match(/^(\d+)\s*[-–:]\s*(\d+)$/);
-  if(m){put('Manches gagnées (dans cet ordre)',m[1]);put('Manches adverses',m[2]);}
+  if(m&&!original.home){put('Manches gagnées (dans cet ordre)',m[1]);put('Manches adverses',m[2]);}
  }else if(sport==='tennis'){
   put('Score en sets / jeux',event.score);
   put('Tour',event.round);
  }
- return {sport,teamStats:[],players:embedded.length?[{name:original.wembanyamaName||event.favorite,metrics:embedded}]:[],scorers:[],extra};
+ const sets=sport==='ping'&&original.games?original.games.split(' · ').map(s=>s.split('–').map(Number)):null;
+ return {sport,sets,sides:sets?event.title.split(' — '):null,teamStats:[],players:embedded.length?[{name:original.wembanyamaName||event.favorite,metrics:embedded}]:[],scorers:[],extra};
 }
 export async function loadEventDetails(event,{fetchFn=fetch,athletes=[]}={}){
  const data=dataFromEvent(event);
@@ -319,6 +321,12 @@ export async function loadEventDetails(event,{fetchFn=fetch,athletes=[]}={}){
  return result;
 }
 export function renderEventDetails(info,esc){
+ if(info.sets?.length&&info.sides.length===2){
+  const header=info.sets.map((_,i)=>'<th scope="col">'+(i+1)+'</th>').join('');
+  const lines=info.sides.map((side,i)=>'<tr><th scope="row">'+esc(side)+'</th>'+info.sets.map(set=>
+   '<td>'+(set[i]>set[1-i]?'<strong>'+set[i]+'</strong>':set[i])+'</td>').join('')+'</tr>').join('');
+  return '<table class="ping-sets"><caption>Points par manche</caption><thead><tr><th scope="col">Manche</th>'+header+'</tr></thead><tbody>'+lines+'</tbody></table>';
+ }
  // Tennis : score et tour sont déjà dans la carte.
  const extraList=info.sport==='tennis'?[]:(info.extra||[]);
  const extras=extraList.length?'<div class="detail-player"><div class="detail-metrics">'+extraList.map(m=>

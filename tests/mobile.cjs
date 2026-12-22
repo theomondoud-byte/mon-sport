@@ -28,7 +28,10 @@ try{
    create:async()=>({translate:async text=>text.startsWith('Arsenal')?'Arsenal bat Liverpool en coupe':'Les joueurs ont marqué trois buts en première période.',destroy:()=>{}})
   }});
   window.fetch=async (url,...args)=>{
-   if(String(url).includes('data/press.json'))return Response.json([]);
+   if(String(url).includes('data/press.json'))return Response.json([{
+    title:'Le PSG remporte la Coupe de France',sport:'Football',source:'Foot Mercato',date:new Date(Date.now()-90000).toISOString(),
+    link:'https://www.footmercato.net/test-psg',excerpt:'Retour sur cette finale face à Lyon et sur les deux buts décisifs.'
+   }]);
    if(!String(url).startsWith('https://'))return actual(url,...args);
    window.calls.push(String(url));
    if(window.failure||!navigator.onLine)throw new TypeError('Simulation indisponible');
@@ -98,6 +101,14 @@ try{
  await check('fflReader');
  assert.equal(await p.locator('dialog .news-tweet video').getAttribute('poster'),null,'Une miniature en échec ne recouvre pas la vidéo');
  await click('[data-back]');await p.waitForSelector('dialog',{state:'detached'});
+ await click('[data-tab=favori]');await p.selectOption('#agendaFavorite','Félix Lebrun');
+ await click('[data-agenda-phase=stats]');await p.waitForSelector('text=Titres');
+ await p.locator('.favorite-stats .stat-profile-section').last().scrollIntoViewIfNeeded();await check('pongiste');
+ assert.match(await p.locator('.favorite-stats').innerText(),/Eleven/);
+ await click('[data-agenda-phase=past]');await p.waitForSelector('.agenda-event .result-facts');
+ const pong=p.locator('.agenda-event:has(.result-facts)').filter({hasText:'Manches'}).first();
+ await pong.locator('summary').click();await p.waitForSelector('.ping-sets');await pong.scrollIntoViewIfNeeded();await check('ping');
+ await pong.locator('summary').click();
  await settings('appearance');
  await p.selectOption('#agendaSport','Football');await click('[data-tab=semaine]');await check('football');
  assert.ok(await p.locator('[data-next-fixture]').count());
@@ -119,10 +130,29 @@ try{
  assert.match(fs.readFileSync(await download.path(),'utf8'),/TRIGGER:-PT15M/);
  await settings();await click('#favShare');const shared=await p.evaluate(()=>navigator.clipboard.readText());
  console.log('Lien',shared);assert.equal(shared,local+'#f=psg');
+ // La protection est volontaire et propre au profil. Pas de score ni de titre dans le DOM.
+ await settings('appearance');await p.check('#antiSpoiler');await check('antiSettings');
+ await click('[data-tab=actualites]');await check('antiFeed');
+ assert.equal(await p.locator('.news-card,.news-tweet,.article-visual').count(),0);
+ assert.doesNotMatch(await p.locator('.stories').innerHTML(),/remporte|test-psg|deux buts|test-article/);
+ await click('.story-more summary');await click('.story-more [data-reveal]');
+ assert.equal(await p.locator('.news-card').count(),1);
+ assert.match(await p.locator('.story-more').innerText(),/remporte/);
+ await click('[data-tab=semaine]');await click('[data-agenda-phase=past]');await check('antiScore');
+ assert.equal(await p.locator('.agenda-event,.agenda-verdict,.result-replay,.result-facts').count(),0);
+ await click('[data-reveal]');await p.waitForSelector('.agenda-scoreline');await check('revealed');
+ await click('[data-agenda-phase=future]');await p.waitForSelector('[data-calendar]',{state:'attached'});
+ await click('[data-agenda-phase=past]');assert.equal(await p.locator('.agenda-scoreline').count(),0);
+ await click('[data-tab=classements]');assert.equal(await p.locator('.mine-entry').count(),0);
+ await click('[data-reveal]');await p.waitForSelector('.mine-entry');
+ await click('[data-tab=favori]');await click('[data-agenda-phase=stats]');
+ assert.equal(await p.locator('.favorite-stats').count(),0);
+ await click('[data-reveal]');await p.waitForSelector('.favorite-stats');
+ await settings();
  // Deux profils sur le même navigateur, lectures indépendantes
  await click('#newProfile');await p.fill('#profileName','Léa');
  await click('[data-sport=Football]');await p.fill('#favSearch','Arsenal');await p.locator('[data-fav-add]').first().click();
- await check('new');await done();await check('arsenal');await settings('appearance');assert.equal(await p.isChecked('#compactAgenda'),false);
+ await check('new');await done();await check('arsenal');await settings('appearance');assert.equal(await p.isChecked('#compactAgenda'),false);assert.equal(await p.isChecked('#antiSpoiler'),false);
  assert.equal((await state()).profiles[1].name,'Léa');assert.ok(!((await p.locator('body').innerText()).includes('Club Test')));
  await click('[data-tab=classements]');await p.waitForSelector('.mine-entry');await check('mineArsenal');
  assert.equal(await p.locator('.mine-entry').count(),1);assert.match(await p.locator('.mine-board').innerText(),/Arsenal/);
@@ -165,13 +195,26 @@ try{
  await settings();await check('profiles');await done('[data-profile=first]');await check('switch');
  await settings('feedControls');assert.equal(await p.isChecked('#newsDiscover'),true);
  await settings('appearance');assert.equal(await p.isChecked('#compactAgenda'),true);
+ assert.equal(await p.isChecked('#antiSpoiler'),true);await p.uncheck('#antiSpoiler');
  await click('[data-tab=actualites]');
  assert.equal(await p.locator('[data-language-switch]').count(),0);
+ await click('.story-more summary');await check('grouped');
+ assert.match(await p.locator('.story-more summary').innerText(),/2 sources/);
+ await p.setViewportSize({width:1280,height:840});await check('groupDesktop');
+ assert.ok(await p.evaluate(()=>{
+  const a=document.querySelector('[data-lead]').getBoundingClientRect();
+  const b=document.querySelector('.story-more').getBoundingClientRect();
+  return b.top>=a.bottom-1&&a.width===b.width;
+ }));
+ await p.setViewportSize({width:375,height:750});
+ await click('.story-more [data-read-article]');await p.waitForSelector('dialog .publisher-link');
+ await click('[data-back]');await p.waitForSelector('dialog',{state:'detached'});
  await click('[data-read-article*="franceinfo.fr"]');await p.waitForSelector('[data-dismiss]');await check('emptyReader');
  await click('[data-dismiss]');await click('[data-news-view=read]');
- assert.equal(await p.locator('.news-card').count(),1);
- assert.match(await p.locator('.news-card').innerText(),/Une actualité de football/);
- assert.doesNotMatch(await p.locator('.news-card').innerText(),/Franceinfo|Liverpool/);
+ assert.equal(await p.locator('.news-card').count(),2);
+ const read=await p.locator('.stories').innerText();
+ assert.match(read,/Une actualité de football/);assert.match(read,/Foot Mercato/);
+ assert.doesNotMatch(read,/Franceinfo|Liverpool/);
  await click('[data-tab=classements]');await p.waitForSelector('.mine-entry');assert.match(await p.locator('.mine-board').innerText(),/PSG/);
  await click('.mine-entry');await p.fill('#rankSearch','psg');assert.equal(await p.locator('.rank-row:visible').count(),1);
  await click('[data-rank-favorite]');await p.waitForSelector('.stat-rank-card');

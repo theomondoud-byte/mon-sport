@@ -3,6 +3,7 @@ const SECTIONS=[
  ['👋','L’Épique en bref',`<p>L’Épique rassemble les <b>résultats</b>, le <b>programme</b>, les <b>classements</b> et les <b>articles</b> de tes sportifs et équipes favoris. Aucune inscription : l’appli fonctionne dès l’ouverture du site.</p>`,true],
  ['👥','Profils sur cet appareil',`<p>Dans <b>Paramètres → Profils et favoris</b>, touche <b>+ Nouveau profil</b>, indique un prénom ou un pseudo, choisis tes favoris et touche <b>Enregistrer</b>. Touche ensuite le profil souhaité pour changer de sélection. Dans <b>Gérer mon profil</b>, tu peux modifier le nom ou supprimer le profil actif si un autre existe.</p>
   <p>Un navigateur peut conserver jusqu’à 10 profils. Chacun a sa sélection et ses articles lus. Les profils sont accessibles à tous sur ce navigateur et disparaissent si tu effaces ses données. Pour garder une copie de tes favoris, conserve un lien de partage.</p>`],
+ ['🛡️','Mode anti-spoiler',`<p>Active le <b>Mode anti-spoiler</b> dans <b>Paramètres → Affichage et résultats</b>. Touche <b>Révéler</b> pour découvrir un seul article ou résultat. Les statistiques et les classements s’affichent aussi à la demande. Changer d’onglet ou recharger la page masque de nouveau le contenu. <b>À venir</b> reste visible et peut indiquer les qualifiés d’un tour précédent.</p>`],
  ['📅','Résultats',`<ul>
   <li><b>En cours et passés</b> : matchs en direct, compétitions en cours et résultats des 7 derniers jours. <b>À venir</b> : les 7 prochains jours.</li>
   <li>Si tu suis plusieurs sports, choisis celui à afficher dans <b>Paramètres → Affichage et résultats</b>. Le filtre reste actif quand tu changes de période.</li>
@@ -11,6 +12,7 @@ const SECTIONS=[
   <li>Pour une rencontre à venir avec un horaire précis, ouvre sa carte et touche <b>Ajouter au calendrier</b>. Importe le fichier dans ton agenda et vérifie le rappel de 15 minutes. Un changement d’horaire exige de modifier le rendez-vous.</li>
   <li>Cadre <span class="help-chip win">vert</span> = victoire (ou 1re place), <span class="help-chip loss">rouge</span> = défaite, <span class="help-chip draw">ambre</span> = match nul.</li>
   <li>Touche une carte pour voir les faits de jeu, la <b>vidéo</b> du match ou les temps des dix premiers d’une course cycliste, selon les données disponibles.</li>
+  <li>Pour les frères Lebrun et Flavien Coton, ouvre un match pour voir les points par manche quand ils sont disponibles. La fiche du favori donne le bilan de saison en simple. Une rencontre de club ne garantit pas la participation du joueur.</li>
   <li>En bas de la liste, les favoris sans événement dans la période affichent leur prochaine échéance connue.</li>
   <li>Pendant un match en direct, le score se met à jour tout seul chaque minute.</li></ul>`],
  ['👤','Favoris',`<p>Choisis un favori pour voir ses résultats sur 12 mois, son programme sur 2 mois et ses statistiques. Touche <b>Ses articles</b> pour parcourir les titres de la semaine qui le citent, interviews comprises. <b>Tout le fil</b> rétablit la sélection habituelle.</p>`],
@@ -18,6 +20,7 @@ const SECTIONS=[
   <p>Choisis un tableau de tennis, de tennis de table, de football ou de NBA dans le menu. Cherche un nom, même sans les accents. Touche <b>＋</b> à côté d’un nom du catalogue pour préparer l’ajout puis <b>Enregistrer</b> pour le confirmer. Les archives de tennis restent consultables à part, avec leur date.</p>`],
  ['📰','Articles',`<ul>
   <li>L’application s’ouvre sur les articles des sept derniers jours. Touche un titre pour lire en plein écran. Le bouton <b>← Articles</b> te ramène au même endroit dans le fil.</li>
+  <li>Quand plusieurs médias couvrent un sujet, touche <b>2 sources</b> ou plus pour afficher les autres titres. Chaque article garde son propre statut de lecture.</li>
   <li>Les titres, extraits et paragraphes anglais sont traduits en français sur ton appareil. Si le navigateur a besoin du modèle de traduction, il le télécharge automatiquement. Privilégie le Wi-Fi au premier usage. L’anglais reste visible si la traduction échoue.</li>
   <li>Le lecteur écarte les menus et encarts reconnus. Le bouton <b>Source</b> ouvre l’original, notamment pour vérifier les scores ou retrouver la suite du texte. Si le texte est indisponible, l’article reste dans <b>À lire</b>.</li>
   <li>La mention <b>Extrait</b> indique que le texte complet est à lire chez l’éditeur. Certains éditeurs réservent la suite à leurs abonnés.</li>
@@ -38,7 +41,7 @@ const SECTIONS=[
   <li><b>Paramètres → Application → Actualiser</b> recharge les résultats et les articles.</li>
   <li>Sans réseau, les dernières données reçues restent consultables.</li>
   <li>Une nouvelle version s’installe d’elle-même ; « Vérifier les mises à jour » dans Paramètres → Application la récupère tout de suite.</li></ul>`],
- ['🔎','Sources et limites',`<p>ESPN (football, NBA, tennis), World Rugby, CyclingDB, médias français et internationaux (dont FFL, Franceinfo, RFI Sports, HandNews, Rugbyrama, Tennis Majors, Foot Mercato, BeBasket, BBC Sport, Cyclingnews et SwimSwam) et YouTube pour les vidéos. Ces données ne sont pas officielles : en cas de doute, chaque carte renvoie vers sa source.</p>`]
+ ['🔎','Sources et limites',`<p>ESPN (football, NBA, tennis), World Rugby, CyclingDB, Eleven, Tennis2Table, ETTU, médias français et internationaux (dont FFL, Franceinfo, RFI Sports, HandNews, Rugbyrama, Tennis Majors, Foot Mercato, BeBasket, BBC Sport, Cyclingnews et SwimSwam) et YouTube pour les vidéos. Ces données ne sont pas officielles : en cas de doute, chaque carte renvoie vers sa source.</p>`]
 ];
 export function renderHelp({esc=s=>s,version=''}={}){
  return '<section class="panel help-view"><div class="fav-editor-head"><h2>ℹ️ Comment utiliser L’Épique</h2>'

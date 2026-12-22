@@ -1,7 +1,7 @@
 // L'Épique V14.9 : données de classement par favori, provenant des mêmes relevés que l'onglet Classements.
-import {profileFor} from './sports-profiles.js?v=20.1.1';
-import {auditInfo} from './audit-2026.js?v=20.1.1';
-import {RANKINGS,rankAssociation,rankingsForFavorite,rankingEntry,tournamentColumns,tournamentStatusInColumns,RANKING_DATE} from './rankings-view.js?v=20.1.1';
+import {profileFor} from './sports-profiles.js?v=20.2.0';
+import {auditInfo} from './audit-2026.js?v=20.2.0';
+import {RANKINGS,rankAssociation,rankingsForFavorite,rankingEntry,tournamentColumns,tournamentStatusInColumns,RANKING_DATE} from './rankings-view.js?v=20.2.0';
 const fmt=s=>new Date(s).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'});
 const tile=(label,value,subtitle='',esc=s=>s)=>'<div class="stat-tile"><b>'+esc(String(value))+'</b><span>'+esc(label)+'</span>'
  +(subtitle?'<small>'+esc(subtitle)+'</small>':'')+'</div>';
@@ -97,7 +97,7 @@ export function renderFavoriteRankingDetails({favorite,rankingId,rankings={},see
  return '<section class="stat-rank-card">'+heading
   +'<div class="stat-grid stat-ranking-grid">'+items.join('')+'</div></section>';
 }
-export function renderFavoriteStats({favorite='',favoriteData=null,now=new Date(),rankings={},esc,safeUrl=(url)=>url}){
+export function renderFavoriteStats({favorite='',favoriteData=null,now=new Date(),rankings={},ping=null,esc,safeUrl=(url)=>url}){
  const who=favoriteData||{name:favorite,sport:'Autre'},profile=profileFor(favorite,now),audit=auditInfo(favorite);
  const listed=rankingsForFavorite(who,rankings);
  const sourceLinks=[['Fiche du sportif / club',profile.source],['Résultats officiels',audit.url]];
@@ -149,6 +149,13 @@ export function renderFavoriteStats({favorite='',favoriteData=null,now=new Date(
   sourceLinks.push(['Palmarès de course', 'https://www.procyclingstats.com/rider/paul-seixas']);
  }
  if(['Félix Lebrun','Alexis Lebrun','Flavien Coton'].includes(favorite)){
+  if(ping?.season){
+   const {year,won,lost,titles,rate}=ping.season;
+   officialStats='<p class="stat-help">Simple · saison '+esc(year)+' · Eleven, relevé du '+esc(fmt(ping.checked))+'</p>'
+    +'<div class="stat-grid">'+tile('Victoires',won,'',esc)+tile('Défaites',lost,'',esc)
+    +tile('Taux de victoire',rate,'',esc)+tile('Titres',titles,'',esc)+'</div>';
+   sourceLinks.push(['Résultats et bilan Eleven',ping.source]);
+  }
   sourceLinks.push(['Classement international ITTF','https://www.ittf.com/ittf-table-tennis-world-ranking/']);
  }
  const links=sourceLinks.filter(([,url],i,a)=>/^https:\/\//.test(String(url||''))&&a.findIndex(x=>x[1]===url)===i)

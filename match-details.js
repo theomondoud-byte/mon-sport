@@ -27,7 +27,7 @@ export function matchVerdict(match,favorite){
   // Si deux favoris se sont affrontés, le relevé est généralement rédigé
   // du point de vue du premier. Le verdict du second doit être inversé.
   let verdict=orig.outcome==='Victoire'?'V':orig.outcome==='Défaite'?'D':'N';
-  if(verdict!=='N'&&orig.favorite&&orig.favorite!==favorite&&match.favorites?.includes(favorite))
+  if(verdict!=='N'&&orig.favorite&&orig.favorite!==favorite&&orig.partner!==favorite&&match.favorites?.includes(favorite))
    verdict=verdict==='V'?'D':'V';
   return verdict;
  }

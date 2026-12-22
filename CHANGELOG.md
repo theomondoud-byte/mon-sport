@@ -4,6 +4,12 @@ Les versions les plus récentes sont en haut. Le fonctionnement actuel de l'appl
 
 ---
 
+# L’Épique V20.2 — Plusieurs sources, tennis de table et mode anti-spoiler
+
+- Les articles proches sont réunis sous un même titre. Chaque média reste accessible avec son propre statut de lecture.
+- Tennis2Table et l’ETTU rejoignent le fil. Les profils de Félix Lebrun, Alexis Lebrun et Flavien Coton présentent les résultats internationaux, le détail des manches, les rencontres de club et les bilans de saison en simple publiés par Eleven.
+- Le mode anti-spoiler se règle par profil dans Paramètres → Affichage et résultats. Le fil, les scores, les classements et les statistiques se dévoilent à la demande. Le programme à venir reste visible.
+
 # L’Épique V20.1 — Lecteur FFL, résultats et nouvelles sources
 
 - La couverture se place entre le titre et le texte du lecteur. Une introduction déjà présente dans le corps de l’article n’est plus répétée.

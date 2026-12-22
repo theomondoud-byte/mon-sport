@@ -1,13 +1,13 @@
-import {canSchedule} from './calendar.js?v=20.1.1';
-import {sportInfo} from './sports-media.js?v=20.1.1';
+import {canSchedule} from './calendar.js?v=20.2.0';
+import {sportInfo} from './sports-media.js?v=20.2.0';
 // L'Épique V8 — deux agendas, portrait des sportifs, verdicts et résumés.
-import {agendaMatches,agendaWindow,groupAgenda,agendaCoverage} from './agenda-model.js?v=20.1.1';
-import {auditInfo} from './audit-2026.js?v=20.1.1';
-import {matchVerdict,summaryForMatch} from './match-details.js?v=20.1.1';
-import {renderFavoriteStats} from './stats-view.js?v=20.1.1';
-import {photoInitials} from './photos.js?v=20.1.1';
-import {nextCompetitionNote} from './verified-program.js?v=20.1.1';
-import {coverageFor} from './coverage-v11.js?v=20.1.1';
+import {agendaMatches,agendaWindow,groupAgenda,agendaCoverage} from './agenda-model.js?v=20.2.0';
+import {auditInfo} from './audit-2026.js?v=20.2.0';
+import {matchVerdict,summaryForMatch} from './match-details.js?v=20.2.0';
+import {renderFavoriteStats} from './stats-view.js?v=20.2.0';
+import {photoInitials} from './photos.js?v=20.2.0';
+import {nextCompetitionNote} from './verified-program.js?v=20.2.0';
+import {coverageFor} from './coverage-v11.js?v=20.2.0';
 const dateLabel=(date,opts)=>new Date(date).toLocaleDateString('fr-FR',opts);
 const readableDate=(item)=>{
  return item.datePrecision==='heure'?new Date(item.date).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):'';
@@ -152,7 +152,7 @@ function nextFixture(items,now,esc){
 }
 export function renderAgendaView({
  view='semaine',phase='future',favorite='',favorites=[],items=[],loading=false,sport='',compact=false,
- extendedLoading=false,extendedError='',notes=[],photos={},rankings={},esc,safeUrl,now=new Date(),mediaFor=null
+ extendedLoading=false,extendedError='',notes=[],photos={},rankings={},ping={},shield=null,esc,safeUrl,now=new Date(),mediaFor=null
 }){
  const single=view==='favori';
  const which=single?(favorites.find(f=>f.name===favorite)||favorites[0]):null;
@@ -185,7 +185,7 @@ export function renderAgendaView({
   +'<button type="button" data-agenda-phase="future" aria-pressed="'+(phase==='future')+'" class="'+(phase==='future'?'selected':'')+'">À venir <small>'+(single?'2 mois':'7 jours')+'</small></button>'
   +(single?'<button type="button" data-agenda-phase="stats" aria-pressed="'+stats+'" class="'+(stats?'selected':'')+'">Statistiques <small>sources</small></button>':'')
   +'</div>';
- const preview=!single&&phase==='past'&&!cards.some(e=>e.live)?nextFixture(pool,now,esc):'';
+ const preview=!shield&&!single&&phase==='past'&&!cards.some(e=>e.live)?nextFixture(pool,now,esc):'';
  const progress=(loading||extendedLoading)?'<div class="agenda-progress" role="status"><span class="agenda-spinner"></span>'
   +esc(single?'Vérification des résultats du favori…':'Actualisation des rencontres…')+'</div>':'';
  const error=extendedError?'<div class="agenda-caution-note">'+esc(extendedError)+'</div>':'';
@@ -194,15 +194,24 @@ export function renderAgendaView({
  const missing=single||loading?[]:agendaCoverage(selection,cards).missing;
  const groups=groupAgenda(cards);
  const extras={mediaFor,now,compact,sportOf:Object.fromEntries(favorites.map(f=>[f.name,f.sport]))};
+ const renderEvent=e=>{
+  const display=()=>eventHtml(e,esc,safeUrl,photos,single?chosen:null,extras);
+  if(!shield||phase==='future')return display();
+  const meta=[e.live?'En direct':'Résultat masqué',readableDate(e)].filter(Boolean).join(' · ');
+  // Ne pas reprendre un titre éditorial, le score, une médaille ou un verdict coloré.
+  const sides=e.origin?.home&&e.origin?.away?[e.origin.home,e.origin.away]:e.favorites;
+  return shield.cover('match:'+e.key,sides.join(' — '),meta,'Révéler',display);
+ };
+ const statsHtml=()=>renderFavoriteStats({favorite:chosen,favoriteData:which,now,rankings,ping:ping[chosen],esc,safeUrl});
  const details=groups.map(g=>'<section class="agenda-day-group"><h3 class="agenda-day">'+esc(g.label||fullDay(g.day))+'</h3>'
-  +g.items.map(e=>eventHtml(e,esc,safeUrl,photos,single?chosen:null,extras)).join('')+'</section>').join('');
+  +g.items.map(renderEvent).join('')+'</section>').join('');
  const empty=which?.level==='articles'?'<div class="agenda-empty"><h3>Suivi des articles uniquement</h3><p>Ce favori libre n’a pas de calendrier automatique.</p></div>':!cards.length&&!loading&&!extendedLoading?'<div class="agenda-empty"><div class="agenda-empty-icon">📅</div>'
   +'<h3>Aucun événement trouvé</h3><p>Les sources peuvent être incomplètes.</p>'
   +(filtered?'<p>La sélection du sport se trouve dans Paramètres.</p>':'')
   +(single?'<a href="'+esc(safeUrl(auditInfo(chosen).url))+'" target="_blank" rel="noopener noreferrer">Vérifier le calendrier source ↗</a>':'')+'</div>':'';
  const reliability=notes.length?'<details class="agenda-missing"><summary>État des sources</summary>'
   +'<p>'+notes.map(esc).join('<br>')+'</p></details>':'';
- const upcomingSource=single&&phase==='future'?nextCompetitionNote(chosen,now):null;
+ const upcomingSource=!shield&&single&&phase==='future'&&!cards.length?nextCompetitionNote(chosen,now):null;
  const extraNext=upcomingSource?'<div class="agenda-next"><b>📌 Information du calendrier</b><span>'+esc(upcomingSource.text)+'</span>'
   +'<a target="_blank" rel="noopener noreferrer" href="'+esc(safeUrl(upcomingSource.url))+'">Vérifier la source ↗</a></div>':'';
  const verification=single?coverageFor(chosen):null;
@@ -210,8 +219,8 @@ export function renderAgendaView({
   +'<p>'+esc(verification.scope)+'</p><a href="'+esc(safeUrl(verification.url))+'" target="_blank" rel="noopener noreferrer">'
   +esc(verification.source)+' ↗</a></details>':'';
  return '<section class="agenda-shell'+(compact?' compact-agenda':'')+'">'+header+select+picture+segments+preview+extraNext
-  +(stats?progress+error+renderFavoriteStats({favorite:chosen,favoriteData:which,now,rankings,esc,safeUrl}):
-    count+progress+error+(details||empty)+placeholderMissing(missing,esc,safeUrl,now)+reliability)
-  +sources
+  +(stats?progress+error+(shield?shield.cover('stats:'+chosen,'Statistiques',chosen,'Afficher',statsHtml):statsHtml()):
+    count+progress+error+(details||empty)+(shield?'':placeholderMissing(missing,esc,safeUrl,now)+reliability))
+  +(shield?'':sources)
   +'</section>';
 }

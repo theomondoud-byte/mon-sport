@@ -24,6 +24,8 @@ FEEDS = [
     ("HandNews", "Handball", "fr", "handnews.fr", "https://handnews.fr/feed/"),
     ("BBC Sport", "", "en", "bbc.co.uk", "https://feeds.bbci.co.uk/sport/rss.xml"),
     ("Cyclingnews", "Cyclisme", "en", "cyclingnews.com", "https://www.cyclingnews.com/feeds.xml"),
+    ("Tennis2Table", "Tennis de table", "fr", "tennis2table.com", "https://tennis2table.com/feed"),
+    ("ETTU", "Tennis de table", "en", "ettu.org", "https://www.ettu.org/feed/"),
     ("SwimSwam", "Natation", "en", "swimswam.com", "https://swimswam.com/feed/"),
 ]
 
