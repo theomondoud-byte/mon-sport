@@ -1,6 +1,6 @@
-import {DEFAULT_FAVORITES,isDefaultSelection,parseShareParam,shareParam,favoriteFromToken,customFavorite,MAX_FAVORITES} from './catalog.js?v=19.2.0';
-import {MAX_PROFILES,countLabel,saveProfileChange} from './profiles.js?v=19.2.0';
-import {renderFavoritesEditor,renderResults,renderProfiles} from './favorites-editor.js?v=19.2.0';
+import {DEFAULT_FAVORITES,isDefaultSelection,parseShareParam,shareParam,favoriteFromToken,customFavorite,MAX_FAVORITES} from './catalog.js?v=20.0.0';
+import {MAX_PROFILES,countLabel,saveProfileChange} from './profiles.js?v=20.0.0';
+import {renderFavoritesEditor,renderResults,renderProfiles} from './favorites-editor.js?v=20.0.0';
 
 export function profileControls({session,storage,esc,render,open,close}){
  const {profile,favorites}=session;
@@ -54,7 +54,7 @@ export function profileControls({session,storage,esc,render,open,close}){
     +'<button class="button ghost" data-shared-keep>Ignorer</button></div></div>';
   }else if(notice)html+='<div class="share-banner" role="status">Sélection copiée sur cet appareil. Tu peux modifier tes favoris.<button class="button ghost" data-shared-ok>OK</button></div>';
   if(page!=='reglages'&&dirty())return html+'<div class="share-banner" role="status">Modifications en attente<button class="button" data-open-favorites>Reprendre</button></div>';
-  if(page==='semaine'&&session.welcome&&!shared){
+  if(page==='reglages'&&session.welcome&&!shared&&!onboarding&&!dirty()){
    html+='<section class="welcome"><div><h2>Qui veux-tu suivre ?</h2><p>Compose ta sélection ou explore les 20 favoris proposés.</p></div>'
     +'<div class="welcome-actions"><button class="button" id="startPersonal">Choisir mes favoris</button>'
     +'<button class="link-button" id="keepDemo">Garder les 20</button></div></section>';
@@ -62,8 +62,8 @@ export function profileControls({session,storage,esc,render,open,close}){
   return html;
  }
  function settings(){
-  return renderProfiles({session,creating,name,editingName,onboarding,esc})
-   +renderFavoritesEditor({draft,query,sport,limit,dirty:dirty(),isDefault:isDefaultSelection(draft),status,esc});
+  return '<details id="profileSettings"'+(dirty()||creating||onboarding?' open':'')+'><summary>Profils et favoris <small>'+esc(profile.name)+'</small></summary>'+renderProfiles({session,creating,name,editingName,onboarding,esc})
+   +renderFavoritesEditor({draft,query,sport,limit,dirty:dirty(),isDefault:isDefaultSelection(draft),status,esc})+'</details>';
  }
  async function share(list,button){
   const url=new URL(location.pathname,location.origin);

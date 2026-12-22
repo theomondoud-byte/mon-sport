@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {setupTranslation,cleanBlocks,languageOf,articleLanguage,readerLine,stripWidgets} from '../article-reader.js';
+import {createTranslator,segments} from '../translation.js';
+import {cleanBlocks,languageOf,articleLanguage,readerLine,stripWidgets} from '../article-reader.js';
 import {renderNewsView,renderReader,htmlToBlocks,safeExcerpt,decodeEntities,articleParagraphs,matchSummaryArticle} from '../news-view.js';
 import {renderAgendaView} from '../agenda-ui.js';
 
@@ -44,63 +45,60 @@ test('La langue des titres reste distincte de celle du média ou de la compétit
  assert.equal(articleLanguage({title:'PSG 2-0 Monaco',lang:'en-US'}),'en');
  assert.equal(articleLanguage({...english,source:'FFL'}),'en');
 });
-test('Le choix français précède la limite par match et vaut aussi pour les fiches',()=>{
+test('Les deux langues figurent dans le fil et sur la fiche du favori, sans réglage de langue',()=>{
  const args={news:[english,french],esc,safeUrl:String,now,favorites};
  for(const favoriteFilter of ['','PSG']){
   const html=renderNewsView({...args,favoriteFilter});
   assert.match(html,/Le PSG bat Monaco/);
-  assert.doesNotMatch(html,/PSG beats|team won/);
-  assert.match(html,/Inclure l’anglais/);
-  const bilingual=renderNewsView({...args,favoriteFilter,includeEnglish:true});
-  assert.match(bilingual,/En anglais/);assert.match(bilingual,/PSG beats/);
+  assert.match(html,/<h3 lang="en" data-auto>PSG beats/);
+  assert.match(html,/data-auto>The team won/);
+  assert.doesNotMatch(html,/data-language-switch|feedControls|newsMarkAll/);
  }
- assert.equal(matchSummaryArticle({title:'Paris Saint-Germain — Monaco',date:now.toISOString(),favorites:['PSG']},args.news,favorites)?.link,french.link);
+ assert.equal(matchSummaryArticle({title:'Paris Saint-Germain — Monaco',date:now.toISOString(),favorites:['PSG']},args.news,favorites)?.link,english.link);
+ assert.deepEqual(renderNewsView({...args,unreadOnly:true,selectedSources:['ESPN']}),['espn.com/test']);
 });
-test('Un texte anglais sous un titre français attend une ouverture explicite',()=>{
+test('Un texte anglais sous un titre français reste accessible et les résumés sont traduisibles',()=>{
  const html=renderReader({text:english.excerpt},{title:french.title,esc});
- assert.match(html,/<details class="reader-english"><summary>Afficher le texte anglais/);
- assert.match(html,/lang="en"/);
+ assert.doesNotMatch(html,/<details|Afficher le texte anglais/);
+ assert.match(html,/lang="en"><p>The team won/);
  const result={key:'psg',date:now.toISOString(),day:'2026-12-10',favorites:['PSG'],finished:true,title:'Paris — Monaco',score:'2 – 0'};
  const page=renderAgendaView({phase:'past',items:[result],favorites,esc,safeUrl:String,now,
   summaryFor:()=>english,mediaFor:()=>({recap:english})});
- assert.doesNotMatch(page,/The team won|PSG beats/);
- assert.match(page,/ESPN \(en anglais\)/);
+ assert.match(page,/lang="en" data-auto>The team won/);
+ assert.doesNotMatch(page,/id="compactAgenda"|data-open-favorites/);
 });
-
-function translationPanel(){
- const button={dataset:{},hidden:true},info={textContent:''};
- const original={closest:()=>null,querySelectorAll:()=>[{textContent:'One'},{textContent:'Two'}],after(el){this.sibling=el;}};
- const elements={'[data-translate]':button,'.reader-original':original,'.reader-progress':info};
- const ownerDocument={createElement:()=>({children:[],append(el){this.children.push(el);}})};
- return {button,info,original,slot:{isConnected:true,ownerDocument,querySelector:selector=>elements[selector]}};
-}
-test('La traduction locale attend une action puis permet de revenir au texte original',async()=>{
- const {slot,button,original}=translationPanel();
- let created=0,destroyed=0;
- const api={availability:async()=>'downloadable',create:async pair=>{
+test('Traduction intégrée automatique, requêtes identiques partagées et cache local',async()=>{
+ let created=0,translated=0;
+ const native={availability:async()=>'available',create:async pair=>{
   assert.deepEqual(pair,{sourceLanguage:'en',targetLanguage:'fr'});
   created++;
-  return {translate:async source=>source==='One'?'Un':'Deux',destroy:()=>{destroyed++}};
+  return {translate:async source=>{translated++;return source==='One'?'Un':'Deux';}};
  }};
- await setupTranslation(slot,api);
- assert.equal(created,0);
- assert.match(button.textContent,/Télécharger/);
- await button.onclick();
- assert.equal(original.hidden,true);
- assert.deepEqual(original.sibling.children.map(c=>c.textContent),['Un','Deux']);
- await button.onclick();
- assert.equal(original.hidden,false);
- assert.equal(original.sibling.hidden,true);
- assert.equal(created,1);assert.equal(destroyed,1);
+ const api=createTranslator({native,fallback:()=>assert.fail()});
+ assert.deepEqual(await Promise.all(['One','Two','One'].map(t=>api.get(t))),['Un','Deux','Un']);
+ assert.equal(await api.get('One'),'Un');
+ assert.equal(created,1);assert.equal(translated,2);
 });
-test('En cas d’indisponibilité ou de panne en cours de traduction, aucun texte partiel ne remplace la source',async()=>{
- const panel=translationPanel();
- await setupTranslation(panel.slot,{availability:async()=>'unavailable'});
- assert.equal(panel.button.hidden,true);assert.match(panel.info.textContent,/pas disponible/);
- const {slot,button,info,original}=translationPanel();
- await setupTranslation(slot,{availability:async()=>'available',create:async()=>({translate:async t=>{
-  if(t==='Two')throw Error('Échec');return 'Un';
- }})});
- await button.onclick();assert.match(info.textContent,/échoué/);
- assert.equal(original.sibling,undefined);assert.equal(button.disabled,false);
+test('Repli automatique si le modèle intégré manque ou refuse la traduction',async()=>{
+ for(const availability of ['unavailable','downloadable','available']){
+  const native={availability:async()=>availability,create:async()=>({translate:async()=>{throw Error();}})};
+  const api=createTranslator({native,fallback:()=>({translate:async()=> 'Le match est terminé.'})});
+  assert.equal(await api.get('The match is over.'),'Le match est terminé.');
+ }
+});
+test('Une erreur n’est pas mémorisée comme une traduction et la nouvelle tentative fonctionne',async()=>{
+ let attempts=0;
+ const api=createTranslator({native:null,fallback:()=>({translate:async()=>++attempts>1?'Un':' '})});
+ await assert.rejects(api.get('One'));
+ await assert.rejects(api.get('One'));
+ assert.equal(attempts,1);
+ api.retry();
+ assert.equal(await api.get('One'),'Un');
+});
+test('Les longs textes sont découpés sans perte et rassemblés dans le même ordre',async()=>{
+ const text='The players scored three goals. '.repeat(60).trim();
+ assert.equal(segments(text).join(' '),text);
+ assert.ok(segments(text).every(part=>part.endsWith('.')&&part.length<=460));
+ const api=createTranslator({native:null,fallback:()=>({translate:async part=>part.replaceAll('three','trois')})});
+ assert.equal(await api.get(text),text.replaceAll('three','trois'));
 });

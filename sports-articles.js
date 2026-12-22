@@ -1,6 +1,6 @@
-import {sourceImage} from './sports-media.js?v=19.2.0';
-import {htmlToBlocks} from './news-view.js?v=19.2.0';
-import {jeuSetMathsBundledData} from './data/jeu-set-et-maths-bundle.js?v=19.2.0';
+import {sourceImage} from './sports-media.js?v=20.0.0';
+import {htmlToBlocks} from './news-view.js?v=20.0.0';
+import {jeuSetMathsBundledData} from './data/jeu-set-et-maths-bundle.js?v=20.0.0';
 // FFL (Fédération française de la Lose) : articles de sport uniquement.
 // WordPress REST expose titre, date et URL; pas de copie intégrale des articles.
 export const FFL_HOME='https://fflose.com/';
@@ -60,7 +60,7 @@ export async function fetchFFLNews({fetchFn=fetch,now=new Date()}={}){
   const link=p.link;
   if(!/^https:\/\/fflose\.com\//.test(String(link||'')))return null;
   const media=p._embedded?.['wp:featuredmedia']?.[0];
-  const image=sourceImage(media?.media_details?.sizes?.thumbnail?.source_url||media?.source_url||
+  const image=sourceImage(media?.media_details?.sizes?.large?.source_url||media?.media_details?.sizes?.medium_large?.source_url||media?.source_url||media?.media_details?.sizes?.thumbnail?.source_url||
    p.jetpack_featured_media_url||p.thumbnail||p.enclosure?.link);
   return {title,link,date:new Date(timestamp).toISOString(),source:'FFL',
    favorite:'FFL',image,excerpt:clean(p.excerpt?.rendered||''),...ffBody(p.content?.rendered||'',link)};

@@ -1,6 +1,6 @@
 // Un registre local, sans identifiant public. Une écriture unique valide à la fois
 // le nom, les favoris et le profil actif. Aucun profil n'est transmis au relais.
-import {DEFAULT_FAVORITES,MAX_FAVORITES,SELECTION_KEY,readSelection,favoritesFromTokens,parseShareParam} from './catalog.js?v=19.2.0';
+import {DEFAULT_FAVORITES,MAX_FAVORITES,SELECTION_KEY,readSelection,favoritesFromTokens,parseShareParam} from './catalog.js?v=20.0.0';
 export const PROFILE_KEY='lepique-profiles-v1';
 export const MAX_PROFILES=10;
 const tokens=list=>list.map(f=>f.id);
@@ -8,7 +8,8 @@ const initial=(list=DEFAULT_FAVORITES)=>({active:'first',profiles:[{id:'first',n
 const cleanName=name=>String(name||'').trim().replace(/\s+/g,' ').slice(0,24);
 export const profileKey=(id,key)=>id==='first'?key:key+':'+id;
 export const readKey=id=>profileKey(id,'monsport-read-v1');
-export const languageKey=id=>profileKey(id,'lepique-english-v1');
+export const feedKey=id=>profileKey(id,'lepique-feed-v1');
+const languageKey=id=>profileKey(id,'lepique-english-v1');
 export const compactKey=id=>profileKey(id,'lepique-compact-v1');
 export const snapshotKey=id=>profileKey(id,'monsport-snapshot-v1');
 export const countLabel=n=>n+' favori'+(n===1?'':'s');
@@ -85,7 +86,7 @@ export function saveProfileChange(storage,session,{action,id,name,list}){
   storage.removeItem(SELECTION_KEY);
   if(action==='delete'){
    storage.removeItem(readKey(profile.id));storage.removeItem(snapshotKey(profile.id));
-   storage.removeItem(compactKey(profile.id));storage.removeItem(languageKey(profile.id));
+   storage.removeItem(feedKey(profile.id));storage.removeItem(compactKey(profile.id));storage.removeItem(languageKey(profile.id));
   }
  }catch{}
 }

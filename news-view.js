@@ -1,7 +1,7 @@
-import {cleanBlocks,stripWidgets,readerLine,languageOf,articleLanguage} from './article-reader.js?v=19.2.0';
-import {sportInfo,sourceImage} from './sports-media.js?v=19.2.0';
-import {filterSportsNews} from './sports-articles.js?v=19.2.0';
-import {sourceIcon} from './source-icons.js?v=19.2.0';
+import {cleanBlocks,stripWidgets,readerLine,languageOf,articleLanguage} from './article-reader.js?v=20.0.0';
+import {sportInfo,sourceImage} from './sports-media.js?v=20.0.0';
+import {filterSportsNews} from './sports-articles.js?v=20.0.0';
+import {sourceIcon} from './source-icons.js?v=20.0.0';
 // L'Épique — fil chronologique, sélection de sources et lecture intégrée.
 const HOUR=3600000;
 const DAY=24*HOUR;
@@ -56,8 +56,7 @@ export function newsLastWeek(items,now=new Date()){
   if(index<0)ordered.push(article);
   else{
    const previous=ordered[index];
-   const sameLanguage=articleLanguage(article)===articleLanguage(previous);
-   if(sameLanguage?newsRichness(article)>newsRichness(previous):articleLanguage(article)==='fr')ordered[index]=article;
+   if(newsRichness(article)>newsRichness(previous))ordered[index]=article;
   }
  }
  // Les publications Jeu, set et maths (25 max) sont toujours conservées,
@@ -65,10 +64,6 @@ export function newsLastWeek(items,now=new Date()){
  const isMaths=n=>n.source==='Jeu, set et maths';
  const maths=ordered.filter(isMaths).slice(0,25);
  const remaining=ordered.filter(n=>!isMaths(n));
- // En période chargée, préserver les places du fil francophone.
- if(remaining.length>100-maths.length){
-  remaining.sort((a,b)=>Number(articleLanguage(a)==='en')-Number(articleLanguage(b)==='en'));
- }
  const others=remaining.slice(0,100-maths.length);
  return [...maths,...others].sort((a,b)=>Date.parse(b.date||b.published)-Date.parse(a.date||a.published));
 }
@@ -296,12 +291,8 @@ export function renderReader(data,{title='',english=false,esc,tweets}){
  const words=paragraphs.join(' ').split(/\s+/).filter(Boolean);
  const lang=languageOf(paragraphs.join(' '))||(english?'en':'fr');
  const time=words.length>=100?' · '+Math.ceil(words.length/220)+' min de lecture':'';
- const original='<div class="reader-original" lang="'+lang+'">'+body+'</div>';
- const tools=lang==='en'?'<div class="reader-language"><span>Original en anglais</span>'
-  +'<button type="button" class="link-button" data-translate hidden>Traduire en français</button></div>'
-  +'<p class="reader-progress" role="status"></p>':'';
- return '<div class="reader-label">Lecture'+time+'</div>'+tools
-  +(lang==='en'&&!english?'<details class="reader-english"><summary>Afficher le texte anglais</summary>'+original+'</details>':original)
+ return '<div class="reader-label">Lecture'+time+'</div>'
+  +'<div class="reader-original" lang="'+lang+'">'+body+'</div>'
   +(data.truncated?'<p class="news-reader-note">La suite est disponible chez l’éditeur.</p>':'')
   +'<button type="button" class="link-button reader-close" data-reader-close>Fermer l’article ↑</button>';
 }
@@ -358,7 +349,7 @@ export function matchSummaryArticle(item,news=[],favorites=[]){
   if(!favHit||!oppTitle)continue;
   const relevance=articleRelevance(n);
   if(!relevance&&OFF_TOPIC.test(normalized(n.title)))continue;
-  const score=(articleLanguage(n)==='fr'?10:0)+oppTitle*3+(relevance?2:0)+(safeExcerpt(n.excerpt||n.description)?1:0)-(isRoundup(n.title)?4:0)-(published-day)/86400000;
+  const score=oppTitle*3+(relevance?2:0)+(safeExcerpt(n.excerpt||n.description)?1:0)-(isRoundup(n.title)?4:0)-(published-day)/86400000;
   if(score>bestScore){best=n;bestScore=score;}
  }
  if(!best)return null;
@@ -392,7 +383,7 @@ export function limitPerMatch(articles,favorites=[],matches=[],max=2){
   const opponents=match?normalized(match.m.title).split(/\s+/).filter(w=>w.length>=4&&!favoriteAliases(favorite).some(a=>a.split(' ').includes(w))&&!GENERIC_WORDS.has(w)):[];
   // Le meilleur d'abord : compte rendu citant l'adversaire, record, extrait fourni.
   const relevance=articleRelevance(article);
-  const score=(articleLanguage(article)==='fr'?12:0)+(opponents.length&&mentionsOpponent(article.title,opponents)?4:0)+(isRoundup(article.title)?-3:0)+(relevance==='record'?3:relevance?2:0)+(safeExcerpt(article.excerpt||article.description)?1:0)+(article.image?0.5:0)+(newsSourceName(article)==='ESPN'?0:2.5);
+  const score=(opponents.length&&mentionsOpponent(article.title,opponents)?4:0)+(isRoundup(article.title)?-3:0)+(relevance==='record'?3:relevance?2:0)+(safeExcerpt(article.excerpt||article.description)?1:0)+(article.image?0.5:0);
   if(!groups.has(key))groups.set(key,[]);
   groups.get(key).push({article,score,published});
  }
@@ -472,14 +463,11 @@ export function competitionResultFromNews(item,news=[],favorites=[]){
  const label=best.exit||(tennis&&best.rank===1?'Titre':swimming&&best.rank<=3?['🥇 Or','🥈 Argent','🥉 Bronze'][best.rank-1]:best.rank===1?'1er':best.rank+'e');
  return {rank:best.rank,label,article:{title:cleanTitle(a.title),excerpt:safeExcerpt(a.excerpt||a.description),link:a.link,source:newsSourceName(a),image:a.image||''}};
 }
-export function renderNewsView({news=[],loading=false,hasWorker=false,photos={},esc,safeUrl,now=new Date(),sourceFilter='Tous',selectedSources=[],sportFilter='Tous',favoriteFilter='',includeEnglish=false,favorites=[],showAllRelated=false,readKeys=new Set(),readView='unread',keepVisible=new Set(),tweets=null,matches=[]}={}){
+export function renderNewsView({news=[],loading=false,hasWorker=false,photos={},esc,safeUrl,now=new Date(),sourceFilter='Tous',selectedSources=[],sportFilter='Tous',favoriteFilter='',settingsOnly=false,unreadOnly=false,favorites=[],showAllRelated=false,readKeys=new Set(),readView='unread',keepVisible=new Set(),tweets=null,matches=[]}={}){
  const focus=favorites.find(f=>f.name===favoriteFilter);
  // Cibler les mentions avant le tri et la limite de 100 articles.
  if(focus)favorites=[focus];
- const pool=newsLastWeek(focus?news.filter(n=>matchesFavorite(n,focus)):news,now);
- // Filtrer avant de limiter les comptes rendus par match. Un titre anglais
- // ne doit pas prendre la place d'un article en français.
- const recentAll=includeEnglish?pool:pool.filter(n=>articleLanguage(n)!=='en');
+ const recentAll=newsLastWeek(focus?news.filter(n=>matchesFavorite(n,focus)):news,now);
  const always=n=>['FFL','Jeu, set et maths'].includes(newsSourceName(n));
  const linked=focus?[]:recentAll.filter(n=>!always(n)&&findFavorite(n,favorites));
  const relevant=limitPerMatch(linked.filter(n=>relevantFavoriteNews(n,favorites)),favorites,matches,2);
@@ -490,29 +478,32 @@ export function renderNewsView({news=[],loading=false,hasWorker=false,photos={},
  // dans l'onglet, pour ne pas disparaître pendant la lecture.
  const isRead=n=>readKeys.has(articleKey(n))&&!keepVisible.has(articleKey(n));
  const unreadList=visible.filter(n=>!isRead(n)),readList=visible.filter(isRead);
- const section=readView==='read'?readList:unreadList;
- const sourceOptions=[...new Set(section.map(newsSourceName))].sort((a,b)=>a.localeCompare(b,'fr'));
- const counts=new Map();for(const n of section)counts.set(newsSourceName(n),(counts.get(newsSourceName(n))||0)+1);
- const chosen=selectedSources.length?selectedSources:[];
- const recent=section.filter(n=>!chosen.length||chosen.includes(newsSourceName(n)));
- const mathsTotal=visible.filter(n=>n.source==='Jeu, set et maths').length;
- const sourceButton=name=>'<button type="button" class="news-source-chip '+(chosen.includes(name)?'active':'')+'" data-news-source="'+esc(name)+'" aria-pressed="'+(chosen.includes(name)?'true':'false')+'">'+sourceIcon(name,esc,'small')+esc(name)+' <span>'+(counts.get(name)||0)+'</span></button>';
- const sourceControls='<div class="news-filter-block"><span class="news-filter-label">Sources à afficher</span><div class="news-source-filters" role="group" aria-label="Sélectionner les sources">'+sourceOptions.map(sourceButton).join('')+'</div><button type="button" class="button ghost" id="newsSourcesAll">Toutes les sources</button></div>';
- const ordered=recent;
- const details='<details class="feed-controls" id="feedControls"><summary>Sources et options'+(chosen.length?' · '+esc(chosen.join(', ')):'')+'</summary>'
-   +sourceControls+(focus?'<p>Tous les titres qui citent ce favori dans les sources reçues.</p>':'<p>FFL et Jeu, set et maths en entier. Autres médias : résultats et records de tes favoris, 2 articles au plus par rencontre.</p>')+'<div class="jsm-feed-indicator" role="status">'+sourceIcon('Jeu, set et maths',esc,'small')+' Jeu, set et maths : <b>'+mathsTotal+' publication'+(mathsTotal!==1?'s':'')+'</b><button id="jsmRefresh" class="button ghost" type="button">↻ Posts</button></div>'
-   +'<p class="news-swipe-hint">Tri chronologique, plus récent d’abord · '+(readView!=='read'?'glisse un article vers la gauche pour le ranger dans « Lus ».':'glisse un article vers la gauche pour le remettre dans « À lire ».')+'</p>'
-  +(hidden>0?'<div class="news-hidden-note"><span>'+(showAllRelated?hidden+' article'+(hidden>1?'s':'')+' hors résultats/records affiché'+(hidden>1?'s':''):hidden+' article'+(hidden>1?'s':'')+' sur tes favoris écarté'+(hidden>1?'s':'')+' (avant-match, interview, au-delà de 2 par rencontre…)')+'</span><button type="button" class="button ghost" id="newsShowAll">'+(showAllRelated?'Masquer':'Afficher quand même')+'</button></div>':'')
-   +'</details>';
- const head='<section class="news-feed"><div class="news-intro"><h2>Articles <small>7 derniers jours</small></h2>'
-   +'<div class="news-language-bar"><span>'+(includeEnglish?'Français et anglais':'En français')+'</span>'
-   +'<button type="button" class="link-button" data-language-switch>'+(includeEnglish?'Français uniquement':'Inclure l’anglais')+'</button></div>'
+ const chosen=selectedSources;
+ const accepts=n=>!chosen.length||chosen.includes(newsSourceName(n));
+ const unread=unreadList.filter(accepts),read=readList.filter(accepts);
+ if(unreadOnly)return unread.map(articleKey);
+ if(settingsOnly){
+  const counts=new Map();
+  for(const n of visible)counts.set(newsSourceName(n),(counts.get(newsSourceName(n))||0)+1);
+  const names=[...new Set([...counts.keys(),...chosen])].sort((a,b)=>a.localeCompare(b,'fr'));
+  const sourceButton=name=>'<button type="button" class="news-source-chip '+(chosen.includes(name)?'active':'')+'" data-news-source="'+esc(name)+'" aria-pressed="'+chosen.includes(name)+'">'+sourceIcon(name,esc,'small')+esc(name)+' <span>'+(counts.get(name)||0)+'</span></button>';
+  return '<details class="feed-controls" id="feedControls"><summary>Articles et sources</summary><div class="setting-body">'
+   +'<p>Tri chronologique sur sept jours. Les articles en anglais sont traduits automatiquement sur cet appareil. Au premier usage, le téléchargement du modèle peut prendre quelques minutes.</p>'
+   +'<h3>Médias suivis</h3><div class="news-source-filters" role="group" aria-label="Sélectionner les sources"><button type="button" class="news-source-chip" aria-pressed="'+!chosen.length+'" id="newsSourcesAll">Toutes les sources</button>'+names.map(sourceButton).join('')+'</div>'
+   +'<p>Le fil inclut FFL, Jeu, set et maths et les résultats ou records de tes favoris, avec deux articles par rencontre au maximum pour les autres médias.</p>'
+   +(hidden?'<p>'+hidden+' article'+(hidden>1?'s':'')+' sur tes favoris '+(showAllRelated?'affiché':'écarté')+(hidden>1?'s':'')+' en plus de cette sélection.</p>':'')
+   +'<label class="setting-toggle"><input type="checkbox" id="newsShowAll" '+(showAllRelated?'checked':'')+'>Inclure tous les articles sur mes favoris</label>'
+   +'<button type="button" class="button ghost" id="newsMarkAll" '+(unread.length?'':'disabled')+'>Tout marquer comme lu ('+unread.length+')</button>'
+   +'<button id="jsmRefresh" class="button ghost" type="button">Actualiser Jeu, set et maths</button>'
+   +'</div></details>';
+ }
+ const ordered=readView==='read'?read:unread;
+ const head='<section class="news-feed" aria-label="Articles des sept derniers jours">'
+   +'<div class="news-read-tabs" role="group" aria-label="Historique de lecture">'
+   +'<button type="button" data-news-view="unread" aria-pressed="'+(readView!=='read')+'">À lire <span>'+unread.length+'</span></button>'
+   +'<button type="button" data-news-view="read" aria-pressed="'+(readView==='read')+'">Lus <span>'+read.length+'</span></button></div>'
    +(focus?'<div class="news-focus"><strong>'+esc(focus.name)+'</strong><button class="link-button" type="button" data-all-news>Tout le fil</button></div>':'')
-   +'<div class="news-read-tabs" role="tablist" aria-label="Articles lus ou non">'
-   +'<button type="button" role="tab" data-news-view="unread" aria-selected="'+(readView!=='read')+'" class="'+(readView!=='read'?'active':'')+'">À lire <span>'+unreadList.length+'</span></button>'
-   +'<button type="button" role="tab" data-news-view="read" aria-selected="'+(readView==='read')+'" class="'+(readView==='read'?'active':'')+'">Lus <span>'+readList.length+'</span></button></div>'
-   +details+'</div><div class="agenda-countbar"><strong>'+recent.length+' article'+(recent.length!==1?'s':'')+(readView==='read'?' lu'+(recent.length!==1?'s':''):' à lire')+'</strong>'
-   +(readView!=='read'&&recent.length?'<button type="button" class="button ghost news-mark-all" id="newsMarkAll">✓ Tout marquer comme lu</button>':'<span>Tri chronologique · plus récent d’abord</span>')+'</div>';
+   +'<div class="stories">';
  const cardHtml=n=>{
   const link=safeUrl(n.link);
   if(link==='#')return '';
@@ -541,29 +532,30 @@ export function renderNewsView({news=[],loading=false,hasWorker=false,photos={},
     +'<p class="jsm-video-hint">Si le lecteur reste bloqué, <a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">ouvrir la publication originale ↗</a>.</p>':'';
    return '<article class="news-card jsm-native-card">'
     +'<header class="jsm-native-header"><div>'+sourceIcon('Jeu, set et maths',esc,'large')
-    +'<span class="jsm-native-author"><b>Jeu, set et maths</b><small>@JeuSetMaths · 🎾 Tennis</small></span></div>'
+    +'<span class="jsm-native-author"><b>Jeu, set et maths</b><small>@JeuSetMaths · Tennis</small></span></div>'
     +'<time class="news-date" datetime="'+esc(n.date||'')+'">'+esc(published)+'</time></header>'
-    +'<p class="jsm-native-text">'+esc(fullText||n.title)+'</p>'
+    +'<p class="jsm-native-text"'+(languageOf(fullText||n.title)==='en'?' lang="en" data-auto':'')+'>'+esc(fullText||n.title)+'</p>'
     +(fullText?'':'<p class="jsm-native-note">Seul le court extrait est actuellement disponible ; le prochain relevé complétera le texte.</p>')
     +gallery+media
-    +'<footer class="jsm-native-footer"><span>Publication attribuée à Jeu, set et maths</span>'
+    +'<footer class="jsm-native-footer"><span>Jeu, set et maths</span>'
     +'<a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer" aria-label="Source originale sur X">Source originale ↗</a></footer>'
     +'</article>';
   }
   const favorite=always(n)?null:linkedFavorite;
   const title=cleanTitle(n.title),english=articleLanguage(n)==='en';
   const rawExcerpt=safeExcerpt(n.excerpt||n.description);
-  const excerpt=(!includeEnglish&&languageOf(rawExcerpt)==='en')||normalized(rawExcerpt)===normalized(title)?'':rawExcerpt;
+  const excerpt=normalized(rawExcerpt)===normalized(title)?'':rawExcerpt;
+  const translateExcerpt=excerpt&&(languageOf(excerpt)||(english?'en':'fr'))==='en';
   const local=renderReader(n,{title,english,esc,tweets});
 
   return '<article class="news-card news-link-card'+(favorite?' has-favorite':'')+'">'
-    +picture+'<div class="news-text"><div class="news-card-top"><span class="news-sport" aria-label="'+esc(sport.name)+'"><span aria-hidden="true">'+sport.icon+'</span> '+esc(sport.name)+'</span>'
-    +'<span class="news-date">'+esc(published)+'</span></div>'
-    +(english?'<span class="news-en">En anglais</span><h3 lang="en">'+esc(title)+'</h3>':'<h3>'+esc(title)+'</h3>')
-    +(excerpt?'<p class="news-excerpt">'+esc(excerpt)+'</p>':'')
+    +picture+'<div class="news-text"><div class="news-card-top"><span class="news-sport">'+esc(sport.name)+'</span>'
+    +'<time class="news-date">'+esc(published)+'</time></div>'
+    +'<h3'+(english?' lang="en" data-auto':'')+'>'+esc(title)+'</h3>'
+    +(excerpt?'<p class="news-excerpt"'+(translateExcerpt?' lang="en" data-auto':'')+'>'+esc(excerpt)+'</p>':'')
     +'<div class="news-meta"><span class="news-source">'+sourceIcon(newsSourceName(n),esc)+esc(newsSourceName(n))+'</span>'
-    +(favorite?'<span class="news-favorite" title="Article lié à un favori">⭐ '+esc(favorite.name)+'</span>':'')+'</div>'
-    +'<div class="news-actions"><button type="button" class="button news-read-inline" aria-expanded="false" data-read-article="'+esc(link)+'"'+(local?' data-local-text="1"':'')+(english?' data-english="1"':'')+'>Lire dans L’Épique</button><a class="news-tap" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Source originale ↗</a></div>'
+    +(favorite?'<span class="news-favorite">'+esc(favorite.name)+'</span>':'')
+    +'<button type="button" class="news-read-inline" aria-label="Lire dans L’Épique" aria-haspopup="dialog" data-read-article="'+esc(link)+'"'+(local?' data-local-text="1"':'')+(english?' data-english="1"':'')+'>Lire <span aria-hidden="true">→</span></button></div>'
     +'<div class="news-fulltext" data-article-content="'+esc(link)+'" hidden>'+local+'</div></div></article>';
  };
  const cards=ordered.map(n=>{
@@ -575,14 +567,11 @@ export function renderNewsView({news=[],loading=false,hasWorker=false,photos={},
    +card.replace(/<\/article>$/,'<button type="button" class="news-mark" data-mark-read="'+esc(key)+'" aria-label="'+(read?'Remettre dans À lire':'Marquer comme lu')+'">'+(read?'↩':'✓')+'</button></article>')
    +'</div>';
  }).join('');
- return head+(loading?'<p class="agenda-progress">Actualisation du fil…</p>':'')
-  +(cards||(readView!=='read'&&!unreadList.length&&visible.length
-   ?'<div class="agenda-empty"><h3>Tout est lu 🎉</h3><p>Les nouveaux articles apparaîtront ici. Les articles lus restent dans l’onglet « Lus ».</p></div>'
-   :focus&&!chosen.length?'<div class="agenda-empty"><h3>'+(readView==='read'?'Aucun article lu':'Aucun titre trouvé pour ce favori')+'</h3><p>Le fil couvre les sept derniers jours.</p></div>'
-   :'<div class="agenda-empty"><h3>Aucun article ici</h3><p>Essaie de sélectionner d’autres sources.</p></div>'))
-  +(!hasWorker?'<p class="agenda-footnote">Les flux RSS Tennis Actu, Franceinfo, Basket USA, TrashTalk et Cyclism’Actu nécessitent l’URL du Worker Cloudflare dans Paramétrage. Sans cette URL, seuls les flux FFL, ESPN et Jeu, set et maths sont affichés.</p>':'')
-  +'<p class="agenda-footnote">Les publications de Jeu, set et maths sont affichées directement dans L’Épique. Un lien discret permet de retrouver la source ; aucun lecteur X externe n’est nécessaire.</p>'
-  +'<p class="agenda-footnote">Les publications sont créditées à leur auteur. Les autres articles continuent de renvoyer à leur éditeur.</p></section>';
+ return head+(cards||(loading?'<div class="feed-loading" role="status">Chargement des articles…</div>'
+   :readView==='read'?'<div class="agenda-empty"><h3>Aucun article lu</h3><p>Tu retrouveras ici tes lectures des sept derniers jours.</p></div>'
+   :read.length?'<div class="agenda-empty"><h3>Tout est lu</h3><p>Retrouve tes articles dans « Lus ».</p></div>'
+   :'<div class="agenda-empty"><h3>'+(focus?'Aucun titre trouvé pour ce favori':'Aucun article cette semaine')+'</h3><p>'+(chosen.length?'Tu peux changer les sources dans Paramètres.':'Les articles des sept derniers jours apparaîtront ici.')+'</p></div>'))
+  +'</div></section>';
 }
 // Sources complémentaires directes : annonces ESPN avec description officielle.
 // Ce repli fonctionne même si le Cloudflare Worker n'a pas encore reçu
@@ -597,6 +586,19 @@ export async function fetchSportsNews(favorites,now=new Date(),workerUrl='',fail
  for(const f of favorites)for(const league of f.espn?.leagues||[]){
   if(/^soccer\/(eng|ger|ita)\.1$/.test(league))paths.add(league);
  }
+ const fromRelay=workerUrl? (async()=>{
+  try{
+   const response=await fetch(new URL('/api/sports-news',workerUrl),{signal:AbortSignal.timeout(25000),cache:'no-store'});
+   if(!response.ok)throw Error('Flux RSS '+response.status);
+   const body=await response.json();
+   return (body.articles||[]).map(article=>{
+    const cleaned={...article,title:decodeEntities(article.title),excerpt:safeExcerpt(article.excerpt),source:article.source||'Média sportif'};
+    if(cleaned.source==='FFL')return {...cleaned,favorite:'FFL'};
+    const favorite=favorites.find(f=>matchesFavorite(cleaned,f));
+    return {...cleaned,...(favorite?{favorite:favorite.name}:{})};
+   });
+  }catch{failures.add('RSS');return [];}
+ })():[];
  const settled=await Promise.allSettled([...paths].map(async path=>{
   const url='https://site.api.espn.com/apis/site/v2/sports/'+path+'/news?limit=30';
   const r=await fetch(url,{signal:AbortSignal.timeout(9000),cache:'no-store'});
@@ -617,18 +619,6 @@ export async function fetchSportsNews(favorites,now=new Date(),workerUrl='',fail
  }));
 
  if(settled.some(r=>r.status==='rejected'))failures.add('ESPN');
- const curated=workerUrl?await (async()=>{
-  try{
-   const response=await fetch(new URL('/api/sports-news',workerUrl),{signal:AbortSignal.timeout(25000),cache:'no-store'});
-   if(!response.ok)throw Error('Flux RSS '+response.status);
-   const body=await response.json();
-   return (body.articles||[]).map(article=>{
-    const cleaned={...article,title:decodeEntities(article.title),excerpt:safeExcerpt(article.excerpt),source:article.source||'Média sportif'};
-    if(cleaned.source==='FFL')return {...cleaned,favorite:'FFL'};
-    const favorite=favorites.find(f=>matchesFavorite(cleaned,f));
-    return {...cleaned,...(favorite?{favorite:favorite.name}:{})};
-   });
-  }catch{failures.add('RSS');return [];}
- })():[];
+ const curated=await fromRelay;
  return newsLastWeek([...settled.flatMap(x=>x.status==='fulfilled'?x.value:[]),...curated],now);
 }

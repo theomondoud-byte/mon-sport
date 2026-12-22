@@ -817,9 +817,7 @@ test('Jeu, set et maths : texte complet et toutes les images sans fenêtre X ni 
  assert.match(html,/<source src="https:\/\/video\.twimg\.com\/amplify_video\/2120297845689638912\/vid\/avc1\/1080x598\/example\.mp4\?tag=29" type="video\/mp4"/);
  assert.match(html,/<source src="https:\/\/video\.twimg\.com\/amplify_video\/2120297845689638912\/vid\/avc1\/1080x598\/example\.mp4" type="video\/mp4"/);
  assert.match(html,/Source originale/);
- // Le seul panneau dépliable concerne les filtres du fil, jamais le post.
- assert.match(html,/<details class="feed-controls"[^>]*>[\s\S]*?<\/details>[\s\S]*?jsm-native-card/);
- assert.doesNotMatch(html,/Voir plus|Voir moins|<details(?! class="feed-controls")|<iframe|news-x-viewport|data-x-expand/);
+ assert.doesNotMatch(html,/Voir plus|Voir moins|<details|<iframe|news-x-viewport|data-x-expand/);
  assert.doesNotMatch(html,/class="news-plain-link"[^>]*href="https:\/\/x\.com/);
 });
 
@@ -918,9 +916,11 @@ test('Android : les publications réelles sont visibles immédiatement sans appe
  });
  assert.deepEqual(viaFetch,snapshot);
  const html=renderNewsView({news:snapshot,now,loading:false,esc:x=>String(x),safeUrl:x=>x,photos:{}});
- assert.ok(html.includes('Jeu, set et maths : <b>'+snapshot.length+' publication'+(snapshot.length!==1?'s':'')+'</b>'));
+ const settings=renderNewsView({news:snapshot,now,esc:String,safeUrl:String,settingsOnly:true});
+ assert.ok(settings.includes('Jeu, set et maths <span>'+snapshot.length+'</span>'));
  assert.equal((html.match(/class="news-card jsm-native-card"/g)||[]).length,BUNDLE_COUNT);
- assert.match(html,/id="jsmRefresh"/);
+ assert.match(settings,/id="jsmRefresh"/);
+ assert.doesNotMatch(html,/id="jsmRefresh"/);
  assert.doesNotMatch(html,/<iframe/);
 });
 
@@ -993,9 +993,11 @@ test('V15.7 : Tous les médias réunis, puis filtre exclusif par média',()=>{
    {name:'PSG',sport:'Football',apiName:'Paris Saint Germain'},
    {name:'Victor Wembanyama',sport:'Basketball',apiName:'Victor Wembanyama'}]};
  const all=renderNewsView(args);
- assert.match(all,/data-news-source="FFL"/);
- assert.match(all,/data-news-source="ESPN"/);
- assert.match(all,/data-news-source="Jeu, set et maths"/);
+ const options=renderNewsView({...args,settingsOnly:true});
+ assert.doesNotMatch(all,/data-news-source|newsMarkAll|newsShowAll|feed-controls/);
+ assert.match(options,/data-news-source="FFL"/);
+ assert.match(options,/data-news-source="ESPN"/);
+ assert.match(options,/data-news-source="Jeu, set et maths"/);
  assert.match(all,/Le PSG prépare/);
  assert.match(all,/Victor Wembanyama marque 34 points/);
  assert.match(all,/Mirra Andreeva améliore ses statistiques/);
@@ -1008,7 +1010,7 @@ test('V15.7 : Tous les médias réunis, puis filtre exclusif par média',()=>{
  assert.doesNotMatch(espn,/Le PSG prépare/);
  assert.doesNotMatch(espn,/class="news-card jsm-native-card"/);
  assert.doesNotMatch(all,/newsSportFilter|newsFavoriteFilter/);
- assert.match(all,/Tri chronologique/);
+ assert.match(options,/Tri chronologique/);
 });
 
 test('V15.8 : la PWA charge les sources RSS et conserve la lecture vidéo X',async()=>{
@@ -1105,7 +1107,7 @@ test('V16.3 : un article de tennis n’est jamais lié à l’équipe de France 
  const html=renderNewsView({news:[chidekh,{title:'Sinner s’impose à Turin',sport:'Tennis',source:'Tennis Actu',link:'https://www.tennisactu.net/b',date:'2026-11-13T09:00:00Z'}],
   now:new Date('2026-11-13T12:00:00Z'),esc:x=>String(x),safeUrl:x=>x,photos:{},favorites});
  assert.doesNotMatch(html,/Chidekh/);
- assert.match(html,/news-favorite[^>]*>⭐ Jannik Sinner/);
+ assert.match(html,/news-favorite[^>]*>Jannik Sinner/);
 });
 
 test('V16.4 : les accents dont le flux a supprimé le « & » sont réparés',()=>{
@@ -1140,8 +1142,9 @@ test('V16.4 : articles écartés signalés et affichables, FFL et JSM jamais fil
  const html=renderNewsView(args);
  assert.doesNotMatch(html,/horaire et chaîne TV/);
  assert.match(html,/Sinner s’impose/);
- assert.match(html,/1 article sur tes favoris écarté/);
- assert.match(html,/id="newsShowAll"/);
+ const options=renderNewsView({...args,settingsOnly:true});
+ assert.match(options,/1 article sur tes favoris écarté/);
+ assert.match(options,/id="newsShowAll"/);
  // FFL : texte complet embarqué, lisible sans le Worker.
  assert.match(html,/data-local-text="1"/);
  assert.match(html,/<p>Premier paragraphe\.<\/p><p>Second paragraphe\.<\/p>/);
@@ -1242,9 +1245,10 @@ test('V16.8 : chaque source a son icône, dans les cartes et les filtres',async(
  for(const name of ['FFL','Jeu, set et maths','ESPN','Tennis Actu','Franceinfo','Basket USA','TrashTalk',"Cyclism'Actu"])
   assert.ok(sourceStyle(name).label&&sourceStyle(name).bg.startsWith('#'),name);
  assert.equal(sourceStyle('lequipe.fr').label,'LF');
- const html=renderNewsView({news:[{title:'Sinner s’impose 6-4 6-3',sport:'Tennis',source:'Tennis Actu',link:'https://www.tennisactu.net/b',date:'2026-11-13T09:00:00Z'}],
-  now:new Date('2026-11-13T12:00:00Z'),esc:x=>String(x),safeUrl:x=>x,photos:{},favorites:[{name:'Jannik Sinner',sport:'Tennis'}]});
- assert.match(html,/news-source-chip[^>]*><span class="source-icon small"[^>]*>TA<\/span>Tennis Actu/);
+ const args={news:[{title:'Sinner s’impose 6-4 6-3',sport:'Tennis',source:'Tennis Actu',link:'https://www.tennisactu.net/b',date:'2026-11-13T09:00:00Z'}],
+  now:new Date('2026-11-13T12:00:00Z'),esc:x=>String(x),safeUrl:x=>x,photos:{},favorites:[{name:'Jannik Sinner',sport:'Tennis'}]};
+ const html=renderNewsView(args);
+ assert.match(renderNewsView({...args,settingsOnly:true}),/news-source-chip[^>]*><span class="source-icon small"[^>]*>TA<\/span>Tennis Actu/);
  assert.match(html,/<span class="news-source"><span class="source-icon"[^>]*>TA<\/span>Tennis Actu/);
 });
 
@@ -1390,7 +1394,7 @@ test('V17.2 : deux articles au plus par rencontre d’un favori (hors FFL et JSM
  const html=renderNewsView({news,now:new Date('2026-11-16T08:00:00Z'),esc:x=>String(x),safeUrl:x=>x,photos:{},favorites,matches});
  assert.doesNotMatch(html,/les notes des joueurs/);
  assert.match(html,/La lose des Bleus/);
- assert.match(html,/1 article sur tes favoris écarté/);
+ assert.match(renderNewsView({news,now:new Date('2026-11-16T08:00:00Z'),esc:String,favorites,matches,settingsOnly:true}),/1 article sur tes favoris écarté/);
 });
 
 test('V17.2 : vrais logos pour FFL et Jeu, set et maths',async()=>{
@@ -1469,7 +1473,7 @@ test('V17.4 : participation d’un joueur suivi lue sur la feuille ESPN',async()
  assert.match(fetcher,/'Kylian Mbappé':\['Real Madrid','Équipe de France de football'\]/);
 });
 
-test('V17.4 : pertinence jugée sur le titre ; presse française préférée par rencontre',()=>{
+test('V17.4 : pertinence jugée sur le titre ; aucun bonus lié à la langue à pertinence égale',()=>{
  const favorites=[{name:'XV de France',sport:'Rugby',apiName:'France Rugby'},{name:'San Antonio Spurs',sport:'Basketball'}];
  const keep=(title,sport)=>!!relevantFavoriteNews({title,sport,excerpt:'Après la victoire contre les Fidji, les Bleus…'},favorites);
  assert.equal(keep('Antoine Dupont et poker menteur : le XV de France mise sur l’effet de surprise','Rugby'),false);
@@ -1477,7 +1481,7 @@ test('V17.4 : pertinence jugée sur le titre ; presse française préférée par
  const matches=[{title:'San Antonio Spurs — Golden State Warriors',date:'2026-11-14T01:00:00Z',favorites:['San Antonio Spurs']}];
  const a=(n,source,title)=>({title,sport:'Basketball',source,link:'https://x.example/'+n,date:'2026-11-14T06:00:00Z',excerpt:'Extrait.'});
  const kept=limitPerMatch([a(1,'ESPN','Spurs rout Warriors 123-85 for 11th straight win'),a(2,'ESPN','Castle scores 32 as Spurs stop the Warriors 123-85'),a(3,'Basket USA','Les Spurs ne font qu’une bouchée des Warriors')],favorites,matches,2);
- assert.ok([...kept].some(x=>x.source==='Basket USA'));
+ assert.deepEqual([...kept].map(x=>x.link),['https://x.example/1','https://x.example/2']);
 });
 
 test('V17.4 : infos de match mémorisées et vidéos de remplacement',async()=>{
@@ -1758,10 +1762,10 @@ test('V18.2 : nom « L’Épique » et nouveau logo partout (onglet, écran d’
  }
 });
 
-test('V18.2 : boutons ℹ️ et ⚙️, mode d’emploi',async()=>{
+test('V20 : paramètres et mode d’emploi',async()=>{
  const {readFile}=await import('node:fs/promises');
  const app=await readFile(new URL('../src.js',import.meta.url),'utf8');
- assert.match(app,/data-open-help/);assert.match(app,/data-open-settings/);
+ assert.match(app,/data-open-help/);assert.match(app,/'reglages','Paramètres'/);
  const {renderHelp}=await import('../help-view.js');
  const html=renderHelp({version:'V18.2'});
  for(const title of ['Résultats','Articles','Choisir ses favoris','Partager','Installer sur le téléphone','Sources et limites'])assert.match(html,new RegExp(title));

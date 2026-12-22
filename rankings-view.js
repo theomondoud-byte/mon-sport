@@ -1,4 +1,4 @@
-import {catalog,norm} from './catalog.js?v=19.2.0';
+import {catalog,norm} from './catalog.js?v=20.0.0';
 // WTT : top 150 hebdomadaire hommes/femmes ; repli partiel daté si la source échoue.
 // Football/NBA : accès direct aux tableaux ESPN, en cache pour 20 min.
 const ESPN='https://site.api.espn.com/apis/v2/sports/';
@@ -433,7 +433,7 @@ function renderMyStandings({live,favorites,loading,esc}){
   +'<p>'+missing.map(f=>esc(f.name)).join(' · ')+'</p><p>Le sport peut ne pas être couvert, le favori hors du tableau ou la source indisponible.</p></details>':'';
  return (loading?'<p role="status" class="agenda-progress">Actualisation des classements…</p>':'')
   +(cards?'<div class="mine-boards">'+cards+'</div>':loading?'':'<div class="agenda-empty"><h3>Aucun rang disponible pour tes favoris</h3>'
-    +'<p>Choisis un tableau pour le consulter ou ajouter un favori.</p><button class="button ghost" data-open-favorites>Modifier mes favoris</button></div>')
+    +'<p>Choisis un tableau pour le consulter ou ajouter un favori.</p></div>')
   +absent;
 }
 function rankingName(row,spec,favorite,esc){

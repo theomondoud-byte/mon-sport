@@ -4,6 +4,12 @@ Les versions les plus récentes sont en haut. Le fonctionnement actuel de l'appl
 
 ---
 
+# L’Épique V20.0 — Priorité aux articles
+
+- L’accueil ouvre les articles de la semaine. Une navigation compacte libère la place pour les titres, les photos et le texte. Le lecteur plein écran revient au même endroit dans le fil.
+- Les articles en anglais sont visibles et traduits automatiquement sur l’appareil. Un modèle gratuit prend le relais quand le moteur du navigateur est indisponible. En cas d’échec, l’original reste lisible.
+- Paramètres regroupe les profils, les favoris, les médias, l’affichage, le partage et la maintenance. Chaque profil garde ses sources et son choix de sport.
+
 # L’Épique V19.2 — Lecture en français
 
 - Le fil et les fiches privilégient les articles en français. L’inclusion des articles anglais se règle par profil. Les comptes rendus ESPN en anglais s’ouvrent à la demande.

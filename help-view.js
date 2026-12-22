@@ -1,13 +1,13 @@
 // L'Épique — mode d'emploi (bouton ℹ️ de l'en-tête).
 const SECTIONS=[
  ['👋','L’Épique en bref',`<p>L’Épique rassemble les <b>résultats</b>, le <b>programme</b>, les <b>classements</b> et les <b>articles</b> de tes sportifs et équipes favoris. Aucune inscription : l’appli fonctionne dès l’ouverture du site.</p>`,true],
- ['👥','Profils sur cet appareil',`<p>Dans les réglages (icône à curseurs), touche <b>+ Nouveau profil</b>, indique un prénom ou un pseudo, choisis tes favoris et touche <b>Enregistrer</b>. Touche ensuite le profil souhaité pour changer de sélection. Dans <b>Gérer mon profil</b>, tu peux modifier le nom ou supprimer le profil actif si un autre existe.</p>
+ ['👥','Profils sur cet appareil',`<p>Dans <b>Paramètres → Profils et favoris</b>, touche <b>+ Nouveau profil</b>, indique un prénom ou un pseudo, choisis tes favoris et touche <b>Enregistrer</b>. Touche ensuite le profil souhaité pour changer de sélection. Dans <b>Gérer mon profil</b>, tu peux modifier le nom ou supprimer le profil actif si un autre existe.</p>
   <p>Un navigateur peut conserver jusqu’à 10 profils. Chacun a sa sélection et ses articles lus. Les profils sont accessibles à tous sur ce navigateur et disparaissent si tu effaces ses données. Pour garder une copie de tes favoris, conserve un lien de partage.</p>`],
  ['📅','Résultats',`<ul>
   <li><b>En cours et passés</b> : matchs en direct, compétitions en cours et résultats des 7 derniers jours. <b>À venir</b> : les 7 prochains jours.</li>
   <li><b>Aujourd’hui</b> réunit les directs, le programme et les résultats du jour selon l’heure de ton appareil.</li>
-  <li>Si tu suis plusieurs sports, choisis celui à afficher dans <b>Tous les sports</b>. Le filtre reste actif quand tu changes de période.</li>
-  <li>La <b>Vue compacte</b> garde les scores et les horaires à l’écran. Ouvre la carte pour accéder aux résumés et aux vidéos. Le choix reste enregistré pour ton profil.</li>
+  <li>Si tu suis plusieurs sports, choisis celui à afficher dans <b>Paramètres → Affichage et résultats</b>. Le filtre reste actif quand tu changes de période.</li>
+  <li>La <b>Vue compacte des résultats</b> garde les scores et les horaires à l’écran. Ouvre la carte pour accéder aux résumés et aux vidéos. Le choix reste enregistré pour ton profil.</li>
   <li>Dans les résultats récents, <b>Prochain match programmé</b> ouvre la prochaine rencontre à horaire précis.</li>
   <li>Pour une rencontre à venir avec un horaire précis, ouvre sa carte et touche <b>Ajouter au calendrier</b>. Importe le fichier dans ton agenda et vérifie le rappel de 15 minutes. Un changement d’horaire exige de modifier le rendez-vous.</li>
   <li>Cadre <span class="help-chip win">vert</span> = victoire (ou 1re place), <span class="help-chip loss">rouge</span> = défaite, <span class="help-chip draw">ambre</span> = match nul.</li>
@@ -18,13 +18,13 @@ const SECTIONS=[
  ['🏆','Classements',`<p><b>Mes classements</b> regroupe les rangs disponibles pour ton profil. Touche une ligne pour retrouver ton favori dans le tableau complet. Pour certains joueurs, la fiche précise quand il s’agit du classement de leur équipe.</p>
   <p>Choisis un tableau de tennis, de tennis de table, de football ou de NBA dans le menu. Cherche un nom, même sans les accents. Touche <b>＋</b> à côté d’un nom du catalogue pour préparer l’ajout puis <b>Enregistrer</b> pour le confirmer. Les archives de tennis restent consultables à part, avec leur date.</p>`],
  ['📰','Articles',`<ul>
-  <li>Le fil privilégie le français. <b>Inclure l’anglais</b> ajoute les articles en anglais avec une étiquette. Ce réglage reste propre à ton profil.</li>
-  <li><b>Sources et options</b> permet de choisir les médias. Le fil général réunit FFL et Jeu, set et maths avec les résultats ou records de tes favoris, à raison de deux articles au maximum par rencontre pour les autres médias.</li>
-  <li><b>Lire dans L’Épique</b> ouvre le texte disponible et écarte les menus, les invitations à s’abonner et les encarts reconnus. Si la lecture échoue, l’article reste dans <b>À lire</b>. Le lien vers l’éditeur reste disponible.</li>
-  <li>Sur un navigateur compatible, <b>Traduire en français</b> traduit les paragraphes anglais sur l’appareil. Le navigateur peut proposer de télécharger un modèle. <b>Voir l’original</b> permet de vérifier les noms et les scores.</li>
-  <li><b>Glisse un article vers la gauche</b> pour le classer sans le lire, ou « Tout marquer comme lu ».</li></ul>`],
+  <li>L’application s’ouvre sur les articles des sept derniers jours. Touche un titre pour lire en plein écran. Le bouton <b>← Articles</b> te ramène au même endroit dans le fil.</li>
+  <li>Les titres, extraits et paragraphes anglais sont traduits en français sur ton appareil. Si le navigateur a besoin du modèle de traduction, il le télécharge automatiquement. Privilégie le Wi-Fi au premier usage. L’anglais reste visible si la traduction échoue.</li>
+  <li>Le lecteur écarte les menus et encarts reconnus. Le bouton <b>Source</b> ouvre l’original, notamment pour vérifier les scores ou retrouver la suite du texte. Si le texte est indisponible, l’article reste dans <b>À lire</b>.</li>
+  <li>Dans <b>Paramètres → Articles et sources</b>, choisis les médias et décide si tu veux inclure aussi les interviews et les avant-matchs.</li>
+  <li><b>Glisse un article vers la gauche</b> pour le classer sans le lire, ou utilise « Tout marquer comme lu » dans Paramètres.</li></ul>`],
  ['⭐','Choisir ses favoris',`<ul>
-  <li>Dans <b>Réglages → Mes favoris</b>, cherche un club, un joueur ou une joueuse, une sélection nationale, puis « Ajouter ». Tu peux aussi parcourir un sport. Touche ✕ pour retirer un favori. Confirme avec « Enregistrer ». Jusqu’à 40 favoris par profil.</li>
+  <li>Dans <b>Paramètres → Profils et favoris</b>, cherche un club, un joueur ou une joueuse, une sélection nationale, puis « Ajouter ». Tu peux aussi parcourir un sport. Touche ✕ pour retirer un favori. Confirme avec « Enregistrer ». Jusqu’à 40 favoris par profil.</li>
   <li>Un nom absent du catalogue peut être ajouté librement : seuls les articles qui le citent seront affichés.</li>
   <li><b>Suivi complet</b> : programme vérifié à la main (les 20 favoris d’origine). <b>Suivi automatique</b> : résultats et calendrier lus seuls (ESPN, World Rugby). <b>Articles seulement</b> : pas de source de résultats.</li>
   <li>Ton brouillon reste disponible quand tu changes d’onglet dans l’appli. « Annuler » revient aux favoris enregistrés.</li></ul>`],
@@ -34,9 +34,9 @@ const SECTIONS=[
   <li><b>iPhone</b> (Safari) : bouton <b>Partager</b> → « Sur l’écran d’accueil ».</li>
   <li>L’icône (ballon et balle de tennis sur terre battue) apparaît alors avec les autres applis.</li></ul>`],
  ['🔄','Actualiser et mettre à jour',`<ul>
-  <li><b>↻</b> recharge les résultats et les articles.</li>
+  <li><b>Paramètres → Application → Actualiser</b> recharge les résultats et les articles.</li>
   <li>Sans réseau, les dernières données reçues restent consultables.</li>
-  <li>Une nouvelle version s’installe d’elle-même ; « Vérifier les mises à jour » (en bas de page) la récupère tout de suite.</li></ul>`],
+  <li>Une nouvelle version s’installe d’elle-même ; « Vérifier les mises à jour » dans Paramètres → Application la récupère tout de suite.</li></ul>`],
  ['🔎','Sources et limites',`<p>ESPN (football, NBA, tennis), World Rugby, CyclingDB, médias français (Franceinfo, Tennis Actu, Cyclism’Actu, Basket USA, TrashTalk, FFL) et YouTube pour les vidéos. Ces données ne sont pas officielles : en cas de doute, chaque carte renvoie vers sa source.</p>`]
 ];
 export function renderHelp({esc=s=>s,version=''}={}){

@@ -10,16 +10,17 @@ Aucune inscription, aucune clé d'API : les favoris sont enregistrés dans le na
 
 | Onglet | Contenu |
 | --- | --- |
+| 📰 **Articles** | Accueil, fil de la semaine, traduction automatique sur l’appareil, lecteur plein écran, historique de lecture. |
 | 📅 **Résultats** | Matchs en direct, résultats et programme à sept jours, vue du jour, filtre par sport et vue compacte. |
 | 👤 **Favoris** | Historique sur un an, programme, statistiques sourcées, lien vers son classement et les articles qui le citent. |
 | 🏆 **Classements** | Bilan par profil, ATP, WTA, Race, Next Gen, ITTF/WTT, Ligue 1, Liga, Premier League, Serie A, Bundesliga, Ligue des champions, NBA Est et Ouest. |
-| 📰 **Articles** | Fil de la semaine, français par défaut, sources au choix, lecture intégrée et traduction locale selon le navigateur. |
+| **Paramètres** | Profils, favoris, sources, affichage, partage, maintenance et mode d’emploi. |
 
 ## Comment utiliser L’Épique à plusieurs
 
-- Sur des téléphones distincts, partager l’adresse du site avec « Inviter sans mes favoris ». Chacun choisit sa sélection au premier lancement ou garde les 20 favoris de démonstration.
-- Sur un même navigateur, ouvrir **Réglages → Nouveau profil**, donner un pseudo, choisir les favoris puis enregistrer. Toucher un profil pour basculer. La rubrique **Gérer mon profil** permet de le renommer ou de le supprimer si un autre existe.
-- Le navigateur garde au maximum 10 profils locaux de 1 à 40 favoris. Chacun retrouve sa sélection, ses lectures et sa dernière copie des résultats. Les relevés publics, les médias et le thème sont communs. La sélection personnelle de la V18 est reprise dans le premier profil.
+- Sur des téléphones distincts, partager l’adresse du site avec « Inviter sans mes favoris ». Chacun choisit sa sélection dans Paramètres ou garde les 20 favoris de démonstration.
+- Sur un même navigateur, ouvrir **Paramètres → Profils et favoris → Nouveau profil**, donner un pseudo, choisir les favoris puis enregistrer. Toucher un profil pour basculer. La rubrique **Gérer mon profil** permet de le renommer ou de le supprimer si un autre existe.
+- Le navigateur garde au maximum 10 profils locaux de 1 à 40 favoris. Chacun retrouve sa sélection, ses lectures et sa dernière copie des résultats. Les relevés publics et le thème sont communs. Chaque profil conserve son choix de médias. La sélection personnelle de la V18 est reprise dans le premier profil.
 - Les profils sont accessibles aux personnes utilisant le même navigateur. Effacer les données du site supprime les profils. Aucun serveur de comptes, mot de passe, abonnement ou envoi de courriel n’est requis.
 - « Partager ma sélection » crée un lien `#f=…` contenant uniquement les identifiants des favoris et les noms saisis librement. Conserver ce lien permet de restaurer les favoris sur un autre navigateur. Les anciens liens `?f=…` restent acceptés. Chaque copie évolue indépendamment et le lien ne contient ni le pseudo ni les lectures.
 
@@ -33,15 +34,15 @@ Sur la fiche d’un favori, **Ses articles** montre les titres reçus qui le men
 
 ## Langue et lecture des articles
 
-Par défaut, le fil privilégie les articles en français. Le bouton **Inclure l’anglais** s’applique au fil et à « Ses articles » pour le profil actif. La langue indiquée par la source et les mots des titres et extraits servent à distinguer les langues. Une détection imparfaite reste possible sur un titre très court.
+Les titres, extraits et comptes rendus en anglais sont traduits automatiquement en français dès leur affichage. Les paragraphes sont traduits à l’ouverture du lecteur. « Source » renvoie vers l’éditeur pour vérifier le texte, les noms et les scores. La détection peut se tromper, notamment sur un titre très court. Les médias suivis et les règles de sélection du fil se règlent dans **Paramètres → Articles et sources**.
 
 Le lecteur nettoie les contenus reçus du relais et les copies déjà enregistrées. Il retire les encarts identifiés, dédoublonne les paragraphes et propose le lien de l’éditeur. Les extraits et résultats restent consultables en cas d’échec de la lecture intégrée. Un échec ne valide pas la lecture.
 
-Quand le navigateur propose son API Translator pour la paire anglais-français, un bouton traduit localement les paragraphes à la demande. Le premier usage peut nécessiter un téléchargement après confirmation. L’original reste accessible. Aucun texte n’est envoyé à un service de traduction externe.
+La traduction utilise l’API Translator du navigateur si la paire anglais-français est prête. À défaut, un Web Worker télécharge [Transformers.js 2.17.2](https://github.com/huggingface/transformers.js/tree/2.17.2) depuis jsDelivr et le modèle quantifié [Xenova/opus-mt-en-fr](https://huggingface.co/Xenova/opus-mt-en-fr) depuis Hugging Face lors de la première traduction. Une connexion Wi-Fi est conseillée. Le modèle est mis en cache si le navigateur le permet. L’inférence s’exécute sur l’appareil sans envoyer les textes à un service de traduction. En cas de manque de mémoire, d’échec réseau ou d’incompatibilité, le texte anglais reste affiché avec une action pour réessayer.
 
 ## Résultats et rappels
 
-Le filtre de sport s’applique aux trois périodes de l’agenda. La **Vue compacte** est mémorisée par profil. Les résumés et vidéos restent accessibles en ouvrant la carte. Le raccourci vers le prochain match exclut les horaires imprécis ou en attente de vérification.
+Dans **Paramètres → Affichage et résultats**, le filtre de sport s’applique aux trois périodes de l’agenda. La **Vue compacte** est mémorisée par profil. Les résumés et vidéos restent accessibles en ouvrant la carte. Le raccourci vers le prochain match exclut les horaires imprécis ou en attente de vérification.
 
 La vue **Aujourd’hui** regroupe les directs, les événements programmés et les résultats du jour en heure locale. Pour les rencontres futures à heure connue, **Ajouter au calendrier** télécharge un fichier iCalendar avec un rappel 15 minutes avant le début. L’agenda de l’utilisateur gère ce rappel selon ses préférences. Les changements d’horaire ne sont pas synchronisés.
 
@@ -71,8 +72,8 @@ Application statique en JavaScript natif (modules ES), sans framework ni étape 
 | `sw.js` | Service worker : précache versionné, hors connexion. |
 | `agenda-*.js`, `event-details.js`, `match-details.js` | Résultats, programme et comptes rendus. |
 | `rankings-view.js`, `stats-view.js`, `sports-profiles.js` | Classements et statistiques. |
-| `news-view.js`, `article-reader.js`, `sports-articles.js`, `sports-media.js` | Fil, lecteur et traduction locale des articles. |
-| `help-view.js` | Mode d'emploi (bouton ℹ️). |
+| `edition.css`, `news-view.js`, `article-reader.js`, `translation*.js`, `sports-articles.js`, `sports-media.js` | Fil, lecteur et traduction locale des articles. |
+| `help-view.js` | Mode d’emploi dans Paramètres. |
 | `icons/` | Logo L'Épique : `icon.svg` (Android, plein cadre), `favicon.svg` (onglet), PNG 32/48/180/192/512. |
 | `catalog.js`, `favorites-editor.js`, `data/catalog-data.js` | Catalogue et éditeur de favoris. |
 | `profiles.js`, `profile-ui.js` | Stockage local, profils et partage. |
@@ -110,7 +111,7 @@ Avec Playwright et Chromium installés, lancer `node tests/mobile.cjs`. Définir
 Toute modification d'un fichier JS ou CSS doit changer la version, sinon les téléphones garderont l'ancien fichier en cache :
 
 ```bash
-node scripts/bump-version.mjs 19.2.0
+node scripts/bump-version.mjs 20.0.0
 ```
 
 Le script met à jour `version.js`, `package.json`, `index.html`, le cache de `sw.js` et tous les imports.
@@ -125,7 +126,7 @@ node scripts/build-light-theme.mjs
 
 - **GitHub Pages** : publication automatique depuis `main` (`.github/workflows/deploy.yml`), et après chaque collecte (toutes les 6 heures, `atp-live.yml`).
 - **Relais Cloudflare** : déployer `worker/` (`wrangler deploy`) ; son adresse est `DEFAULT_WORKER_URL` dans `src.js`.
-- Sur une PWA déjà installée : lien **Vérifier les mises à jour** en bas de page pour récupérer immédiatement une nouvelle version.
+- Sur une PWA déjà installée : lien **Vérifier les mises à jour** dans **Paramètres → Application** pour récupérer immédiatement une nouvelle version.
 
 ## Historique
 
