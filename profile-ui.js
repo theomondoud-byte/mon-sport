@@ -1,6 +1,6 @@
-import {DEFAULT_FAVORITES,isDefaultSelection,parseShareParam,shareParam,favoriteFromToken,customFavorite,MAX_FAVORITES} from './catalog.js?v=20.2.0';
-import {MAX_PROFILES,countLabel,saveProfileChange} from './profiles.js?v=20.2.0';
-import {renderFavoritesEditor,renderResults,renderProfiles} from './favorites-editor.js?v=20.2.0';
+import {DEFAULT_FAVORITES,isDefaultSelection,parseShareParam,shareParam,favoriteFromToken,customFavorite,MAX_FAVORITES} from './catalog.js?v=20.3.0';
+import {MAX_PROFILES,countLabel,saveProfileChange} from './profiles.js?v=20.3.0';
+import {renderFavoritesEditor,renderResults,renderProfiles} from './favorites-editor.js?v=20.3.0';
 
 export function profileControls({session,storage,esc,render,open,close}){
  const {profile,favorites}=session;

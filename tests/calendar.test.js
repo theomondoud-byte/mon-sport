@@ -49,7 +49,7 @@ test('Le filtre sportif conserve les bons matchs et les bons absents dans les tr
  assert.doesNotMatch(render('past','Football',items.map(e=>({...e,datePrecision:'jour'}))),/data-next-fixture/);
  assert.match(render('future','Sport retiré'),/Fils/);
 });
-test('En mode compact, les contenus du match restent accessibles en ouvrant la carte',()=>{
+test('Les statistiques sont repliées et précèdent la vidéo dans les deux modes',()=>{
  const items=makeAgenda({teams:[{home:'Paris',away:'Lille',date:new Date(now-3600000).toISOString(),
   favorite:'PSG',status:'Terminé',homeScore:'3',awayScore:'2',id:'espn-22'}]});
  const render=compact=>renderAgendaView({phase:'past',compact,items,favorites:[{name:'PSG',sport:'Football'}],
@@ -58,6 +58,8 @@ test('En mode compact, les contenus du match restent accessibles en ouvrant la c
   const html=render(compact);
   const position=html.indexOf('Test de détail');
   assert.ok(position>0);
-  assert.equal(position>html.indexOf('</summary>'),compact);
+  assert.ok(position>html.indexOf('</summary>'));
+  assert.ok(position<html.indexOf('result-replay-row'));
+  assert.ok(position<html.indexOf('</details>'));
  }
 });

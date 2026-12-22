@@ -1,8 +1,8 @@
-import {isVideoUrl} from './social-media.js?v=20.2.0';
-import {cleanBlocks,stripWidgets,readerLine,languageOf,articleLanguage} from './article-reader.js?v=20.2.0';
-import {sportInfo,sourceImage} from './sports-media.js?v=20.2.0';
-import {filterSportsNews} from './sports-articles.js?v=20.2.0';
-import {sourceIcon} from './source-icons.js?v=20.2.0';
+import {isVideoUrl} from './social-media.js?v=20.3.0';
+import {cleanBlocks,stripWidgets,readerLine,languageOf,articleLanguage} from './article-reader.js?v=20.3.0';
+import {sportInfo,sportFor,sportBadge,sourceImage} from './sports-media.js?v=20.3.0';
+import {filterSportsNews} from './sports-articles.js?v=20.3.0';
+import {sourceIcon} from './source-icons.js?v=20.3.0';
 // L'Épique — fil chronologique, sélection de sources et lecture intégrée.
 export const externalArrow='<svg aria-hidden="true" width=".9em" height=".9em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 14 14 2M3 2h11v11"/></svg>';
 const HOUR=3600000;
@@ -80,7 +80,7 @@ function storyGroups(items,favorites,matches){
  return groups.map(g=>g.stories.sort((a,b)=>Number(!!a.bulletin)-Number(!!b.bulletin)||newsRichness(b)-newsRichness(a)));
 }
 function newsRichness(article){
- return String(article.text||'').length+String(article.excerpt||article.description||'').length+String(article.title||'').length;
+ return (article.blocks?.length||0)+String(article.text||'').length+String(article.excerpt||article.description||'').length+String(article.title||'').length;
 }
 export function recentArticles(items,now=new Date(),limit=100){
  const end=now.getTime(),start=end-7*DAY;
@@ -320,7 +320,7 @@ export function safeExcerpt(value){
  // Extrait tronqué par l'éditeur (« … lire la suite ») : on garde les points de suspension.
  return (cut!==text&&cut&&!/[.!?…»"]$/.test(cut)?cut+'…':cut).slice(0,600);
 }
-function readingBlocks(data,title){
+export function readingBlocks(data,title){
  const source=Array.isArray(data.blocks)&&data.blocks.length?data.blocks:
   typeof data.text==='string'?[{type:'p',text:data.text}]:[];
  return cleanBlocks(source,{title,decode:decodeEntities});
@@ -331,7 +331,7 @@ export function articleParagraphs(text){
 export function renderArticleBody(text,esc){
  return renderBlocks(readingBlocks({text},''),esc);
 }
-export function renderReader(data,{title='',english=false,esc,tweets,bulletin=null}){
+export function renderReader(data,{title='',english=false,esc,tweets,inline=false}){
  const blocks=readingBlocks(data,title);
  const paragraphs=blocks.filter(b=>b.type==='p').map(b=>b.text);
  if(!paragraphs.length&&!blocks.some(b=>b.type==='tweet'))return '';
@@ -339,12 +339,11 @@ export function renderReader(data,{title='',english=false,esc,tweets,bulletin=nu
  if(!body)return '';
  const words=paragraphs.join(' ').split(/\s+/).filter(Boolean);
  const lang=languageOf(paragraphs.join(' '))||(english?'en':'fr');
- const time=bulletin?'<div class="reader-label">Extrait</div>':words.length>=100?'<div class="reader-label">'+Math.ceil(words.length/220)+' min de lecture</div>':'';
+ const time=!inline&&words.length>=100?'<div class="reader-label">'+Math.ceil(words.length/220)+' min de lecture</div>':'';
  return time
   +'<div class="reader-original" lang="'+lang+'">'+body+'</div>'
   +(data.truncated?'<p class="news-reader-note">La suite est disponible chez l’éditeur.</p>':'')
-  +(bulletin?'<a class="publisher-link" href="'+esc(bulletin.link)+'" target="_blank" rel="noopener noreferrer">Lire la suite sur '+esc(bulletin.source)+' '+externalArrow+'</a>':'')
-  +'<button type="button" class="link-button reader-close" data-reader-close>Fermer l’article ↑</button>';
+  +(inline?'':'<button type="button" class="link-button reader-close" data-reader-close>Fermer l’article ↑</button>');
 }
 // Pertinence (hors FFL et Jeu, set et maths) : on garde les comptes rendus
 // de matchs joués et les records, on écarte avant-matchs, interviews,
@@ -549,11 +548,11 @@ export function pressForFavorites(press,favorites,discover=true,now=new Date()){
  return linked;
 }
 
-export function renderNewsView({news=[],shield=null,discover=true,loading=false,hasWorker=false,photos={},esc,safeUrl,now=new Date(),sourceFilter='Tous',selectedSources=[],sportFilter='Tous',favoriteFilter='',settingsOnly=false,unreadOnly=false,favorites=[],showAllRelated=false,readKeys=new Set(),readView='unread',keepVisible=new Set(),tweets=null,matches=[]}={}){
+export function renderNewsView({news=[],expanded=true,library=null,shield=null,discover=true,loading=false,hasWorker=false,photos={},esc,safeUrl,now=new Date(),sourceFilter='Tous',selectedSources=[],sportFilter='Tous',favoriteFilter='',settingsOnly=false,unreadOnly=false,favorites=[],showAllRelated=false,readKeys=new Set(),readView='unread',keepVisible=new Set(),tweets=null,matches=[]}={}){
  const focus=favorites.find(f=>f.name===favoriteFilter);
  // Cibler les mentions avant le tri et la limite de 100 articles.
  if(focus)favorites=[focus];
- const recentAll=recentArticles(news,now,Infinity).filter(n=>!focus||matchesFavorite(n,focus));
+ const recentAll=recentArticles(news,now,Infinity).filter(n=>!focus||matchesFavorite(n,focus)).map(({related,...n})=>n);
  const always=n=>['FFL','Jeu, set et maths'].includes(newsSourceName(n));
  const linked=focus?[]:recentAll.filter(n=>!always(n)&&findFavorite(n,favorites));
  const subjects=storyGroups(linked.filter(n=>relevantFavoriteNews(n,favorites)),favorites,matches);
@@ -562,7 +561,14 @@ export function renderNewsView({news=[],shield=null,discover=true,loading=false,
  const free=linked.filter(n=>favorites.some(f=>f.level==='articles'&&matchesFavorite(n,f)));
  const hidden=focus?0:linked.filter(n=>!relevant.has(n)&&!free.includes(n)&&!n.discovery).length;
  const eligible=focus?recentAll:recentAll.filter(n=>always(n)||n.discovery||relevant.has(n)||free.includes(n)||(showAllRelated&&linked.includes(n)));
- const visible=recentArticles(eligible,now);
+ // Valider chaque source avant les compteurs, le regroupement et le masquage.
+ const visible=recentArticles(eligible,now).flatMap(n=>{
+  if(n.source==='Jeu, set et maths'&&/^https:\/\/x\.com\/JeuSetMaths\/status\/\d{16,20}$/.test(n.link||''))return String(n.text||'').trim()?[n]:[];
+  const blocks=readingBlocks(n,cleanTitle(n.title));
+  if(blocks.some(b=>b.type==='p'||b.type==='tweet'&&b.lines?.length))return [{...n,blocks}];
+  const body=library?.get(n);
+  return body?[{...n,...body}]:[];
+ });
  // Un article ouvert reste visible dans « À lire » jusqu'au prochain passage
  // dans l'onglet, pour ne pas disparaître pendant la lecture.
  const isRead=n=>readKeys.has(articleKey(n))&&!keepVisible.has(articleKey(n));
@@ -578,6 +584,8 @@ export function renderNewsView({news=[],shield=null,discover=true,loading=false,
   const sourceButton=name=>'<button type="button" class="news-source-chip '+(chosen.includes(name)?'active':'')+'" data-news-source="'+esc(name)+'" aria-pressed="'+chosen.includes(name)+'">'+sourceIcon(name,esc,'small')+esc(name)+' <span>'+(counts.get(name)||0)+'</span></button>';
   return '<details class="feed-controls" id="feedControls"><summary>Articles et sources</summary><div class="setting-body">'
    +'<p>Tri chronologique sur sept jours. Les articles en anglais sont traduits automatiquement sur cet appareil. Au premier usage, le téléchargement du modèle peut prendre quelques minutes.</p>'
+   +'<label class="setting-toggle"><input type="checkbox" id="newsExpanded" '+(expanded?'checked':'')+'>Déplier les articles dans le fil</label>'
+   +'<p>Décoche cette option pour ouvrir les articles en plein écran. Glisse vers la gauche pour marquer un article comme lu et retrouver le fil.</p>'
    +'<h3>Médias suivis</h3><div class="news-source-filters" role="group" aria-label="Sélectionner les sources"><button type="button" class="news-source-chip" aria-pressed="'+!chosen.length+'" id="newsSourcesAll">Toutes les sources</button>'+names.map(sourceButton).join('')+'</div>'
    +'<p>Le fil inclut FFL, Jeu, set et maths et les résultats ou records de tes favoris, avec deux sujets par rencontre au maximum pour les autres médias. Déplie les sources d’un sujet pour lire les autres points de vue.</p>'
    +(hidden?'<p>'+hidden+' article'+(hidden>1?'s':'')+' sur tes favoris '+(showAllRelated?'affiché':'écarté')+(hidden>1?'s':'')+' en plus de cette sélection.</p>':'')
@@ -593,7 +601,7 @@ export function renderNewsView({news=[],shield=null,discover=true,loading=false,
    +'<button type="button" data-news-view="unread" aria-pressed="'+(readView!=='read')+'">À lire <span>'+unread.length+'</span></button>'
    +'<button type="button" data-news-view="read" aria-pressed="'+(readView==='read')+'">Lus <span>'+read.length+'</span></button></div>'
    +(focus?'<div class="news-focus"><strong>'+esc(focus.name)+'</strong><button class="link-button" type="button" data-all-news>Tout le fil</button></div>':'')
-   +'<div class="stories">';
+   +'<div class="stories'+(expanded?' expanded-stories':'')+'">';
  const cardHtml=(n,key,read)=>{
   const link=safeUrl(n.link);
   if(link==='#')return '';
@@ -601,7 +609,10 @@ export function renderNewsView({news=[],shield=null,discover=true,loading=false,
   const mark='<button type="button" class="news-mark" data-mark-read="'+esc(key)+'" aria-label="'+action+'" title="'+action+'">'+(read?'↩':'✓')+'</button>';
   const published=new Date(n.date||n.published).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
   const linkedFavorite=findFavorite(n,favorites);
-  const sport=sportInfo(linkedFavorite?.sport,n.sport,n.favorite,n.title,n.excerpt);
+  const sport=sportFor(n.sport,linkedFavorite?.sport,n.favorite,n.title?.split('|')[0],n.title,n.excerpt);
+  const badge=sportBadge(sport.name);
+  const post=n.source==='Jeu, set et maths'&&/^https:\/\/x\.com\/JeuSetMaths\/status\/\d{16,20}$/.test(n.link||'');
+  let postMedia='';
   const firstBodyImage=(Array.isArray(n.blocks)?n.blocks:[]).find(b=>b.type==='img')?.src;
   const editorial=sourceImage(n.image)||sourceImage(firstBodyImage);
   const image=editorial||sourceImage(photos?.[linkedFavorite?.name||n.favorite]?.src);
@@ -610,7 +621,7 @@ export function renderNewsView({news=[],shield=null,discover=true,loading=false,
   const picture='<span class="article-visual '+sportClass+(logo?' club-crest':'')+(image?'':' article-visual-empty')+'">'
    +(image?'<img class="article-thumb-image" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(image)+'" alt="" />':'')
    +'</span>';
-  if(n.source==='Jeu, set et maths'&&/^https:\/\/x\.com\/JeuSetMaths\/status\/\d{16,20}$/.test(n.link||'')){
+  if(post){
    const fullText=String(n.text||'').trim();
    const images=(Array.isArray(n.images)&&n.images.length?n.images:n.image?[n.image]:[])
     .filter(x=>/^https:\/\/pbs\.twimg\.com\/media\//.test(String(x||''))).slice(0,4);
@@ -624,12 +635,13 @@ export function renderNewsView({news=[],shield=null,discover=true,loading=false,
     +videoUrls.map(url=>'<source src="'+esc(url)+'" type="video/mp4" />').join('')
     +'<p>Ton navigateur ne peut pas lire cette vidéo. <a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Ouvrir la publication originale ↗</a></p></video>'
     +'<p class="jsm-video-hint">Si le lecteur reste bloqué, <a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">ouvrir la publication originale ↗</a>.</p>':'';
-   return '<article class="news-card jsm-native-card">'
+   postMedia=gallery+media;
+   if(expanded)return '<article class="news-card jsm-native-card">'
+    +'<div class="news-card-top">'+badge+'<time class="news-date">'+esc(published)+'</time></div>'
     +'<header class="jsm-native-header"><div>'+sourceIcon('Jeu, set et maths',esc,'large')
-    +'<span class="jsm-native-author"><b>Jeu, set et maths</b><small>@JeuSetMaths · Tennis</small></span></div>'
-    +'<time class="news-date" datetime="'+esc(n.date||'')+'">'+esc(published)+'</time></header>'
-    +'<p class="jsm-native-text"'+(languageOf(fullText||n.title)==='en'?' lang="en" data-auto':'')+'>'+esc(fullText||n.title)+'</p>'
-    +(fullText?'':'<p class="jsm-native-note">Seul le court extrait est actuellement disponible ; le prochain relevé complétera le texte.</p>')
+    +'<span class="jsm-native-author"><b>Jeu, set et maths</b><small>@JeuSetMaths</small></span></div>'
+    +'</header>'
+    +'<p class="jsm-native-text"'+(languageOf(fullText)==='en'?' lang="en" data-auto':'')+'>'+esc(fullText)+'</p>'
     +gallery+media
     +'<footer class="jsm-native-footer"><span>Jeu, set et maths</span>'
     +'<a href="'+esc(link)+'" target="_blank" rel="noopener noreferrer" aria-label="Source originale sur X">Source originale ↗</a></footer>'
@@ -637,21 +649,31 @@ export function renderNewsView({news=[],shield=null,discover=true,loading=false,
   }
   const favorite=always(n)?null:linkedFavorite;
   const title=cleanTitle(n.title),english=articleLanguage(n)==='en';
+  const [prefix,...rest]=title.split('|');
+  const headline=rest.length&&normalized(prefix)===normalized(sport.name)?rest.join('|').trim()||title:title;
   const rawExcerpt=safeExcerpt(n.excerpt||n.description);
   const excerpt=normalized(rawExcerpt)===normalized(title)?'':rawExcerpt;
   const translateExcerpt=excerpt&&(languageOf(excerpt)||(english?'en':'fr'))==='en';
-  const local=n.bulletin&&excerpt
-   ?renderReader({text:excerpt},{title,english,esc,tweets,bulletin:{link,source:newsSourceName(n)}})
+  const heading='<div class="news-card-top">'+badge+'<time class="news-date">'+esc(published)+'</time></div>'
+   +'<h3'+(english?' lang="en" data-auto':'')+'>'+esc(headline)+'</h3>';
+  const byline='<span class="news-source">'+sourceIcon(newsSourceName(n),esc)+esc(newsSourceName(n))+'</span>'
+   +(favorite?'<span class="news-favorite">'+esc(favorite.name)+'</span>':'');
+  if(expanded){
+   const cover=editorial&&!n.blocks.some(b=>b.type==='img'&&b.src===editorial)
+    ?'<img class="reader-cover" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(editorial)+'" alt="">':'';
+   return '<article class="news-card inline-story reading"><div class="news-text">'+heading
+    +'<div class="news-meta">'+byline+'</div></div>'+cover
+    +'<div class="inline-copy">'+renderReader(n,{title,english,esc,tweets,inline:true})+'</div>'
+    +'<footer><a class="news-tap" href="'+esc(link)+'" target="_blank" rel="noopener noreferrer">Source '+externalArrow+'</a>'+mark+'</footer></article>';
+  }
+  const local=post?'<p class="jsm-native-text"'+(languageOf(n.text)==='en'?' lang="en" data-auto':'')+'>'+esc(n.text)+'</p>'+postMedia
+    +'<button type="button" class="link-button reader-close" data-reader-close>Fermer l’article ↑</button>'
    :renderReader(n,{title,english,esc,tweets});
-
   return '<article class="news-card news-link-card'+(favorite?' has-favorite':'')+'">'
-    +picture+'<div class="news-text"><div class="news-card-top"><span class="news-sport">'+esc(sport.name)+'</span>'
-    +'<time class="news-date">'+esc(published)+'</time></div>'
-    +'<h3'+(english?' lang="en" data-auto':'')+'>'+esc(title)+'</h3>'
+    +picture+'<div class="news-text">'+heading
     +(excerpt?'<p class="news-excerpt"'+(translateExcerpt?' lang="en" data-auto':'')+'>'+esc(excerpt)+'</p>':'')
-    +'<div class="news-meta"><span class="news-source">'+sourceIcon(newsSourceName(n),esc)+esc(newsSourceName(n))+'</span>'
-    +(favorite?'<span class="news-favorite">'+esc(favorite.name)+'</span>':'')
-    +'<button type="button" class="news-read-inline" aria-label="Lire dans L’Épique" aria-haspopup="dialog" data-read-article="'+esc(link)+'"'+(local?' data-local-text="1"':'')+(english?' data-english="1"':'')+'>'+(n.bulletin&&excerpt?'Extrait':'Lire')+' <span aria-hidden="true">→</span></button>'+mark+'</div>'
+    +'<div class="news-meta">'+byline
+    +'<button type="button" class="news-read-inline" aria-label="Lire dans L’Épique" aria-haspopup="dialog" data-read-article="'+esc(link)+'">Lire <span aria-hidden="true">→</span></button>'+mark+'</div>'
     +'<div class="news-fulltext" data-article-content="'+esc(link)+'" hidden>'+local+'</div></div></article>';
  };
  const renderStory=(n,lead)=>{
@@ -666,7 +688,7 @@ export function renderNewsView({news=[],shield=null,discover=true,loading=false,
  const storyCard=(n,lead=false)=>{
   if(!shield)return renderStory(n,lead);
   const favorite=findFavorite(n,favorites);
-  const sport=sportInfo(favorite?.sport,n.sport,n.title).name;
+  const sport=sportFor(n.sport,favorite?.sport,n.title).name;
   const time=new Date(n.date||n.published).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
   return shield.cover('article:'+articleKey(n),favorite?.name||sport,newsSourceName(n)+' · '+time,'Révéler',()=>renderStory(n,lead));
  };
@@ -679,7 +701,7 @@ export function renderNewsView({news=[],shield=null,discover=true,loading=false,
    +'<span>Aussi dans '+esc(names.join(', '))+'</span></summary>'
    +n.related.map(item=>storyCard(item)).join('')+'</details></div>';
  }).join('');
- return head+(cards||(loading?'<div class="feed-loading" role="status">Chargement des articles…</div>'
+ return head+(cards||(loading||library?.pending?'<div class="feed-loading" role="status">Chargement des articles…</div>'
    :readView==='read'?'<div class="agenda-empty"><h3>Aucun article lu</h3><p>Tu retrouveras ici tes lectures des sept derniers jours.</p></div>'
    :read.length?'<div class="agenda-empty"><h3>Tout est lu</h3><p>Retrouve tes articles dans « Lus ».</p></div>'
    :'<div class="agenda-empty"><h3>'+(focus?'Aucun titre trouvé pour ce favori':'Aucun article cette semaine')+'</h3><p>'+(chosen.length?'Tu peux changer les sources dans Paramètres.':'Les articles des sept derniers jours apparaîtront ici.')+'</p></div>'))

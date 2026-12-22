@@ -4,6 +4,12 @@ Les versions les plus récentes sont en haut. Le fonctionnement actuel de l'appl
 
 ---
 
+# L’Épique V20.3 — Lecture dans le fil et agenda à six mois
+
+- Le fil affiche par défaut le texte extrait et ses médias. Un réglage par profil permet de revenir aux cartes ouvrant le lecteur. Un glissement vers la gauche dans le lecteur classe l’article dans « Lus » et revient au fil.
+- Les articles et les résultats partagent des pictogrammes par sport. Le score est agrandi, les statistiques sont regroupées dans le volet de la rencontre et la vidéo arrive en dernier.
+- Résultats et Favoris affichent les six prochains mois selon les dates publiées. Les calendriers étendus se chargent à l’ouverture de la vue.
+
 # L’Épique V20.2 — Plusieurs sources, tennis de table et mode anti-spoiler
 
 - Les articles proches sont réunis sous un même titre. Chaque média reste accessible avec son propre statut de lecture.

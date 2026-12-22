@@ -1,11 +1,10 @@
-// L'Épique V8 : recherche élargie uniquement lors de l'ouverture « Un favori ».
 // Les rencontres ne sont créées que si ESPN retourne date, adversaires et état.
-import {shiftedMonths} from './agenda-model.js?v=20.2.0';
+import {agendaWindow} from './agenda-model.js?v=20.3.0';
 const humanSource=s=>s.startsWith('soccer/')?'https://www.espn.com/soccer/scoreboard'
   :s.startsWith('basketball/')?'https://www.espn.com/nba/scoreboard'
   :'https://www.espn.com/scores';
 export async function fetchAgendaFavorite(selected,deps,progress=()=>{},now=new Date(),phase='future'){
- const from=phase==='past'?shiftedMonths(now,-12):new Date(now),to=phase==='past'?new Date(now):shiftedMonths(now,2);
+ const {from,to}=agendaWindow('favori',phase,now);
  const months=deps.monthsInRange(from,to);
  // Un joueur ne doit jamais être présenté comme titulaire sur la seule
  // foi du calendrier de son club. Ces rencontres sont marquées incertaines.
@@ -50,6 +49,7 @@ export async function fetchAgendaFavorite(selected,deps,progress=()=>{},now=new 
    const translate=deps.nationName||((league,name)=>name);
    const h=translate(job.league,rawHome),a=translate(job.league,rawAway);
    const state=c.status?.type||event.status?.type||{};
+   if(/cancel|postpon|suspend|abandon/i.test([state.name,state.description].join(' ')))continue;
    const completed=state.completed===true||state.state==='post';
    const playing=state.state==='in'&&!completed;
    if(proxy&&(completed||playing)&&!pastFromTeam)continue; // aucune feuille de match nominative
@@ -79,4 +79,32 @@ export async function fetchAgendaFavorite(selected,deps,progress=()=>{},now=new 
   progress(Math.min(i+4,jobs.length),jobs.length);
  }
  return {events:collected,failures,total:jobs.length};
+}
+
+// Les favoris d'un même championnat partagent une seule réponse par mois.
+// Le plafond s'applique à l'ensemble des ligues et des circuits de tennis.
+export async function futureSchedule(favorites,deps,now=new Date()){
+ const requests=new Map(),waiting=[];
+ let active=0,failures=0;
+ const shared=url=>{
+  if(requests.has(url))return requests.get(url);
+  const task=(async()=>{
+   if(active>=4)await new Promise(resolve=>waiting.push(resolve));
+   else active++;
+   try{return await deps.espnFetch(url);}
+   catch(error){if(!String(error.message).includes('HTTP 400')||!url.endsWith('&limit=500'))failures++;throw error;}
+   finally{if(waiting.length)waiting.shift()();else active--;}
+  })();
+  requests.set(url,task);
+  return task;
+ };
+ const month=async(url,value)=>{
+  const base=url+'?dates='+value;
+  try{return await shared(base+'&limit=500');}
+  catch(error){if(String(error.message).includes('HTTP 400'))return shared(base);throw error;}
+ };
+ const list=favorites.filter(f=>f.level!=='articles').sort((a,b)=>Number(b.type==='équipe')-Number(a.type==='équipe'));
+ const groups=await Promise.all(list.map(f=>fetchAgendaFavorite(f,{...deps,espnFetch:shared,espnMonth:month},undefined,now)));
+ const events=groups.flatMap(g=>g.events).filter(e=>e.status==='À venir');
+ return {events,failures};
 }

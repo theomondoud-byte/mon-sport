@@ -821,20 +821,20 @@ test('Jeu, set et maths : texte complet et toutes les images sans fenêtre X ni 
  assert.doesNotMatch(html,/class="news-plain-link"[^>]*href="https:\/\/x\.com/);
 });
 
-test('Ancien relevé X : affiche le titre sans inventer de contenu manquant',()=>{
+test('Ancien relevé X sans texte : le titre seul est écarté',()=>{
  const post={title:'📊 Une statistique ATP vérifiée',date:'2026-11-12T13:00:00Z',
   link:'https://x.com/JeuSetMaths/status/2120668453770305629',source:'Jeu, set et maths',sport:'Tennis'};
  const html=renderNewsView({news:[post],now:new Date('2026-11-13T12:00:00Z'),
   esc:x=>String(x),safeUrl:x=>x,photos:{}});
- assert.match(html,/Seul le court extrait est actuellement disponible/);
+ assert.doesNotMatch(html,/Une statistique ATP|jsm-native-card/);
  assert.doesNotMatch(html,/Voir plus|<iframe/);
 });
 
-test('Autres médias : conserver la carte de lien éditeur classique',()=>{
- const post={title:'Ligue 1 : le PSG s’impose 2-0 face à Lens',
+test('Autres médias : lecture sur demande en mode replié',()=>{
+ const post={title:'Ligue 1 : le PSG s’impose 2-0 face à Lens',text:'Les deux buts ont été inscrits avant la pause.',
   date:'2026-11-12T13:00:00Z',link:'https://www.espn.com/soccer/',
   source:'ESPN',favorite:'PSG',sport:'Football'};
- const html=renderNewsView({news:[post],now:new Date('2026-11-13T12:00:00Z'),
+ const html=renderNewsView({expanded:false,news:[post],now:new Date('2026-11-13T12:00:00Z'),
   esc:x=>String(x),safeUrl:x=>x,photos:{},favorites:[{name:'PSG',sport:'Football'}]});
  assert.match(html,/class="news-read-inline"|Lire dans L’Épique/);
  assert.match(html,/Lire dans L’Épique/);
@@ -927,14 +927,14 @@ test('Android : les publications réelles sont visibles immédiatement sans appe
 test('Mobile : même avec d’autres articles, 3 posts X apparaissent immédiatement en premier',()=>{
  const now=BUNDLE_NOW;
  const articles=Array.from({length:35},(_,i)=>({
-  title:'Le PSG gagne un match de championnat '+i,
+  title:'Le PSG gagne un match de championnat '+i,text:'Le PSG gagne à domicile.',
   link:'https://espn.com/soccer/story/'+i,date:new Date(now.getTime()-i*60000).toISOString(),
   source:'ESPN',sport:'Football',favorite:'PSG'
  }));
  const posts=readBundledJeuSetMathsNews({now});
  const html=renderNewsView({news:[...articles,...posts],now,esc:x=>String(x),safeUrl:x=>x,photos:{},favorites:[{name:'PSG',sport:'Football'}]});
  const posJsm=html.indexOf('class="news-card jsm-native-card"');
- const posArticle=html.indexOf('class="news-card news-link-card');
+ const posArticle=html.indexOf('class="news-card inline-story');
  assert.ok(posJsm>=0&&posArticle>=0);
  assert.equal((html.match(/class="news-card jsm-native-card"/g)||[]).length,BUNDLE_COUNT);
 });
@@ -964,7 +964,7 @@ test('V15.7 : un même sujet publié par deux médias ne remplit qu’une carte'
    date:'2026-11-13T10:20:00Z',link:'https://basketusa.com/article/wemby-40',
    source:'Basket USA',favorite:'Victor Wembanyama',sport:'Basketball',
    excerpt:'Compte rendu complet de la même rencontre, avec un résumé détaillé et les statistiques.'},
-  {title:'Le PSG prépare son prochain match de Ligue 1',
+  {title:'Le PSG prépare son prochain match de Ligue 1',text:'Entraînement à huis clos.',
    date:'2026-11-13T09:00:00Z',link:'https://fflose.com/psg-match',
    source:'FFL',favorite:'FFL',sport:'Football'}
  ];
@@ -981,10 +981,10 @@ test('V15.7 : Tous les médias réunis, puis filtre exclusif par média',()=>{
    text:'Mirra Andreeva améliore ses statistiques au tennis.',
    date:'2026-11-13T10:00:00Z',link:'https://x.com/JeuSetMaths/status/2120668453770305629',
    source:'Jeu, set et maths',favorite:'Jeu, set et maths',sport:'Tennis'},
-  {title:'Le PSG prépare son prochain match de Ligue 1',
+  {title:'Le PSG prépare son prochain match de Ligue 1',text:'Entraînement à huis clos.',
    date:'2026-11-13T09:00:00Z',link:'https://fflose.com/psg-match',
    source:'FFL',favorite:'FFL',sport:'Football'},
-  {title:'Victor Wembanyama marque 34 points avec les Spurs',
+  {title:'Victor Wembanyama marque 34 points avec les Spurs',text:'Le Français termine meilleur marqueur.',
    date:'2026-11-13T08:00:00Z',link:'https://espn.com/nba/wemby',
    source:'ESPN',favorite:'Victor Wembanyama',sport:'Basketball'}
  ];
@@ -1025,10 +1025,11 @@ test('V15.8 : la PWA charge les sources RSS et conserve la lecture vidéo X',asy
  assert.match(app,/newsSelectedSources=\[\]/);
  assert.match(app,/data-news-source/);
  assert.match(app,/data-read-article/);
- assert.match(app,/api\/article/);
+ const library=await readFile(new URL('../article-feed.js',import.meta.url),'utf8');
+ assert.match(library,/api\/article/);assert.match(sw,/article-feed\.js/);
 });
 
-test('V15.8 : les extraits des médias RSS sont lisibles directement dans les cartes',()=>{
+test('Un extrait RSS ne suffit plus à publier une carte',()=>{
  const html=renderNewsView({news:[{
   title:'Paul Seixas remporte le chrono et bat le record de l’épreuve',
   link:'https://www.cyclismactu.net/test',
@@ -1038,9 +1039,7 @@ test('V15.8 : les extraits des médias RSS sont lisibles directement dans les ca
  }],now:new Date('2026-11-13T12:00:00Z'),
   esc:x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),
   safeUrl:x=>x,photos:{},favorites:[{name:'Paul Seixas',sport:'Cyclisme'}]});
- assert.match(html,/Le jeune coureur français revient sur sa préparation et ses objectifs\./);
- assert.match(html,/Lire dans L’Épique/);
- assert.match(html,/Cyclism'Actu/);
+ assert.doesNotMatch(html,/Le jeune coureur|Lire dans L’Épique|Cyclism'Actu|news-card/);
 });
 
 test('V16.1 : une seule version pour tous les fichiers de la PWA',async()=>{
@@ -1104,7 +1103,7 @@ test('V16.3 : un article de tennis n’est jamais lié à l’équipe de France 
  assert.equal(findFavorite({title:'Les Bleus affrontent l’Ukraine',sport:'Football'},favorites)?.name,'Équipe de France de football');
  // Un favori mal attribué par une ancienne version du relais est ignoré si le sport ne correspond pas.
  assert.equal(findFavorite({...chidekh,favorite:'Équipe de France de football'},favorites),null);
- const html=renderNewsView({news:[chidekh,{title:'Sinner s’impose à Turin',sport:'Tennis',source:'Tennis Actu',link:'https://www.tennisactu.net/b',date:'2026-11-13T09:00:00Z'}],
+ const html=renderNewsView({news:[chidekh,{title:'Sinner s’impose à Turin',text:'Il défendra son titre dimanche.',sport:'Tennis',source:'Tennis Actu',link:'https://www.tennisactu.net/b',date:'2026-11-13T09:00:00Z'}],
   now:new Date('2026-11-13T12:00:00Z'),esc:x=>String(x),safeUrl:x=>x,photos:{},favorites});
  assert.doesNotMatch(html,/Chidekh/);
  assert.match(html,/news-favorite[^>]*>Jannik Sinner/);
@@ -1135,8 +1134,8 @@ test('V16.4 : seuls les résultats de matchs et les records des favoris sont gar
 test('V16.4 : articles écartés signalés et affichables, FFL et JSM jamais filtrés',()=>{
  const now=new Date('2026-11-13T12:00:00Z');
  const news=[
-  {title:'Sinner affrontera Alcaraz : horaire et chaîne TV',sport:'Tennis',source:'Tennis Actu',link:'https://www.tennisactu.net/a',date:'2026-11-13T10:00:00Z'},
-  {title:'Sinner s’impose 6-4 6-3',sport:'Tennis',source:'Tennis Actu',link:'https://www.tennisactu.net/b',date:'2026-11-13T09:00:00Z'},
+  {title:'Sinner affrontera Alcaraz : horaire et chaîne TV',text:'Rendez-vous à 20 heures.',sport:'Tennis',source:'Tennis Actu',link:'https://www.tennisactu.net/a',date:'2026-11-13T10:00:00Z'},
+  {title:'Sinner s’impose 6-4 6-3',text:'Il disputera la finale à Turin.',sport:'Tennis',source:'Tennis Actu',link:'https://www.tennisactu.net/b',date:'2026-11-13T09:00:00Z'},
   {title:'Un joueur rate tout ce qu’il entreprend',source:'FFL',favorite:'FFL',link:'https://fflose.com/x',date:'2026-11-13T08:00:00Z',text:'Premier paragraphe.\nSecond paragraphe.'}];
  const args={news,now,esc:x=>String(x),safeUrl:x=>x,photos:{},favorites:[{name:'Jannik Sinner',sport:'Tennis'}]};
  const html=renderNewsView(args);
@@ -1146,7 +1145,7 @@ test('V16.4 : articles écartés signalés et affichables, FFL et JSM jamais fil
  assert.match(options,/1 article sur tes favoris écarté/);
  assert.match(options,/id="newsShowAll"/);
  // FFL : texte complet embarqué, lisible sans le Worker.
- assert.match(html,/data-local-text="1"/);
+ assert.match(html,/class="inline-copy"/);
  assert.match(html,/<p>Premier paragraphe\.<\/p><p>Second paragraphe\.<\/p>/);
  assert.match(renderNewsView({...args,showAllRelated:true}),/horaire et chaîne TV/);
 });
@@ -1175,7 +1174,7 @@ test('V16.5 : texte complet FFL avec tweets intégrés et images',()=>{
 });
 
 test('V16.5 : chaque carte d’article a un visuel, image ou illustration du sport',()=>{
- const html=renderNewsView({news:[{title:'Sinner s’impose 6-4 6-3',sport:'Tennis',source:'Tennis Actu',link:'https://www.tennisactu.net/b',date:'2026-11-13T09:00:00Z'},
+ const html=renderNewsView({expanded:false,news:[{title:'Sinner s’impose 6-4 6-3',text:'Il disputera la finale à Turin.',sport:'Tennis',source:'Tennis Actu',link:'https://www.tennisactu.net/b',date:'2026-11-13T09:00:00Z'},
   {title:'Rien ne va plus',source:'FFL',favorite:'FFL',link:'https://fflose.com/x',date:'2026-11-13T08:00:00Z',blocks:[{type:'p',text:'Texte.'},{type:'img',src:'https://fflose.com/wp-content/uploads/b.jpg'}]}],
   now:new Date('2026-11-13T12:00:00Z'),esc:x=>String(x),safeUrl:x=>x,photos:{'Jannik Sinner':{src:'https://example.org/sinner.jpg'}},favorites:[{name:'Jannik Sinner',sport:'Tennis'}]});
  assert.match(html,/src="https:\/\/example\.org\/sinner\.jpg"/);
@@ -1245,7 +1244,7 @@ test('V16.8 : chaque source a son icône, dans les cartes et les filtres',async(
  for(const name of ['FFL','Jeu, set et maths','ESPN','Tennis Actu','Franceinfo','Basket USA','TrashTalk',"Cyclism'Actu"])
   assert.ok(sourceStyle(name).label&&sourceStyle(name).bg.startsWith('#'),name);
  assert.equal(sourceStyle('lequipe.fr').label,'LF');
- const args={news:[{title:'Sinner s’impose 6-4 6-3',sport:'Tennis',source:'Tennis Actu',link:'https://www.tennisactu.net/b',date:'2026-11-13T09:00:00Z'}],
+ const args={news:[{title:'Sinner s’impose 6-4 6-3',text:'Il disputera la finale à Turin.',sport:'Tennis',source:'Tennis Actu',link:'https://www.tennisactu.net/b',date:'2026-11-13T09:00:00Z'}],
   now:new Date('2026-11-13T12:00:00Z'),esc:x=>String(x),safeUrl:x=>x,photos:{},favorites:[{name:'Jannik Sinner',sport:'Tennis'}]};
  const html=renderNewsView(args);
  assert.match(renderNewsView({...args,settingsOnly:true}),/news-source-chip[^>]*><span class="source-icon small"[^>]*>TA<\/span>Tennis Actu/);
@@ -1293,8 +1292,8 @@ test('V17.0 : rugby international en direct via World Rugby et actualisation pen
 
 test('V17.0 : articles À lire / Lus',()=>{
  const now=new Date('2026-11-13T12:00:00Z');
- const news=[{title:'Sinner s’impose 6-4 6-3',sport:'Tennis',source:'Tennis Actu',link:'https://www.tennisactu.net/a',date:'2026-11-13T09:00:00Z'},
-  {title:'La lose du jour',source:'FFL',favorite:'FFL',link:'https://fflose.com/b',date:'2026-11-13T08:00:00Z'}];
+ const news=[{title:'Sinner s’impose 6-4 6-3',text:'Il disputera la finale à Turin.',sport:'Tennis',source:'Tennis Actu',link:'https://www.tennisactu.net/a',date:'2026-11-13T09:00:00Z'},
+  {title:'La lose du jour',text:'La barre transversale a encore frappé.',source:'FFL',favorite:'FFL',link:'https://fflose.com/b',date:'2026-11-13T08:00:00Z'}];
  const args={news,now,esc:x=>String(x),safeUrl:x=>x,photos:{},favorites:[{name:'Jannik Sinner',sport:'Tennis'}]};
  const readKeys=new Set(['fflose.com/b']);
  const unread=renderNewsView({...args,readKeys});
@@ -1347,7 +1346,7 @@ test('V17.1 : les mots-dièse d’un titre ne comptent pas pour rattacher un art
  const article={title:'WTA Finals : Elina Svitolina renverse Aryna Sabalenka et se qualifie en demi-finale #WTAFinals #WTA #Andreeva #Shnaider #Muchova',excerpt:'Elina Svitolina poursuit l’aventure.',sport:'Tennis',source:'Tennis Actu',link:'https://www.tennisactu.net/s',date:'2026-11-13T23:26:00Z'};
  assert.equal(findFavorite(article,favorites),null);
  assert.equal(matchSummaryArticle({title:'Diana Shnaider — Mirra Andreeva',date:'2026-11-13T20:00:00Z',favorites:['Mirra Andreeva']},[article],favorites),null);
- const html=renderNewsView({news:[{...article,title:'Masters : Andreeva bat Shnaider 6-2 6-1 #WTAFinals #Andreeva'}],now:new Date('2026-11-14T08:00:00Z'),esc:x=>String(x),safeUrl:x=>x,photos:{},favorites});
+ const html=renderNewsView({news:[{...article,text:'La Russe jouera le prochain tour.',title:'Masters : Andreeva bat Shnaider 6-2 6-1 #WTAFinals #Andreeva'}],now:new Date('2026-11-14T08:00:00Z'),esc:x=>String(x),safeUrl:x=>x,photos:{},favorites});
  assert.match(html,/<h3>Masters : Andreeva bat Shnaider 6-2 6-1<\/h3>/);
 });
 
@@ -1383,12 +1382,12 @@ test('V17.2 : tweet intégré affiché en carte, avec auteur, texte et médias',
 test('V17.2 : deux articles au plus par rencontre d’un favori (hors FFL et JSM)',()=>{
  const favorites=[{name:'Équipe de France de football',sport:'Football',apiName:'France'}];
  const matches=[{title:'Italy — France',date:'2026-11-12T19:45:00Z',favorites:['Équipe de France de football']}];
- const a=(n,title,date,excerpt='Extrait.')=>({title,sport:'Football',source:'Franceinfo',link:'https://www.franceinfo.fr/'+n,date,excerpt});
+ const a=(n,title,date,excerpt='Extrait.')=>({title,text:'Le match a eu lieu hier soir.',sport:'Football',source:'Franceinfo',link:'https://www.franceinfo.fr/'+n,date,excerpt});
  const news=[a(1,'Italie-France : revivez la défaite des Bleus (3-1)','2026-11-12T22:35:00Z'),
   a(2,'L’équipe de France battue par l’Italie en Ligue des nations','2026-11-12T22:10:00Z'),
   a(3,'Les Bleus s’inclinent : les notes des joueurs','2026-11-13T07:00:00Z',''),
   a(4,'Les Bleus s’imposent 2-0 face à la Turquie','2026-11-15T22:00:00Z'),
-  {title:'La lose des Bleus',source:'FFL',favorite:'FFL',link:'https://fflose.com/l',date:'2026-11-12T23:00:00Z'}];
+  {title:'La lose des Bleus',text:'Un match à oublier.',source:'FFL',favorite:'FFL',link:'https://fflose.com/l',date:'2026-11-12T23:00:00Z'}];
  const kept=limitPerMatch(news.slice(0,4),favorites,matches,2);
  assert.deepEqual([...kept].map(x=>x.link).sort(),['https://www.franceinfo.fr/1','https://www.franceinfo.fr/2','https://www.franceinfo.fr/4']);
  const html=renderNewsView({news,now:new Date('2026-11-16T08:00:00Z'),esc:x=>String(x),safeUrl:x=>x,photos:{},favorites,matches});
@@ -1414,7 +1413,7 @@ test('V17.2 : carte de résultat — cadre selon le verdict, vidéos et statisti
  const render=(item,media)=>renderAgendaView({view:'semaine',phase:'past',favorites,items:[item],esc:x=>String(x),safeUrl:x=>x,now:new Date('2026-11-13T12:00:00Z'),mediaFor:()=>media||{}});
  const win=render({...base,title:'Paris Saint-Germain — Troyes',score:'1 – 0',origin:{home:'Paris Saint-Germain',away:'Troyes',homeScore:'1',awayScore:'0'}},
   {youtube:{id:'CpkujKwL7d4',channel:'Ligue 1',official:true,duration:'5:02'}});
- assert.match(win,/<details class="agenda-event verdict-win"/);
+ assert.match(win,/<article class="agenda-event verdict-win"/);
  assert.match(win,/<div class="result-hero"><button type="button" class="result-hero-play" data-youtube-id="CpkujKwL7d4"[^>]*><img class="result-hero-image"[^>]*src="https:\/\/i\.ytimg\.com\/vi\/CpkujKwL7d4\/hqdefault\.jpg"/);
  const loss=render({...base,title:'Paris Saint-Germain — Lens',score:'0 – 2',origin:{home:'Paris Saint-Germain',away:'Lens',homeScore:'0',awayScore:'2'}},
   {recap:{title:'Lens stun PSG',excerpt:'Lens won.',link:'https://www.espn.com/x',image:'https://a.espncdn.com/photo/x.jpg',paragraphs:[]}});

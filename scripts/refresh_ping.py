@@ -39,7 +39,8 @@ def match(row, name, today):
         day = datetime.strptime(text(cells[0]), "%d %b %Y").date()
     except ValueError:
         return
-    if not today - timedelta(days=366) <= day <= today + timedelta(days=62):
+    # Six mois calendaires au maximum. Le fil applique la borne exacte.
+    if not today - timedelta(days=366) <= day <= today + timedelta(days=184):
         return
     event = text(cells[1].find("a"))
     label = text(cells[1].select_one(".pl-sub"))

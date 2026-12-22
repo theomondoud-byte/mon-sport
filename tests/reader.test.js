@@ -46,7 +46,7 @@ test('La langue des titres reste distincte de celle du média ou de la compétit
  assert.equal(articleLanguage({...english,source:'FFL'}),'en');
 });
 test('Les deux langues figurent dans le fil et sur la fiche du favori, sans réglage de langue',()=>{
- const args={news:[english,french],esc,safeUrl:String,now,favorites};
+ const args={expanded:false,news:[{...english,text:'It was a close game.'},{...french,text:'La finale a été disputée.'}],esc,safeUrl:String,now,favorites};
  for(const favoriteFilter of ['','PSG']){
   const html=renderNewsView({...args,favoriteFilter});
   assert.match(html,/Le PSG bat Monaco/);

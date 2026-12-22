@@ -4,7 +4,7 @@ import {catalog} from '../catalog.js';
 import {renderNewsView,articleKey,matchesFavorite,pressForFavorites} from '../news-view.js';
 
 const favorites=catalog().filter(f=>['PSG','Arsenal','Lyon','Bayern Munich'].includes(f.name));
-const article=(title,id,source='FFL')=>({title,source,sport:'Football',
+const article=(title,id,source='FFL')=>({title,source,text:'Les joueurs ont pris la parole.',sport:'Football',
  date:new Date(Date.now()-60000*id).toISOString(),link:'https://example.org/post-'+id});
 test('La fiche du favori retrouve ses titres parmi les médias, y compris les interviews et les matchs partagés',()=>{
  const news=[article('Arsenal gagne contre le PSG',1),article('Interview du capitaine du PSG',2,'ESPN'),
@@ -32,7 +32,7 @@ test('Les alias ESPN des clubs et les noms courts utilisent les mots entiers du 
 });
 
 test('Un seul titre de découverte par média pour les sports suivis, désactivable par profil',()=>{
- const first={...article('Liverpool wins the cup',1,'BBC Sport'),language:'en',excerpt:'They won the final after a difficult match.'};
+ const first={...article('Liverpool wins the cup',1,'BBC Sport'),language:'en',text:'The match ended with two goals.',excerpt:'They won the final after a difficult match.'};
  const press=[first,{...first,...article('Chelsea gagne le derby',2,'BBC Sport')},
   {...first,...article('Le Racing gagne son premier match',3,'Rugbyrama'),sport:'Rugby'},
   {...first,...article('Le PSG gagne la finale',12000,'RFI Sports')}];
@@ -44,8 +44,8 @@ test('Un seul titre de découverte par média pour les sports suivis, désactiva
  const html=renderNewsView(options);
  assert.match(html,/<h3 lang="en" data-auto>/);
  assert.match(html,/reader-original" lang="en"/);
- assert.match(html,/Extrait/);
- assert.match(html,/Lire la suite sur BBC Sport/);
+ assert.match(html,/The match ended with two goals/);
+ assert.doesNotMatch(html,/Extrait|Lire la suite sur BBC Sport/);
  assert.doesNotMatch(renderNewsView({...options,selectedSources:['FFL']}),/Liverpool/);
  assert.doesNotMatch(renderNewsView({...options,favoriteFilter:'PSG'}),/Liverpool/);
  assert.match(renderNewsView({...options,settingsOnly:true}),/id="newsDiscover" checked/);

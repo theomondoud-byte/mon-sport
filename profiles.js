@@ -1,6 +1,6 @@
 // Un registre local, sans identifiant public. Une écriture unique valide à la fois
 // le nom, les favoris et le profil actif. Aucun profil n'est transmis au relais.
-import {DEFAULT_FAVORITES,MAX_FAVORITES,SELECTION_KEY,readSelection,favoritesFromTokens,parseShareParam} from './catalog.js?v=20.2.0';
+import {DEFAULT_FAVORITES,MAX_FAVORITES,SELECTION_KEY,readSelection,favoritesFromTokens,parseShareParam} from './catalog.js?v=20.3.0';
 export const PROFILE_KEY='lepique-profiles-v1';
 export const MAX_PROFILES=10;
 const tokens=list=>list.map(f=>f.id);

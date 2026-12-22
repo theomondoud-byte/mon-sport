@@ -33,6 +33,12 @@ class PingTests(unittest.TestCase):
         self.assertEqual(club["home"], "Chartres")
         self.assertNotIn("score", club)
 
+    def test_future_club_season(self):
+        spring = CLUB.replace("5 Jan", "15 May")
+        summer = CLUB.replace("5 Jan", "10 Jul")
+        player = parse_player(html(ROW + spring + summer), NAME, DAY)
+        self.assertEqual([m["date"] for m in player["matches"] if m["status"] == "À venir"], ["2027-05-15"])
+
     def test_reject_inconsistent(self):
         with self.assertRaises(ValueError):
             parse_player(html(ROW), "Alexis Lebrun", DAY)

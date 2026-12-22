@@ -1,30 +1,31 @@
-import {spoilerGuard} from './spoilers.js?v=20.2.0';
-import {translatePage} from './translation.js?v=20.2.0';
-import {lookupMedia} from './social-media.js?v=20.2.0';
-import {downloadEvent} from './calendar.js?v=20.2.0';
-import {recentKouameSnapshot,recentSinnerSnapshot,tennisSnapshot2026,loadArchiveTennis,TENNIS_HISTORY_SOURCE,TENNIS_LATEST_SOURCE,SINNER_MATCH_SOURCE} from './tennis-history.js?v=20.2.0';
-import {readSnapshot,reconcileResults} from './refresh-state.js?v=20.2.0';
-import {createOnceLoader} from './session-loader.js?v=20.2.0';
-import {makeAgenda,mergeSpursAndWembanyama} from './agenda-model.js?v=20.2.0';
-import {renderAgendaView} from './agenda-ui.js?v=20.2.0';
-import {renderRankingsView,fetchRankings,rankingSearchKey} from './rankings-view.js?v=20.2.0';
-import {fetchFFLNews,fetchJeuSetMathsNews,readAvailableJeuSetMathsNews} from './sports-articles.js?v=20.2.0';
-import {fetchAgendaFavorite} from './agenda-fetch.js?v=20.2.0';
-import {loadFavoritePhotos,clearPhotoCache,photoInitials,registerLogos} from './photos.js?v=20.2.0';
-import {extraProgramFor} from './verified-program.js?v=20.2.0';
-import {verifiedExtraFor} from './verified-extra-v11.js?v=20.2.0';
-import {coverageFor,registerCoverage} from './coverage-v11.js?v=20.2.0';
-import {externalArrow,renderNewsView,pressForFavorites,recentArticles,fetchSportsNews,renderReader,renderBlocks,articleKey,competitionResultFromNews} from './news-view.js?v=20.2.0';
-import {loadEventDetails,renderEventDetails,hasEspnSheet,cyclingQuery,renderClassification} from './event-details.js?v=20.2.0';
-import {verified2026For} from './audit-2026.js?v=20.2.0';
-import {renderAudit2026} from './audit-ui.js?v=20.2.0';
-import {auditEspn2026} from './audit-espn-2026.js?v=20.2.0';
-import {APP_LABEL,APP_VERSION} from './version.js?v=20.2.0';
-import {tennisExplorerItems} from './tennis-explorer.js?v=20.2.0';
-import {espnLeaguesFor,linkedTeamsFor,norm} from './catalog.js?v=20.2.0';
-import {openProfiles,readKey,snapshotKey,compactKey,feedKey,countLabel} from './profiles.js?v=20.2.0';
-import {profileControls} from './profile-ui.js?v=20.2.0';
-import {renderHelp} from './help-view.js?v=20.2.0';
+import {spoilerGuard} from './spoilers.js?v=20.3.0';
+import {articleLibrary} from './article-feed.js?v=20.3.0';
+import {translatePage} from './translation.js?v=20.3.0';
+import {lookupMedia} from './social-media.js?v=20.3.0';
+import {downloadEvent} from './calendar.js?v=20.3.0';
+import {recentKouameSnapshot,recentSinnerSnapshot,tennisSnapshot2026,loadArchiveTennis,TENNIS_HISTORY_SOURCE,TENNIS_LATEST_SOURCE,SINNER_MATCH_SOURCE} from './tennis-history.js?v=20.3.0';
+import {readSnapshot,reconcileResults} from './refresh-state.js?v=20.3.0';
+import {createOnceLoader} from './session-loader.js?v=20.3.0';
+import {agendaWindow,makeAgenda,mergeSpursAndWembanyama} from './agenda-model.js?v=20.3.0';
+import {renderAgendaView} from './agenda-ui.js?v=20.3.0';
+import {renderRankingsView,fetchRankings,rankingSearchKey} from './rankings-view.js?v=20.3.0';
+import {fetchFFLNews,fetchJeuSetMathsNews,readAvailableJeuSetMathsNews} from './sports-articles.js?v=20.3.0';
+import {fetchAgendaFavorite,futureSchedule} from './agenda-fetch.js?v=20.3.0';
+import {loadFavoritePhotos,clearPhotoCache,photoInitials,registerLogos} from './photos.js?v=20.3.0';
+import {extraProgramFor} from './verified-program.js?v=20.3.0';
+import {verifiedExtraFor} from './verified-extra-v11.js?v=20.3.0';
+import {coverageFor,registerCoverage} from './coverage-v11.js?v=20.3.0';
+import {externalArrow,renderNewsView,pressForFavorites,recentArticles,fetchSportsNews,renderBlocks,articleKey,competitionResultFromNews} from './news-view.js?v=20.3.0';
+import {loadEventDetails,renderEventDetails,hasEspnSheet,cyclingQuery,renderClassification} from './event-details.js?v=20.3.0';
+import {verified2026For} from './audit-2026.js?v=20.3.0';
+import {renderAudit2026} from './audit-ui.js?v=20.3.0';
+import {auditEspn2026} from './audit-espn-2026.js?v=20.3.0';
+import {APP_LABEL,APP_VERSION} from './version.js?v=20.3.0';
+import {tennisExplorerItems} from './tennis-explorer.js?v=20.3.0';
+import {espnLeaguesFor,linkedTeamsFor,norm} from './catalog.js?v=20.3.0';
+import {openProfiles,readKey,snapshotKey,compactKey,feedKey,countLabel} from './profiles.js?v=20.3.0';
+import {profileControls} from './profile-ui.js?v=20.3.0';
+import {renderHelp} from './help-view.js?v=20.3.0';
 const DEFAULT_WORKER_URL='https://mon-sport-api.theomondoud.workers.dev';
 const appStorage=(()=>{try{return window.localStorage;}catch{return null;}})();
 const shareToken=new URLSearchParams(location.hash.slice(1)).get('f')||new URLSearchParams(location.search).get('f');
@@ -32,7 +33,7 @@ const session=openProfiles(appStorage,shareToken);
 if(shareToken&&!session.warning)try{history.replaceState(null,'',location.pathname);}catch{}
 const favorites=session.favorites, workerUrl=DEFAULT_WORKER_URL;
 const FEED_KEY=feedKey(session.profile.id);
-let antiSpoiler=false,ping={},press=[],discover=true,pressSelection=null;
+let expandedNews=true,antiSpoiler=false,ping={},press=[],discover=true,pressSelection=null;
 let weekSport='',compactAgenda=false;
 try{compactAgenda=appStorage?.getItem(compactKey(session.profile.id))==='1';}catch{}
 document.title='L’Épique — '+countLabel(favorites.length)+' · '+APP_LABEL;
@@ -43,11 +44,12 @@ try{
  if(Array.isArray(prefs.sources))newsSelectedSources=prefs.sources.filter(v=>typeof v==='string');
  newsShowAll=prefs.showAll===true;
  discover=prefs.discover!==false;
+ expandedNews=prefs.expandedNews!==false;
  antiSpoiler=prefs.antiSpoiler===true;
  if(favorites.some(f=>f.sport===prefs.sport))weekSport=prefs.sport;
 }catch{}
 function saveFeed(){
- try{appStorage.setItem(FEED_KEY,JSON.stringify({antiSpoiler,discover,sources:newsSelectedSources,showAll:newsShowAll,sport:weekSport}));}catch{cacheWarning=true;}
+ try{appStorage.setItem(FEED_KEY,JSON.stringify({antiSpoiler,expandedNews,discover,sources:newsSelectedSources,showAll:newsShowAll,sport:weekSport}));}catch{cacheWarning=true;}
  render();
 }
 // Articles lus : mémorisés sur l'appareil 21 jours (le fil couvre 7 jours).
@@ -100,8 +102,16 @@ function softRender(){
  const focused=document.activeElement;
  if(focused&&focused.type!=='checkbox'&&focused.closest?.('#content')&&/^(INPUT|SELECT|TEXTAREA)$/.test(focused.tagName)){pendingRender=true;return;}
  // Article ouvert ou vidéo affichée : l'écran n'est pas recréé sous les yeux du lecteur.
- if(document.querySelector('#content .news-fulltext:not([hidden]), #content .result-video-slot>*, #content details.agenda-event[open], #content .story-more[open]')){pendingRender=true;return;}
- pendingRender=false;render();
+ if([...document.querySelectorAll('.stories video')].some(v=>!v.paused)||document.querySelector('#content .swiping, #content .news-swipe-out, #content .result-video-slot>*, #content [data-event-detail][open], #content .story-more[open]')){pendingRender=true;return;}
+ pendingRender=false;
+ // De nouveaux textes peuvent arriver au-dessus de celui en cours de lecture.
+ const anchor=active==='actualites'&&window.scrollY>50&&[...document.querySelectorAll('.news-swipe')].find(el=>el.getBoundingClientRect().bottom>0);
+ const top=anchor&&anchor.getBoundingClientRect().top;
+ render();
+ if(anchor){
+  const next=[...document.querySelectorAll('.news-swipe')].find(el=>el.dataset.articleKey===anchor.dataset.articleKey);
+  if(next?.getClientRects().length)window.scrollBy(0,next.getBoundingClientRect().top-top);
+ }
 }
 document.addEventListener('focusout',()=>{if(pendingRender)setTimeout(()=>{if(pendingRender)softRender();},0);});
 function softRenderIfPending(){if(pendingRender)setTimeout(()=>{if(pendingRender)softRender();},0);}
@@ -503,6 +513,9 @@ async function loadPress(){
   if(active==='actualites'||active==='reglages')softRender();
  }catch{/* Les autres médias restent disponibles. */}
 }
+const library=articleLibrary({request,online:()=>navigator.onLine,update(){
+ if(active==='actualites'||active==='reglages')softRender();
+}});
 function newsHtml(options={}){
  const now=new Date();
  // Éviter de refaire les rapprochements à chaque mise à jour des autres sources.
@@ -512,7 +525,7 @@ function newsHtml(options={}){
   pressSelection={minute,press,discover,items:pressForFavorites(press,favorites,discover,now)};
  }
  const extra=pressSelection.items;
- return renderNewsView({...options,favoriteFilter:newsFocus,news:[...news,...jeuSetMathsPosts,...extra],
+ return renderNewsView({...options,expanded:expandedNews,library,favoriteFilter:newsFocus,news:[...news,...jeuSetMathsPosts,...extra],
   loading,discover,shield:antiSpoiler?shield:null,photos:photoMap,esc,safeUrl,now,selectedSources:newsSelectedSources,showAllRelated:newsShowAll,
   readKeys:new Set(Object.keys(readArticles)),readView:newsReadView,keepVisible:newsKeep,tweets:tweetMedia,
   matches:agendaItems().filter(i=>i.finished||i.live).map(i=>({title:i.title,date:i.date,favorites:i.favorites})),favorites});
@@ -535,7 +548,7 @@ function linkHtml(f){const q=encodeURIComponent(f.name);return `<div class="fav"
 function agendaItems(){
  const verified=extraProgramFor(favorites,new Date());
  const extra=verifiedExtraFor(favorites,new Date());
- const expanded=agendaExtendedFor===agendaFavorite&&agendaExtendedPhase===(favoritePhase==='future'?'future':'past')
+ const expanded=active==='favori'&&favoritePhase==='past'&&agendaExtendedFor===agendaFavorite&&agendaExtendedPhase==='past'
   ?agendaExtended:[];
  const items=makeAgenda({
   teams:matches.map(m=>{
@@ -543,7 +556,7 @@ function agendaItems(){
    return linked?{...m,favorite:linked.player,additionalFavorites:[],uncertainParticipation:!m.stats}:m;
   }),individuals:individualResults,history:historyResults,
   verified:[...Object.values(ping).flatMap(p=>p.matches),...favorites.flatMap(f=>verified2026For(f.name)),...verified.past,...extra.past,...(verified.pending||[]),...(extra.pending||[])],
-  expanded:[...expanded,...verified.future,...extra.future]
+  expanded:[...expanded,...future.events,...verified.future,...extra.future]
  });
  // Joueur de football suivi : ajouté aux matchs où la feuille ESPN confirme
  // qu'il a joué ; un rattachement non confirmé n'apparaît que sur sa fiche.
@@ -582,15 +595,42 @@ function agendaItems(){
  if(changed)try{localStorage.setItem('monsport-race-results-v1',JSON.stringify(stored));}catch{}
  return items.filter(item=>item.favorites.length);
 }
+// Chargement différé et partagé par les deux onglets. Les calendriers
+// lointains n'alourdissent ni l'accueil ni la mise à jour des scores en direct.
+const future={events:[],until:0,loading:false,message:''};
+async function loadFuture(){
+ if(future.loading||future.until>Date.now()||!navigator.onLine)return;
+ future.loading=true;future.message='';
+ const now=new Date(),end=agendaWindow('semaine','future',now).to;
+ try{
+  const [scores,...rugby]=await Promise.all([
+   futureSchedule(favorites,{leagues:ESPN_LEAGUES,monthsInRange,base:ESPN_BASE,espnFetch,
+    getTennisMatches,espnName,espnScore,nationName},now),
+   // Le relais World Rugby accepte au plus 90 jours autour d'une date.
+   ...[0,90,180].filter(days=>+now+days*DAY_MS<=+end).map(days=>
+    rugbyResults(new Date(+now+days*DAY_MS),1,Math.min(90,Math.ceil((end-now)/DAY_MS)-days)))
+  ]);
+  const incomplete=scores.failures||rugby.some(r=>r.notes.length);
+  const events=[...scores.events,...rugby.flatMap(r=>r.events)].filter(e=>e.status==='À venir'&&Date.parse(e.date)>=+now&&Date.parse(e.date)<=+end);
+  if(incomplete)future.message='Certains calendriers sont incomplets.';
+  if(events.length||!incomplete)future.events=events;
+ }catch{future.message='Calendrier étendu indisponible.';}
+ finally{
+  future.loading=false;future.until=Date.now()+(future.message?5:60)*60000;
+  if((active==='semaine'&&weekPhase==='future')||(active==='favori'&&favoritePhase==='future'))softRender();
+ }
+}
 function agendaPage(){
+ const upcoming=(active==='favori'?favoritePhase:weekPhase)==='future';
+ if(upcoming)loadFuture();
  return renderAgendaView({
   view:active==='favori'?'favori':'semaine',
   phase:active==='favori'?favoritePhase:weekPhase,
   sport:weekSport,compact:compactAgenda,shield:antiSpoiler?shield:null,
   favorite:agendaFavorite,favorites,items:agendaItems(),rankings:rankingsData,ping,
-  loading,extendedLoading:active==='favori'&&agendaExtendedLoading,
-  extendedError:active==='favori'?agendaExtendedMessage:'',
-  notes:[...scoreNotes,...individualNotes,...historyNotes],photos:photoMap,
+  loading,extendedLoading:upcoming?future.loading:active==='favori'&&favoritePhase==='past'&&agendaExtendedLoading,
+  extendedError:upcoming?future.message:active==='favori'&&favoritePhase==='past'?agendaExtendedMessage:'',
+  notes:upcoming?[]:[...scoreNotes,...individualNotes,...historyNotes],photos:photoMap,
   esc,safeUrl,now:new Date(),
   mediaFor:item=>{const media=eventMedia.get(item.key)||{};return {...media,facts:[...localFacts(item),...(media.facts||[])]};}
  });
@@ -668,10 +708,10 @@ async function prefetchEventMedia(){
  if(active==='semaine'||active==='favori')softRender();
 }
 async function loadAgendaExpanded(force=false){
- if(active!=='favori'||!navigator.onLine)return;
+ if(active!=='favori'||favoritePhase!=='past'||!navigator.onLine)return;
  const selected=favorites.find(f=>f.name===agendaFavorite&&f.level!=='articles');
  if(!selected){agendaExtended=[];agendaExtendedFor='';return;}
- const mode=favoritePhase==='future'?'future':'past';
+ const mode='past';
  const day=new Date().toISOString().slice(0,10);
  const cacheKey=selected.name+'|'+mode+'|'+day,local=agendaCache.get(cacheKey);
  if(!force&&local){
@@ -766,7 +806,7 @@ function render(){
   if(el.dataset.tab==='reglages'&&active!=='reglages'&&active!=='aide')editorReturn=active;
   if(newsFocus)resetNewsScope();
   shield.reset();active=el.dataset.tab;newsKeep.clear();render();window.scrollTo({top:0});
-  if(active==='favori'&&favoritePhase!=='stats')loadAgendaExpanded();
+  if(active==='favori'&&favoritePhase==='past')loadAgendaExpanded();
   // Tableau déjà en mémoire : aucun rechargement au changement d'onglet.
  });
  document.querySelectorAll('[data-reveal]').forEach(button=>button.onclick=()=>{
@@ -779,7 +819,7 @@ function render(){
   }
  });
  const refreshButton=document.querySelector('#refresh');
- if(refreshButton)refreshButton.onclick=()=>{loadPress();loadPing();loadJeuSetMathsPosts();refresh();refreshRankings(true);};
+ if(refreshButton)refreshButton.onclick=()=>{future.until=0;loadPress();loadPing();loadJeuSetMathsPosts();refresh();refreshRankings(true);};
  bindFeedSettings();
  document.querySelectorAll('.story-more').forEach(group=>{
   if(openStories.has(group.dataset.story))group.open=true;
@@ -805,6 +845,8 @@ function bindFeedSettings(){
   newsSelectedSources=newsSelectedSources.includes(name)?newsSelectedSources.filter(x=>x!==name):[...newsSelectedSources,name];saveFeed();
  });
  const allSources=document.querySelector('#newsSourcesAll');if(allSources)allSources.onclick=()=>{newsSelectedSources=[];saveFeed();};
+ const unfold=document.querySelector('#newsExpanded');
+ if(unfold)unfold.onchange=()=>{expandedNews=unfold.checked;saveFeed();document.querySelector('#newsExpanded')?.focus({preventScroll:true});};
  const more=document.querySelector('#newsDiscover');
  if(more)more.onchange=()=>{discover=more.checked;saveFeed();};
  const showAll=document.querySelector('#newsShowAll');if(showAll)showAll.onchange=()=>{newsShowAll=showAll.checked;saveFeed();};
@@ -816,16 +858,28 @@ function bindPreferences(){
  document.querySelectorAll('[data-help-close]').forEach(b=>b.onclick=()=>{active=helpReturn||'semaine';render();window.scrollTo({top:0});});
  profiles.bind();
 }
+let mediaObserver;
 function bindReader(){
+ mediaObserver?.disconnect();
+ const load=slot=>hydrateTweets(slot).then(()=>loadVideoPosters(slot));
+ if('IntersectionObserver' in window)mediaObserver=new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting&&entry.target.isConnected){
+   mediaObserver.unobserve(entry.target);load(entry.target);
+  }
+ },{rootMargin:'500px 0px'});
+ for(const slot of document.querySelectorAll('.inline-copy')){
+  if(mediaObserver)mediaObserver.observe(slot);else load(slot);
+ }
+ for(const video of document.querySelectorAll('.stories video'))video.onended=softRenderIfPending;
+
  document.querySelectorAll('[data-read-article]').forEach(button=>{
   const card=button.closest('.news-card'),slot=card.querySelector('[data-article-content]');
   card.onclick=event=>{
    if(!event.target.closest('a,button,video')&&!window.getSelection()?.toString())button.click();
   };
-  button.onclick=async()=>{
+  button.onclick=()=>{
    if(document.querySelector('dialog[open]'))return;
    const title=card.querySelector('h3');
-   const originalTitle=title.dataset.original||title.textContent;
    const dialog=document.createElement('dialog');
    dialog.className='reading';dialog.autofocus=true;dialog.setAttribute('aria-labelledby','reader-title');
    dialog.innerHTML='<div class="reader-bar"><button type="button" data-back>← Articles</button>'
@@ -833,52 +887,35 @@ function bindReader(){
     +'<article><div class="byline"></div><h2 id="reader-title"></h2></article>';
    const article=dialog.querySelector('article'),heading=article.querySelector('h2');
    const byline=dialog.querySelector('.byline');
-   for(const name of ['.news-source','.news-date'])byline.append(card.querySelector(name).cloneNode(true));
+   for(const name of ['.sport-badge','.news-source','.news-date'])byline.append(card.querySelector(name).cloneNode(true));
    heading.textContent=title.textContent;
    if(title.lang==='en'){heading.lang='en';heading.dataset.auto='';}
    const image=card.querySelector('.article-visual:not(.image-failed,.club-crest) img');
-   if(image){
+   if(image&&!slot.querySelector('.jsm-native-gallery')){
     // La vignette est positionnée en absolu. La couverture appartient au flux du texte.
     const cover=new Image();
     cover.className='reader-cover';cover.alt='';cover.referrerPolicy='no-referrer';
     cover.src=image.currentSrc||image.src;article.append(cover);
    }
-   const excerpt=card.querySelector('.news-excerpt');
-   if(excerpt&&!slot.querySelector('.reader-original > p')){
-    const summary=excerpt.cloneNode(true);delete summary.dataset.translating;article.append(summary);
-   }
    article.append(slot);slot.hidden=false;app.append(dialog);dialog.showModal();
+   const wrapper=card.closest('[data-article-key]'),key=wrapper.dataset.articleKey;
    const close=()=>dialog.close();
+   let swiped=false;
+   bindSwipe(dialog,article,()=>{swiped=true;close();});
    dialog.querySelector('[data-back]').onclick=close;
    dialog.onclose=()=>{
+    slot.querySelectorAll('video').forEach(video=>video.pause());
     slot.hidden=true;card.querySelector('.news-text').append(slot);
-    dialog.remove();button.focus({preventScroll:true});softRenderIfPending();
+    dialog.remove();
+    if(swiped&&newsReadView!=='read')moveArticle(wrapper,true,true);
+    else{button.focus({preventScroll:true});softRenderIfPending();}
    };
-   translatePage(dialog);
-   if(button.dataset.localText!=='1'&&slot.dataset.loaded!=='1'){
-    slot.innerHTML='<p class="news-reader-note" role="status">Chargement de l’article…</p>';
-    try{
-     const data=await request('/api/article',{url:button.dataset.readArticle});
-     if(!dialog.open)return;
-     const body=renderReader(data,{title:originalTitle,english:button.dataset.english==='1',esc,tweets:tweetMedia});
-     if(!body)throw Error();
-     slot.innerHTML=body;
-    }catch{
-     if(!dialog.open)return;
-     slot.innerHTML='<p class="news-reader-note" role="status">Texte indisponible. Tu peux consulter la source ou réessayer plus tard.</p><button type="button" class="link-button" data-dismiss>Fermer</button>';
-     slot.querySelector('[data-dismiss]').onclick=close;
-     return;
-    }
-   }
-   slot.dataset.loaded='1';
-   const key=button.closest('[data-article-key]')?.dataset.articleKey;
-   if(key&&newsReadView!=='read'&&!readArticles[key]){newsKeep.add(key);setRead(key,true);}
-   if(slot.querySelector('.reader-original > p'))article.querySelector('.news-excerpt')?.remove();
+   if(newsReadView!=='read'&&!readArticles[key]){newsKeep.add(key);setRead(key,true);}
    const photo=article.querySelector(':scope > img');
    if(photo&&slot.querySelector('.news-body-image')?.src===photo.src)photo.remove();
    const end=slot.querySelector('[data-reader-close]');
    if(end)end.onclick=close;
-   translatePage(slot);hydrateTweets(slot).then(()=>loadVideoPosters(slot));
+   translatePage(dialog);load(slot);
   };
  });
 }
@@ -1025,11 +1062,19 @@ function applyTheme(theme){
  document.querySelector('meta[name="theme-color"]')?.setAttribute('content',theme==='dark'?'#121719':'#fffefa');
 }
 // --- Articles lus / à lire ---------------------------------------------------
-function moveArticle(wrapper,toRead){
+function moveArticle(wrapper,toRead,immediate=false){
  const key=wrapper?.dataset.articleKey;if(!key)return;
  setRead(key,toRead);newsKeep.delete(key);
+ const finish=()=>{
+  if(!wrapper.isConnected)return;
+  // Une carte dépliée peut faire plusieurs écrans. Le texte suivant doit
+  // commencer à sa première ligne, même depuis le bas du texte précédent.
+  const rect=wrapper.getBoundingClientRect(),scroll=window.scrollY+Math.min(0,rect.top);
+  render();window.scrollTo(0,Math.max(0,scroll));
+ };
+ if(immediate){finish();return;}
  wrapper.classList.add('news-swipe-out');
- setTimeout(()=>render(),220);
+ setTimeout(finish,220);
 }
 function resetNewsScope(name=''){
  newsFocus=name;newsKeep.clear();newsReadView='unread';
@@ -1055,38 +1100,50 @@ function bindReadState(){
   const key=a.closest('.news-swipe')?.dataset.articleKey;
   if(key&&newsReadView!=='read'){newsKeep.add(key);setRead(key,true);}
  }));
- document.querySelectorAll('.news-swipe').forEach(bindSwipe);
+ document.querySelectorAll('.news-swipe').forEach(wrapper=>
+  bindSwipe(wrapper,wrapper.querySelector('.news-card'),()=>moveArticle(wrapper,newsReadView!=='read')));
 }
 // Glissement vers la gauche (doigt ou souris) : au-delà de 35 % de la largeur
 // ou d'un geste rapide, l'article change de catégorie. Le défilement vertical
 // reste libre (touch-action: pan-y).
-function bindSwipe(wrapper){
- const card=wrapper.querySelector('.news-card');if(!card)return;
- let startX=0,startY=0,dx=0,tracking=false,decided=false,horizontal=false,startT=0;
+function bindSwipe(wrapper,card,complete){
+ let start=null,horizontal=false,dx=0;
+ const cancel=()=>{
+  start=null;horizontal=false;dx=0;card.style.transform='';
+  wrapper.classList.remove('swiping');wrapper.style.removeProperty('--swipe');
+ };
  wrapper.addEventListener('pointerdown',e=>{
-  if(e.pointerType==='mouse'&&e.button!==0)return;
-  if(e.target.closest('a,button,video,iframe,input,select'))return;
-  tracking=true;decided=false;horizontal=false;dx=0;startX=e.clientX;startY=e.clientY;startT=Date.now();
+  cancel();
+  if(!e.isPrimary||e.button!==0||e.target.closest('a,button,video,iframe,input,select,summary,[contenteditable]'))return;
+  start={id:e.pointerId,x:e.clientX,y:e.clientY,time:Date.now()};
  });
  wrapper.addEventListener('pointermove',e=>{
-  if(!tracking)return;
-  const mx=e.clientX-startX,my=e.clientY-startY;
-  if(!decided&&(Math.abs(mx)>8||Math.abs(my)>8)){decided=true;horizontal=Math.abs(mx)>Math.abs(my)*1.2&&mx<0;if(horizontal){wrapper.setPointerCapture?.(e.pointerId);wrapper.classList.add('swiping');}}
-  if(!horizontal)return;
-  dx=Math.min(0,mx);card.style.transform='translateX('+dx+'px)';
+  if(start?.id!==e.pointerId)return;
+  const x=e.clientX-start.x,y=e.clientY-start.y;
+  if(!horizontal){
+   if(Math.max(Math.abs(x),Math.abs(y))<9)return;
+   if(x>=0||-x<Math.abs(y)*1.3||window.getSelection()?.toString()){cancel();return;}
+   horizontal=true;wrapper.setPointerCapture?.(e.pointerId);wrapper.classList.add('swiping');
+  }
+  dx=Math.min(0,x);card.style.transform='translateX('+dx+'px)';
   wrapper.style.setProperty('--swipe',Math.min(1,-dx/(wrapper.offsetWidth*.35)).toFixed(2));
  });
- const end=()=>{
-  if(!tracking)return;tracking=false;
-  if(!horizontal)return;
-  wrapper.classList.remove('swiping');
-  const fast=-dx/(Date.now()-startT)>0.6&&dx<-40;
-  if(dx<-wrapper.offsetWidth*.35||fast){card.style.transform='translateX(-110%)';moveArticle(wrapper,newsReadView!=='read');}
-  else{card.style.transform='';wrapper.style.removeProperty('--swipe');}
- };
- wrapper.addEventListener('pointerup',end);wrapper.addEventListener('pointercancel',end);
- // Un glissement ne doit pas déclencher de clic sur la carte.
- wrapper.addEventListener('click',e=>{if(horizontal&&Math.abs(dx)>8){e.preventDefault();e.stopPropagation();}},true);
+ wrapper.addEventListener('pointercancel',cancel);
+ wrapper.addEventListener('pointerup',e=>{
+  if(start?.id!==e.pointerId)return;
+  const fast=-dx/Math.max(1,Date.now()-start.time)>0.6&&dx<-45;
+  const distance=Math.min(wrapper.clientWidth,card.clientWidth)*.35;
+  const done=horizontal&&-dx>Math.abs(e.clientY-start.y)*1.2&&(-dx>distance||fast);
+  const dragged=horizontal;
+  cancel();
+  if(dragged){
+   const suppress=event=>{event.preventDefault();event.stopPropagation();};
+   wrapper.addEventListener('click',suppress,{once:true,capture:true});
+   setTimeout(()=>wrapper.removeEventListener('click',suppress,true),250);
+  }
+  if(done){card.style.transform='translateX(-110%)';complete();}
+  else softRenderIfPending();
+ });
 }
 function bindContent(){
  document.querySelectorAll('[data-calendar]').forEach(button=>button.onclick=()=>{
@@ -1107,7 +1164,7 @@ function bindContent(){
    slot.textContent='Chargement…';
    try{
     const details=await loadEventDetails(item);
-    if(card.isConnected&&card.open){
+    if(card.isConnected){
      const cycling=/cycl/i.test(String(item.type||''))||/cyclisme/i.test(String(item.origin?.sport||''));
      slot.innerHTML=cycling?'':renderEventDetails(details,esc);
      if(cycling&&workerUrl){
@@ -1266,13 +1323,13 @@ function bindContent(){
   if(active==='favori'){
    favoritePhase=button.dataset.agendaPhase;
    agendaRequest++;agendaExtended=[];agendaExtendedFor='';agendaExtendedPhase='';
-   render();if(favoritePhase!=='stats')loadAgendaExpanded();
+   render();if(favoritePhase==='past')loadAgendaExpanded();
   }else{weekPhase=button.dataset.agendaPhase;render();}
  });
  const picker=document.querySelector('#agendaFavorite');
  if(picker)picker.onchange=()=>{
   agendaFavorite=picker.value;agendaRequest++;agendaExtendedFor='';agendaExtendedPhase='';agendaExtended=[];agendaExtendedMessage='';
-  render();if(favoritePhase!=='stats')loadAgendaExpanded();
+  render();if(favoritePhase==='past')loadAgendaExpanded();
  };
  const auditChoice=document.querySelector('#auditChoice');if(auditChoice)auditChoice.onchange=()=>{auditSelected=auditChoice.value;render()};const auditButton=document.querySelector('#auditRun');if(auditButton)auditButton.onclick=runYearAudit;const sinnerButton=document.querySelector('#goSinnerHistory');if(sinnerButton)sinnerButton.onclick=()=>{active='resultats';historyFilter=favorites.find(f=>f.sport==='Tennis'&&/sinner/i.test(f.name))?.name||'Tous';historyYear='2026';historyAll=true;refreshHistory();document.querySelector('#historyFilter')?.scrollIntoView({behavior:'smooth'});};const ys=document.querySelector('#historyYear');if(ys)ys.onchange=()=>{historyYear=ys.value;historyAll=false;refreshHistory()};const go=document.querySelector('#goKouameHistory');if(go)go.onclick=()=>{active='resultats';historyFilter=favorites.find(f=>f.sport==='Tennis'&&/kouam/i.test(f.name))?.name||'Tous';historyYear='2026';historyAll=true;refreshHistory();document.querySelector('#historyFilter')?.scrollIntoView({behavior:'smooth'});};const hFilter=document.querySelector('#historyFilter');if(hFilter)hFilter.onchange=()=>{historyFilter=hFilter.value;historyAll=false;render()};const hToggle=document.querySelector('#historyToggle');if(hToggle)hToggle.onclick=()=>{historyAll=!historyAll;render()};const updateButton=document.querySelector('#checkUpdates');if(updateButton)updateButton.onclick=forceUpdate;document.querySelectorAll('[data-goto]').forEach(e=>e.onclick=()=>{active=e.dataset.goto;render()});}
 async function forceUpdate(){
@@ -1309,15 +1366,15 @@ async function request(path,params){const u=new URL(workerUrl+path);Object.entri
 // Rugby international (Championnat des Nations, tests…) : World Rugby via le
 // relais, score en direct. ESPN ne couvre pas ces compétitions.
 const RUGBY_FR={'South Africa':'Afrique du Sud','New Zealand':'Nouvelle-Zélande','Australia':'Australie','Argentina':'Argentine','Ireland':'Irlande','England':'Angleterre','Scotland':'Écosse','Wales':'Pays de Galles','Italy':'Italie','Fiji':'Fidji','Japan':'Japon','Georgia':'Géorgie','USA':'États-Unis','Spain':'Espagne','Portugal':'Portugal','Uruguay':'Uruguay','Chile':'Chili','Romania':'Roumanie','Canada':'Canada','Samoa':'Samoa','Tonga':'Tonga'};
-async function rugbyResults(){
+async function rugbyResults(date=new Date(),past=8,horizon=60){
  // Toute sélection nationale de rugby choisie (World Rugby, nom anglais).
  const teams=favorites.filter(f=>f.sport==='Rugby'&&f.wr);
  if(!teams.length||!workerUrl)return {events:[],notes:[]};
- const today=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Paris'});
+ const today=date.toLocaleDateString('sv-SE',{timeZone:'Europe/Paris'});
  const events=[],notes=[],failed=[];
  await Promise.all(teams.map(async fav=>{
   try{
-   const data=await request('/api/rugby-live',{date:today,past:8,future:60,team:fav.wr});
+   const data=await request('/api/rugby-live',{date:today,past,future:horizon,team:fav.wr});
    if(!Array.isArray(data.matches))throw Error('Réponse incomplète');
    for(const m of data.matches.filter(m=>m.teams.some(t=>t.name===fav.wr)&&!/women|féminin|u20|sevens|7s/i.test(m.competition))){
     const [home,away]=m.teams.map(t=>RUGBY_FR[t.name]||t.name);
@@ -1374,7 +1431,7 @@ async function refresh(){
   const retained=news.filter(n=>mediaFailures.has('all')||mediaFailures.has(
    n.source==='FFL'?'FFL':n.source==='ESPN'?'ESPN':'RSS'));
   rawNews=[...extraNews,...fflNews];
-  news=recentArticles([...extraNews,...(relayHasFfl?[]:fflNews),...retained],new Date());
+  news=recentArticles([...extraNews,...fflNews,...retained],new Date());
   const primaryFailure=[...failed].some(path=>!ESPN_LEAGUES.find(l=>l.url===path)?.optional);
   partial=primaryFailure||mediaFailures.size>0||matches.some(m=>m.retained);
   if(mediaFailures.size)scoreNotes.push('Certains médias sont indisponibles. Les articles de la semaine restent consultables.');

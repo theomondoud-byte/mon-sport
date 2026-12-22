@@ -9,9 +9,9 @@ import {matchVerdict} from '../match-details.js';
 const now=new Date('2026-12-22T18:00:00Z'),date='2026-12-22T14:00:00Z';
 const favorites=[{name:'PSG',sport:'Football'}];
 const match={date,title:'PSG — Lyon',favorites:['PSG']};
-const article=(source,title)=>({source,link:'https://example.org/'+source,title,sport:'Football',date});
+const article=(source,title)=>({source,text:'Le point sur la rencontre.',link:'https://example.org/'+source,title,sport:'Football',date});
 const news=[article('Foot','Le PSG bat Lyon 3-1'),article('Sport','Lyon tombe face au PSG'),article('Balle','Victoire du PSG contre Lyon')];
-const args={now,favorites,esc:String,safeUrl:String,news,matches:[match]};
+const args={expanded:false,now,favorites,esc:String,safeUrl:String,news,matches:[match]};
 
 test('Un sujet pour les trois comptes rendus, avec accès à chaque source, même derrière la limite de deux',()=>{
  const topics=newsLastWeek([...news,{...news[0],link:news[0].link+'?utm_source=abc'}],now,favorites,[match]);
@@ -38,7 +38,7 @@ test('Deux adversaires, sports, scores incompatibles ou jours éloignés restent
 
 test('Masquer le contenu et son URL avant rendu, y compris les sources secondaires et les posts X',()=>{
  const shield=spoilerGuard(String);shield.view('fil');
- const articles=[...news,{source:'Jeu, set et maths',title:'Un doublé surprise',sport:'Tennis',date:'2026-12-22T13:00:00Z',link:'https://x.com/JeuSetMaths/status/2120668453770305629'}];
+ const articles=[...news,{source:'Jeu, set et maths',title:'Un doublé surprise',text:'Le tournoi a livré son verdict.',sport:'Tennis',date:'2026-12-22T13:00:00Z',link:'https://x.com/JeuSetMaths/status/2120668453770305629'}];
  const html=()=>renderNewsView({...args,news:articles,shield});
  assert.doesNotMatch(html(),/bat Lyon|tombe face|Victoire|surprise|example.org|2120668453770305629|data-read-article/);
  shield.reveal(0);

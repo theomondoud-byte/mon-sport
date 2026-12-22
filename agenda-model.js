@@ -1,5 +1,5 @@
 // L'Épique V12 — modèle indépendant de la navigation et des sources.
-// Les fenêtres sont glissantes : 7 jours, 2 mois futurs et 12 mois passés par favori.
+// Les fenêtres sont glissantes : 6 mois à venir, 7 jours passés ou 12 mois par favori.
 // Seules les rencontres réellement renvoyées par les sources sont affichées.
 export const agendaNow=()=>new Date();
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
@@ -18,12 +18,9 @@ export function agendaWindow(view,phase,now=new Date()){
   from.setHours(0,0,0,0);to.setHours(24,0,0,0);
   return {from,to,days:1};
  }
- const past=phase==='past';
- const interval=view==='favori'
-  ?shiftedMonths(t,past?-12:2)
-  :new Date(t.getTime()+(past?-7:7)*86400000);
- return past?{from:interval,to:t,days:view==='favori'?null:7}
-  :{from:t,to:interval,days:view==='favori'?null:7};
+ if(phase==='future')return {from:t,to:shiftedMonths(t,6),days:null};
+ const single=view==='favori';
+ return {from:single?shiftedMonths(t,-12):new Date(t.getTime()-7*86400000),to:t,days:single?null:7};
 }
 const precise=x=>!x.approxDate&&!x.snapshot&&!x.timeUnknown&&!String(x.id||'').startsWith('verified26-')&&x.type!=='manual2026'&&x.type!=='tennis-history'&&x.type!=='verified2026';
 const selected=x=>Array.isArray(x)?x:[];
@@ -184,7 +181,7 @@ export function agendaMatches(events,{view='semaine',phase='future',favorite=nul
    const last=Date.parse(e.endDate);
    if(Number.isFinite(last)&&last>=lo&&dt<=hi)return true;
   }
-  return dt>=lo&&dt<hi;
+  return dt>=lo&&dt<=hi;
  });
  if(phase==='today'){
   const order=e=>e.live?0:e.finished||e.pendingResult?2:1;

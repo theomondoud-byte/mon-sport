@@ -1,4 +1,4 @@
-import {languageOf} from './article-reader.js?v=20.2.0';
+import {languageOf} from './article-reader.js?v=20.3.0';
 
 const pair={sourceLanguage:'en',targetLanguage:'fr'};
 // Couper de préférence entre deux phrases pour respecter la taille d'entrée du modèle.
@@ -17,7 +17,7 @@ export function segments(text,limit=460){
 
 // Les deux moteurs partagent une file. Une seule inférence à la fois sur mobile.
 function localWorker(){
- const worker=new Worker(new URL('./translation-worker.js?v=20.2.0',import.meta.url),{type:'module'});
+ const worker=new Worker(new URL('./translation-worker.js?v=20.3.0',import.meta.url),{type:'module'});
  let first=true;
  return {
   translate(text){
