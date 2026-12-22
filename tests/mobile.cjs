@@ -34,7 +34,7 @@ try{
    if(window.failure||!navigator.onLine)throw new TypeError('Simulation indisponible');
    if(String(url).includes('/api/tweets'))return Response.json({tweets:{'2134388461100838948':{media:[]}}});
    if(String(url).startsWith('https://api.fxtwitter.com/status/'))return Response.json({tweet:{media:{all:[{
-    type:'video',url:'https://fred-x.global.ssl.fastly.net/amplify_video/123/vid/a.mp4?tag=29'
+    type:'video',url:'https://fred-x.global.ssl.fastly.net/amplify_video/123/vid/a.mp4?tag=29',thumbnail_url:'https://pbs.twimg.com/thumb.jpg'
    }]}}});
    if(String(url).includes('/api/sports-news'))return Response.json({articles:[
     {title:'Arsenal beats Liverpool in the cup',sport:'Football',source:'ESPN',date:new Date(Date.now()-60000).toISOString(),
@@ -96,6 +96,7 @@ try{
   return cover.height>0&&rect('#reader-title').bottom<=cover.top&&cover.bottom<=rect('dialog .reader-original p').top;
  }));
  await check('fflReader');
+ assert.equal(await p.locator('dialog .news-tweet video').getAttribute('poster'),null,'Une miniature en échec ne recouvre pas la vidéo');
  await click('[data-back]');await p.waitForSelector('dialog',{state:'detached'});
  await settings('appearance');
  await p.selectOption('#agendaSport','Football');await click('[data-tab=semaine]');await check('football');

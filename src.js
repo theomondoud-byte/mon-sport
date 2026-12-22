@@ -1,29 +1,29 @@
-import {translatePage} from './translation.js?v=20.1.0';
-import {lookupMedia} from './social-media.js?v=20.1.0';
-import {downloadEvent} from './calendar.js?v=20.1.0';
-import {recentKouameSnapshot,recentSinnerSnapshot,tennisSnapshot2026,loadArchiveTennis,TENNIS_HISTORY_SOURCE,TENNIS_LATEST_SOURCE,SINNER_MATCH_SOURCE} from './tennis-history.js?v=20.1.0';
-import {readSnapshot,reconcileResults} from './refresh-state.js?v=20.1.0';
-import {createOnceLoader} from './session-loader.js?v=20.1.0';
-import {makeAgenda,mergeSpursAndWembanyama} from './agenda-model.js?v=20.1.0';
-import {renderAgendaView} from './agenda-ui.js?v=20.1.0';
-import {renderRankingsView,fetchRankings,rankingSearchKey} from './rankings-view.js?v=20.1.0';
-import {fetchFFLNews,fetchJeuSetMathsNews,readAvailableJeuSetMathsNews} from './sports-articles.js?v=20.1.0';
-import {fetchAgendaFavorite} from './agenda-fetch.js?v=20.1.0';
-import {loadFavoritePhotos,clearPhotoCache,photoInitials,registerLogos} from './photos.js?v=20.1.0';
-import {extraProgramFor} from './verified-program.js?v=20.1.0';
-import {verifiedExtraFor} from './verified-extra-v11.js?v=20.1.0';
-import {coverageFor,registerCoverage} from './coverage-v11.js?v=20.1.0';
-import {renderNewsView,pressForFavorites,newsLastWeek,fetchSportsNews,renderReader,renderBlocks,articleKey,competitionResultFromNews} from './news-view.js?v=20.1.0';
-import {loadEventDetails,renderEventDetails,hasEspnSheet,cyclingQuery,renderClassification} from './event-details.js?v=20.1.0';
-import {verified2026For} from './audit-2026.js?v=20.1.0';
-import {renderAudit2026} from './audit-ui.js?v=20.1.0';
-import {auditEspn2026} from './audit-espn-2026.js?v=20.1.0';
-import {APP_LABEL,APP_VERSION} from './version.js?v=20.1.0';
-import {tennisExplorerItems} from './tennis-explorer.js?v=20.1.0';
-import {espnLeaguesFor,linkedTeamsFor,norm} from './catalog.js?v=20.1.0';
-import {openProfiles,readKey,snapshotKey,compactKey,feedKey,countLabel} from './profiles.js?v=20.1.0';
-import {profileControls} from './profile-ui.js?v=20.1.0';
-import {renderHelp} from './help-view.js?v=20.1.0';
+import {translatePage} from './translation.js?v=20.1.1';
+import {lookupMedia} from './social-media.js?v=20.1.1';
+import {downloadEvent} from './calendar.js?v=20.1.1';
+import {recentKouameSnapshot,recentSinnerSnapshot,tennisSnapshot2026,loadArchiveTennis,TENNIS_HISTORY_SOURCE,TENNIS_LATEST_SOURCE,SINNER_MATCH_SOURCE} from './tennis-history.js?v=20.1.1';
+import {readSnapshot,reconcileResults} from './refresh-state.js?v=20.1.1';
+import {createOnceLoader} from './session-loader.js?v=20.1.1';
+import {makeAgenda,mergeSpursAndWembanyama} from './agenda-model.js?v=20.1.1';
+import {renderAgendaView} from './agenda-ui.js?v=20.1.1';
+import {renderRankingsView,fetchRankings,rankingSearchKey} from './rankings-view.js?v=20.1.1';
+import {fetchFFLNews,fetchJeuSetMathsNews,readAvailableJeuSetMathsNews} from './sports-articles.js?v=20.1.1';
+import {fetchAgendaFavorite} from './agenda-fetch.js?v=20.1.1';
+import {loadFavoritePhotos,clearPhotoCache,photoInitials,registerLogos} from './photos.js?v=20.1.1';
+import {extraProgramFor} from './verified-program.js?v=20.1.1';
+import {verifiedExtraFor} from './verified-extra-v11.js?v=20.1.1';
+import {coverageFor,registerCoverage} from './coverage-v11.js?v=20.1.1';
+import {externalArrow,renderNewsView,pressForFavorites,newsLastWeek,fetchSportsNews,renderReader,renderBlocks,articleKey,competitionResultFromNews} from './news-view.js?v=20.1.1';
+import {loadEventDetails,renderEventDetails,hasEspnSheet,cyclingQuery,renderClassification} from './event-details.js?v=20.1.1';
+import {verified2026For} from './audit-2026.js?v=20.1.1';
+import {renderAudit2026} from './audit-ui.js?v=20.1.1';
+import {auditEspn2026} from './audit-espn-2026.js?v=20.1.1';
+import {APP_LABEL,APP_VERSION} from './version.js?v=20.1.1';
+import {tennisExplorerItems} from './tennis-explorer.js?v=20.1.1';
+import {espnLeaguesFor,linkedTeamsFor,norm} from './catalog.js?v=20.1.1';
+import {openProfiles,readKey,snapshotKey,compactKey,feedKey,countLabel} from './profiles.js?v=20.1.1';
+import {profileControls} from './profile-ui.js?v=20.1.1';
+import {renderHelp} from './help-view.js?v=20.1.1';
 const DEFAULT_WORKER_URL='https://mon-sport-api.theomondoud.workers.dev';
 const appStorage=(()=>{try{return window.localStorage;}catch{return null;}})();
 const shareToken=new URLSearchParams(location.hash.slice(1)).get('f')||new URLSearchParams(location.search).get('f');
@@ -799,7 +799,7 @@ function bindReader(){
    const dialog=document.createElement('dialog');
    dialog.className='reading';dialog.autofocus=true;dialog.setAttribute('aria-labelledby','reader-title');
    dialog.innerHTML='<div class="reader-bar"><button type="button" data-back>← Articles</button>'
-    +'<a class="news-tap" href="'+esc(button.dataset.readArticle)+'" target="_blank" rel="noopener noreferrer">Source <svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 14 14 2M3 2h11v11"/></svg></a></div>'
+    +'<a class="news-tap" href="'+esc(button.dataset.readArticle)+'" target="_blank" rel="noopener noreferrer">Source '+externalArrow+'</a></div>'
     +'<article><div class="byline"></div><h2 id="reader-title"></h2></article>';
    const article=dialog.querySelector('article'),heading=article.querySelector('h2');
    const byline=dialog.querySelector('.byline');
@@ -848,7 +848,7 @@ function bindReader(){
    if(photo&&slot.querySelector('.news-body-image')?.src===photo.src)photo.remove();
    const end=slot.querySelector('[data-reader-close]');
    if(end)end.onclick=close;
-   translatePage(slot);hydrateTweets(slot);
+   translatePage(slot);hydrateTweets(slot).then(()=>loadVideoPosters(slot));
   };
  });
 }
@@ -928,6 +928,18 @@ async function reloadPhotos(clear=false){
  const status=document.querySelector('#photoStatus');
  if(status)status.textContent=Object.keys(photoMap).length+'/'+favorites.length+' images identifiées ; les autres affichent des initiales.';
  return result;
+}
+// Un poster refusé par X laisse un rectangle noir. Garder la première image
+// de la vidéo tant que la miniature n'a pas effectivement chargé.
+function loadVideoPosters(slot){
+ if(!slot.isConnected||slot.hidden)return;
+ for(const video of slot.querySelectorAll('video[data-poster]')){
+  const poster=new Image();
+  poster.referrerPolicy='no-referrer';
+  poster.onload=()=>{if(video.isConnected&&video.paused&&!video.currentTime)video.poster=poster.src;};
+  poster.src=video.dataset.poster;
+  delete video.dataset.poster;
+ }
 }
 // Photos et vidéos des tweets intégrés à un article, chargées à l'ouverture.
 async function hydrateTweets(slot){

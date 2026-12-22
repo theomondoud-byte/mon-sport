@@ -1,9 +1,10 @@
-import {isVideoUrl} from './social-media.js?v=20.1.0';
-import {cleanBlocks,stripWidgets,readerLine,languageOf,articleLanguage} from './article-reader.js?v=20.1.0';
-import {sportInfo,sourceImage} from './sports-media.js?v=20.1.0';
-import {filterSportsNews} from './sports-articles.js?v=20.1.0';
-import {sourceIcon} from './source-icons.js?v=20.1.0';
+import {isVideoUrl} from './social-media.js?v=20.1.1';
+import {cleanBlocks,stripWidgets,readerLine,languageOf,articleLanguage} from './article-reader.js?v=20.1.1';
+import {sportInfo,sourceImage} from './sports-media.js?v=20.1.1';
+import {filterSportsNews} from './sports-articles.js?v=20.1.1';
+import {sourceIcon} from './source-icons.js?v=20.1.1';
 // L'Épique — fil chronologique, sélection de sources et lecture intégrée.
+export const externalArrow='<svg aria-hidden="true" width=".9em" height=".9em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 14 14 2M3 2h11v11"/></svg>';
 const HOUR=3600000;
 const DAY=24*HOUR;
 const normalized=value=>String(value||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
@@ -239,7 +240,7 @@ function mediaBlock(b,esc){
  return b.type==='img'&&/^https:\/\//.test(String(b.src||''))
   ?'<figure class="news-body-figure"><img class="news-body-image" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(b.src)+'" alt="" /></figure>'
   :b.type==='video'&&isVideoUrl(b.src)
-  ?'<figure class="news-body-figure"><video class="news-body-video" controls playsinline preload="metadata" referrerpolicy="no-referrer"'+(/^https:\/\//.test(String(b.poster||''))?' poster="'+esc(b.poster)+'"':'')+' src="'+esc(b.src)+'"></video></figure>'
+  ?'<figure class="news-body-figure"><video class="news-body-video" controls playsinline preload="metadata" referrerpolicy="no-referrer"'+(/^https:\/\//.test(String(b.poster||''))?' data-poster="'+esc(b.poster)+'"':'')+' src="'+esc(b.src)+'"></video></figure>'
   :'';
 }
 // Tweet intégré : carte avec auteur, texte et médias. Les médias viennent du
@@ -257,7 +258,7 @@ function tweetCard(b,esc,tweets){
   +'<figcaption class="news-tweet-head"><span class="news-tweet-x" aria-hidden="true">𝕏</span>'
   +(author?'<b>'+esc(author)+'</b>':'<b>Publication X</b>')+(handle?'<span>'+esc(handle)+'</span>':'')+'</figcaption>'
   +lines.map(l=>'<p>'+esc(l)+'</p>').join('')+media
-  +(id?'<a class="news-tweet-link" href="https://x.com/i/status/'+esc(id)+'" target="_blank" rel="noopener noreferrer">Voir sur X ↗</a>':'')
+  +(id?'<a class="news-tweet-link" href="https://x.com/i/status/'+esc(id)+'" target="_blank" rel="noopener noreferrer">Voir sur X '+externalArrow+'</a>':'')
   +'</figure>';
 }
 export function renderBlocks(blocks,esc,tweets=null){
@@ -296,7 +297,7 @@ export function renderReader(data,{title='',english=false,esc,tweets,bulletin=nu
  return time
   +'<div class="reader-original" lang="'+lang+'">'+body+'</div>'
   +(data.truncated?'<p class="news-reader-note">La suite est disponible chez l’éditeur.</p>':'')
-  +(bulletin?'<a class="publisher-link" href="'+esc(bulletin.link)+'" target="_blank" rel="noopener noreferrer">Lire la suite sur '+esc(bulletin.source)+' ↗</a>':'')
+  +(bulletin?'<a class="publisher-link" href="'+esc(bulletin.link)+'" target="_blank" rel="noopener noreferrer">Lire la suite sur '+esc(bulletin.source)+' '+externalArrow+'</a>':'')
   +'<button type="button" class="link-button reader-close" data-reader-close>Fermer l’article ↑</button>';
 }
 // Pertinence (hors FFL et Jeu, set et maths) : on garde les comptes rendus

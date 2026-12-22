@@ -7,7 +7,7 @@ Les versions les plus récentes sont en haut. Le fonctionnement actuel de l'appl
 # L’Épique V20.1 — Lecteur FFL, résultats et nouvelles sources
 
 - La couverture se place entre le titre et le texte du lecteur. Une introduction déjà présente dans le corps de l’article n’est plus répétée.
-- Les publications X intégrées aux articles FFL retrouvent leurs photos et vidéos publiques lorsque le relais principal ne les fournit pas. Le lien vers X reste accessible.
+- Les publications X intégrées aux articles FFL retrouvent leurs photos et vidéos publiques lorsque le relais principal ne les fournit pas. Le lien vers X reste accessible. Si la miniature ne charge pas, le navigateur peut afficher la première image de la vidéo.
 - Résultats conserve deux périodes, les scores, les faits de jeu, les statistiques et les vidéos. Les articles se consultent dans le fil ou depuis la fiche d’un favori.
 - Neuf flux complètent la presse sportive. La découverte d’un titre supplémentaire par média dans les sports suivis se règle par profil dans Paramètres.
 - Les actions de lecture restent alignées avec la source, à distance des vignettes. Les blasons de clubs s’affichent en entier.

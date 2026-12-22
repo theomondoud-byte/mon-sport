@@ -1374,7 +1374,7 @@ test('V17.2 : tweet intégré affiché en carte, avec auteur, texte et médias',
  assert.match(waiting,/href="https:\/\/x\.com\/i\/status\/2121348677637685461"/);
  const known=new Map([['2121348677637685461',{media:[{type:'video',src:'https://video.twimg.com/amplify_video/1/vid/avc1/1280x720/a.mp4?tag=21',poster:'https://pbs.twimg.com/amplify_video_thumb/1/img/x.jpg'},{type:'img',src:'https://pbs.twimg.com/media/A.jpg'}]}]]);
  const html=renderBlocksForTest(blocks,esc,known);
- assert.match(html,/<video class="news-body-video"[^>]*poster="https:\/\/pbs\.twimg\.com\/amplify_video_thumb\/1\/img\/x\.jpg"[^>]*src="https:\/\/video\.twimg\.com\/amplify_video\/1\/vid\/avc1\/1280x720\/a\.mp4\?tag=21"/);
+ assert.match(html,/<video class="news-body-video"[^>]*data-poster="https:\/\/pbs\.twimg\.com\/amplify_video_thumb\/1\/img\/x\.jpg"[^>]*src="https:\/\/video\.twimg\.com\/amplify_video\/1\/vid\/avc1\/1280x720\/a\.mp4\?tag=21"/);
  assert.match(html,/<img class="news-body-image"[^>]*src="https:\/\/pbs\.twimg\.com\/media\/A\.jpg"/);
  // Une vidéo d'un autre domaine n'est jamais insérée.
  assert.doesNotMatch(renderBlocksForTest([{type:'video',src:'https://evil.example/a.mp4'}],esc),/<video/);
