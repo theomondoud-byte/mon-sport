@@ -13,7 +13,7 @@ Aucune inscription, aucune clé d'API : les favoris sont enregistrés dans le na
 | 📅 **Résultats** | Matchs en direct, résultats et programme à sept jours, vue du jour, filtre par sport et vue compacte. |
 | 👤 **Favoris** | Historique sur un an, programme, statistiques sourcées, lien vers son classement et les articles qui le citent. |
 | 🏆 **Classements** | Bilan par profil, ATP, WTA, Race, Next Gen, ITTF/WTT, Ligue 1, Liga, Premier League, Serie A, Bundesliga, Ligue des champions, NBA Est et Ouest. |
-| 📰 **Articles** | Fil des 7 derniers jours : FFL, ESPN, Jeu, set et maths et médias RSS (avec le relais), filtrable par média. |
+| 📰 **Articles** | Fil de la semaine, français par défaut, sources au choix, lecture intégrée et traduction locale selon le navigateur. |
 
 ## Comment utiliser L’Épique à plusieurs
 
@@ -30,6 +30,14 @@ Les trois niveaux de suivi sont complet (programme vérifié manuellement), auto
 **Mes classements** affiche les rangs disponibles, leur date et les éventuelles copies de secours. Une ligne ouvre le tableau complet au niveau du favori. La recherche fonctionne sans accents. Le bouton **＋** dans un tableau place un nom du catalogue dans la sélection en cours. **Enregistrer** confirme le changement.
 
 Sur la fiche d’un favori, **Ses articles** montre les titres reçus qui le mentionnent cette semaine, y compris les interviews. **Tout le fil** revient aux règles habituelles. L’historique de lecture du profil est commun aux deux vues.
+
+## Langue et lecture des articles
+
+Par défaut, le fil privilégie les articles en français. Le bouton **Inclure l’anglais** s’applique au fil et à « Ses articles » pour le profil actif. La langue indiquée par la source et les mots des titres et extraits servent à distinguer les langues. Une détection imparfaite reste possible sur un titre très court.
+
+Le lecteur nettoie les contenus reçus du relais et les copies déjà enregistrées. Il retire les encarts identifiés, dédoublonne les paragraphes et propose le lien de l’éditeur. Les extraits et résultats restent consultables en cas d’échec de la lecture intégrée. Un échec ne valide pas la lecture.
+
+Quand le navigateur propose son API Translator pour la paire anglais-français, un bouton traduit localement les paragraphes à la demande. Le premier usage peut nécessiter un téléchargement après confirmation. L’original reste accessible. Aucun texte n’est envoyé à un service de traduction externe.
 
 ## Résultats et rappels
 
@@ -63,7 +71,7 @@ Application statique en JavaScript natif (modules ES), sans framework ni étape 
 | `sw.js` | Service worker : précache versionné, hors connexion. |
 | `agenda-*.js`, `event-details.js`, `match-details.js` | Résultats, programme et comptes rendus. |
 | `rankings-view.js`, `stats-view.js`, `sports-profiles.js` | Classements et statistiques. |
-| `news-view.js`, `sports-articles.js`, `sports-media.js` | Fil d'actualités. |
+| `news-view.js`, `article-reader.js`, `sports-articles.js`, `sports-media.js` | Fil, lecteur et traduction locale des articles. |
 | `help-view.js` | Mode d'emploi (bouton ℹ️). |
 | `icons/` | Logo L'Épique : `icon.svg` (Android, plein cadre), `favicon.svg` (onglet), PNG 32/48/180/192/512. |
 | `catalog.js`, `favorites-editor.js`, `data/catalog-data.js` | Catalogue et éditeur de favoris. |
@@ -102,7 +110,7 @@ Avec Playwright et Chromium installés, lancer `node tests/mobile.cjs`. Définir
 Toute modification d'un fichier JS ou CSS doit changer la version, sinon les téléphones garderont l'ancien fichier en cache :
 
 ```bash
-node scripts/bump-version.mjs 19.1.0
+node scripts/bump-version.mjs 19.2.0
 ```
 
 Le script met à jour `version.js`, `package.json`, `index.html`, le cache de `sw.js` et tous les imports.

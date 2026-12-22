@@ -4,6 +4,15 @@ Les versions les plus récentes sont en haut. Le fonctionnement actuel de l'appl
 
 ---
 
+# L’Épique V19.2 — Lecture en français
+
+- Le fil et les fiches privilégient les articles en français. L’inclusion des articles anglais se règle par profil. Les comptes rendus ESPN en anglais s’ouvrent à la demande.
+- Le lecteur retire les menus, publicités, commandes de partage, invitations à s’abonner et paragraphes en double qu’il reconnaît, y compris dans les copies déjà enregistrées.
+- La traduction locale des paragraphes anglais est proposée sur les navigateurs compatibles. Le texte de l’éditeur reste accessible.
+- Un article indisponible reste dans « À lire ». Le lecteur signale le temps de lecture estimé et propose un retour au fil en fin de texte.
+
+---
+
 # L’Épique V19.1 — Classements et agenda personnalisés
 
 - « Mes classements » rassemble les positions des favoris du profil, avec accès à chaque ligne dans son tableau. La Premier League, la Serie A, la Bundesliga et la conférence Est de la NBA rejoignent les classements disponibles.

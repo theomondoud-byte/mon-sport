@@ -18,10 +18,10 @@ const SECTIONS=[
  ['🏆','Classements',`<p><b>Mes classements</b> regroupe les rangs disponibles pour ton profil. Touche une ligne pour retrouver ton favori dans le tableau complet. Pour certains joueurs, la fiche précise quand il s’agit du classement de leur équipe.</p>
   <p>Choisis un tableau de tennis, de tennis de table, de football ou de NBA dans le menu. Cherche un nom, même sans les accents. Touche <b>＋</b> à côté d’un nom du catalogue pour préparer l’ajout puis <b>Enregistrer</b> pour le confirmer. Les archives de tennis restent consultables à part, avec leur date.</p>`],
  ['📰','Articles',`<ul>
-  <li><b>Sources et options</b> permet de filtrer le fil par média.</li>
-  <li>FFL et Jeu, set et maths : toutes les publications de la semaine, en entier (textes, tweets, images).</li>
-  <li>Autres médias : seulement les articles de résultat ou de record qui citent un favori dans leur titre, deux par rencontre au maximum.</li>
-  <li>« Lire dans L’Épique » ouvre l’article sans quitter l’appli ; il passe alors dans <b>Lus</b>.</li>
+  <li>Le fil privilégie le français. <b>Inclure l’anglais</b> ajoute les articles en anglais avec une étiquette. Ce réglage reste propre à ton profil.</li>
+  <li><b>Sources et options</b> permet de choisir les médias. Le fil général réunit FFL et Jeu, set et maths avec les résultats ou records de tes favoris, à raison de deux articles au maximum par rencontre pour les autres médias.</li>
+  <li><b>Lire dans L’Épique</b> ouvre le texte disponible et écarte les menus, les invitations à s’abonner et les encarts reconnus. Si la lecture échoue, l’article reste dans <b>À lire</b>. Le lien vers l’éditeur reste disponible.</li>
+  <li>Sur un navigateur compatible, <b>Traduire en français</b> traduit les paragraphes anglais sur l’appareil. Le navigateur peut proposer de télécharger un modèle. <b>Voir l’original</b> permet de vérifier les noms et les scores.</li>
   <li><b>Glisse un article vers la gauche</b> pour le classer sans le lire, ou « Tout marquer comme lu ».</li></ul>`],
  ['⭐','Choisir ses favoris',`<ul>
   <li>Dans <b>Réglages → Mes favoris</b>, cherche un club, un joueur ou une joueuse, une sélection nationale, puis « Ajouter ». Tu peux aussi parcourir un sport. Touche ✕ pour retirer un favori. Confirme avec « Enregistrer ». Jusqu’à 40 favoris par profil.</li>
