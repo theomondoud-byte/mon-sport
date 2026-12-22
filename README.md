@@ -10,9 +10,9 @@ Aucune inscription, aucune clé d'API : les favoris sont enregistrés dans le na
 
 | Onglet | Contenu |
 | --- | --- |
-| 📅 **Résultats** | « En cours et passés » (matchs en direct, courses en cours et résultats des 7 derniers jours) et « À venir », scores, verdicts V/D, comptes rendus dépliables. |
-| 👤 **Favoris** | Fiche d'un favori : historique sur un an, programme, statistiques sourcées, lien vers son classement. |
-| 🏆 **Classements** | ATP, WTA, Race, Next Gen, ITTF/WTT, Ligue 1, Liga, Ligue des champions, NBA. Favoris mis en évidence. |
+| 📅 **Résultats** | Matchs en direct, résultats et programme à sept jours, vue du jour, filtre par sport et vue compacte. |
+| 👤 **Favoris** | Historique sur un an, programme, statistiques sourcées, lien vers son classement et les articles qui le citent. |
+| 🏆 **Classements** | Bilan par profil, ATP, WTA, Race, Next Gen, ITTF/WTT, Ligue 1, Liga, Premier League, Serie A, Bundesliga, Ligue des champions, NBA Est et Ouest. |
 | 📰 **Articles** | Fil des 7 derniers jours : FFL, ESPN, Jeu, set et maths et médias RSS (avec le relais), filtrable par média. |
 
 ## Comment utiliser L’Épique à plusieurs
@@ -25,7 +25,15 @@ Aucune inscription, aucune clé d'API : les favoris sont enregistrés dans le na
 
 Les trois niveaux de suivi sont complet (programme vérifié manuellement), automatique (ESPN ou World Rugby) et articles seulement (ajouts libres). Le catalogue se régénère avec `node scripts/build-catalog.mjs`.
 
+## Suivre ses favoris
+
+**Mes classements** affiche les rangs disponibles, leur date et les éventuelles copies de secours. Une ligne ouvre le tableau complet au niveau du favori. La recherche fonctionne sans accents. Le bouton **＋** dans un tableau place un nom du catalogue dans la sélection en cours. **Enregistrer** confirme le changement.
+
+Sur la fiche d’un favori, **Ses articles** montre les titres reçus qui le mentionnent cette semaine, y compris les interviews. **Tout le fil** revient aux règles habituelles. L’historique de lecture du profil est commun aux deux vues.
+
 ## Résultats et rappels
+
+Le filtre de sport s’applique aux trois périodes de l’agenda. La **Vue compacte** est mémorisée par profil. Les résumés et vidéos restent accessibles en ouvrant la carte. Le raccourci vers le prochain match exclut les horaires imprécis ou en attente de vérification.
 
 La vue **Aujourd’hui** regroupe les directs, les événements programmés et les résultats du jour en heure locale. Pour les rencontres futures à heure connue, **Ajouter au calendrier** télécharge un fichier iCalendar avec un rappel 15 minutes avant le début. L’agenda de l’utilisateur gère ce rappel selon ses préférences. Les changements d’horaire ne sont pas synchronisés.
 
@@ -94,7 +102,7 @@ Avec Playwright et Chromium installés, lancer `node tests/mobile.cjs`. Définir
 Toute modification d'un fichier JS ou CSS doit changer la version, sinon les téléphones garderont l'ancien fichier en cache :
 
 ```bash
-node scripts/bump-version.mjs 19.0.0
+node scripts/bump-version.mjs 19.1.0
 ```
 
 Le script met à jour `version.js`, `package.json`, `index.html`, le cache de `sw.js` et tous les imports.

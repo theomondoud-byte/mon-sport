@@ -4,6 +4,16 @@ Les versions les plus récentes sont en haut. Le fonctionnement actuel de l'appl
 
 ---
 
+# L’Épique V19.1 — Classements et agenda personnalisés
+
+- « Mes classements » rassemble les positions des favoris du profil, avec accès à chaque ligne dans son tableau. La Premier League, la Serie A, la Bundesliga et la conférence Est de la NBA rejoignent les classements disponibles.
+- Recherche par nom et ajout depuis les tableaux. Les deux conférences NBA utilisent une seule requête ESPN.
+- Filtre par sport et vue compacte mémorisée par profil. Le raccourci du prochain match ouvre la fiche du rappel. Les horaires conservés hors connexion attendent une actualisation avant de permettre un rappel.
+- « Ses articles » regroupe les titres de la semaine qui mentionnent le favori choisi. La détection des noms de clubs prend en compte les variantes ESPN et les noms courts.
+- Navigation adaptée aux petits écrans et vérifications des parcours en ligne et hors connexion.
+
+---
+
 # L’Épique V19.0 — Profils et programme du jour
 
 - Jusqu’à 10 profils locaux par navigateur, chacun avec 1 à 40 favoris et ses propres lectures. Les favoris existants sont repris. Les profils sont accessibles sur l’appareil, sans compte distant ni synchronisation.
