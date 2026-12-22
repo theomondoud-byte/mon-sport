@@ -1,3 +1,4 @@
+import {articleLanguage,setupTranslation} from './article-reader.js?v=19.1.0';
 import {downloadEvent} from './calendar.js?v=19.1.0';
 import {recentKouameSnapshot,recentSinnerSnapshot,tennisSnapshot2026,loadArchiveTennis,TENNIS_HISTORY_SOURCE,TENNIS_LATEST_SOURCE,SINNER_MATCH_SOURCE} from './tennis-history.js?v=19.1.0';
 import {readSnapshot,reconcileResults} from './refresh-state.js?v=19.1.0';
@@ -11,7 +12,7 @@ import {loadFavoritePhotos,clearPhotoCache,photoInitials,registerLogos} from './
 import {extraProgramFor} from './verified-program.js?v=19.1.0';
 import {verifiedExtraFor} from './verified-extra-v11.js?v=19.1.0';
 import {coverageFor,registerCoverage} from './coverage-v11.js?v=19.1.0';
-import {renderNewsView,newsLastWeek,fetchSportsNews,renderArticleBody,renderBlocks,matchSummaryArticle,articleKey,competitionResultFromNews} from './news-view.js?v=19.1.0';
+import {renderNewsView,newsLastWeek,fetchSportsNews,renderReader,renderBlocks,matchSummaryArticle,articleKey,competitionResultFromNews} from './news-view.js?v=19.1.0';
 import {loadEventDetails,renderEventDetails,hasEspnSheet,cyclingQuery,renderClassification} from './event-details.js?v=19.1.0';
 import {verified2026For} from './audit-2026.js?v=19.1.0';
 import {renderAudit2026} from './audit-ui.js?v=19.1.0';
@@ -19,7 +20,7 @@ import {auditEspn2026} from './audit-espn-2026.js?v=19.1.0';
 import {APP_LABEL,APP_VERSION} from './version.js?v=19.1.0';
 import {tennisExplorerItems} from './tennis-explorer.js?v=19.1.0';
 import {espnLeaguesFor,linkedTeamsFor,norm} from './catalog.js?v=19.1.0';
-import {openProfiles,readKey,snapshotKey,compactKey,countLabel} from './profiles.js?v=19.1.0';
+import {openProfiles,readKey,snapshotKey,compactKey,languageKey,countLabel} from './profiles.js?v=19.1.0';
 import {profileControls} from './profile-ui.js?v=19.1.0';
 import {renderHelp} from './help-view.js?v=19.1.0';
 const DEFAULT_WORKER_URL='https://mon-sport-api.theomondoud.workers.dev';
@@ -28,7 +29,8 @@ const shareToken=new URLSearchParams(location.hash.slice(1)).get('f')||new URLSe
 const session=openProfiles(appStorage,shareToken);
 if(shareToken&&!session.warning)try{history.replaceState(null,'',location.pathname);}catch{}
 const favorites=session.favorites, workerUrl=DEFAULT_WORKER_URL;
-let weekSport='',compactAgenda=false;
+let weekSport='',compactAgenda=false,includeEnglish=false;
+try{includeEnglish=appStorage?.getItem(languageKey(session.profile.id))==='1';}catch{}
 try{compactAgenda=appStorage?.getItem(compactKey(session.profile.id))==='1';}catch{}
 document.title='L’Épique — '+countLabel(favorites.length)+' · '+APP_LABEL;
 registerLogos(favorites);registerCoverage(favorites);
@@ -457,7 +459,7 @@ const loadRankingsOnce=createOnceLoader(async(force)=>{
  }
 });
 function refreshRankings(force=false){return loadRankingsOnce(force);}
-function newsHtml(){return renderNewsView({favoriteFilter:newsFocus,news:[...news,...jeuSetMathsPosts],loading,hasWorker:!!workerUrl,photos:photoMap,esc,safeUrl,now:new Date(),selectedSources:newsSelectedSources,showAllRelated:newsShowAll,readKeys:new Set(Object.keys(readArticles)),readView:newsReadView,keepVisible:newsKeep,tweets:tweetMedia,matches:agendaItems().filter(i=>i.finished||i.live).map(i=>({title:i.title,date:i.date,favorites:i.favorites})),favorites});}
+function newsHtml(){return renderNewsView({favoriteFilter:newsFocus,includeEnglish,news:[...news,...jeuSetMathsPosts],loading,hasWorker:!!workerUrl,photos:photoMap,esc,safeUrl,now:new Date(),selectedSources:newsSelectedSources,showAllRelated:newsShowAll,readKeys:new Set(Object.keys(readArticles)),readView:newsReadView,keepVisible:newsKeep,tweets:tweetMedia,matches:agendaItems().filter(i=>i.finished||i.live).map(i=>({title:i.title,date:i.date,favorites:i.favorites})),favorites});}
 function loadJeuSetMathsPosts(){
  if(jeuSetMathsPending)return jeuSetMathsPending;
  // Le fil de tennis se charge indépendamment des API scores : l'attente
@@ -524,6 +526,7 @@ function agendaItems(){
  return items.filter(item=>item.favorites.length);
 }
 function agendaPage(){
+ const articles=news.filter(n=>articleLanguage(n)!=='en');
  return renderAgendaView({
   view:active==='favori'?'favori':'semaine',
   phase:active==='favori'?favoritePhase:weekPhase,
@@ -533,7 +536,7 @@ function agendaPage(){
   extendedError:active==='favori'?agendaExtendedMessage:'',
   notes:[...scoreNotes,...individualNotes,...historyNotes],photos:photoMap,
   esc,safeUrl,now:new Date(),
-  summaryFor:item=>item.newsResult||matchSummaryArticle(item,[...news],favorites),
+  summaryFor:item=>item.newsResult||matchSummaryArticle(item,articles,favorites),
   mediaFor:item=>{const media=eventMedia.get(item.key)||{};return {...media,facts:[...localFacts(item),...(media.facts||[])]};}
  });
 }
@@ -729,21 +732,46 @@ function render(){
  document.querySelectorAll('[data-open-help]').forEach(b=>b.onclick=()=>{if(active!=='aide'){helpReturn=active;}active='aide';render();window.scrollTo({top:0});});
  document.querySelectorAll('[data-help-close]').forEach(b=>b.onclick=()=>{active=helpReturn||'semaine';render();window.scrollTo({top:0});});
  profiles.bind();
+ const languages=document.querySelector('[data-language-switch]');
+ if(languages)languages.onclick=()=>{
+  includeEnglish=!includeEnglish;
+  try{appStorage.setItem(languageKey(session.profile.id),includeEnglish?'1':'0');}catch{cacheWarning=true;}
+  newsSelectedSources=[];render();
+  document.querySelector('[data-language-switch]')?.focus({preventScroll:true});
+ };
  document.querySelectorAll('[data-read-article]').forEach(button=>button.onclick=async()=>{
-  const link=button.dataset.readArticle,slot=document.querySelector('[data-article-content="'+CSS.escape(link)+'"]');
+  const card=button.closest('.news-card'),slot=card?.querySelector('[data-article-content]');
   if(!slot)return;
+  const close=()=>{
+   slot.hidden=true;button.textContent='Lire dans L’Épique';
+   button.focus({preventScroll:true});button.setAttribute('aria-expanded','false');
+   if(button.getBoundingClientRect().top<0)card.scrollIntoView({block:'start'});
+   softRenderIfPending();
+  };
+  if(!slot.hidden&&slot.dataset.loaded==='1'){close();return;}
+  slot.hidden=false;button.setAttribute('aria-expanded','true');
+  if(button.dataset.localText!=='1'&&slot.dataset.loaded!=='1'){
+   button.disabled=true;button.textContent='Chargement…';
+   slot.innerHTML='<p class="news-reader-note" role="status">Récupération du contenu public…</p>';
+   try{
+    const data=await request('/api/article',{url:button.dataset.readArticle});
+    if(!slot.isConnected)return;
+    const body=renderReader(data,{title:card.querySelector('h3')?.textContent,english:button.dataset.english==='1',esc,tweets:tweetMedia});
+    if(!body)throw Error();
+    slot.innerHTML=body;
+   }catch{
+    slot.innerHTML='<p class="news-reader-note" role="status">Le texte de cet article est indisponible. Consulte la source originale ou réessaie.</p>'
+     +'<button type="button" class="link-button" data-dismiss>Fermer</button>';
+    slot.querySelector('[data-dismiss]').onclick=close;
+    button.textContent='Réessayer';return;
+   }finally{button.disabled=false;}
+  }
+  slot.dataset.loaded='1';button.textContent='Masquer le texte';
   const key=button.closest('[data-article-key]')?.dataset.articleKey;
   if(key&&newsReadView!=='read'&&!readArticles[key]){newsKeep.add(key);setRead(key,true);}
-  if(button.dataset.localText==='1')slot.dataset.loaded='1';
-  if(slot.dataset.loaded==='1'){slot.hidden=!slot.hidden;button.textContent=slot.hidden?'Lire dans L’Épique':'Masquer le texte';if(!slot.hidden)hydrateTweets(slot);return;}
-  button.disabled=true;button.textContent='Chargement…';slot.hidden=false;slot.innerHTML='<p class="news-reader-note">Récupération du contenu public…</p>';
-  try{
-   const data=await request('/api/article',{url:link});
-   const body=data.blocks?.length?renderBlocks(data.blocks,esc,tweetMedia):renderArticleBody(data.text,esc);
-   slot.innerHTML=body?body+(data.truncated?'<p class="news-reader-note">Texte tronqué : la suite est disponible chez l’éditeur.</p>':''):'<p class="news-reader-note">Le contenu intégral n’est pas publiquement accessible. Tu peux consulter la source originale.</p>';
-   slot.dataset.loaded='1';button.textContent='Masquer le texte';hydrateTweets(slot);
-  }catch(e){slot.innerHTML='<p class="news-reader-note">Lecture intégrée indisponible : '+esc(String(e.message||e))+'</p>';button.textContent='Réessayer';}
-  finally{button.disabled=false;}
+  const end=slot.querySelector('[data-reader-close]');
+  if(end)end.onclick=close;
+  setupTranslation(slot);hydrateTweets(slot);
  });
  bindContent();
 }
@@ -943,7 +971,7 @@ function bindContent(){
    try{
     const details=await loadEventDetails(item);
     if(card.isConnected&&card.open){
-     const near=findMatchArticles(item,news);
+     const near=findMatchArticles(item,news.filter(n=>articleLanguage(n)!=="en"));
      const reports=near.length?'<div class="event-editorial">'
        +near.map(n=>'<a href="'+esc(safeUrl(n.link))+'" target="_blank" rel="noopener noreferrer">'+esc(n.title)+' · '+esc(n.source||'Éditeur')+' ↗</a>').join('')+'</div>':'';
      const cycling=/cycl/i.test(String(item.type||''))||/cyclisme/i.test(String(item.origin?.sport||''));
@@ -995,7 +1023,7 @@ function bindContent(){
   const full=button.closest('.result-recap')?.querySelector('.result-recap-full');
   if(!full)return;
   full.hidden=!full.hidden;
-  button.querySelector('span').textContent=full.hidden?'Lire le compte rendu complet (en anglais)':'Masquer le compte rendu';
+  button.querySelector('span:last-child').textContent=full.hidden?'Lire le compte rendu complet (en anglais)':'Masquer le compte rendu';
  }));
  document.querySelectorAll('[data-youtube-id]').forEach(button=>button.addEventListener('click',event=>{
   event.preventDefault();event.stopPropagation();

@@ -37,3 +37,6 @@ button.header-count:hover,button.header-count:focus-visible{background:#0b1f3a10
 .news-focus{background:#d9f3e8;border-color:#9fcfc9;color:#123445}
 .news-link-card .news-read-inline,.news-read-tabs button.active{background:#087753;color:#fff}
 .news-read-tabs button.active span{background:#ffffff24;color:#fff}
+.news-language-bar .link-button,.news-fulltext .link-button{color:#086348}
+.news-en{background:#e2eef5;color:#2e5364}
+.news-fulltext .reader-label,.news-fulltext .reader-progress,.news-language-bar,.reader-language{color:#425a69}

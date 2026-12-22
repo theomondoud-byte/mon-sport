@@ -21,10 +21,26 @@ try{
  await ctx.route(/^https:/,route=>route.abort());
  await ctx.addInitScript(()=>{
   const actual=window.fetch;window.calls=[];
+  // Simuler le traducteur local, sans téléchargement de modèle.
+  Object.defineProperty(globalThis,'Translator',{configurable:true,value:{
+   availability:async()=>'available',
+   create:async()=>({translate:async()=> 'Les joueurs ont marqué trois buts en première période.',destroy:()=>{}})
+  }});
   window.fetch=async (url,...args)=>{
    if(!String(url).startsWith('https://'))return actual(url,...args);
    window.calls.push(String(url));
    if(window.failure||!navigator.onLine)throw new TypeError('Simulation indisponible');
+   if(String(url).includes('/api/sports-news'))return Response.json({articles:[
+    {title:'Arsenal beats Liverpool in the cup',sport:'Football',source:'ESPN',date:new Date(Date.now()-60000).toISOString(),
+     link:'https://espn.com/test-in-english'},
+    {title:'Le PSG remporte la Coupe de France',sport:'Football',source:'Franceinfo',date:new Date(Date.now()-60000).toISOString(),
+     link:'https://www.franceinfo.fr/test-article'}
+   ]});
+   if(String(url).includes('/api/article'))return Response.json({blocks:[
+    {type:'p',text:'Partager sur Facebook'},{type:'p',text:'Publicité'},
+    ...(String(url).includes('english')?[{type:'p',text:'The players scored three goals in the first half.'}]:[]),
+    {type:'p',text:'Abonnez-vous à notre newsletter'}
+   ]});
    if(String(url).endsWith('/standings')){
     const names=String(url).includes('/eng.1/')?['Arsenal','Chelsea']:String(url).includes('/fra.1/')?['Paris Saint-Germain','Marseille']:[];
     return Response.json({standings:{entries:names.map((displayName,i)=>({team:{displayName},rank:i+1,stats:[{name:'points',displayValue:String(25-i)}]}))}});
@@ -32,7 +48,7 @@ try{
    const events=String(url).includes('soccer/fra.1/scoreboard')?[-1,1].map(n=>({id:'7777'+n,date:new Date(Date.now()+n*3600000).toISOString(),competitions:[{status:{type:{completed:n<0,state:n<0?'post':'pre'}},competitors:[{homeAway:'home',team:{displayName:'Paris Saint-Germain'},score:3},{homeAway:'away',team:{displayName:n<0?'Club Test':'Club Demain'},score:2}]}]})):[];
    if(String(url).includes('wp-json'))return Response.json([{
     title:{rendered:'Arsenal remporte le derby à Londres'},date_gmt:new Date(Date.now()-120000).toISOString().slice(0,19),
-    link:'https://fflose.com/test-arsenal',content:{rendered:'<p>Contenu de test.</p>'}
+    link:'https://fflose.com/test-arsenal',content:{rendered:'<nav>Menu</nav><p>Le derby a tenu toutes ses promesses.</p><div class="newsletter"><div>Message parasite</div></div><p>Les supporters ont fêté ce succès.</p>'}
    },{
     title:{rendered:'Une actualité de football'},date_gmt:new Date(Date.now()-60000).toISOString().slice(0,19),
     link:'https://fflose.com/test-article',content:{rendered:'<p>Contenu de test.</p>'}
@@ -87,13 +103,28 @@ try{
  assert.match(await p.locator('.news-focus').innerText(),/Arsenal/);
  assert.equal(await p.locator('.news-card').count(),1);
  assert.match(await p.locator('.news-card').innerText(),/derby/);
- await click('[data-all-news]');assert.ok(await p.locator('.news-card').count()>=2);
+ await click('[data-read-article]');await check('cleanReader');
+ assert.match(await p.locator('.news-fulltext').innerText(),/Les supporters/);
+ assert.doesNotMatch(await p.locator('.news-fulltext').innerText(),/Message parasite|Menu/);
+ await click('[data-reader-close]');
+ await click('[data-language-switch]');await click('[data-english]');
+ await p.waitForSelector('[data-translate]:visible');await check('english');
+ const englishCard=p.locator('.news-link-card:has([data-english])');
+ assert.doesNotMatch(await englishCard.innerText(),/Publicité|newsletter|Facebook/);
+ await click('[data-translate]:visible');await p.waitForSelector('.reader-translation');
+ assert.match(await englishCard.innerText(),/trois buts/);await check('translated');
+ await click('[data-translate]:visible');assert.match(await englishCard.innerText(),/three goals/);
+ await click('[data-reader-close]:visible');
+ await click('[data-all-news]');assert.match(await p.locator('.news-feed').innerText(),/Une actualité de football/);
  await check('feed');await click('#feedControls summary');await check('filters');
  await click('#feedControls summary');await p.locator('[data-mark-read]').first().click();await p.waitForSelector('.news-swipe-out',{state:'detached'});await click('[data-news-view=read]');assert.ok(await p.locator('.news-card').count());
  await click('[data-open-settings]');await click('#profileTools summary');await p.fill('#profileName','Léa 2');
  await done();assert.equal((await state()).profiles[1].name,'Léa 2');
  await click('[data-open-settings]');await check('profiles');await done('[data-profile=first]');await check('switch');assert.equal(await p.isChecked('#compactAgenda'),true);
- await click('[data-tab=actualites]');await click('[data-news-view=read]');assert.equal(await p.locator('.news-card').count(),0);
+ await click('[data-tab=actualites]');
+ assert.match(await p.locator('.news-language-bar').innerText(),/Inclure l’anglais/);
+ await click('[data-read-article*="franceinfo.fr"]');await p.waitForSelector('[data-dismiss]');await check('emptyReader');
+ await click('[data-dismiss]');await click('[data-news-view=read]');assert.equal(await p.locator('.news-card').count(),0);
  await click('[data-tab=classements]');await p.waitForSelector('.mine-entry');assert.match(await p.locator('.mine-board').innerText(),/PSG/);
  await click('.mine-entry');await p.fill('#rankSearch','psg');assert.equal(await p.locator('.rank-row:visible').count(),1);
  await click('[data-rank-favorite]');await p.waitForSelector('.stat-rank-card');

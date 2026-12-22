@@ -1,3 +1,4 @@
+import {articleLanguage,languageOf,readerLine,cleanBlocks} from './article-reader.js?v=19.1.0';
 import {canSchedule} from './calendar.js?v=19.1.0';
 import {sourceIcon} from './source-icons.js?v=19.1.0';
 import {sportInfo} from './sports-media.js?v=19.1.0';
@@ -97,21 +98,22 @@ function resultExtrasHtml(item,esc,safeUrl,{summaryFor,mediaFor}={}){
  const facts=(media.facts||[]).filter(f=>f&&f.text);
  let summary=facts.length?'<dl class="result-facts">'+facts.map(f=>'<div><dt>'+esc(f.label)+'</dt><dd>'+esc(f.text)+'</dd></div>').join('')+'</dl>':'';
  // 2. Article de presse sur CE match (français en priorité).
- if(article&&(article.excerpt||article.title)){
-  summary+='<div class="result-summary"><p>'+esc(article.excerpt||article.title)+'</p>'
+ if(article&&articleLanguage(article)!=='en'&&(article.excerpt||article.title)){
+  const snippet=readerLine(article.excerpt);
+  summary+='<div class="result-summary"><p>'+esc(snippet&&languageOf(snippet)!=='en'?snippet:article.title)+'</p>'
    +'<a class="result-summary-source" href="'+esc(safeUrl(article.link))+'" target="_blank" rel="noopener noreferrer" data-stop>'+sourceIcon(article.source,esc,'small')+esc(article.source)+' · Lire l’article ↗</a></div>';
  }
  // 3. Compte rendu ESPN du match, lisible en entier dans la carte.
  const recap=media.recap;
  if(recap&&(recap.excerpt||recap.paragraphs?.length)){
-  const full=(recap.paragraphs||[]).length>1;
+  const paragraphs=cleanBlocks((recap.paragraphs||[]).map(text=>({type:'p',text})),{title:recap.title});
+  const full=paragraphs.length>1;
   summary+='<div class="result-summary result-recap">'
-   +(article?'':'<p lang="en">'+esc(recap.excerpt||recap.paragraphs[0])+'</p>')
    +'<div class="result-recap-actions">'
    +(full?'<button type="button" class="result-recap-toggle" data-toggle-recap data-stop>'+sourceIcon('ESPN',esc,'small')+'<span>Lire le compte rendu complet (en anglais)</span></button>'
     :'<a class="result-summary-source" href="'+esc(safeUrl(recap.link))+'" target="_blank" rel="noopener noreferrer" data-stop>'+sourceIcon('ESPN',esc,'small')+'ESPN (en anglais) ↗</a>')
    +'</div>'
-   +(full?'<div class="result-recap-full" lang="en" hidden><h5>'+esc(recap.title)+'</h5>'+recap.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')
+   +(full?'<div class="result-recap-full" lang="en" hidden><h5>'+esc(recap.title)+'</h5>'+paragraphs.map(p=>'<p>'+esc(p.text)+'</p>').join('')
      +'<a class="result-summary-source" href="'+esc(safeUrl(recap.link))+'" target="_blank" rel="noopener noreferrer" data-stop>Source : ESPN ↗</a></div>':'')
    +'</div>';
  }

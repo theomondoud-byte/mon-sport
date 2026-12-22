@@ -22,6 +22,7 @@ const ASSETS = [
   './match-details.js?v=19.1.0',
   './version.js?v=19.1.0',
   './event-details.js?v=19.1.0',
+  './article-reader.js?v=19.1.0',
   './news-view.js?v=19.1.0',
   './verified-program.js?v=19.1.0',
   './verified-extra-v11.js?v=19.1.0',
