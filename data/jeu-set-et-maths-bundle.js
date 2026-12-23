@@ -3,7 +3,7 @@
 export const jeuSetMathsBundledData = {
  "source": "https://x.com/JeuSetMaths",
  "retrievedFrom": "https://teapawt.org/JeuSetMaths",
- "fetchedAt": "2026-12-22T23:11:01.344416+00:00",
+ "fetchedAt": "2026-12-23T05:57:52.227163+00:00",
  "posts": [
   {
    "title": "📊 Les plus fortes progressions au classement WTA en 2026 parmi les joueuses ayant fini dans le Top 100 : 🇨🇿 Karolina Pliskova - N°52 (+1005) 🇹🇭 Mananchaya Sawangkaew -…",
