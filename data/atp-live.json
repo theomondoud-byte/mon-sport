@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-atp-live",
-  "fetchedAt": "2026-12-24T05:59:45.348260+00:00",
+  "fetchedAt": "2026-12-24T13:49:10.305033+00:00",
   "rows": [
     {
       "rank": 1,
@@ -1148,10 +1148,6 @@
         {
           "text": "Finales Next Gen RR (2 V / 0 D)",
           "lastSeen": "2026-12-11T15:00:51.537629+00:00"
-        },
-        {
-          "text": "Finales Next Gen RR (1 V / 0 D)",
-          "lastSeen": "2026-12-10T10:59:03.891670+00:00"
         }
       ]
     },
@@ -2197,10 +2193,6 @@
         {
           "text": "Finales Next Gen RR (1 V / 1 D)",
           "lastSeen": "2026-12-11T15:00:51.537629+00:00"
-        },
-        {
-          "text": "Finales Next Gen RR (1 V / 0 D)",
-          "lastSeen": "2026-12-10T10:59:03.891670+00:00"
         }
       ]
     },
@@ -2258,10 +2250,6 @@
         {
           "text": "Finales Next Gen RR (1 V / 1 D)",
           "lastSeen": "2026-12-11T15:00:51.537629+00:00"
-        },
-        {
-          "text": "Finales Next Gen RR (0 V / 1 D)",
-          "lastSeen": "2026-12-10T10:59:03.891670+00:00"
         }
       ]
     },
@@ -2315,10 +2303,6 @@
         {
           "text": "Finales Next Gen RR (0 V / 2 D)",
           "lastSeen": "2026-12-11T15:00:51.537629+00:00"
-        },
-        {
-          "text": "Finales Next Gen RR (0 V / 1 D)",
-          "lastSeen": "2026-12-10T10:59:03.891670+00:00"
         }
       ]
     },
@@ -2460,10 +2444,6 @@
         {
           "text": "Finales Next Gen RR (1 V / 1 D)",
           "lastSeen": "2026-12-11T15:00:51.537629+00:00"
-        },
-        {
-          "text": "Finales Next Gen RR (1 V / 0 D)",
-          "lastSeen": "2026-12-10T10:59:03.891670+00:00"
         }
       ]
     }
