@@ -3,7 +3,7 @@
 export const jeuSetMathsBundledData = {
  "source": "https://x.com/JeuSetMaths",
  "retrievedFrom": "https://teapawt.org/JeuSetMaths",
- "fetchedAt": "2026-12-25T05:57:01.158401+00:00",
+ "fetchedAt": "2026-12-25T13:42:14.708506+00:00",
  "posts": [
   {
    "title": "📊 Ils ont remporté leur premier titre sur le circuit principal lors de la saison 2026 : 🔵 Circuit ATP 🇦🇷 Tomas Martin Etcheverry (Rio) 🇪🇸 Rafael Jodar (Marrakech) 🇦🇷…",
