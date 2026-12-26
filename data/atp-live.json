@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-atp-live",
-  "fetchedAt": "2026-12-26T05:50:16.771556+00:00",
+  "fetchedAt": "2026-12-26T12:58:18.031081+00:00",
   "rows": [
     {
       "rank": 1,
@@ -1140,10 +1140,6 @@
         {
           "text": "Finales Next Gen F (DF )",
           "lastSeen": "2026-12-13T04:22:44.662459+00:00"
-        },
-        {
-          "text": "Finales Next Gen DF",
-          "lastSeen": "2026-12-12T09:31:04.240045+00:00"
         }
       ]
     },
@@ -2233,12 +2229,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Finales Next Gen DF",
-          "lastSeen": "2026-12-12T09:31:04.240045+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 140,
@@ -2418,10 +2409,6 @@
         {
           "text": "Finales Next Gen F (DF )",
           "lastSeen": "2026-12-13T04:22:44.662459+00:00"
-        },
-        {
-          "text": "Finales Next Gen DF",
-          "lastSeen": "2026-12-12T09:31:04.240045+00:00"
         }
       ]
     }
