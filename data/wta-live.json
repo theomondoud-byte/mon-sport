@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-wta-live",
-  "fetchedAt": "2026-12-27T13:11:41.778512+00:00",
+  "fetchedAt": "2026-12-27T22:14:12.348268+00:00",
   "rows": [
     {
       "rank": 1,
@@ -1129,10 +1129,6 @@
         {
           "text": "Limoges 8e",
           "lastSeen": "2026-12-16T21:01:32.813107+00:00"
-        },
-        {
-          "text": "Limoges 16e",
-          "lastSeen": "2026-12-13T21:29:17.644905+00:00"
         }
       ]
     },
@@ -1841,12 +1837,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Limoges 16e",
-          "lastSeen": "2026-12-13T21:29:17.644905+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 112,
