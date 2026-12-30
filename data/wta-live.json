@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-wta-live",
-  "fetchedAt": "2026-12-29T19:55:38.463708+00:00",
+  "fetchedAt": "2026-12-30T06:18:03.585900+00:00",
   "rows": [
     {
       "rank": 1,
@@ -2431,7 +2431,7 @@
     {
       "rank": 148,
       "name": "Veronika Erjavec",
-      "age": 26,
+      "age": 27,
       "country": "SLO",
       "livePoints": 531,
       "careerHigh": "84",
