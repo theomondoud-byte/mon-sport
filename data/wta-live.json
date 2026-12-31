@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-wta-live",
-  "fetchedAt": "2026-12-30T19:28:54.737293+00:00",
+  "fetchedAt": "2026-12-31T06:15:20.118260+00:00",
   "rows": [
     {
       "rank": 1,
@@ -918,7 +918,7 @@
     {
       "rank": 57,
       "name": "Alycia Parks",
-      "age": 25,
+      "age": 26,
       "country": "USA",
       "livePoints": 1064,
       "careerHigh": "40",
@@ -1121,12 +1121,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Limoges 8e",
-          "lastSeen": "2026-12-16T21:01:32.813107+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 70,
@@ -1291,7 +1286,7 @@
     {
       "rank": 80,
       "name": "Katie Volynets",
-      "age": 24,
+      "age": 25,
       "country": "USA",
       "livePoints": 874,
       "careerHigh": "56",
@@ -1502,10 +1497,6 @@
         {
           "text": "Limoges QF",
           "lastSeen": "2026-12-18T12:41:03.360334+00:00"
-        },
-        {
-          "text": "Limoges 8e",
-          "lastSeen": "2026-12-17T05:48:25.701304+00:00"
         }
       ]
     },
@@ -1972,10 +1963,6 @@
         {
           "text": "Limoges QF",
           "lastSeen": "2026-12-18T12:41:03.360334+00:00"
-        },
-        {
-          "text": "Limoges 8e",
-          "lastSeen": "2026-12-17T05:48:25.701304+00:00"
         }
       ]
     },
