@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-wta-live",
-  "fetchedAt": "2026-12-31T06:15:20.118260+00:00",
+  "fetchedAt": "2026-12-31T14:35:39.127652+00:00",
   "rows": [
     {
       "rank": 1,
@@ -508,10 +508,6 @@
         {
           "text": "Limoges QF",
           "lastSeen": "2026-12-18T12:41:03.360334+00:00"
-        },
-        {
-          "text": "Limoges 8e",
-          "lastSeen": "2026-12-17T12:58:45.261963+00:00"
         }
       ]
     },
@@ -1116,12 +1112,17 @@
       "careerHigh": "63",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Qualif. Brisbane T1",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Qualif. Brisbane T1",
+          "lastSeen": "2026-12-31T14:35:39.127652+00:00"
+        }
+      ]
     },
     {
       "rank": 70,
@@ -1260,12 +1261,17 @@
       "careerHigh": "41",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Qualif. Brisbane T1",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Qualif. Brisbane T1",
+          "lastSeen": "2026-12-31T14:35:39.127652+00:00"
+        }
+      ]
     },
     {
       "rank": 79,
@@ -1404,12 +1410,17 @@
       "careerHigh": "54",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Qualif. Brisbane T1",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Qualif. Brisbane T1",
+          "lastSeen": "2026-12-31T14:35:39.127652+00:00"
+        }
+      ]
     },
     {
       "rank": 88,
@@ -1420,12 +1431,17 @@
       "careerHigh": "29",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Qualif. Brisbane T1",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Qualif. Brisbane T1",
+          "lastSeen": "2026-12-31T14:35:39.127652+00:00"
+        }
+      ]
     },
     {
       "rank": 89,
@@ -1484,12 +1500,16 @@
       "careerHigh": "22",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Qualif. Brisbane T1",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
+        {
+          "text": "Qualif. Brisbane T1",
+          "lastSeen": "2026-12-31T14:35:39.127652+00:00"
+        },
         {
           "text": "Limoges DF",
           "lastSeen": "2026-12-19T17:00:24.094239+00:00"
@@ -1589,12 +1609,17 @@
       "careerHigh": "65",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Qualif. Brisbane T1",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Qualif. Brisbane T1",
+          "lastSeen": "2026-12-31T14:35:39.127652+00:00"
+        }
+      ]
     },
     {
       "rank": 99,
@@ -1701,12 +1726,17 @@
       "careerHigh": "103",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Qualif. Brisbane T1",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Qualif. Brisbane T1",
+          "lastSeen": "2026-12-31T14:35:39.127652+00:00"
+        }
+      ]
     },
     {
       "rank": 106,
@@ -1898,12 +1928,17 @@
       "careerHigh": "106",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Qualif. Brisbane T1",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Qualif. Brisbane T1",
+          "lastSeen": "2026-12-31T14:35:39.127652+00:00"
+        }
+      ]
     },
     {
       "rank": 118,
@@ -1914,12 +1949,17 @@
       "careerHigh": "112",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Qualif. Brisbane T1",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Qualif. Brisbane T1",
+          "lastSeen": "2026-12-31T14:35:39.127652+00:00"
+        }
+      ]
     },
     {
       "rank": 119,
@@ -2055,12 +2095,17 @@
       "careerHigh": "84",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Qualif. Brisbane T1",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Qualif. Brisbane T1",
+          "lastSeen": "2026-12-31T14:35:39.127652+00:00"
+        }
+      ]
     },
     {
       "rank": 127,
@@ -2119,12 +2164,17 @@
       "careerHigh": "128",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Qualif. Brisbane T1",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Qualif. Brisbane T1",
+          "lastSeen": "2026-12-31T14:35:39.127652+00:00"
+        }
+      ]
     },
     {
       "rank": 131,
@@ -2151,12 +2201,17 @@
       "careerHigh": "46",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Qualif. Brisbane T1",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Qualif. Brisbane T1",
+          "lastSeen": "2026-12-31T14:35:39.127652+00:00"
+        }
+      ]
     },
     {
       "rank": 133,
@@ -2256,10 +2311,6 @@
         {
           "text": "Limoges QF",
           "lastSeen": "2026-12-18T12:41:03.360334+00:00"
-        },
-        {
-          "text": "Limoges 8e",
-          "lastSeen": "2026-12-17T12:58:45.261963+00:00"
         }
       ]
     },
@@ -2304,12 +2355,17 @@
       "careerHigh": "139",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Qualif. Brisbane T1",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Qualif. Brisbane T1",
+          "lastSeen": "2026-12-31T14:35:39.127652+00:00"
+        }
+      ]
     },
     {
       "rank": 142,

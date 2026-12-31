@@ -3,7 +3,7 @@
 export const jeuSetMathsBundledData = {
  "source": "https://x.com/JeuSetMaths",
  "retrievedFrom": "https://teapawt.org/JeuSetMaths",
- "fetchedAt": "2026-12-31T06:15:28.019786+00:00",
+ "fetchedAt": "2026-12-31T14:35:46.210997+00:00",
  "posts": [
   {
    "title": "📊 Les points à défendre par le Top 20 du classement ATP jusqu'à l'Open d'Australie 🦘 (inclus) : 1. Alexander Zverev 🇩🇪 - 830 points 2. Jannik Sinner 🇮🇹 - 800 points 3.…",
@@ -30,18 +30,6 @@ export const jeuSetMathsBundledData = {
    "image": null,
    "images": [],
    "video": null
-  },
-  {
-   "title": "📊 Ils ont remporté leur premier titre sur le circuit principal lors de la saison 2026 : 🔵 Circuit ATP 🇦🇷 Tomas Martin Etcheverry (Rio) 🇪🇸 Rafael Jodar (Marrakech) 🇦🇷…",
-   "text": "📊 Ils ont remporté leur premier titre sur le circuit principal lors de la saison 2026 :\n\n🔵 Circuit ATP\n🇦🇷 Tomas Martin Etcheverry (Rio)\n🇪🇸 Rafael Jodar (Marrakech)\n🇦🇷 Mariano Navone (Bucarest)\n🇵🇪 Ignacio Buse (Hambourg)\n🇵🇱 Kamil Majchrzak (Bois-le-Duc)\n🇪🇸 Alejandro Davidovich Fokina (Majorque)\n🇧🇪 Zizou Bergs (Eastbourne)\n🇪🇸 Daniel Merida (Umag)\n🇫🇷 Quentin Halys (Kitzbuhel)\n🇫🇷 Luca Van Assche (Estoril)\n🇫🇷 Arthur Gea (Los Cabos)\n\n🟣 Circuit WTA\n🇨🇿 Sara Bejlek (Abu Dhabi)\n🇪🇸 Cristina Bucsa (Merida)\n🇭🇷 Petra Marcinko (Rabat)\n🇺🇸 Robin Montgomery (Bois-le-Duc)\n🇦🇹 Lilli Tagger (Prague)\n🇵🇭 Alexandra Eala (Washington)\n🇷🇺 Kristina Liutova (Memphis)\n🇫🇷 Diane Parry (Monterrey)\n🇪🇸 Kaitlin Quevedo (Sao Paulo)\n🇦🇺 Kimberly Birrell (Seoul)\n🇵🇱 Maja Chwalinska (Wuhan)\n🇬🇧 Harriet Dart (Guangzhou)\n🇺🇸 Claire Liu (Hong Kong)",
-   "link": "https://x.com/JeuSetMaths/status/2136031737519989008",
-   "date": "2026-12-24T09:30:26.432000+00:00",
-   "source": "Jeu, set et maths",
-   "favorite": "Jeu, set et maths",
-   "sport": "Tennis",
-   "image": null,
-   "images": [],
-   "video": "https://video.twimg.com/tweet_video/HaS1ioIXIAArS4M.mp4"
   }
  ]
 };
