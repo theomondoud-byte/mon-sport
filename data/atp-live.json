@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-atp-live",
-  "fetchedAt": "2027-01-01T06:49:40.614910+00:00",
+  "fetchedAt": "2027-01-01T19:49:12.601817+00:00",
   "rows": [
     {
       "rank": 1,
@@ -19,7 +19,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
         }
       ]
     },
@@ -88,7 +88,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
         }
       ]
     },
@@ -157,7 +157,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
         }
       ]
     },
@@ -194,7 +194,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
         }
       ]
     },
@@ -327,7 +327,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
         }
       ]
     },
@@ -380,7 +380,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
         }
       ]
     },
@@ -505,12 +505,17 @@
       "age": 29,
       "country": "POL",
       "careerHigh": "6",
-      "tournament": "",
+      "tournament": "United Cup (0 V / 1 D)",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "United Cup (0 V / 1 D)",
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
+        }
+      ]
     },
     {
       "rank": 31,
@@ -545,7 +550,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
         }
       ]
     },
@@ -630,7 +635,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
         }
       ]
     },
@@ -651,7 +656,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
         }
       ]
     },
@@ -704,7 +709,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
         }
       ]
     },
@@ -773,7 +778,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
         }
       ]
     },
@@ -810,7 +815,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
         }
       ]
     },
@@ -879,7 +884,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
         }
       ]
     },
@@ -900,7 +905,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
         }
       ]
     },
@@ -921,7 +926,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
         }
       ]
     },
@@ -958,7 +963,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
         }
       ]
     },
@@ -979,7 +984,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
         }
       ]
     },
@@ -1000,7 +1005,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
         }
       ]
     },
@@ -1021,7 +1026,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
         }
       ]
     },
@@ -1042,7 +1047,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
         }
       ]
     },
@@ -1063,7 +1068,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
         }
       ]
     },
@@ -1172,12 +1177,17 @@
       "age": 22,
       "country": "USA",
       "careerHigh": "45",
-      "tournament": "",
+      "tournament": "Qualif. Brisbane T1",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Qualif. Brisbane T1",
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
+        }
+      ]
     },
     {
       "rank": 68,
@@ -1212,7 +1222,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
         }
       ]
     },
@@ -1337,12 +1347,17 @@
       "age": 24,
       "country": "USA",
       "careerHigh": "62",
-      "tournament": "",
+      "tournament": "Qualif. Brisbane T1",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Qualif. Brisbane T1",
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
+        }
+      ]
     },
     {
       "rank": 78,
@@ -1385,12 +1400,17 @@
       "age": 25,
       "country": "FRA",
       "careerHigh": "69",
-      "tournament": "",
+      "tournament": "Qualif. Brisbane T1",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Qualif. Brisbane T1",
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
+        }
+      ]
     },
     {
       "rank": 81,
@@ -1441,7 +1461,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
         }
       ]
     },
@@ -1526,7 +1546,7 @@
       "tournamentHistory": [
         {
           "text": "United Cup (1 V / 0 D)",
-          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
         }
       ]
     },
@@ -1539,12 +1559,17 @@
       "age": 24,
       "country": "GBR",
       "careerHigh": "82",
-      "tournament": "",
+      "tournament": "Qualif. Brisbane T1",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Qualif. Brisbane T1",
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
+        }
+      ]
     },
     {
       "rank": 90,
@@ -1555,12 +1580,17 @@
       "age": 25,
       "country": "GBR",
       "careerHigh": "49",
-      "tournament": "",
+      "tournament": "Qualif. Brisbane T1",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Qualif. Brisbane T1",
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
+        }
+      ]
     },
     {
       "rank": 91,
@@ -1587,12 +1617,17 @@
       "age": 36,
       "country": "ARG",
       "careerHigh": "76",
-      "tournament": "",
+      "tournament": "Qualif. Brisbane T1",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Qualif. Brisbane T1",
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
+        }
+      ]
     },
     {
       "rank": 93,
@@ -1603,12 +1638,17 @@
       "age": 30,
       "country": "FRA",
       "careerHigh": "42",
-      "tournament": "",
+      "tournament": "Qualif. Brisbane T1",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Qualif. Brisbane T1",
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
+        }
+      ]
     },
     {
       "rank": 94,
@@ -1619,12 +1659,17 @@
       "age": 24,
       "country": "CHN",
       "careerHigh": "64",
-      "tournament": "",
+      "tournament": "Qualif. Brisbane T1",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Qualif. Brisbane T1",
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
+        }
+      ]
     },
     {
       "rank": 95,
@@ -1667,12 +1712,17 @@
       "age": 25,
       "country": "FIN",
       "careerHigh": "91",
-      "tournament": "",
+      "tournament": "Qualif. Brisbane T1",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Qualif. Brisbane T1",
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
+        }
+      ]
     },
     {
       "rank": 98,
@@ -1707,7 +1757,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
         }
       ]
     },
@@ -1760,7 +1810,7 @@
       "tournamentHistory": [
         {
           "text": "United Cup (0 V / 1 D)",
-          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
         }
       ]
     },
@@ -1805,12 +1855,17 @@
       "age": 29,
       "country": "RSA",
       "careerHigh": "31",
-      "tournament": "",
+      "tournament": "Qualif. Brisbane T1",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Qualif. Brisbane T1",
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
+        }
+      ]
     },
     {
       "rank": 106,
@@ -1869,12 +1924,17 @@
       "age": 21,
       "country": "USA",
       "careerHigh": "99",
-      "tournament": "",
+      "tournament": "Qualif. Brisbane T1",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Qualif. Brisbane T1",
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
+        }
+      ]
     },
     {
       "rank": 110,
@@ -1981,12 +2041,17 @@
       "age": 22,
       "country": "POR",
       "careerHigh": "99",
-      "tournament": "",
+      "tournament": "Qualif. Brisbane T1",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Qualif. Brisbane T1",
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
+        }
+      ]
     },
     {
       "rank": 117,
@@ -1997,12 +2062,17 @@
       "age": 25,
       "country": "AUS",
       "careerHigh": "109",
-      "tournament": "",
+      "tournament": "Qualif. Brisbane T1",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Qualif. Brisbane T1",
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
+        }
+      ]
     },
     {
       "rank": 118,
@@ -2109,12 +2179,17 @@
       "age": 28,
       "country": "CRO",
       "careerHigh": "72",
-      "tournament": "",
+      "tournament": "Qualif. Brisbane T1",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Qualif. Brisbane T1",
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
+        }
+      ]
     },
     {
       "rank": 125,
@@ -2141,12 +2216,17 @@
       "age": 29,
       "country": "JPN",
       "careerHigh": "87",
-      "tournament": "",
+      "tournament": "Qualif. Brisbane T1",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Qualif. Brisbane T1",
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
+        }
+      ]
     },
     {
       "rank": 127,
@@ -2181,7 +2261,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
         }
       ]
     },
@@ -2322,12 +2402,17 @@
       "age": 35,
       "country": "BUL",
       "careerHigh": "3",
-      "tournament": "",
+      "tournament": "Qualif. Brisbane T1",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Qualif. Brisbane T1",
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
+        }
+      ]
     },
     {
       "rank": 138,
@@ -2370,12 +2455,17 @@
       "age": 29,
       "country": "KOR",
       "careerHigh": "52",
-      "tournament": "",
+      "tournament": "Qualif. Brisbane T1",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Qualif. Brisbane T1",
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
+        }
+      ]
     },
     {
       "rank": 141,
@@ -2482,12 +2572,17 @@
       "age": 23,
       "country": "SUI",
       "careerHigh": "123",
-      "tournament": "",
+      "tournament": "United Cup (1 V / 0 D)",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "United Cup (1 V / 0 D)",
+          "lastSeen": "2027-01-01T19:49:12.459365+00:00"
+        }
+      ]
     },
     {
       "rank": 148,

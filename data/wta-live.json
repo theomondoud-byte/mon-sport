@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-wta-live",
-  "fetchedAt": "2027-01-01T06:49:38.686346+00:00",
+  "fetchedAt": "2027-01-01T19:49:10.642851+00:00",
   "rows": [
     {
       "rank": 1,
@@ -19,7 +19,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -40,7 +40,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -61,7 +61,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -98,7 +98,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -151,7 +151,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -172,7 +172,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -193,7 +193,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -214,7 +214,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -227,12 +227,17 @@
       "careerHigh": "11",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "United Cup (1 V / 0 D)",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "United Cup (1 V / 0 D)",
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+        }
+      ]
     },
     {
       "rank": 13,
@@ -315,7 +320,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -336,7 +341,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -365,12 +370,17 @@
       "careerHigh": "4",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "United Cup (0 V / 1 D)",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "United Cup (0 V / 1 D)",
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+        }
+      ]
     },
     {
       "rank": 21,
@@ -405,7 +415,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -426,7 +436,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -447,7 +457,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -468,7 +478,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -489,7 +499,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -510,7 +520,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -531,7 +541,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -568,7 +578,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -589,7 +599,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         },
         {
           "text": "Limoges F",
@@ -598,10 +608,6 @@
         {
           "text": "Limoges DF",
           "lastSeen": "2026-12-19T17:00:24.094239+00:00"
-        },
-        {
-          "text": "Limoges QF",
-          "lastSeen": "2026-12-18T12:41:03.360334+00:00"
         }
       ]
     },
@@ -622,7 +628,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -643,7 +649,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -680,7 +686,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -701,7 +707,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -746,12 +752,17 @@
       "careerHigh": "17",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "United Cup (0 V / 1 D)",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "United Cup (0 V / 1 D)",
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+        }
+      ]
     },
     {
       "rank": 40,
@@ -770,7 +781,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -791,7 +802,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -812,7 +823,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -881,7 +892,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -902,7 +913,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -939,7 +950,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -960,7 +971,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -1013,7 +1024,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -1034,7 +1045,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -1087,7 +1098,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -1108,7 +1119,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -1145,7 +1156,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -1158,12 +1169,17 @@
       "careerHigh": "20",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "United Cup (1 V / 0 D)",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "United Cup (1 V / 0 D)",
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+        }
+      ]
     },
     {
       "rank": 62,
@@ -1214,7 +1230,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -1235,7 +1251,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -1272,7 +1288,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -1301,12 +1317,16 @@
       "careerHigh": "63",
       "movement": null,
       "pointsChange": null,
-      "tournament": "Qualif. Brisbane T1",
+      "tournament": "Qualif. Brisbane T2",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
+        {
+          "text": "Qualif. Brisbane T2",
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+        },
         {
           "text": "Qualif. Brisbane T1",
           "lastSeen": "2027-01-01T06:49:38.686346+00:00"
@@ -1378,7 +1398,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -1633,7 +1653,7 @@
       "tournamentHistory": [
         {
           "text": "Qualif. Brisbane T2",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         },
         {
           "text": "Qualif. Brisbane T1",
@@ -1658,7 +1678,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -1711,7 +1731,7 @@
       "tournamentHistory": [
         {
           "text": "Qualif. Brisbane T2",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         },
         {
           "text": "Qualif. Brisbane T1",
@@ -1720,10 +1740,6 @@
         {
           "text": "Limoges DF",
           "lastSeen": "2026-12-19T17:00:24.094239+00:00"
-        },
-        {
-          "text": "Limoges QF",
-          "lastSeen": "2026-12-18T12:41:03.360334+00:00"
         }
       ]
     },
@@ -1776,7 +1792,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -1999,7 +2015,7 @@
       "tournamentHistory": [
         {
           "text": "Qualif. Auckland T1",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -2084,7 +2100,7 @@
       "tournamentHistory": [
         {
           "text": "Qualif. Auckland T1",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -2174,7 +2190,7 @@
       "tournamentHistory": [
         {
           "text": "Qualif. Brisbane T2",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         },
         {
           "text": "Qualif. Brisbane T1",
@@ -2220,10 +2236,6 @@
         {
           "text": "Limoges DF",
           "lastSeen": "2026-12-19T17:00:24.094239+00:00"
-        },
-        {
-          "text": "Limoges QF",
-          "lastSeen": "2026-12-18T12:41:03.360334+00:00"
         }
       ]
     },
@@ -2276,7 +2288,7 @@
       "tournamentHistory": [
         {
           "text": "Qualif. Auckland T1",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -2329,7 +2341,7 @@
       "tournamentHistory": [
         {
           "text": "Qualif. Brisbane T2",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         },
         {
           "text": "Qualif. Brisbane T1",
@@ -2386,7 +2398,7 @@
       "tournamentHistory": [
         {
           "text": "Qualif. Auckland T1",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -2407,7 +2419,7 @@
       "tournamentHistory": [
         {
           "text": "Qualif. Brisbane T2",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         },
         {
           "text": "Qualif. Brisbane T1",
@@ -2448,7 +2460,7 @@
       "tournamentHistory": [
         {
           "text": "Qualif. Brisbane T2",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         },
         {
           "text": "Qualif. Brisbane T1",
@@ -2505,7 +2517,7 @@
       "tournamentHistory": [
         {
           "text": "Qualif. Auckland T1",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -2526,7 +2538,7 @@
       "tournamentHistory": [
         {
           "text": "Qualif. Auckland T1",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -2560,12 +2572,7 @@
       "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": [
-        {
-          "text": "Limoges QF",
-          "lastSeen": "2026-12-18T12:41:03.360334+00:00"
-        }
-      ]
+      "tournamentHistory": []
     },
     {
       "rank": 139,
@@ -2608,9 +2615,9 @@
       "careerHigh": "139",
       "movement": null,
       "pointsChange": null,
-      "tournament": "Qualif. Brisbane T1",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
+      "tournament": "",
+      "previousTournaments": "Défaite Qualif. Brisbane T1",
+      "tournamentStatus": "defaite",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
@@ -2717,7 +2724,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
@@ -2738,7 +2745,7 @@
       "tournamentHistory": [
         {
           "text": "Qualif. Auckland T1",
-          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
         }
       ]
     },
