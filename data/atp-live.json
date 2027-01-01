@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-atp-live",
-  "fetchedAt": "2026-12-31T23:34:32.219185+00:00",
+  "fetchedAt": "2027-01-01T06:49:40.614910+00:00",
   "rows": [
     {
       "rank": 1,
@@ -11,12 +11,17 @@
       "age": 29,
       "country": "GER",
       "careerHigh": "MC",
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+        }
+      ]
     },
     {
       "rank": 2,
@@ -75,12 +80,17 @@
       "age": 30,
       "country": "RUS",
       "careerHigh": "1",
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+        }
+      ]
     },
     {
       "rank": 6,
@@ -139,12 +149,17 @@
       "age": 29,
       "country": "USA",
       "careerHigh": "4",
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+        }
+      ]
     },
     {
       "rank": 10,
@@ -171,12 +186,17 @@
       "age": 27,
       "country": "AUS",
       "careerHigh": "5",
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+        }
+      ]
     },
     {
       "rank": 12,
@@ -299,12 +319,17 @@
       "age": 25,
       "country": "USA",
       "careerHigh": "16",
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+        }
+      ]
     },
     {
       "rank": 20,
@@ -347,12 +372,17 @@
       "age": 21,
       "country": "USA",
       "careerHigh": "12",
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+        }
+      ]
     },
     {
       "rank": 23,
@@ -507,12 +537,17 @@
       "age": 22,
       "country": "PER",
       "careerHigh": "30",
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+        }
+      ]
     },
     {
       "rank": 33,
@@ -587,12 +622,17 @@
       "age": 25,
       "country": "ITA",
       "careerHigh": "30",
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+        }
+      ]
     },
     {
       "rank": 38,
@@ -603,12 +643,17 @@
       "age": 28,
       "country": "FRA",
       "careerHigh": "13",
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+        }
+      ]
     },
     {
       "rank": 39,
@@ -651,12 +696,17 @@
       "age": 29,
       "country": "POR",
       "careerHigh": "30",
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+        }
+      ]
     },
     {
       "rank": 42,
@@ -715,12 +765,17 @@
       "age": 30,
       "country": "FRA",
       "careerHigh": "MC",
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+        }
+      ]
     },
     {
       "rank": 46,
@@ -747,12 +802,17 @@
       "age": 25,
       "country": "ARG",
       "careerHigh": "42",
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+        }
+      ]
     },
     {
       "rank": 48,
@@ -811,12 +871,17 @@
       "age": 27,
       "country": "CAN",
       "careerHigh": "10",
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+        }
+      ]
     },
     {
       "rank": 52,
@@ -827,12 +892,17 @@
       "age": 31,
       "country": "GBR",
       "careerHigh": "8",
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+        }
+      ]
     },
     {
       "rank": 53,
@@ -843,12 +913,17 @@
       "age": 26,
       "country": "ARG",
       "careerHigh": "18",
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+        }
+      ]
     },
     {
       "rank": 54,
@@ -875,12 +950,17 @@
       "age": 24,
       "country": "BEL",
       "careerHigh": "37",
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+        }
+      ]
     },
     {
       "rank": 56,
@@ -891,12 +971,17 @@
       "age": 23,
       "country": "POR",
       "careerHigh": "MC",
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+        }
+      ]
     },
     {
       "rank": 57,
@@ -907,12 +992,17 @@
       "age": 31,
       "country": "FRA",
       "careerHigh": "24",
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+        }
+      ]
     },
     {
       "rank": 58,
@@ -923,12 +1013,17 @@
       "age": 26,
       "country": "CZE",
       "careerHigh": "20",
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+        }
+      ]
     },
     {
       "rank": 59,
@@ -939,12 +1034,17 @@
       "age": 38,
       "country": "FRA",
       "careerHigh": "17",
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+        }
+      ]
     },
     {
       "rank": 60,
@@ -955,12 +1055,17 @@
       "age": 22,
       "country": "PAR",
       "careerHigh": "52",
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+        }
+      ]
     },
     {
       "rank": 61,
@@ -1099,12 +1204,17 @@
       "age": 26,
       "country": "ARG",
       "careerHigh": "47",
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+        }
+      ]
     },
     {
       "rank": 70,
@@ -1323,12 +1433,17 @@
       "age": 34,
       "country": "AUS",
       "careerHigh": "46",
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+        }
+      ]
     },
     {
       "rank": 84,
@@ -1403,12 +1518,17 @@
       "age": 21,
       "country": "CRO",
       "careerHigh": "70",
-      "tournament": "",
+      "tournament": "United Cup (1 V / 0 D)",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "United Cup (1 V / 0 D)",
+          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+        }
+      ]
     },
     {
       "rank": 89,
@@ -1579,12 +1699,17 @@
       "age": 27,
       "country": "AUS",
       "careerHigh": "74",
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+        }
+      ]
     },
     {
       "rank": 100,
@@ -1627,12 +1752,17 @@
       "age": 26,
       "country": "KAZ",
       "careerHigh": "45",
-      "tournament": "",
+      "tournament": "United Cup (0 V / 1 D)",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "United Cup (0 V / 1 D)",
+          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+        }
+      ]
     },
     {
       "rank": 103,
@@ -2043,12 +2173,17 @@
       "age": 27,
       "country": "AUS",
       "careerHigh": "19",
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:40.340632+00:00"
+        }
+      ]
     },
     {
       "rank": 129,

@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-wta-live",
-  "fetchedAt": "2026-12-31T23:34:30.579319+00:00",
+  "fetchedAt": "2027-01-01T06:49:38.686346+00:00",
   "rows": [
     {
       "rank": 1,
@@ -11,12 +11,17 @@
       "careerHigh": "MC",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 2,
@@ -27,12 +32,17 @@
       "careerHigh": "MC",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 3,
@@ -43,12 +53,17 @@
       "careerHigh": "1",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 4,
@@ -75,12 +90,17 @@
       "careerHigh": "3",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 6,
@@ -123,12 +143,17 @@
       "careerHigh": "6",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 9,
@@ -139,12 +164,17 @@
       "careerHigh": "1",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 10,
@@ -155,12 +185,17 @@
       "careerHigh": "MC",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 11,
@@ -171,12 +206,17 @@
       "careerHigh": "MC",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 12,
@@ -267,12 +307,17 @@
       "careerHigh": "1",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 18,
@@ -283,12 +328,17 @@
       "careerHigh": "13",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 19,
@@ -347,12 +397,17 @@
       "careerHigh": "4",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 23,
@@ -363,12 +418,17 @@
       "careerHigh": "3",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 24,
@@ -379,12 +439,17 @@
       "careerHigh": "21",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 25,
@@ -395,12 +460,17 @@
       "careerHigh": "5",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 26,
@@ -411,12 +481,17 @@
       "careerHigh": "11",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 27,
@@ -427,12 +502,17 @@
       "careerHigh": "8",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 16e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 28,
@@ -443,12 +523,17 @@
       "careerHigh": "21",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 32e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 32e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 29,
@@ -475,12 +560,17 @@
       "careerHigh": "29",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 32e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 32e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 31,
@@ -491,12 +581,16 @@
       "careerHigh": "10",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 32e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
+        {
+          "text": "Brisbane 32e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        },
         {
           "text": "Limoges F",
           "lastSeen": "2026-12-20T17:18:51.671554+00:00"
@@ -520,12 +614,17 @@
       "careerHigh": "25",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 32e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 32e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 33,
@@ -536,12 +635,17 @@
       "careerHigh": "28",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 32e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 32e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 34,
@@ -568,12 +672,17 @@
       "careerHigh": "4",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 32e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 32e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 36,
@@ -584,12 +693,17 @@
       "careerHigh": "28",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 32e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 32e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 37,
@@ -648,12 +762,17 @@
       "careerHigh": "12",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 32e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 32e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 41,
@@ -664,12 +783,17 @@
       "careerHigh": "29",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 32e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 32e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 42,
@@ -680,12 +804,17 @@
       "careerHigh": "40",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 32e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 32e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 43,
@@ -744,12 +873,17 @@
       "careerHigh": "40",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 32e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 32e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 47,
@@ -760,12 +894,17 @@
       "careerHigh": "30",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 32e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 32e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 48,
@@ -792,12 +931,17 @@
       "careerHigh": "23",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 32e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 32e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 50,
@@ -808,12 +952,17 @@
       "careerHigh": "22",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 32e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 32e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 51,
@@ -856,12 +1005,17 @@
       "careerHigh": "45",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 32e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 32e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 54,
@@ -872,12 +1026,17 @@
       "careerHigh": "42",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 32e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 32e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 55,
@@ -920,12 +1079,17 @@
       "careerHigh": "40",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 32e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 32e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 58,
@@ -936,12 +1100,17 @@
       "careerHigh": "44",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 32e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 32e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 59,
@@ -968,12 +1137,17 @@
       "careerHigh": "48",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 32e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 32e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 61,
@@ -1032,12 +1206,17 @@
       "careerHigh": "36",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 32e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 32e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 65,
@@ -1048,12 +1227,17 @@
       "careerHigh": "25",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 32e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 32e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 66,
@@ -1080,12 +1264,17 @@
       "careerHigh": "51",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 32e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 32e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 68,
@@ -1120,7 +1309,7 @@
       "tournamentHistory": [
         {
           "text": "Qualif. Brisbane T1",
-          "lastSeen": "2026-12-31T23:34:30.579319+00:00"
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
         }
       ]
     },
@@ -1181,12 +1370,17 @@
       "careerHigh": "8",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 32e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 32e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 74,
@@ -1261,9 +1455,9 @@
       "careerHigh": "41",
       "movement": null,
       "pointsChange": null,
-      "tournament": "Qualif. Brisbane T1",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
+      "tournament": "",
+      "previousTournaments": "Défaite Qualif. Brisbane T1",
+      "tournamentStatus": "defaite",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
@@ -1410,9 +1604,9 @@
       "careerHigh": "54",
       "movement": null,
       "pointsChange": null,
-      "tournament": "Qualif. Brisbane T1",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
+      "tournament": "",
+      "previousTournaments": "Défaite Qualif. Brisbane T1",
+      "tournamentStatus": "defaite",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
@@ -1431,12 +1625,16 @@
       "careerHigh": "29",
       "movement": null,
       "pointsChange": null,
-      "tournament": "Qualif. Brisbane T1",
+      "tournament": "Qualif. Brisbane T2",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
+        {
+          "text": "Qualif. Brisbane T2",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        },
         {
           "text": "Qualif. Brisbane T1",
           "lastSeen": "2026-12-31T23:34:30.579319+00:00"
@@ -1452,12 +1650,17 @@
       "careerHigh": "28",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 32e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 32e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 90,
@@ -1500,12 +1703,16 @@
       "careerHigh": "22",
       "movement": null,
       "pointsChange": null,
-      "tournament": "Qualif. Brisbane T1",
+      "tournament": "Qualif. Brisbane T2",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
+        {
+          "text": "Qualif. Brisbane T2",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        },
         {
           "text": "Qualif. Brisbane T1",
           "lastSeen": "2026-12-31T23:34:30.579319+00:00"
@@ -1561,12 +1768,17 @@
       "careerHigh": "83",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 32e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 32e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 96,
@@ -1609,9 +1821,9 @@
       "careerHigh": "65",
       "movement": null,
       "pointsChange": null,
-      "tournament": "Qualif. Brisbane T1",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
+      "tournament": "",
+      "previousTournaments": "Défaite Qualif. Brisbane T1",
+      "tournamentStatus": "defaite",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
@@ -1726,9 +1938,9 @@
       "careerHigh": "103",
       "movement": null,
       "pointsChange": null,
-      "tournament": "Qualif. Brisbane T1",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
+      "tournament": "",
+      "previousTournaments": "Défaite Qualif. Brisbane T1",
+      "tournamentStatus": "defaite",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
@@ -1779,15 +1991,15 @@
       "careerHigh": "102",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Qualif. Auckland T1",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
         {
-          "text": "Limoges QF",
-          "lastSeen": "2026-12-18T05:17:30.132991+00:00"
+          "text": "Qualif. Auckland T1",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
         }
       ]
     },
@@ -1864,12 +2076,17 @@
       "careerHigh": "54",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Qualif. Auckland T1",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Qualif. Auckland T1",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 114,
@@ -1928,9 +2145,9 @@
       "careerHigh": "106",
       "movement": null,
       "pointsChange": null,
-      "tournament": "Qualif. Brisbane T1",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
+      "tournament": "",
+      "previousTournaments": "Défaite Qualif. Brisbane T1",
+      "tournamentStatus": "defaite",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
@@ -1949,12 +2166,16 @@
       "careerHigh": "112",
       "movement": null,
       "pointsChange": null,
-      "tournament": "Qualif. Brisbane T1",
+      "tournament": "Qualif. Brisbane T2",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
+        {
+          "text": "Qualif. Brisbane T2",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        },
         {
           "text": "Qualif. Brisbane T1",
           "lastSeen": "2026-12-31T23:34:30.579319+00:00"
@@ -2047,12 +2268,17 @@
       "careerHigh": "71",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Qualif. Auckland T1",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Qualif. Auckland T1",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 124,
@@ -2095,12 +2321,16 @@
       "careerHigh": "84",
       "movement": null,
       "pointsChange": null,
-      "tournament": "Qualif. Brisbane T1",
+      "tournament": "Qualif. Brisbane T2",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
+        {
+          "text": "Qualif. Brisbane T2",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        },
         {
           "text": "Qualif. Brisbane T1",
           "lastSeen": "2026-12-31T23:34:30.579319+00:00"
@@ -2148,12 +2378,17 @@
       "careerHigh": "113",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Qualif. Auckland T1",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Qualif. Auckland T1",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 130,
@@ -2164,12 +2399,16 @@
       "careerHigh": "128",
       "movement": null,
       "pointsChange": null,
-      "tournament": "Qualif. Brisbane T1",
+      "tournament": "Qualif. Brisbane T2",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
+        {
+          "text": "Qualif. Brisbane T2",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        },
         {
           "text": "Qualif. Brisbane T1",
           "lastSeen": "2026-12-31T23:34:30.579319+00:00"
@@ -2201,12 +2440,16 @@
       "careerHigh": "46",
       "movement": null,
       "pointsChange": null,
-      "tournament": "Qualif. Brisbane T1",
+      "tournament": "Qualif. Brisbane T2",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
+        {
+          "text": "Qualif. Brisbane T2",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        },
         {
           "text": "Qualif. Brisbane T1",
           "lastSeen": "2026-12-31T23:34:30.579319+00:00"
@@ -2254,12 +2497,17 @@
       "careerHigh": "134",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Qualif. Auckland T1",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Qualif. Auckland T1",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 136,
@@ -2270,12 +2518,17 @@
       "careerHigh": "95",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Qualif. Auckland T1",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Qualif. Auckland T1",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 137,
@@ -2363,7 +2616,7 @@
       "tournamentHistory": [
         {
           "text": "Qualif. Brisbane T1",
-          "lastSeen": "2026-12-31T23:34:30.579319+00:00"
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
         }
       ]
     },
@@ -2456,12 +2709,17 @@
       "careerHigh": "122",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Brisbane 32e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Brisbane 32e",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 148,
@@ -2472,12 +2730,17 @@
       "careerHigh": "84",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Qualif. Auckland T1",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Qualif. Auckland T1",
+          "lastSeen": "2027-01-01T06:49:38.686346+00:00"
+        }
+      ]
     },
     {
       "rank": 149,
