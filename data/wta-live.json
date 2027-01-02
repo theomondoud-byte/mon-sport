@@ -1,6 +1,6 @@
 {
   "source": "https://live-tennis.eu/fr/classement-wta-live",
-  "fetchedAt": "2027-01-01T19:49:10.642851+00:00",
+  "fetchedAt": "2027-01-02T06:05:21.814647+00:00",
   "rows": [
     {
       "rank": 1,
@@ -19,7 +19,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -40,7 +40,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -61,7 +61,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -98,7 +98,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -111,12 +111,17 @@
       "careerHigh": "3",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Auckland 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Auckland 16e",
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
+        }
+      ]
     },
     {
       "rank": 7,
@@ -151,7 +156,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -172,7 +177,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -193,7 +198,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -214,7 +219,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -235,7 +240,7 @@
       "tournamentHistory": [
         {
           "text": "United Cup (1 V / 0 D)",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -248,12 +253,17 @@
       "careerHigh": "11",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Auckland 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Auckland 16e",
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
+        }
+      ]
     },
     {
       "rank": 14,
@@ -280,12 +290,17 @@
       "careerHigh": "MC",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Auckland 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Auckland 16e",
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
+        }
+      ]
     },
     {
       "rank": 16,
@@ -320,7 +335,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -341,7 +356,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -378,7 +393,7 @@
       "tournamentHistory": [
         {
           "text": "United Cup (0 V / 1 D)",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -415,7 +430,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -436,7 +451,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -457,7 +472,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -478,7 +493,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -499,7 +514,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -520,7 +535,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 16e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -541,7 +556,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -578,7 +593,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -599,7 +614,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         },
         {
           "text": "Limoges F",
@@ -628,7 +643,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -649,7 +664,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -662,12 +677,17 @@
       "careerHigh": "30",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "United Cup (0 V / 1 D)",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "United Cup (0 V / 1 D)",
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
+        }
+      ]
     },
     {
       "rank": 35,
@@ -686,7 +706,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -707,7 +727,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -736,12 +756,17 @@
       "careerHigh": "30",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Auckland 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Auckland 16e",
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
+        }
+      ]
     },
     {
       "rank": 39,
@@ -760,7 +785,7 @@
       "tournamentHistory": [
         {
           "text": "United Cup (0 V / 1 D)",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -781,7 +806,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -802,7 +827,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -823,7 +848,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -836,12 +861,17 @@
       "careerHigh": "19",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Auckland 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Auckland 16e",
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
+        }
+      ]
     },
     {
       "rank": 44,
@@ -892,7 +922,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -913,7 +943,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -950,7 +980,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -971,7 +1001,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -984,12 +1014,17 @@
       "careerHigh": "44",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Auckland 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Auckland 16e",
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
+        }
+      ]
     },
     {
       "rank": 52,
@@ -1024,7 +1059,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -1045,7 +1080,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -1074,12 +1109,17 @@
       "careerHigh": "12",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "United Cup (1 V / 0 D)",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "United Cup (1 V / 0 D)",
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
+        }
+      ]
     },
     {
       "rank": 57,
@@ -1098,7 +1138,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -1119,7 +1159,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -1132,12 +1172,17 @@
       "careerHigh": "35",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Auckland 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Auckland 16e",
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
+        }
+      ]
     },
     {
       "rank": 60,
@@ -1156,7 +1201,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -1177,7 +1222,7 @@
       "tournamentHistory": [
         {
           "text": "United Cup (1 V / 0 D)",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -1190,12 +1235,17 @@
       "careerHigh": "53",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Auckland 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Auckland 16e",
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
+        }
+      ]
     },
     {
       "rank": 63,
@@ -1206,12 +1256,17 @@
       "careerHigh": "50",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Auckland 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Auckland 16e",
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
+        }
+      ]
     },
     {
       "rank": 64,
@@ -1230,7 +1285,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -1251,7 +1306,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -1264,12 +1319,17 @@
       "careerHigh": "52",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Auckland 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Auckland 16e",
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
+        }
+      ]
     },
     {
       "rank": 67,
@@ -1288,7 +1348,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -1301,12 +1361,17 @@
       "careerHigh": "33",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Auckland 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Auckland 16e",
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
+        }
+      ]
     },
     {
       "rank": 69,
@@ -1325,7 +1390,7 @@
       "tournamentHistory": [
         {
           "text": "Qualif. Brisbane T2",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         },
         {
           "text": "Qualif. Brisbane T1",
@@ -1342,12 +1407,17 @@
       "careerHigh": "69",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Auckland 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Auckland 16e",
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
+        }
+      ]
     },
     {
       "rank": 71,
@@ -1358,12 +1428,17 @@
       "careerHigh": "29",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "United Cup (0 V / 1 D)",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "United Cup (0 V / 1 D)",
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
+        }
+      ]
     },
     {
       "rank": 72,
@@ -1398,7 +1473,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -1443,12 +1518,17 @@
       "careerHigh": "4",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Auckland 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Auckland 16e",
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
+        }
+      ]
     },
     {
       "rank": 77,
@@ -1512,12 +1592,17 @@
       "careerHigh": "56",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Auckland 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Auckland 16e",
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
+        }
+      ]
     },
     {
       "rank": 81,
@@ -1544,12 +1629,17 @@
       "careerHigh": "49",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Auckland 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Auckland 16e",
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
+        }
+      ]
     },
     {
       "rank": 83,
@@ -1560,12 +1650,17 @@
       "careerHigh": "82",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Auckland 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Auckland 16e",
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
+        }
+      ]
     },
     {
       "rank": 84,
@@ -1576,12 +1671,17 @@
       "careerHigh": "50",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Auckland 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Auckland 16e",
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
+        }
+      ]
     },
     {
       "rank": 85,
@@ -1592,12 +1692,17 @@
       "careerHigh": "42",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Auckland 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Auckland 16e",
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
+        }
+      ]
     },
     {
       "rank": 86,
@@ -1608,12 +1713,17 @@
       "careerHigh": "70",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Auckland 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Auckland 16e",
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
+        }
+      ]
     },
     {
       "rank": 87,
@@ -1645,9 +1755,9 @@
       "careerHigh": "29",
       "movement": null,
       "pointsChange": null,
-      "tournament": "Qualif. Brisbane T2",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
+      "tournament": "",
+      "previousTournaments": "Qualif. Brisbane V",
+      "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
@@ -1678,7 +1788,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -1723,9 +1833,9 @@
       "careerHigh": "22",
       "movement": null,
       "pointsChange": null,
-      "tournament": "Qualif. Brisbane T2",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
+      "tournament": "",
+      "previousTournaments": "Qualif. Brisbane V",
+      "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
@@ -1752,12 +1862,17 @@
       "careerHigh": "75",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Auckland 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Auckland 16e",
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
+        }
+      ]
     },
     {
       "rank": 94,
@@ -1768,12 +1883,17 @@
       "careerHigh": "75",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Auckland 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Auckland 16e",
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
+        }
+      ]
     },
     {
       "rank": 95,
@@ -1792,7 +1912,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -1821,12 +1941,17 @@
       "careerHigh": "34",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Auckland 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Auckland 16e",
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
+        }
+      ]
     },
     {
       "rank": 98,
@@ -1991,12 +2116,17 @@
       "careerHigh": "10",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "United Cup (1 V / 0 D)",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "United Cup (1 V / 0 D)",
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
+        }
+      ]
     },
     {
       "rank": 108,
@@ -2007,12 +2137,16 @@
       "careerHigh": "102",
       "movement": null,
       "pointsChange": null,
-      "tournament": "Qualif. Auckland T1",
+      "tournament": "Qualif. Auckland T2",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
+        {
+          "text": "Qualif. Auckland T2",
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
+        },
         {
           "text": "Qualif. Auckland T1",
           "lastSeen": "2027-01-01T19:49:10.642851+00:00"
@@ -2092,9 +2226,9 @@
       "careerHigh": "54",
       "movement": null,
       "pointsChange": null,
-      "tournament": "Qualif. Auckland T1",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
+      "tournament": "",
+      "previousTournaments": "Défaite Qualif. Auckland T1",
+      "tournamentStatus": "defaite",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
@@ -2145,12 +2279,17 @@
       "careerHigh": "3",
       "movement": null,
       "pointsChange": null,
-      "tournament": "",
+      "tournament": "Auckland 16e",
       "previousTournaments": "",
-      "tournamentStatus": "non_communique",
+      "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
-      "tournamentHistory": []
+      "tournamentHistory": [
+        {
+          "text": "Auckland 16e",
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
+        }
+      ]
     },
     {
       "rank": 117,
@@ -2182,9 +2321,9 @@
       "careerHigh": "112",
       "movement": null,
       "pointsChange": null,
-      "tournament": "Qualif. Brisbane T2",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
+      "tournament": "",
+      "previousTournaments": "Qualif. Brisbane V",
+      "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
@@ -2280,12 +2419,16 @@
       "careerHigh": "71",
       "movement": null,
       "pointsChange": null,
-      "tournament": "Qualif. Auckland T1",
+      "tournament": "Qualif. Auckland T2",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
+        {
+          "text": "Qualif. Auckland T2",
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
+        },
         {
           "text": "Qualif. Auckland T1",
           "lastSeen": "2027-01-01T19:49:10.642851+00:00"
@@ -2333,9 +2476,9 @@
       "careerHigh": "84",
       "movement": null,
       "pointsChange": null,
-      "tournament": "Qualif. Brisbane T2",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
+      "tournament": "",
+      "previousTournaments": "Qualif. Brisbane V",
+      "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
@@ -2390,12 +2533,16 @@
       "careerHigh": "113",
       "movement": null,
       "pointsChange": null,
-      "tournament": "Qualif. Auckland T1",
+      "tournament": "Qualif. Auckland T2",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
+        {
+          "text": "Qualif. Auckland T2",
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
+        },
         {
           "text": "Qualif. Auckland T1",
           "lastSeen": "2027-01-01T19:49:10.642851+00:00"
@@ -2411,9 +2558,9 @@
       "careerHigh": "128",
       "movement": null,
       "pointsChange": null,
-      "tournament": "Qualif. Brisbane T2",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
+      "tournament": "",
+      "previousTournaments": "Défaite Qualif. Brisbane T2",
+      "tournamentStatus": "defaite",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
@@ -2452,9 +2599,9 @@
       "careerHigh": "46",
       "movement": null,
       "pointsChange": null,
-      "tournament": "Qualif. Brisbane T2",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
+      "tournament": "",
+      "previousTournaments": "Qualif. Brisbane V",
+      "tournamentStatus": "non_communique",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
@@ -2509,12 +2656,16 @@
       "careerHigh": "134",
       "movement": null,
       "pointsChange": null,
-      "tournament": "Qualif. Auckland T1",
+      "tournament": "Qualif. Auckland T2",
       "previousTournaments": "",
       "tournamentStatus": "en_lice",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
+        {
+          "text": "Qualif. Auckland T2",
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
+        },
         {
           "text": "Qualif. Auckland T1",
           "lastSeen": "2027-01-01T19:49:10.642851+00:00"
@@ -2530,9 +2681,9 @@
       "careerHigh": "95",
       "movement": null,
       "pointsChange": null,
-      "tournament": "Qualif. Auckland T1",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
+      "tournament": "",
+      "previousTournaments": "Défaite Qualif. Auckland T1",
+      "tournamentStatus": "defaite",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
@@ -2724,7 +2875,7 @@
       "tournamentHistory": [
         {
           "text": "Brisbane 32e",
-          "lastSeen": "2027-01-01T19:49:10.642851+00:00"
+          "lastSeen": "2027-01-02T06:05:21.814647+00:00"
         }
       ]
     },
@@ -2737,9 +2888,9 @@
       "careerHigh": "84",
       "movement": null,
       "pointsChange": null,
-      "tournament": "Qualif. Auckland T1",
-      "previousTournaments": "",
-      "tournamentStatus": "en_lice",
+      "tournament": "",
+      "previousTournaments": "Défaite Qualif. Auckland T1",
+      "tournamentStatus": "defaite",
       "nextPoints": null,
       "maxPoints": null,
       "tournamentHistory": [
